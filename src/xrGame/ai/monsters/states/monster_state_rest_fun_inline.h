@@ -1,8 +1,6 @@
 #pragma once
 
 #include "../../../../xrphysics/PhysicsShell.h"
-//#include "../../../PHInterpolation.h"
-//#include "../../../PHElement.h"
 
 #define TEMPLATE_SPECIALIZATION template <\
 	typename _Object\

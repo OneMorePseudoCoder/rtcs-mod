@@ -2,10 +2,7 @@
 #include <boost/noncopyable.hpp>
 
 #include "../Include/xrRender/KinematicsAnimated.h"
-#include "poses_blending.h"
 
-//class IKinematicsAnimated;
-class poses_blending;
 class CBlend;
 
 class animation_movement_controller : 
@@ -14,7 +11,7 @@ class animation_movement_controller :
 {
 	Fmatrix&			m_pObjXForm;
 	Fmatrix				m_startObjXForm;
-	poses_blending		m_poses_blending;
+
 public:
 	void				DBG_verify_position_not_chaged() const;
 private:

@@ -197,9 +197,7 @@ void CInventoryItem::OnH_A_Independent()
 }
 
 void CInventoryItem::OnH_B_Chield()
-{
-	Level().RemoveObject_From_4CrPr(m_object);
-}
+{}
 
 void CInventoryItem::OnH_A_Chield()
 {
@@ -212,12 +210,14 @@ extern	Flags32	dbg_net_Draw_Flags;
 void CInventoryItem::UpdateCL()
 {
 #ifdef DEBUG
-	if(bDebug){
+	if(bDebug)
+	{
 		if (dbg_net_Draw_Flags.test(dbg_draw_invitem) )
 		{
 			Device.seqRender.Remove(this);
 			Device.seqRender.Add(this);
-		}else
+		}
+		else
 		{
 			Device.seqRender.Remove(this);
 		}
@@ -351,8 +351,6 @@ void CInventoryItem::save(NET_Packet &packet)
 
 void CInventoryItem::net_Import			(NET_Packet& P) 
 {	
-	//copy from CPhysicObject
-	//Msg("Inventory item [%d][%s] net_Import...", object().ID(), object().cName().c_str());
 	u8							NumItems = 0;
 	NumItems					= P.r_u8();
 	if (!NumItems)
@@ -362,16 +360,11 @@ void CInventoryItem::net_Import			(NET_Packet& P)
 	num_items.common			= NumItems;
 	NumItems					= num_items.num_items;
 
-	/*if (num_items.mask & CSE_ALifeObjectPhysic::animated)
-	{
-		net_Import_Anim_Params(P);	
-	}*/
-
 	net_update_IItem			N;
 	N.dwTimeStamp				= Device.dwTimeGlobal;
 
 	net_Import_PH_Params(P,N,num_items);
-	////////////////////////////////////////////
+
 	P.r_u8();	//active (not freezed ot not)
 
 	if (this->cast_game_object()->Local())
@@ -380,16 +373,6 @@ void CInventoryItem::net_Import			(NET_Packet& P)
 	}
 
 	net_updateInvData				*p = NetSync();
-
-	//	if (!p->NET_IItem.empty() && (p->NET_IItem.back().dwTimeStamp>=N.dwTimeStamp))
-	//		return;
-
-	//if (!p->NET_IItem.empty())
-	//m_flags.set							(FInInterpolate, TRUE);
-
-	Level().AddObject_To_Objects4CrPr		(m_object);
-	//this->CrPr_SetActivated				(false);
-	//this->CrPr_SetActivationStep			(0);
 
 	p->NET_IItem.push_back					(N);
 	
@@ -405,70 +388,6 @@ void CInventoryItem::net_Import			(NET_Packet& P)
 		object().processing_activate();
 		m_activated = true;
 	}
-	
-	/*u8							NumItems = 0;
-	NumItems					= P.r_u8();
-	if (!NumItems)
-		return;
-
-	net_update_IItem			N;
-	N.State.force.set			(0.f,0.f,0.f);
-	N.State.torque.set			(0.f,0.f,0.f);
-	
-	P.r_vec3					(N.State.position);
-
-	N.State.quaternion.x		= P.r_float_q8(-1.f, 1.f);
-	N.State.quaternion.y		= P.r_float_q8(-1.f, 1.f);
-	N.State.quaternion.z		= P.r_float_q8(-1.f, 1.f);
-	N.State.quaternion.w		= P.r_float_q8(-1.f, 1.f);
-
-	mask_num_items				num_items;
-	num_items.common			= NumItems;
-	NumItems					= num_items.num_items;
-
-	N.State.enabled				= num_items.mask & CSE_ALifeInventoryItem::inventory_item_state_enabled;
-	if (!(num_items.mask & CSE_ALifeInventoryItem::inventory_item_angular_null)) {
-		N.State.angular_vel.x	= P.r_float_q8(0.f,10.f*PI_MUL_2);
-		N.State.angular_vel.y	= P.r_float_q8(0.f,10.f*PI_MUL_2);
-		N.State.angular_vel.z	= P.r_float_q8(0.f,10.f*PI_MUL_2);
-	}
-	else
-		N.State.angular_vel.set	(0.f,0.f,0.f);
-
-	if (!(num_items.mask & CSE_ALifeInventoryItem::inventory_item_linear_null)) {
-		N.State.linear_vel.x	= P.r_float_q8(-32.f,32.f);
-		N.State.linear_vel.y	= P.r_float_q8(-32.f,32.f);
-		N.State.linear_vel.z	= P.r_float_q8(-32.f,32.f);
-	}
-	else
-		N.State.linear_vel.set	(0.f,0.f,0.f);
-	////////////////////////////////////////////
-
-	N.State.previous_position	= N.State.position;
-	N.State.previous_quaternion	= N.State.quaternion;
-
-	net_updateData				*p = NetSync();
-
-	if (!p->NET_IItem.empty())
-	{
-		//if (p->NET_IItem.back().dwTimeStamp>=N.dwTimeStamp)
-		//{
-		//	return;
-		//}
-		//m_flags.set				(FInInterpolate, TRUE);
-	}
-	
-	Level().AddObject_To_Objects4CrPr		(m_object);
-	object().CrPr_SetActivated				(false);
-	object().CrPr_SetActivationStep			(0);
-
-	p->NET_IItem.push_back					(N);
-	while (p->NET_IItem.size() > 2)
-	{
-		p->NET_IItem.pop_front				();
-	};
-
-	P.r_u8();	//enabled or not*/
 };
 
 void CInventoryItem::net_Import_PH_Params(NET_Packet& P, net_update_IItem& N, mask_inv_num_items& num_items)
@@ -565,121 +484,6 @@ void CInventoryItem::load(IReader &packet)
 	object().PHLoadState(packet);
 	object().PPhysicsShell()->Disable();
 }
-
-///////////////////////////////////////////////
-void CInventoryItem::PH_B_CrPr		()
-{
-	/*net_updateData* p		= NetSync();
-	//just set last update data for now
-	if (object().CrPr_IsActivated()) return;
-	if (object().CrPr_GetActivationStep() > ph_world->m_steps_num) return;
-	object().CrPr_SetActivated(true);
-
-	///////////////////////////////////////////////
-	CPHSynchronize* pSyncObj				= NULL;
-	pSyncObj = object().PHGetSyncItem		(0);
-	if (!pSyncObj)							return;
-	///////////////////////////////////////////////
-	pSyncObj->get_State						(p->LastState);
-	///////////////////////////////////////////////
-	net_update_IItem N_I	= p->NET_IItem.back();
-
-	pSyncObj->set_State						(N_I.State);
-
-	object().PHUnFreeze						();
-	///////////////////////////////////////////////
-	if (Level().InterpolationDisabled())
-	{
-		m_flags.set			(FInInterpolation, FALSE);
-//		m_bInInterpolation = false;
-	};*/
-	///////////////////////////////////////////////
-};	
-
-void CInventoryItem::PH_I_CrPr		()		// actions & operations between two phisic prediction steps
-{
-	/*net_updateData* p					= NetSync();
-	//store recalculated data, then we able to restore it after small future prediction
-	if (!object().CrPr_IsActivated())	return;
-	////////////////////////////////////
-	CPHSynchronize* pSyncObj			= NULL;
-	pSyncObj = object().PHGetSyncItem	(0);
-	if (!pSyncObj)						return;
-	////////////////////////////////////
-	pSyncObj->get_State					(p->RecalculatedState);
-	///////////////////////////////////////////////
-	Fmatrix xformX;
-	pSyncObj->cv2obj_Xfrom(p->RecalculatedState.quaternion, p->RecalculatedState.position, xformX);
-
-	VERIFY2								(_valid(xformX),*object().cName());
-	pSyncObj->cv2obj_Xfrom				(p->RecalculatedState.quaternion, p->RecalculatedState.position, xformX);
-
-	p->IRecRot.set(xformX);
-	p->IRecPos.set(xformX.c);
-	VERIFY2								(_valid(p->IRecPos),*object().cName());*/
-}; 
-
-#ifdef DEBUG
-void CInventoryItem::PH_Ch_CrPr			()
-{
-	/*net_updateData* p					= NetSync();
-	//restore recalculated data and get data for interpolation	
-	if (!object().CrPr_IsActivated())	return;
-	////////////////////////////////////
-	CPHSynchronize* pSyncObj			= NULL;
-	pSyncObj = object().PHGetSyncItem	(0);
-	if (!pSyncObj)						return;
-	////////////////////////////////////
-	pSyncObj->get_State					(p->CheckState);
-
-	if (!object().H_Parent() && object().getVisible())
-	{
-		if (p->CheckState.enabled == false && p->RecalculatedState.enabled == true)
-		{
-			///////////////////////////////////////////////////////////////////
-			pSyncObj->set_State			(p->LastState);
-			pSyncObj->set_State			(p->RecalculatedState);//, N_A.State.enabled);
-
-			object().PHUnFreeze			();
-			///////////////////////////////////////////////////////////////////
-			ph_world->Step				();
-			///////////////////////////////////////////////////////////////////
-			PH_Ch_CrPr					();
-			////////////////////////////////////
-		};
-	};*/	
-};
-#endif
-
-void CInventoryItem::PH_A_CrPr		()
-{
-	if (m_just_after_spawn)
-	{
-		VERIFY(object().Visual());
-		IKinematics *K = object().Visual()->dcast_PKinematics();
-		VERIFY( K );
-		if (!object().PPhysicsShell())
-		{
-			Msg("! ERROR: PhysicsShell is NULL, object [%s][%d]", object().cName().c_str(), object().ID());
-			VERIFY2(0, "physical shell is NULL");
-			return;
-		}
-		if(!object().PPhysicsShell()->isFullActive())
-		{
-			K->CalculateBones_Invalidate();
-			K->CalculateBones(TRUE);
-		}
-		object().PPhysicsShell()->GetGlobalTransformDynamic(&object().XFORM());
-		K->CalculateBones_Invalidate();
-		K->CalculateBones(TRUE);
-
-		object().spatial_move();
-		m_just_after_spawn = false;
-		
-		object().PPhysicsShell()->get_ElementByStoreOrder(0)->Fix();
-		object().PPhysicsShell()->SetIgnoreStatic	();	
-	}
-};
 
 void CInventoryItem::Interpolate()
 {
@@ -793,9 +597,9 @@ void CInventoryItem::UpdateXForm	()
 	// Get matrices
 	int						boneL = -1, boneR = -1, boneR2 = -1;
 	E->g_WeaponBones(boneL,boneR,boneR2);
-	if (boneR == -1)	return;
-	//	if ((HandDependence() == hd1Hand) || (STATE == eReload) || (!E->g_Alive()))
-	//		boneL = boneR2;
+	if (boneR == -1)
+		return;
+
 #pragma todo("TO ALL: serious performance problem")
 	V->CalculateBones	();
 	Fmatrix& mL			= V->LL_GetTransform(u16(boneL));

@@ -55,8 +55,6 @@
 extern CUISequencer* g_tutorial;
 extern CUISequencer* g_tutorial2;
 
-u32 lvInterpSteps = 0;
-
 CLevel::CLevel() :
     IPureClient(Device.GetTimerGlobal())
 #ifdef PROFILE_CRITICAL_SECTIONS
@@ -85,8 +83,6 @@ CLevel::CLevel() :
 #endif
     m_ph_commander = xr_new<CPHCommander>();
     m_ph_commander_scripts = xr_new<CPHCommander>();
-    pObjects4CrPr.clear();
-    pActors4CrPr.clear();
     g_player_hud = xr_new<player_hud>();
     g_player_hud->load_default();
     Msg("%s", Core.Params);
@@ -138,8 +134,6 @@ CLevel::~CLevel()
     xr_delete(pStatGraphS);
     xr_delete(m_ph_commander);
     xr_delete(m_ph_commander_scripts);
-    pObjects4CrPr.clear();
-    pActors4CrPr.clear();
     ai().unload();
 #ifdef DEBUG	
     xr_delete(m_level_debug);
@@ -400,14 +394,14 @@ void CLevel::OnFrame()
         ClientReceive();
         Device.Statistic->netClient1.End();
     }
+
     ProcessGameEvents();
-    if (m_bNeed_CrPr)
-        make_NetCorrectionPrediction();
 
     if (g_mt_config.test(mtMap))
         Device.seqParallel.push_back(fastdelegate::FastDelegate0<>(m_map_manager, &CMapManager::Update));
     else
         MapManager().Update();
+
     if (Device.dwPrecacheFrame == 0)
     {
         // XXX nitrocaster: was enabled in x-ray 1.5; to be restored or removed
@@ -419,8 +413,10 @@ void CLevel::OnFrame()
         //else								
         GameTaskManager().UpdateTasks();
     }
+
     // Inherited update
     inherited::OnFrame();
+
     // Draw client/server stats
     if (psDeviceFlags.test(rsStatistic))
     {
@@ -521,15 +517,12 @@ void CLevel::OnRender()
 {
 	::Render->BeforeWorldRender();	//--#SM+#-- +SecondVP+
 
-	//Level().rend
-	//debug_renderer().render();
     inherited::OnRender();
     if (!game)
         return;
     Game().OnRender();
-    //Device.Statistic->TEST1.Begin();
+
     BulletManager().Render();
-    //Device.Statistic->TEST1.End();
 
 	::Render->AfterWorldRender(); //--#SM+#-- +SecondVP+
 
@@ -590,7 +583,6 @@ void CLevel::OnRender()
         if (Server)
             UI().Font().pFontStat->OutNext("Client Objects:      [%d]", Server->GetEntitiesNum());
         UI().Font().pFontStat->OutNext("Server Objects:      [%d]", Objects.o_count());
-        UI().Font().pFontStat->OutNext("Interpolation Steps: [%d]", Level().GetInterpolationSteps());
         if (Server)
         {
             UI().Font().pFontStat->OutNext("Server updates size: [%d]", Server->GetLastUpdatesSize());
@@ -620,7 +612,6 @@ void CLevel::OnRender()
         }
     }
 
-
     if (psAI_Flags.test(aiDrawVisibilityRays))
     {
         for (u32 I = 0; I < Level().Objects.o_count(); I++)
@@ -639,12 +630,10 @@ void CLevel::OnEvent(EVENT E, u64 P1, u64 /**P2/**/)
 {
     if (E == eEntitySpawn)
     {
-        char	Name[128];	Name[0] = 0;
+        char Name[128];
+		Name[0] = 0;
         sscanf(LPCSTR(P1), "%s", Name);
         Level().g_cl_Spawn(Name, 0xff, M_SPAWN_OBJECT_LOCAL, Fvector().set(0, 0, 0));
-    }
-    else if (E == eChangeRP && P1)
-    {
     }
     else if (E == eDemoPlay && P1)
     {
@@ -654,110 +643,6 @@ void CLevel::OnEvent(EVENT E, u64 P1, u64 /**P2/**/)
         xr_strcat(RealName, ".xrdemo");
         Cameras().AddCamEffector(xr_new<CDemoPlay>(RealName, 1.3f, 0));
     }
-    else if (E == eChangeTrack && P1)
-    {
-        // int id = atoi((char*)P1);
-        // Environment->Music_Play(id);
-    }
-    else if (E == eEnvironment)
-    {
-        // int id=0; float s=1;
-        // sscanf((char*)P1,"%d,%f",&id,&s);
-        // Environment->set_EnvMode(id,s);
-    }
-}
-
-void CLevel::AddObject_To_Objects4CrPr(CGameObject* pObj)
-{
-    if (!pObj)
-        return;
-    for (CGameObject* obj : pObjects4CrPr)
-    {
-        if (obj == pObj)
-            return;
-    }
-    pObjects4CrPr.push_back(pObj);
-
-}
-void CLevel::AddActor_To_Actors4CrPr(CGameObject* pActor)
-{
-    if (!pActor)
-        return;
-    if (!smart_cast<CActor*>(pActor)) return;
-    for (CGameObject* act : pActors4CrPr)
-    {
-        if (act == pActor)
-            return;
-    }
-    pActors4CrPr.push_back(pActor);
-}
-
-void CLevel::RemoveObject_From_4CrPr(CGameObject* pObj)
-{
-    if (!pObj)
-        return;
-    auto objIt = std::find(pObjects4CrPr.begin(), pObjects4CrPr.end(), pObj);
-    if (objIt != pObjects4CrPr.end())
-    {
-        pObjects4CrPr.erase(objIt);
-    }
-    auto aIt = std::find(pActors4CrPr.begin(), pActors4CrPr.end(), pObj);
-    if (aIt != pActors4CrPr.end())
-    {
-        pActors4CrPr.erase(aIt);
-    }
-}
-
-void CLevel::make_NetCorrectionPrediction()
-{
-    m_bNeed_CrPr = false;
-    m_bIn_CrPr = true;
-    u64 NumPhSteps = physics_world()->StepsNum();
-    physics_world()->StepsNum() -= m_dwNumSteps;
-    if (ph_console::g_bDebugDumpPhysicsStep&&m_dwNumSteps > 10)
-    {
-        Msg("!!!TOO MANY PHYSICS STEPS FOR CORRECTION PREDICTION = %d !!!", m_dwNumSteps);
-        m_dwNumSteps = 10;
-    }
-    physics_world()->Freeze();
-    //setting UpdateData and determining number of PH steps from last received update
-    for (CGameObject* obj : pObjects4CrPr)
-    {
-        if (!obj)
-            continue;
-        obj->PH_B_CrPr();
-    }
-    //first prediction from "delivered" to "real current" position
-    //making enought PH steps to calculate current objects position based on their updated state
-    for (u32 i = 0; i < m_dwNumSteps; i++)
-    {
-        physics_world()->Step();
-
-        for (CGameObject* act : pActors4CrPr)
-        {
-            if (!act || act->CrPr_IsActivated())
-                continue;
-            act->PH_B_CrPr();
-        }
-    }
-    for (CGameObject* obj : pObjects4CrPr)
-    {
-        if (!obj)
-            continue;
-        obj->PH_I_CrPr();
-    }
-
-    physics_world()->UnFreeze();
-    physics_world()->StepsNum() = NumPhSteps;
-    m_dwNumSteps = 0;
-    m_bIn_CrPr = false;
-    pObjects4CrPr.clear();
-    pActors4CrPr.clear();
-}
-
-u32 CLevel::GetInterpolationSteps()
-{
-    return lvInterpSteps;
 }
 
 void CLevel::UpdateDeltaUpd(u32 LastTime)
@@ -769,45 +654,24 @@ void CLevel::UpdateDeltaUpd(u32 LastTime)
     m_dwDeltaUpdate = CurrentDelta;
 }
 
-void CLevel::ReculcInterpolationSteps()
-{
-    lvInterpSteps = iFloor(float(m_dwDeltaUpdate) / (fixed_step * 1000));
-    if (lvInterpSteps > 60)
-        lvInterpSteps = 60;
-    if (lvInterpSteps < 3)
-        lvInterpSteps = 3;
-}
-
 void CLevel::PhisStepsCallback(u32 Time0, u32 Time1)
 {
     return;
 }
 
-void CLevel::SetNumCrSteps(u32 NumSteps)
-{
-    m_bNeed_CrPr = true;
-    if (m_dwNumSteps > NumSteps)
-        return;
-    m_dwNumSteps = NumSteps;
-    if (m_dwNumSteps > 1000000)
-    {
-        VERIFY(0);
-    }
-}
-
 ALife::_TIME_ID CLevel::GetStartGameTime()
 {
-    return (game->GetStartGameTime());
+    return game->GetStartGameTime();
 }
 
 ALife::_TIME_ID CLevel::GetGameTime()
 {
-    return (game->GetGameTime());
+    return game->GetGameTime();
 }
 
 ALife::_TIME_ID CLevel::GetEnvironmentGameTime()
 {
-    return (game->GetEnvironmentGameTime());
+    return game->GetEnvironmentGameTime();
 }
 
 u8 CLevel::GetDayTime()

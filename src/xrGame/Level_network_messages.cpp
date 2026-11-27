@@ -101,9 +101,6 @@ void CLevel::ClientReceive()
 				}
 				else
 					dTime = Level().timeServer() - P->timeReceive + pStat.getPing();
-
-				u32 NumSteps = physics_world()->CalcNumSteps(dTime);
-				SetNumCrSteps(NumSteps);
 			}break;
 		case M_COMPRESSED_UPDATE_OBJECTS:
 			{
@@ -112,29 +109,6 @@ void CLevel::ClientReceive()
 			}break;
 		case M_CL_UPDATE:
 			{
-				P->r_u16		(ID);
-				u32 Ping = P->r_u32();
-				CGameObject*	O	= smart_cast<CGameObject*>(Objects.net_Find		(ID));
-				if (0 == O)		break;
-				O->net_Import(*P);
-				UpdateDeltaUpd(timeServer());
-				if (pObjects4CrPr.empty() && pActors4CrPr.empty())
-					break;
-				if (!smart_cast<CActor*>(O))
-					break;
-
-				u32 dTime = 0;
-				if ((Level().timeServer() + Ping) < P->timeReceive)
-				{
-					dTime = Ping;
-				}
-				else					
-					dTime = Level().timeServer() - P->timeReceive + Ping;
-				u32 NumSteps = physics_world()->CalcNumSteps(dTime);
-				SetNumCrSteps(NumSteps);
-
-				O->CrPr_SetActivationStep(u32(physics_world()->StepsNum()) - NumSteps);
-				AddActor_To_Actors4CrPr(O);
 			}break;
 		case M_MOVE_PLAYERS:
 			{
@@ -222,10 +196,6 @@ void CLevel::ClientReceive()
 		case M_SAVE_GAME:
 			{
 				ClientSave			();
-			}break;
-		case M_GAMESPY_CDKEY_VALIDATION_CHALLENGE:
-			{
-				OnGameSpyChallenge(P);
 			}break;
 		case M_AUTH_CHALLENGE:
 			{

@@ -281,6 +281,9 @@ static const float	ik_cam_shift_tolerance = 0.2f;
 static const float	ik_cam_shift_speed = 0.01f;
 #endif
 
+// Alex ADD: smooth crouch fix
+constexpr const float HeightInterpolationSpeed = 4.f;
+
 void CActor::cam_Update(float dt, float fFOV)
 {
 	if(m_holder)
@@ -301,9 +304,6 @@ void CActor::cam_Update(float dt, float fFOV)
 		camUpdateLadder(dt);
 
 	on_weapon_shot_update();
-
-	// Alex ADD: smooth crouch fix
-	constexpr const float HeightInterpolationSpeed = 4.f;
 
     if (CurrentHeight < 0.0f)
         CurrentHeight = CameraHeight();

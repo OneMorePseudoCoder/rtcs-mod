@@ -780,7 +780,6 @@ void CAI_Stalker::net_Import		(NET_Packet& P)
 
 	if (NET.empty() || (NET.back().dwTimeStamp<N.dwTimeStamp))	{
 		NET.push_back				(N);
-		NET_WasInterpolating		= TRUE;
 	}
 
 	P.r_float						();
@@ -996,7 +995,7 @@ void CAI_Stalker::shedule_Update		( u32 DT )
 	}
 
 	START_PROFILE("stalker/schedule_update/inherited")
-	inherited::inherited::shedule_Update(DT);
+	CEntityAlive::shedule_Update(DT);
 	STOP_PROFILE
 	
 	if (!Remote())

@@ -496,7 +496,7 @@ public:
 	virtual void						net_Export			( NET_Packet& P);				// export to server
 	virtual void						net_Import			( NET_Packet& P);				// import from server
 	virtual void						net_Destroy			();
-	virtual BOOL						net_Relevant		();//	{ return getSVU() | getLocal(); };		// relevant for export to server
+	virtual BOOL						net_Relevant		();		// relevant for export to server
 	virtual	void						net_Relcase			( CObject* O );					//
 	virtual void xr_stdcall				on_requested_spawn  (CObject *object);
 	//object serialization
@@ -508,7 +508,6 @@ protected:
 	xr_deque<net_update>	NET;
 	Fvector					NET_SavedAccel;
 	net_update				NET_Last;
-	BOOL					NET_WasInterpolating;	// previous update was by interpolation or by extrapolation
 	u32						NET_Time;				// server time of last update
 
 	//---------------------------------------------
@@ -518,16 +517,12 @@ protected:
 	void					net_Import_Physic_proceed	( );
 	//---------------------------------------------
 	
-
-
-////////////////////////////////////////////////////////////////////////////
-virtual	bool				can_validate_position_on_spawn	(){return false;}
+	////////////////////////////////////////////////////////////////////////////
+	virtual	bool				can_validate_position_on_spawn	(){return false;}
 	///////////////////////////////////////////////////////
 	// апдайт с данными физики
 	xr_deque<net_update_A>	NET_A;
 	
-	//---------------------------------------------
-//	bool					m_bHasUpdate;	
 	/// spline coeff /////////////////////
 	float			SCoeff[3][4];			//коэффициэнты для сплайна Бизье
 	float			HCoeff[3][4];			//коэффициэнты для сплайна Эрмита
@@ -550,8 +545,6 @@ virtual	bool				can_validate_position_on_spawn	(){return false;}
 	InterpData				IRec;
 	InterpData				IEnd;
 	
-	bool					m_bInInterpolation;
-	bool					m_bInterpolate;
 	u32						m_dwIStartTime;
 	u32						m_dwIEndTime;
 	u32						m_dwILastUpdateTime;
@@ -561,17 +554,13 @@ virtual	bool				can_validate_position_on_spawn	(){return false;}
 	PH_STATES				m_States;
 	u16						m_u16NumBones;
 	void					net_ExportDeadBody		(NET_Packet &P);
-	//---------------------------------------------
-	void					CalculateInterpolationParams();
-	//---------------------------------------------
-	virtual void			make_Interpolation ();
+
 #ifdef DEBUG
 	//---------------------------------------------
 	virtual void			OnRender_Network();
 	//---------------------------------------------
 #endif
 
-// Igor	ref_geom 				hFriendlyIndicator;
 	//////////////////////////////////////////////////////////////////////////
 	// Actor physics
 	//////////////////////////////////////////////////////////////////////////
@@ -579,10 +568,6 @@ public:
 			void			g_Physics		(Fvector& accel, float jump, float dt);
 	virtual void			ForceTransform	(const Fmatrix &m);
 			void			SetPhPosition	(const Fmatrix& pos);
-	virtual void			PH_B_CrPr		(); // actions & operations before physic correction-prediction steps
-	virtual void			PH_I_CrPr		(); // actions & operations after correction before prediction steps
-	virtual void			PH_A_CrPr		(); // actions & operations after phisic correction-prediction steps
-//	virtual void			UpdatePosStack	( u32 Time0, u32 Time1 );
 	virtual void			MoveActor		(Fvector NewPos, Fvector NewDir);
 
 	virtual void			SpawnAmmoForWeapon		(CInventoryItem *pIItem);

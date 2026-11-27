@@ -30,34 +30,8 @@ void CEatableItemObject::Load				(LPCSTR section)
 	CEatableItem::Load			(section);
 }
 
-//void CEatableItemObject::Hit(float P, Fvector &dir,	
-//						 CObject* who, s16 element,
-//						 Fvector position_in_object_space, 
-//						 float impulse, 
-//						 ALife::EHitType hit_type)
 void	CEatableItemObject::Hit					(SHit* pHDS)
 {
-	/*
-	CPhysicItem::Hit			(
-		P,
-		dir,
-		who,
-		element,
-		position_in_object_space,
-		impulse,
-		hit_type
-	);
-	
-	CEatableItem::Hit			(
-		P,
-		dir,
-		who,
-		element,
-		position_in_object_space,
-		impulse,
-		hit_type
-	);
-	*/
 	CPhysicItem::Hit(pHDS);
 	CEatableItem::Hit(pHDS);
 }
@@ -165,33 +139,6 @@ void CEatableItemObject::activate_physic_shell	()
 void CEatableItemObject::on_activate_physic_shell()
 {
 	CPhysicItem::activate_physic_shell	();
-}
-
-void CEatableItemObject::make_Interpolation	()
-{
-	CEatableItem::make_Interpolation	();
-}
-
-void CEatableItemObject::PH_B_CrPr		()
-{
-	CEatableItem::PH_B_CrPr			();
-}	
-
-void CEatableItemObject::PH_I_CrPr		()
-{
-	CEatableItem::PH_I_CrPr			();
-} 
-
-#ifdef DEBUG
-void CEatableItemObject::PH_Ch_CrPr		()
-{
-	CEatableItem::PH_Ch_CrPr			();
-}
-#endif
-
-void CEatableItemObject::PH_A_CrPr		()
-{
-	CEatableItem::PH_A_CrPr			();
 }
 
 #ifdef DEBUG

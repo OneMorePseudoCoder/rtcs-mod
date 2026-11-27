@@ -1052,19 +1052,12 @@ void CActor::shedule_Update	(u32 DT)
 	}
 	else 
 	{
-		make_Interpolation();
-	
 		if (NET.size())
 		{
-			
-//			NET_SavedAccel = NET_Last.p_accel;
-//			mstate_real = mstate_wishful = NET_Last.mstate;
-
 			g_sv_Orientate				(mstate_real,dt			);
 			g_Orientate					(mstate_real,dt			);
 			g_Physics					(NET_SavedAccel,NET_Jump,dt	);			
-			if (!m_bInInterpolation)
-				g_cl_ValidateMState			(dt,mstate_wishful);
+			g_cl_ValidateMState			(dt,mstate_wishful);
 			g_SetAnimation				(mstate_real);
 			
 			set_state_box(NET_Last.mstate);
@@ -1081,7 +1074,6 @@ void CActor::shedule_Update	(u32 DT)
 */
 	NET_Jump = 0;
 
-
 	inherited::shedule_Update	(DT);
 
 	//эффектор включаемый при ходьбе
@@ -1090,18 +1082,25 @@ void CActor::shedule_Update	(u32 DT)
 		pCamBobbing = xr_new<CEffectorBobbing>	();
 		Cameras().AddCamEffector			(pCamBobbing);
 	}
+
 	pCamBobbing->SetState						(mstate_real, conditions().IsLimping(), IsZoomAimingMode());
 
 	//звук тяжелого дыхания при уталости и хромании
 	if (this==Level().CurrentControlEntity())
 	{
-		if(conditions().IsLimping() && g_Alive() && !psActorFlags.test(AF_GODMODE_RT)){
-			if(!m_HeavyBreathSnd._feedback()){
+		if(conditions().IsLimping() && g_Alive() && !psActorFlags.test(AF_GODMODE_RT))
+		{
+			if(!m_HeavyBreathSnd._feedback())
+			{
 				m_HeavyBreathSnd.play_at_pos(this, Fvector().set(0,ACTOR_HEIGHT,0), sm_Looped | sm_2D);
-			}else{
+			}
+			else
+			{
 				m_HeavyBreathSnd.set_position(Fvector().set(0,ACTOR_HEIGHT,0));
 			}
-		}else if(m_HeavyBreathSnd._feedback()){
+		}
+		else if(m_HeavyBreathSnd._feedback())
+		{
 			m_HeavyBreathSnd.stop		();
 		}
 
@@ -1119,7 +1118,9 @@ void CActor::shedule_Update	(u32 DT)
 			float v = bs+0.25f;
 
 			m_BloodSnd.set_volume	(v);
-		}else{
+		}
+		else
+		{
 			if(m_BloodSnd._feedback())
 				m_BloodSnd.stop();
 		}

@@ -43,8 +43,7 @@ public:
 
 	virtual void OnEvent (NET_Packet& P, u16 type) ;
 
-	virtual	void Hit	(SHit* pHDS)
-						{ inherited::Hit(pHDS); };
+	virtual	void Hit(SHit* pHDS) { inherited::Hit(pHDS); };
 
 public:
 	virtual BOOL			UsedAI_Locations	()				{return inherited::UsedAI_Locations();}
@@ -58,14 +57,11 @@ public:
 	virtual void			OnH_A_Chield		()				{inherited::OnH_A_Chield();}
 	virtual void			OnH_B_Chield		()				{inherited::OnH_B_Chield();}
 	virtual void			renderable_Render	()				{inherited::renderable_Render();}
-	virtual void			make_Interpolation	();
-	virtual void			PH_B_CrPr			(); // actions & operations before physic correction-prediction steps
-	virtual void			PH_I_CrPr			(); // actions & operations after correction before prediction steps
+
 #ifdef DEBUG
-	virtual void			PH_Ch_CrPr			(); // 
 	virtual void			OnRender			();
 #endif
-	virtual void			PH_A_CrPr			(); // actions & operations after phisic correction-prediction steps
+
 	virtual void			reinit				();
 	virtual void			reload				(LPCSTR section);
 	virtual void			activate_physic_shell	();

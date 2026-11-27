@@ -47,7 +47,6 @@ BOOL CPhysicObject::net_Spawn(CSE_Abstract* DC)
 
 	create_collision_model  ( );
 
-
 	CPHSkeleton::Spawn(e);
 	setVisible(TRUE);
 	setEnabled(TRUE);
@@ -55,18 +54,15 @@ BOOL CPhysicObject::net_Spawn(CSE_Abstract* DC)
 	if (!PPhysicsShell()->isBreakable()&&!CScriptBinder::object()&&!CPHSkeleton::IsRemoving())
 		SheduleUnregister();
 
-	//if (PPhysicsShell()->Animated())
-	//{
-	//	processing_activate();
-	//}
 	bones_snd_player = create_moving_bones_snd_player( *this );
-	if( bones_snd_player )
-						play_bones_sound();
+	if (bones_snd_player)
+		play_bones_sound();
 
 	m_just_after_spawn		= true;
 	m_activated				= false;
 
-	if (DC->s_flags.is(M_SPAWN_UPDATE)) {
+	if (DC->s_flags.is(M_SPAWN_UPDATE)) 
+	{
 		NET_Packet				temp;
 		temp.B.count			= 0;
 		DC->UPDATE_Write			(temp);
@@ -76,16 +72,17 @@ BOOL CPhysicObject::net_Spawn(CSE_Abstract* DC)
 			net_Import			(temp);
 		}
 	}
-	//processing_activate();
+
 #ifdef	DEBUG
-if(dbg_draw_doors)
-{
-	DBG_OpenCashedDraw( );
-	Fvector closed, open; 
-	get_door_vectors( closed, open );
-	DBG_ClosedCashedDraw( 50000000 );
-}
-#endif	
+	if(dbg_draw_doors)
+	{
+		DBG_OpenCashedDraw( );
+		Fvector closed, open; 
+		get_door_vectors( closed, open );
+		DBG_ClosedCashedDraw( 50000000 );
+	}
+#endif
+
 	return TRUE;
 
 }
@@ -572,18 +569,12 @@ void CPhysicObject::net_Import			(NET_Packet& P)
 	num_items.common			= NumItems;
 	NumItems					= num_items.num_items;
 
-	/*if (num_items.mask & CSE_ALifeObjectPhysic::animated)
-	{
-		net_Import_Anim_Params(P);	
-	}*/
-
 	net_update_PItem			N;
 	N.dwTimeStamp				= Device.dwTimeGlobal;
 
 	net_Import_PH_Params(P,N,num_items);
-	////////////////////////////////////////////
-	P.r_u8();	// freezed or not..
 
+	P.r_u8();	// freezed or not..
 
 	if (this->cast_game_object()->Local())
 	{
@@ -591,16 +582,6 @@ void CPhysicObject::net_Import			(NET_Packet& P)
 	}
 
 	net_updatePhData				*p = NetSync();
-
-	//	if (!p->NET_IItem.empty() && (p->NET_IItem.back().dwTimeStamp>=N.dwTimeStamp))
-	//		return;
-
-	//if (!p->NET_IItem.empty())
-	//m_flags.set							(FInInterpolate, TRUE);
-
-	Level().AddObject_To_Objects4CrPr		(this);
-	//this->CrPr_SetActivated				(false);
-	//this->CrPr_SetActivationStep			(0);
 
 	p->NET_IItem.push_back					(N);
 	
@@ -620,27 +601,19 @@ void CPhysicObject::net_Import			(NET_Packet& P)
 
 void CPhysicObject::net_Import_PH_Params(NET_Packet& P, net_update_PItem& N, mask_num_items& num_items)
 {
-	
-	//N.State.force.set			(0.f,0.f,0.f);
-	//N.State.torque.set			(0.f,0.f,0.f);
-	//UI().Font().pFontStat->OutSet(100.0f,100.0f);
 	P.r_vec3					(N.State.force);
-	//Msg("Import N.State.force.y:%4.6f",N.State.force.y);
 	P.r_vec3					(N.State.torque);
-
 	P.r_vec3					(N.State.position);
-	//Msg("Import N.State.position.y:%4.6f",N.State.position.y);
 
 	P.r_float(N.State.quaternion.x);
 	P.r_float(N.State.quaternion.y);
 	P.r_float(N.State.quaternion.z);
 	P.r_float(N.State.quaternion.w);
 
-
-
 	N.State.enabled				= num_items.mask & CSE_ALifeObjectPhysic::inventory_item_state_enabled;
-	//UI().Font().pFontStat->OutNext("Import N.State.enabled:%i",int(N.State.enabled));
-	if (!(num_items.mask & CSE_ALifeObjectPhysic::inventory_item_angular_null)) {
+
+	if (!(num_items.mask & CSE_ALifeObjectPhysic::inventory_item_angular_null)) 
+	{
 		N.State.angular_vel.x	= P.r_float();
 		N.State.angular_vel.y	= P.r_float();
 		N.State.angular_vel.z	= P.r_float();
@@ -648,62 +621,18 @@ void CPhysicObject::net_Import_PH_Params(NET_Packet& P, net_update_PItem& N, mas
 	else
 		N.State.angular_vel.set	(0.f,0.f,0.f);
 
-	if (!(num_items.mask & CSE_ALifeObjectPhysic::inventory_item_linear_null)) {
+	if (!(num_items.mask & CSE_ALifeObjectPhysic::inventory_item_linear_null)) 
+	{
 		N.State.linear_vel.x	= P.r_float();
 		N.State.linear_vel.y	= P.r_float();
 		N.State.linear_vel.z	= P.r_float();
 	}
 	else
 		N.State.linear_vel.set	(0.f,0.f,0.f);
-	//Msg("Import N.State.linear_vel.y:%4.6f",N.State.linear_vel.y);
 	
 	N.State.previous_position	= N.State.position;
 	N.State.previous_quaternion	= N.State.quaternion;
 }
-
-
-//-----------
-
-
-void CPhysicObject::PH_B_CrPr		()
-{
-};
-void CPhysicObject::PH_I_CrPr		()		// actions & operations between two phisic prediction steps
-{
-}; 
-void CPhysicObject::PH_A_CrPr		()
-{
-	if (m_just_after_spawn)
-	{
-		VERIFY(Visual());
-		IKinematics *K = Visual()->dcast_PKinematics();
-		VERIFY( K );
-		if (!PPhysicsShell())
-		{
-			return;
-		}
-		if(!PPhysicsShell()->isFullActive())
-		{
-			K->CalculateBones_Invalidate();
-			K->CalculateBones(TRUE);
-		}
-		PPhysicsShell()->GetGlobalTransformDynamic(&XFORM());
-		K->CalculateBones_Invalidate();
-		K->CalculateBones(TRUE);
-
-		spatial_move();
-		m_just_after_spawn = false;
-		
-		PPhysicsShell()->get_ElementByStoreOrder(0)->Fix();
-		PPhysicsShell()->SetIgnoreStatic	();	
-	}
-};
-
-void CPhysicObject::CalculateInterpolationParams()
-{
-	if (this->m_pPhysicsShell)
-		this->m_pPhysicsShell->NetInterpolationModeON();
-};
 
 void CPhysicObject::Interpolate()
 {
@@ -769,26 +698,21 @@ bool	CPhysicObject::get_door_vectors	( Fvector& closed, Fvector& open ) const
 
 	Fvector door_dir;  start_pos.transform_dir(door_dir, box.m_rotate.i );
 	Fvector door_dir_local =  box.m_rotate.i ;
-	//Fvector door_dir_bone; start_bone_pos.transform_dir(door_dir_bone, box.m_rotate.i );
 
-	
 	const Fvector det_vector = Fvector().sub( center_pos, start_pos.c  );
 	
 	if( door_dir.dotproduct( det_vector ) < 0.f )
 	{
 		door_dir.invert();
 		door_dir_local.invert();
-		//door_dir_bone.invert();
 	}
 
 	const SJointIKData &joint = bd.IK_data;
 
 	if( joint.type != jtJoint )
 		return false;
-	const Fvector2& limits = joint.limits[1].limit;
 
-	//if( limits.y < EPS ) //limits.y - limits.x < EPS
-	//	return false;
+	const Fvector2& limits = joint.limits[1].limit;
 
 	if( M_PI - limits.y < EPS && M_PI + limits.x < EPS )
 		return false;
@@ -802,27 +726,24 @@ bool	CPhysicObject::get_door_vectors	( Fvector& closed, Fvector& open ) const
 	start_pos.transform_dir(open);
 	start_pos.transform_dir(closed);
 
-	//DBG_OpenCashedDraw( );
-
 #ifdef	DEBUG
-if(dbg_draw_doors)
-{
-	DBG_DrawMatrix( Fidentity, 10.0f );
+	if(dbg_draw_doors)
+	{
+		DBG_DrawMatrix( Fidentity, 10.0f );
 
-	DBG_DrawMatrix( XFORM(), .5f, 100 );
+		DBG_DrawMatrix( XFORM(), .5f, 100 );
 
-	DBG_DrawMatrix( start_pos, 0.2f,100 );
+		DBG_DrawMatrix( start_pos, 0.2f,100 );
 
-	const Fvector pos = start_pos.c.add( Fvector().set(0,0.2f,0) );
-	const Fvector pos1 = start_pos.c.add( Fvector().set(0,0.3f,0) );
+		const Fvector pos = start_pos.c.add( Fvector().set(0,0.2f,0) );
+		const Fvector pos1 = start_pos.c.add( Fvector().set(0,0.3f,0) );
 
-	DBG_DrawLine( pos, Fvector( ).add( pos, open ), D3DCOLOR_XRGB( 0, 255, 0 ) );
-	DBG_DrawLine( pos, Fvector( ).add( pos, closed ), D3DCOLOR_XRGB( 255, 0, 0 ) );
+		DBG_DrawLine( pos, Fvector( ).add( pos, open ), D3DCOLOR_XRGB( 0, 255, 0 ) );
+		DBG_DrawLine( pos, Fvector( ).add( pos, closed ), D3DCOLOR_XRGB( 255, 0, 0 ) );
 
-	DBG_DrawLine( pos1, Fvector( ).add( pos1, det_vector ), D3DCOLOR_XRGB( 255, 255, 0 ) );
-}
+		DBG_DrawLine( pos1, Fvector( ).add( pos1, det_vector ), D3DCOLOR_XRGB( 255, 255, 0 ) );
+	}
 #endif
-	//DBG_ClosedCashedDraw( 50000000 );
 
 	return true;
 }

@@ -253,7 +253,6 @@ void CCustomMonster::net_Import(NET_Packet& P)
 
 	if (NET.empty() || (NET.back().dwTimeStamp<N.dwTimeStamp))	{
 		NET.push_back			(N);
-		NET_WasInterpolating	= TRUE;
 	}
 
 	setVisible				(TRUE);
@@ -388,25 +387,18 @@ void CCustomMonster::UpdateCL	()
 
 	CScriptEntity::process_sound_callbacks();
 
-	/*	//. hack just to skip 'CalculateBones'
-	if (sound().need_bone_data()) {
-		// we do this because we know here would be virtual function call
-		IKinematics					*kinematics = smart_cast<IKinematics*>(Visual());
-		VERIFY						(kinematics);
-		kinematics->CalculateBones	();
-	}
-	*/
-
 	if (g_mt_config.test(mtSoundPlayer))
 		Device.seqParallel.push_back	(fastdelegate::FastDelegate0<>(this,&CCustomMonster::update_sound_player));
-	else {
+	else 
+	{
 		START_PROFILE("CustomMonster/client_update/sound_player")
 		update_sound_player	();
 		STOP_PROFILE
 	}
 
 	START_PROFILE("CustomMonster/client_update/network extrapolation")
-	if (NET.empty()) {
+	if (NET.empty()) 
+	{
 		update_animation_movement_controller	();
 		return;
 	}
@@ -449,7 +441,6 @@ void CCustomMonster::UpdateCL	()
 			}
 
 			// Signal, that last time we used interpolation
-			NET_WasInterpolating	= TRUE;
 			NET_Time				= dwTime;
 		}
 	}

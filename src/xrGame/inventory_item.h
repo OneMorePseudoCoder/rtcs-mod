@@ -64,19 +64,21 @@ class CInventoryItem :
 private:
 	typedef CAttachableItem inherited;
 protected:
-	enum EIIFlags{				FdropManual			=(1<<0),
-								FCanTake			=(1<<1),
-								FCanTrade			=(1<<2),
-								Fbelt				=(1<<3),
-								Fruck				=(1<<4),
-								FRuckDefault		=(1<<5),
-								FUsingCondition		=(1<<6),
-								FAllowSprint		=(1<<7),
-								Fuseful_for_NPC		=(1<<8),
-								FInInterpolation	=(1<<9),
-								FInInterpolate		=(1<<10),
-								FIsQuestItem		=(1<<11),
-								FIsHelperItem		=(1<<12),
+	enum EIIFlags
+	{
+		FdropManual			=(1<<0),
+		FCanTake			=(1<<1),
+		FCanTrade			=(1<<2),
+		Fbelt				=(1<<3),
+		Fruck				=(1<<4),
+		FRuckDefault		=(1<<5),
+		FUsingCondition		=(1<<6),
+		FAllowSprint		=(1<<7),
+		Fuseful_for_NPC		=(1<<8),
+		FInInterpolation	=(1<<9),
+		FInInterpolate		=(1<<10),
+		FIsQuestItem		=(1<<11),
+		FIsHelperItem		=(1<<12),
 	};
 
 	Flags16						m_flags;
@@ -189,14 +191,6 @@ protected:
 	shared_str					m_icon_name;
 
 public:
-	virtual void				make_Interpolation	()			{};
-	virtual void				PH_B_CrPr			(); // actions & operations before physic correction-prediction steps
-	virtual void				PH_I_CrPr			(); // actions & operations after correction before prediction steps
-#ifdef DEBUG
-	virtual void				PH_Ch_CrPr			(); // 
-#endif
-	virtual void				PH_A_CrPr			(); // actions & operations after phisic correction-prediction steps
-
 	virtual void				net_Import			(NET_Packet& P);					// import from server
 	virtual void				net_Export			(NET_Packet& P);					// export to server
 
@@ -211,13 +205,11 @@ public:
 
 	virtual	float				GetControlInertionFactor(	) const			{return m_fControlInertionFactor;};
 
-
 	virtual void				UpdateXForm	();
-			
+
 protected:
 	net_updateInvData*				m_net_updateData;
 	net_updateInvData*				NetSync						();
-	void						CalculateInterpolationParams();
 
 public:
 	virtual BOOL				net_Spawn				(CSE_Abstract* DC);

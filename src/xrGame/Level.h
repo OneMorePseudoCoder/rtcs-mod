@@ -85,13 +85,7 @@ public:
 #endif
 public:
     // Network
-    u32 GetInterpolationSteps();
-    void SetInterpolationSteps(u32 InterpSteps);
-    void ReculcInterpolationSteps();
-    u32 GetNumCrSteps() const { return m_dwNumSteps; }
-    void SetNumCrSteps(u32 NumSteps);
     static void PhisStepsCallback(u32 Time0, u32 Time1);
-    bool In_NetCorrectionPrediction() { return m_bIn_CrPr; }
     virtual void OnMessage(void* data, u32 size);
     virtual void OnInvalidHost();
     virtual void OnInvalidPassword();
@@ -103,23 +97,14 @@ private:
     void OnSecureKeySync(NET_Packet& P);
     void SecureSend(NET_Packet& P, u32 dwFlags = DPNSEND_GUARANTEED, u32 dwTimeout = 0);
     secure_messaging::key_t m_secret_key;
-    bool m_bNeed_CrPr = false;
-    u32 m_dwNumSteps = 0;
-    bool m_bIn_CrPr = false;
-    xr_vector<CGameObject*> pObjects4CrPr;
-    xr_vector<CGameObject*> pActors4CrPr;
     CObject* pCurrentControlEntity = nullptr;
     xrServer::EConnect m_connect_server_err = xrServer::ErrNoError;
 
 public:
-    void AddObject_To_Objects4CrPr(CGameObject* pObj);
-    void AddActor_To_Actors4CrPr(CGameObject* pActor);
-    void RemoveObject_From_4CrPr(CGameObject* pObj);
     CObject* CurrentControlEntity() const { return pCurrentControlEntity; }
     void SetControlEntity(CObject* O) { pCurrentControlEntity = O; }
 
 private:
-    void make_NetCorrectionPrediction();
     u32 m_dwDeltaUpdate = 0;
     u32 m_dwLastNetUpdateTime = 0;
     void UpdateDeltaUpd(u32 LastTime);
@@ -136,7 +121,6 @@ private:
     xr_string m_sConnectResult;
 
 public:
-    void OnGameSpyChallenge(NET_Packet* P);
     void OnBuildVersionChallenge();
     void OnConnectResult(NET_Packet* P);
     // Static particles

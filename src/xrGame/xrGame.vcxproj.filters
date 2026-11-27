@@ -6549,9 +6549,6 @@
     <ClInclude Include="animation_movement_controller.h">
       <Filter>Physics\animation_movement_controller</Filter>
     </ClInclude>
-    <ClInclude Include="poses_blending.h">
-      <Filter>Physics\animation_movement_controller</Filter>
-    </ClInclude>
     <ClInclude Include="CaptureBoneCallback.h">
       <Filter>Physics\MovementControl</Filter>
     </ClInclude>
@@ -8087,9 +8084,6 @@
     <ClCompile Include="Level.cpp">
       <Filter>Core\Client\Level</Filter>
     </ClCompile>
-    <ClCompile Include="Level_GameSpy_Funcs.cpp">
-      <Filter>Core\Client\Level</Filter>
-    </ClCompile>
     <ClCompile Include="Level_input.cpp">
       <Filter>Core\Client\Level</Filter>
     </ClCompile>
@@ -9606,9 +9600,6 @@
       <Filter>Physics\IK</Filter>
     </ClCompile>
     <ClCompile Include="animation_movement_controller.cpp">
-      <Filter>Physics\animation_movement_controller</Filter>
-    </ClCompile>
-    <ClCompile Include="poses_blending.cpp">
       <Filter>Physics\animation_movement_controller</Filter>
     </ClCompile>
     <ClCompile Include="PHMovementControl.cpp">

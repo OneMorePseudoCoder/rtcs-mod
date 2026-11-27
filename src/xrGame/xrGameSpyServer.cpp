@@ -86,29 +86,6 @@ u32				xrGameSpyServer::OnMessage(NET_Packet& P, ClientID sender)			// Non-Zero 
 	u16			type;
 	P.r_begin	(type);
 
-	xrGameSpyClientData* CL		= (xrGameSpyClientData*)ID_to_client(sender);
-
-	switch (type)
-	{
-	case M_GAMESPY_CDKEY_VALIDATION_CHALLENGE_RESPOND:
-		{
-            string128 ResponseStr = "";
-            u32 bytesRemain = P.r_elapsed();
-            if (bytesRemain == 0 || bytesRemain > sizeof(ResponseStr))
-            {
-                xr_string clientIp = CL->m_cAddress.to_string();
-                Msg("! WARNING: Validation challenge respond from client [%s] is %s. DoS attack?",
-                    clientIp.c_str(), bytesRemain == 0 ? "empty" : "too long");
-                DisconnectClient(CL, "");
-                // XXX nitrocaster: block IP address after X such attempts
-                return 0;
-            }
-            P.r_stringZ(ResponseStr);
-
-			return (0);
-		}break;
-	}
-
 	return	inherited::OnMessage(P, sender);
 };
 

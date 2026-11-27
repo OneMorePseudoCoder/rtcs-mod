@@ -89,7 +89,8 @@ public:
 	
 	u32					m_dwCurrentTime;		// time updated in UpdateCL 
 
-	struct net_update	{
+	struct net_update	
+	{
 		u32				dwTimeStamp;			// server(game) timestamp
 		float			o_model;				// model yaw
 		SRotation		o_torso;				// torso in world coords
@@ -97,8 +98,8 @@ public:
 		float			fHealth;
 
 		// non-exported (temporal)
-
-		net_update()	{
+		net_update()	
+		{
 			dwTimeStamp		= 0;
 			o_model			= 0;
 			o_torso.yaw		= 0;
@@ -110,7 +111,6 @@ public:
 	};
 	xr_deque<net_update>	NET;
 	net_update				NET_Last;
-	BOOL					NET_WasInterpolating;	// previous update was by interpolation or by extrapolation
 	u32						NET_Time;				// server time of last update
 //------------------------------
 

@@ -62,8 +62,6 @@ void CLevel::ProcessCompressedUpdate(NET_Packet& P, u8 const compress_type)
 	{
 		dTime = Level().timeServer() - P.timeReceive + pStat.getPing();
 	}
-	u32 NumSteps = physics_world()->CalcNumSteps(dTime);
-	SetNumCrSteps(NumSteps);
 }
 
 void CLevel::init_compression()

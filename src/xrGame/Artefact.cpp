@@ -178,7 +178,6 @@ void CArtefact::Interpolate()
 
 void CArtefact::UpdateWorkload		(u32 dt) 
 {
-
 	VERIFY(!physics_world()->Processing());
 	// particles - velocity
 	Fvector vel = {0, 0, 0};
@@ -188,10 +187,11 @@ void CArtefact::UpdateWorkload		(u32 dt)
 		if(pPhysicsShellHolder) pPhysicsShellHolder->PHGetLinearVell(vel);
 	}
 	CParticlesPlayer::SetParentVel	(vel);
-
-	// 
+ 
 	UpdateLights					();
-	if(m_activationObj && m_activationObj->IsInProgress())	{
+
+	if(m_activationObj && m_activationObj->IsInProgress())	
+	{
 		CPHUpdateObject::Activate			();
 		m_activationObj->UpdateActivation	();
 		return;
@@ -312,9 +312,7 @@ void CArtefact::MoveTo(Fvector const &  position)
 	Fmatrix	M = XFORM();
 	M.translate(position);
 	ForceTransform(M);
-	//m_bInInterpolation = false;	
 }
-
 
 #include "inventoryOwner.h"
 #include "Entity_alive.h"

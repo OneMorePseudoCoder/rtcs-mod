@@ -45,9 +45,7 @@ CGameObject::CGameObject		()
 	m_ai_obstacle				= 0;
 
 	init						();
-	//-----------------------------------------
-	m_bCrPr_Activated			= false;
-	m_dwCrPr_ActivationStep		= 0;
+
 	m_spawn_time				= 0;
 	m_ai_location				= xr_new<CAI_ObjectLocation>();
 	m_server_flags.one			();
@@ -108,8 +106,8 @@ void CGameObject::net_Destroy	()
 #endif
 
 	VERIFY					(m_spawned);
-	if( m_anim_mov_ctrl )
-					destroy_anim_mov_ctrl	();
+	if (m_anim_mov_ctrl)
+		destroy_anim_mov_ctrl	();
 
 	xr_delete				(m_ini_file);
 
@@ -127,8 +125,6 @@ void CGameObject::net_Destroy	()
 		Level().SetControlEntity			(0);
 		Level().SetEntity						(0);	// do not switch !!!
 	}
-
-	Level().RemoveObject_From_4CrPr(this);
 
 	CScriptBinder::net_Destroy				();
 

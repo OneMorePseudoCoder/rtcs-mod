@@ -411,6 +411,7 @@ void		CActor::net_Import_Physic			( NET_Packet& P)
 
 		if (!NET_A.empty() && N_A.dwTimeStamp < NET_A.back().dwTimeStamp)
 			return;
+
 		if (!NET_A.empty() && N_A.dwTimeStamp == NET_A.back().dwTimeStamp)
 		{
 			NET_A.back() = N_A;
@@ -421,9 +422,6 @@ void		CActor::net_Import_Physic			( NET_Packet& P)
 			NET_A.push_back			(N_A);
 			if (NET_A.size()>5) NET_A.pop_front();
 		};
-
-		if (!NET_A.empty())
-			m_bInterpolate = true;
 	}
 
 	net_Import_Physic_proceed();
@@ -431,9 +429,6 @@ void		CActor::net_Import_Physic			( NET_Packet& P)
 
 void	CActor::net_Import_Physic_proceed	( )
 {
-	Level().AddObject_To_Objects4CrPr(this);
-	CrPr_SetActivated(false);
-	CrPr_SetActivationStep(0);
 };
 
 BOOL CActor::net_Spawn		(CSE_Abstract* DC)
@@ -485,8 +480,6 @@ BOOL CActor::net_Spawn		(CSE_Abstract* DC)
 	set_state_box( mstate_real );
 	m_pPhysics_support->in_NetSpawn	(e);
 
-	//set_state_box( mstate_real );
-	//character_physics_support()->movement()->ActivateBox	(0);
 	if(E->m_holderID!=u16(-1))
 	{ 
 		character_physics_support()->movement()->DestroyCharacter();
@@ -513,7 +506,6 @@ BOOL CActor::net_Spawn		(CSE_Abstract* DC)
 	m_bJumpKeyPressed		= FALSE;
 	
 	NET_SavedAccel.set		(0,0,0);
-	NET_WasInterpolating	= TRUE;
 
 	setEnabled				(E->s_flags.is(M_SPAWN_OBJECT_LOCAL));
 
@@ -522,12 +514,8 @@ BOOL CActor::net_Spawn		(CSE_Abstract* DC)
 	m_hit_slowmo				= 0.f;
 
 	OnChangeVisual();
-	//----------------------------------
-	m_bAllowDeathRemove = false;
 
-//	m_bHasUpdate = false;
-	m_bInInterpolation = false;
-	m_bInterpolate = false;
+	m_bAllowDeathRemove = false;
 
 	processing_activate();
 
@@ -774,346 +762,6 @@ InterpData				IStartT;
 InterpData				IRecT;
 InterpData				IEndT;
 
-void CActor::PH_B_CrPr		()	// actions & operations before physic correction-prediction steps
-{
-	//just set last update data for now
-//	if (!m_bHasUpdate) return;	
-	if (CrPr_IsActivated()) return;
-	if (CrPr_GetActivationStep() > physics_world()->StepsNum()) return;
-
-	if (g_Alive())
-	{
-		CrPr_SetActivated(true);
-		{		
-			///////////////////////////////////////////////
-			InterpData* pIStart = &IStart;			
-			pIStart->Pos				= Position();
-			pIStart->Vel				= character_physics_support()->movement()->GetVelocity();
-			pIStart->o_model			= angle_normalize(r_model_yaw);
-			pIStart->o_torso.yaw		= angle_normalize(unaffected_r_torso.yaw);
-			pIStart->o_torso.pitch		= angle_normalize(unaffected_r_torso.pitch);
-			pIStart->o_torso.roll		= angle_normalize(unaffected_r_torso.roll);
-			if (pIStart->o_torso.roll > PI)
-					pIStart->o_torso.roll	-= PI_MUL_2;
-		}
-		///////////////////////////////////////////////
-		CPHSynchronize* pSyncObj = NULL;
-		pSyncObj = PHGetSyncItem(0);
-		if (!pSyncObj) return;
-		pSyncObj->get_State(LastState);
-		///////////////////////////////////////////////
-
-		net_update_A N_A = NET_A.back();
-		net_update N = NET.back();
-
-		NET_Last = N;
-		///////////////////////////////////////////////
-		cam_Active()->Set		(-unaffected_r_torso.yaw,unaffected_r_torso.pitch, 0);
-		if (!N_A.State.enabled) 
-		{
-			pSyncObj->set_State(N_A.State);
-		}
-		else
-		{
-			PHUnFreeze();
-			
-			pSyncObj->set_State(N_A.State);
-			
-			g_Physics(N.p_accel, 0.0f, 0.0f);				
-			Position().set(IStart.Pos);
-		};
-	}
-	else
-	{
-		if (PHGetSyncItemsNumber() != m_u16NumBones || m_States.empty()) return;
-		CrPr_SetActivated(true);
-
-		PHUnFreeze();
-
-		for (u16 i=0; i<m_u16NumBones; i++)
-		{
-			SPHNetState state, stateL;
-			PHGetSyncItem(i)->get_State(state);
-			stateL = m_States[i];
-			//---------------------------------------
-			state.position				= stateL.position;
-			state.previous_position		= stateL.previous_position;
-			state.quaternion			= stateL.quaternion;
-			state.previous_quaternion	= stateL.previous_quaternion;
-			state.linear_vel			= stateL.linear_vel;
-			state.enabled				= true;
-			//---------------------------------------
-			PHGetSyncItem(i)->set_State(state);
-		};
-	};
-};	
-
-
-void CActor::PH_I_CrPr		()		// actions & operations between two phisic prediction steps
-{
-	//store recalculated data, then we able to restore it after small future prediction
-//	if (!m_bHasUpdate) return;
-	if (!CrPr_IsActivated()) return;
-	if (g_Alive())
-	{
-		////////////////////////////////////
-		CPHSynchronize* pSyncObj = NULL;
-		pSyncObj = PHGetSyncItem(0);
-		if (!pSyncObj) return;
-		////////////////////////////////////
-		pSyncObj->get_State(RecalculatedState);
-		////////////////////////////////////		
-	}; 
-};
-
-void CActor::PH_A_CrPr		()
-{
-	//restore recalculated data and get data for interpolation	
-//	if (!m_bHasUpdate) return;
-//	m_bHasUpdate = false;
-	if (!CrPr_IsActivated()) return;
-	if (!g_Alive()) return;
-	////////////////////////////////////
-	CPHSynchronize* pSyncObj = NULL;
-	pSyncObj = PHGetSyncItem(0);
-	if (!pSyncObj) return;
-	////////////////////////////////////
-	pSyncObj->get_State(PredictedState);	
-	////////////////////////////////////
-	pSyncObj->set_State(RecalculatedState);
-	////////////////////////////////////
-	if (!m_bInterpolate) return;
-
-	////////////////////////////////////
-	mstate_wishful = mstate_real = NET_Last.mstate;
-	CalculateInterpolationParams();
-};
-
-void	CActor::CalculateInterpolationParams()
-{	
-	//	Fmatrix xformX0, xformX1;
-	CPHSynchronize* pSyncObj = NULL;
-	pSyncObj = PHGetSyncItem(0);
-	///////////////////////////////////////////////
-	InterpData* pIStart = &IStart;
-	InterpData* pIRec = &IRec;
-	InterpData* pIEnd = &IEnd;
-
-	///////////////////////////////////////////////
-	/*
-	pIStart->Pos				= Position();
-	pIStart->Vel				= m_PhysicMovementControl->GetVelocity();
-	pIStart->o_model			= r_model_yaw;
-	pIStart->o_torso.yaw		= unaffected_r_torso.yaw;
-	pIStart->o_torso.pitch		= unaffected_r_torso.pitch;
-	pIStart->o_torso.roll		= unaffected_r_torso.roll;
-	*/
-	/////////////////////////////////////////////////////////////////////
-	pIRec->Pos				= RecalculatedState.position;
-	pIRec->Vel				= RecalculatedState.linear_vel;
-	pIRec->o_model			= NET_Last.o_model;
-	pIRec->o_torso			= NET_Last.o_torso;
-	/////////////////////////////////////////////////////////////////////
-	pIEnd->Pos				= PredictedState.position;
-	pIEnd->Vel				= PredictedState.linear_vel;
-	pIEnd->o_model			= pIRec->o_model		;
-	pIEnd->o_torso.yaw		= pIRec->o_torso.yaw	;
-	pIEnd->o_torso.pitch	= pIRec->o_torso.pitch	;	
-	pIEnd->o_torso.roll		= pIRec->o_torso.roll	;	
-	/////////////////////////////////////////////////////////////////////
-//	Msg("from %f, to %f", IStart.o_torso.yaw/PI*180.0f, IEnd.o_torso.yaw/PI*180.0f);
-	/////////////////////////////////////////////////////////////////////
-	Fvector SP0, SP1, SP2, SP3;
-	Fvector HP0, HP1, HP2, HP3;
-
-	SP0 = pIStart->Pos;
-	HP0 = pIStart->Pos;
-
-	if (m_bInInterpolation)
-	{
-		u32 CurTime = Level().timeServer();
-		float factor	= float(CurTime - m_dwIStartTime)/(m_dwIEndTime - m_dwIStartTime);
-		if (factor > 1.0f) factor = 1.0f;
-
-		float c = factor;
-		for (u32 k=0; k<3; k++)
-		{
-			SP0[k] = c*(c*(c*SCoeff[k][0]+SCoeff[k][1])+SCoeff[k][2])+SCoeff[k][3];
-			SP1[k] = (c*c*SCoeff[k][0]*3+c*SCoeff[k][1]*2+SCoeff[k][2])/3; //     3       !!!!
-
-			HP0[k] = c*(c*(c*HCoeff[k][0]+HCoeff[k][1])+HCoeff[k][2])+HCoeff[k][3];
-			HP1[k] = (c*c*HCoeff[k][0]*3+c*HCoeff[k][1]*2+HCoeff[k][2])/3; //     3       !!!!
-		};
-
-		SP1.add(SP0);
-	}	
-	else
-	{
-		if (LastState.linear_vel.x == 0 && LastState.linear_vel.y == 0 && LastState.linear_vel.z == 0)
-		{
-			HP1.sub(RecalculatedState.position, RecalculatedState.previous_position);
-		}
-		else
-		{
-			HP1.sub(LastState.position, LastState.previous_position);
-		};
-		HP1.mul(1.0f/fixed_step);
-		SP1.add(HP1, SP0);
-	}
-	HP2.sub(PredictedState.position, PredictedState.previous_position);
-	HP2.mul(1.0f/fixed_step);
-	SP2.sub(PredictedState.position, HP2);
-
-	SP3.set(PredictedState.position);
-	HP3.set(PredictedState.position);
-	/*
-	{
-	Fvector d0, d1;
-	d0.sub(SP1, SP0);
-	d1.sub(SP3, SP0);
-	float res = d0.dotproduct(d1);
-	if (res < 0)
-	{
-	Msg ("! %f", res);
-	}
-	else
-	Msg ("%f", res);
-	}
-	*/
-	/////////////////////////////////////////////////////////////////////////////
-	Fvector TotalPath;
-	TotalPath.sub(SP3, SP0);
-	float TotalLen = TotalPath.magnitude();
-
-	SPHNetState	State0 = (NET_A.back()).State;
-	SPHNetState	State1 = PredictedState;
-
-	float lV0 = State0.linear_vel.magnitude();
-	float lV1 = State1.linear_vel.magnitude();
-
-	u32		ConstTime = u32((fixed_step - physics_world()->FrameTime())*1000)+ Level().GetInterpolationSteps()*u32(fixed_step*1000);
-
-	m_dwIStartTime = m_dwILastUpdateTime;
-	
-//	if (( lV0 + lV1) > 0.000001 && g_cl_lvInterp == 0)
-	{
-//		u32		CulcTime = iCeil(TotalLen*2000/( lV0 + lV1));
-//		m_dwIEndTime = m_dwIStartTime + min(CulcTime, ConstTime);
-	}
-//	else
-		m_dwIEndTime = m_dwIStartTime + ConstTime;
-	/////////////////////////////////////////////////////////////////////////////
-	Fvector V0, V1;
-	//	V0.sub(SP1, SP0);
-	//	V1.sub(SP3, SP2);
-	V0.set(HP1);
-	V1.set(HP2);
-	lV0 = V0.magnitude();
-	lV1 = V1.magnitude();
-
-	if (TotalLen != 0)
-	{
-		if (V0.x != 0 || V0.y != 0 || V0.z != 0)
-		{
-			if (lV0 > TotalLen/3)
-			{
-				HP1.normalize();
-				//				V0.normalize();
-				//				V0.mul(TotalLen/3);
-				HP1.normalize();
-				HP1.mul(TotalLen/3);
-				SP1.add(HP1, SP0);
-			}
-		}
-
-		if (V1.x != 0 || V1.y != 0 || V1.z != 0)
-		{
-			if (lV1 > TotalLen/3)
-			{
-				//				V1.normalize();
-				//				V1.mul(TotalLen/3);
-				HP2.normalize();
-				HP2.mul(TotalLen/3);
-				SP2.sub(SP3, HP2);
-			};
-		}
-	};
-	/////////////////////////////////////////////////////////////////////////////
-	for( u32 i =0; i<3; i++)
-	{
-		SCoeff[i][0] = SP3[i]	- 3*SP2[i] + 3*SP1[i] - SP0[i];
-		SCoeff[i][1] = 3*SP2[i]	- 6*SP1[i] + 3*SP0[i];
-		SCoeff[i][2] = 3*SP1[i]	- 3*SP0[i];
-		SCoeff[i][3] = SP0[i];
-
-		HCoeff[i][0] = 2*HP0[i] - 2*HP3[i] + HP1[i] + HP2[i];
-		HCoeff[i][1] = -3*HP0[i]	+ 3*HP3[i] - 2*HP1[i] - HP2[i];
-		HCoeff[i][2] = HP1[i];
-		HCoeff[i][3] = HP0[i];
-	};
-	/////////////////////////////////////////////////////////////////////////////
-	m_bInInterpolation = true;
-
-	if (m_pPhysicsShell) m_pPhysicsShell->NetInterpolationModeON();
-}
-
-int		actInterpType = 0;
-void CActor::make_Interpolation	()
-{
-	m_dwILastUpdateTime = Level().timeServer();
-			
-	if(g_Alive() && m_bInInterpolation) 
-	{
-		u32 CurTime = m_dwILastUpdateTime;
-
-		if (CurTime >= m_dwIEndTime)
-		{
-			m_bInInterpolation = false;			
-			mstate_real = mstate_wishful = NET_Last.mstate;
-			NET_SavedAccel = NET_Last.p_accel;
-
-			CPHSynchronize* pSyncObj = NULL;
-			pSyncObj = PHGetSyncItem(0);
-			if (!pSyncObj) return;
-			pSyncObj->set_State(PredictedState);//, PredictedState.enabled);
-			VERIFY2								(_valid(renderable.xform),*cName());			
-		}
-		else
-		{			
-			float factor = 0.0f;
-
-			if (m_dwIEndTime != m_dwIStartTime)
-				factor = float(CurTime - m_dwIStartTime)/(m_dwIEndTime - m_dwIStartTime);
-			
-			Fvector NewPos;
-			NewPos.lerp(IStart.Pos, IEnd.Pos, factor);
-			
-			VERIFY2								(_valid(renderable.xform),*cName());
-
-//			r_model_yaw		= angle_lerp	(IStart.o_model,IEnd.o_model,		factor);	
-			unaffected_r_torso.yaw		= angle_lerp	(IStart.o_torso.yaw,IEnd.o_torso.yaw,factor);
-			unaffected_r_torso.pitch	= angle_lerp	(IStart.o_torso.pitch,IEnd.o_torso.pitch,factor);
-			unaffected_r_torso.roll		= angle_lerp	(IStart.o_torso.roll,IEnd.o_torso.roll,factor);
-
-			for (u32 k=0; k<3; k++)
-			{
-				IPosL[k] = NewPos[k];
-				IPosS[k] = factor*(factor*(factor*SCoeff[k][0]+SCoeff[k][1])+SCoeff[k][2])+SCoeff[k][3];
-				IPosH[k] = factor*(factor*(factor*HCoeff[k][0]+HCoeff[k][1])+HCoeff[k][2])+HCoeff[k][3];
-			};
-			
-			Fvector SpeedVector, ResPosition;
-			character_physics_support()->movement()->SetPosition	(ResPosition);
-			character_physics_support()->movement()->SetVelocity	(SpeedVector);
-			cam_Active()->Set		(-unaffected_r_torso.yaw,unaffected_r_torso.pitch, 0);//, unaffected_r_torso.roll);
-		};
-	}
-	else
-	{
-		m_bInInterpolation = false;
-	};
-};
-
 void CActor::save(NET_Packet &output_packet)
 {
 	inherited::save(output_packet);
@@ -1141,7 +789,6 @@ void CActor::load(IReader &input_packet)
 	task_wnd->QuestNpcsEnabled(!!input_packet.r_u8());
 	task_wnd->SecondaryTasksEnabled(!!input_packet.r_u8());
 	task_wnd->PrimaryObjectsEnabled(!!input_packet.r_u8());
-	//need_quick_slot_reload = true;
 
 	input_packet.r_stringZ(g_quick_use_slots[0], sizeof(g_quick_use_slots[0]));
 	input_packet.r_stringZ(g_quick_use_slots[1], sizeof(g_quick_use_slots[1]));
