@@ -284,26 +284,28 @@ void ELightAnimLibrary::Reload()
 LAItemIt ELightAnimLibrary::FindItemI(LPCSTR name)
 {
     if (name&&name[0])
-        for (LAItemIt it=Items.begin(); it!=Items.end(); it++)
-            if (0==xr_strcmp((*it)->cName,name)) return it;
+        for (LAItemIt it = Items.begin(); it != Items.end(); it++)
+            if (0 == xr_strcmp((*it)->cName, name))
+                return it;
+
     return Items.end();
 }
 
 CLAItem* ELightAnimLibrary::FindItem(LPCSTR name)
 {
-    LAItemIt it=FindItemI(name);
-    return (it!=Items.end())?*it:0;
+    LAItemIt it = FindItemI(name);
+    return (it != Items.end()) ? *it : 0;
 }
 
 CLAItem* ELightAnimLibrary::AppendItem(LPCSTR name, CLAItem* src)
 {
-    VERIFY2 (FindItem(name)==0,"Duplicate name found.");
+    VERIFY2(FindItem(name) == 0, "Duplicate name found.");
     CLAItem* I = xr_new<CLAItem>();
     if (src)
 		*I = *src;
     else
 		I->InitDefault();
     I->cName = name;
-    Items.push_back (I);
+    Items.push_back(I);
     return I;
 }

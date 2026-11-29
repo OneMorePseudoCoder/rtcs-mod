@@ -6129,6 +6129,9 @@
     <ClInclude Include="ui\UIBoosterInfo.h">
       <Filter>UI\Common\ui-item-infos</Filter>
     </ClInclude>
+    <ClInclude Include="ui\UIBoostStatesWnd.h">
+      <Filter>UI\Common\MainIngame</Filter>
+    </ClInclude>
     <ClInclude Include="ui\UIItemInfo.h">
       <Filter>UI\Common\ui-item-infos</Filter>
     </ClInclude>
@@ -8366,9 +8369,6 @@
     <ClCompile Include="Inventory.cpp">
       <Filter>Core\Client\Objects\inventory</Filter>
     </ClCompile>
-    <ClCompile Include="inventory_quickswitch.cpp">
-      <Filter>Core\Client\Objects\inventory</Filter>
-    </ClCompile>
     <ClCompile Include="attachable_item.cpp">
       <Filter>Core\Client\Objects\inventory\AttachableItem</Filter>
     </ClCompile>
@@ -9145,6 +9145,9 @@
     </ClCompile>
     <ClCompile Include="ui\UIBoosterInfo.cpp">
       <Filter>UI\Common\ui-item-infos</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\UIBoostStatesWnd.cpp">
+      <Filter>UI\Common\MainIngame</Filter>
     </ClCompile>
     <ClCompile Include="ui\UIItemInfo.cpp">
       <Filter>UI\Common\ui-item-infos</Filter>

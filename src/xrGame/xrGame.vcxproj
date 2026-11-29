@@ -1628,6 +1628,7 @@
     <ClInclude Include="ui\UIActorStateInfo.h" />
     <ClInclude Include="ui\UIAnimatedStatic.h" />
     <ClInclude Include="ui\UIBoosterInfo.h" />
+    <ClInclude Include="ui\UIBoostStatesWnd.h" />
     <ClInclude Include="ui\UIBtnHint.h" />
     <ClInclude Include="ui\UIButton.h" />
     <ClInclude Include="ui\UICarPanel.h" />
@@ -2694,7 +2695,6 @@
       <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
     </ClCompile>
-    <ClCompile Include="inventory_quickswitch.cpp" />
     <ClCompile Include="inventory_upgrade.cpp">
       <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
@@ -3471,6 +3471,7 @@
     <ClCompile Include="ui\UIActorStateInfo.cpp" />
     <ClCompile Include="ui\UIAnimatedStatic.cpp" />
     <ClCompile Include="ui\UIBoosterInfo.cpp" />
+    <ClCompile Include="ui\UIBoostStatesWnd.cpp" />
     <ClCompile Include="ui\UIBtnHint.cpp" />
     <ClCompile Include="ui\UIButton.cpp" />
     <ClCompile Include="ui\UIButton_script.cpp">

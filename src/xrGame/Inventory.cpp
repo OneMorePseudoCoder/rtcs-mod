@@ -63,9 +63,6 @@ CInventory::CInventory()
 	m_dwModifyFrame								= 0;
 	m_drop_last_frame							= false;
 	
-	InitPriorityGroupsForQSwitch				();
-	m_next_item_iteration_time					= 0;
-
 	for (u16 i = 0; i < LAST_SLOT+1; ++i)
 	{
 		m_blocked_slots[i] = 0;
@@ -265,10 +262,12 @@ bool CInventory::DropItem(CGameObject *pObj, bool just_before_destroy, bool dont
 			}
 			m_slots[pIItem->CurrSlot()].m_pIItem = NULL;							
 			pIItem->object().processing_deactivate();
-		}break;
+		}
+		break;
 	default:
 		NODEFAULT;
 	};
+
 	TIItemContainer::iterator it = std::find(m_all.begin(), m_all.end(), pIItem);
 	if(it!=m_all.end())
 		m_all.erase(std::find(m_all.begin(), m_all.end(), pIItem));
@@ -276,7 +275,6 @@ bool CInventory::DropItem(CGameObject *pObj, bool just_before_destroy, bool dont
 		Msg("! CInventory::Drop item not found in inventory!!!");
 
 	pIItem->m_pInventory = NULL;
-
 
 	m_pOwner->OnItemDrop	(smart_cast<CInventoryItem*>(pObj), just_before_destroy);
 
@@ -816,6 +814,7 @@ u32 CInventory::dwfGetSameItemCount(LPCSTR caSection, bool SearchAll)
 	
 	return		(l_dwCount);
 }
+
 u32		CInventory::dwfGetGrenadeCount(LPCSTR caSection, bool SearchAll)
 {
 	u32			l_dwCount = 0;
@@ -923,37 +922,39 @@ bool CInventory::InSlot(const CInventoryItem* pIItem) const
 
 bool CInventory::InBelt(const CInventoryItem* pIItem) const
 {
-	if(Get(pIItem->object().ID(), false)) return true;
+	if (Get(pIItem->object().ID(), false))
+		return true;
 	return false;
 }
 
 bool CInventory::InRuck(const CInventoryItem* pIItem) const
 {
-	if(Get(pIItem->object().ID(), true)) return true;
+	if (Get(pIItem->object().ID(), true))
+		return true;
 	return false;
 }
 
-
 bool CInventory::CanPutInSlot(PIItem pIItem, u16 slot_id) const
 {
-	if(!m_bSlotsUseful) return false;
+	if (!m_bSlotsUseful)
+		return false;
 
-	if( !GetOwner()->CanPutInSlot(pIItem, slot_id ) ) return false;
+	if (!GetOwner()->CanPutInSlot(pIItem, slot_id))
+		return false;
 
-
-	if(slot_id==HELMET_SLOT)
+	if (slot_id==HELMET_SLOT)
 	{
 		CCustomOutfit* pOutfit = m_pOwner->GetOutfit();
-		if(pOutfit && !pOutfit->bIsHelmetAvaliable)
+		if (pOutfit && !pOutfit->bIsHelmetAvaliable)
 			return false;
 	}
 
-	if(slot_id!=NO_ACTIVE_SLOT && 
-		NULL==ItemFromSlot(slot_id) )
+	if (slot_id != NO_ACTIVE_SLOT && NULL == ItemFromSlot(slot_id))
 		return true;
 	
 	return false;
 }
+
 //проверяет можем ли поместить вещь на пояс,
 //при этом реально ничего не меняется
 bool CInventory::CanPutInBelt(PIItem pIItem)
@@ -965,6 +966,7 @@ bool CInventory::CanPutInBelt(PIItem pIItem)
 
 	return FreeRoom_inBelt(m_belt, pIItem, BeltWidth(), 1);
 }
+
 //проверяет можем ли поместить вещь в рюкзак,
 //при этом реально ничего не меняется
 bool CInventory::CanPutInRuck(PIItem pIItem) const
@@ -980,14 +982,16 @@ u32	CInventory::dwfGetObjectCount()
 
 CInventoryItem	*CInventory::tpfGetObjectByIndex(int iIndex)
 {
-	if ((iIndex >= 0) && (iIndex < (int)m_all.size())) {
+	if ((iIndex >= 0) && (iIndex < (int)m_all.size())) 
+	{
 		TIItemContainer	&l_list = m_all;
 		int			i = 0;
 		for(TIItemContainer::iterator l_it = l_list.begin(); l_list.end() != l_it; ++l_it, ++i) 
 			if (i == iIndex)
                 return	(*l_it);
 	}
-	else {
+	else 
+	{
 		ai().script_engine().script_log	(ScriptStorage::eLuaMessageTypeError,"invalid inventory index!");
 		return	(0);
 	}
@@ -1138,16 +1142,10 @@ void CInventory::TryActivatePrevSlot()
 	u16 ActiveSlot		= GetActiveSlot();
 	u16 PrevActiveSlot	= GetPrevActiveSlot();
 	u16 NextActiveSlot	= GetNextActiveSlot();
-	if ((
-			(ActiveSlot == NO_ACTIVE_SLOT) ||
-			(NextActiveSlot == NO_ACTIVE_SLOT)
-		) &&
-		(PrevActiveSlot != NO_ACTIVE_SLOT))
+	if (((ActiveSlot == NO_ACTIVE_SLOT) || (NextActiveSlot == NO_ACTIVE_SLOT)) && (PrevActiveSlot != NO_ACTIVE_SLOT))
 	{
 		PIItem prev_active_item = ItemFromSlot(PrevActiveSlot);
-		if (prev_active_item &&
-			!IsSlotBlocked(prev_active_item) &&
-			m_slots[PrevActiveSlot].CanBeActivated())
+		if (prev_active_item && !IsSlotBlocked(prev_active_item) && m_slots[PrevActiveSlot].CanBeActivated())
 		{
 #ifndef MASTER_GOLD
 			Msg("Set slots blocked: activating prev slot [%d], Frame[%d]", PrevActiveSlot, Device.dwFrame);
@@ -1166,14 +1164,10 @@ void CInventory::TryDeactivateActiveSlot	()
 	if ((ActiveSlot == NO_ACTIVE_SLOT) && (NextActiveSlot == NO_ACTIVE_SLOT))
 		return;
 	
-	PIItem		active_item = (ActiveSlot != NO_ACTIVE_SLOT) ? 
-		ItemFromSlot(ActiveSlot) : NULL;
-	PIItem		next_active_item = (NextActiveSlot != NO_ACTIVE_SLOT) ?
-		ItemFromSlot(NextActiveSlot) : NULL;
+	PIItem active_item = (ActiveSlot != NO_ACTIVE_SLOT) ? ItemFromSlot(ActiveSlot) : NULL;
+	PIItem next_active_item = (NextActiveSlot != NO_ACTIVE_SLOT) ? ItemFromSlot(NextActiveSlot) : NULL;
 
-	if (active_item &&
-		(IsSlotBlocked(active_item) || !m_slots[ActiveSlot].CanBeActivated())
-		)
+	if (active_item && (IsSlotBlocked(active_item) || !m_slots[ActiveSlot].CanBeActivated()))
 	{
 #ifndef MASTER_GOLD
 		Msg("Set slots blocked: activating slot [-1], Frame[%d]", Device.dwFrame);
@@ -1181,9 +1175,8 @@ void CInventory::TryDeactivateActiveSlot	()
 		ItemFromSlot(ActiveSlot)->DiscardState();
 		Activate			(NO_ACTIVE_SLOT);
 		SetPrevActiveSlot	(ActiveSlot);
-	} else if (next_active_item &&
-		(IsSlotBlocked(next_active_item) || !m_slots[NextActiveSlot].CanBeActivated())
-		)
+	} 
+	else if (next_active_item && (IsSlotBlocked(next_active_item) || !m_slots[NextActiveSlot].CanBeActivated()))
 	{
 		Activate			(NO_ACTIVE_SLOT);
 		SetPrevActiveSlot	(NextActiveSlot);
@@ -1196,15 +1189,13 @@ void CInventory::BlockSlot(u16 slot_id)
 	
 	++m_blocked_slots[slot_id];
 	
-	VERIFY2(m_blocked_slots[slot_id] < 5,
-		make_string("blocked slot [%d] overflow").c_str());	
+	VERIFY2(m_blocked_slots[slot_id] < 5, make_string("blocked slot [%d] overflow").c_str());	
 }
 
 void CInventory::UnblockSlot(u16 slot_id)
 {
 	VERIFY(slot_id <= LAST_SLOT);
-	VERIFY2(m_blocked_slots[slot_id] > 0,
-		make_string("blocked slot [%d] underflow").c_str());	
+	VERIFY2(m_blocked_slots[slot_id] > 0, make_string("blocked slot [%d] underflow").c_str());	
 	
 	--m_blocked_slots[slot_id];	
 }

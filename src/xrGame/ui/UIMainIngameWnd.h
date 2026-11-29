@@ -5,15 +5,16 @@
 #include "../../xrServerEntities/alife_space.h"
 #include "../EntityCondition.h"
 
-class	CUIPdaMsgListItem;
-class	CLAItem;
-class	CUIZoneMap;
-class	CUIScrollView;
-struct	GAME_NEWS_DATA;
-class	CMissile;
-class	CInventoryItem;
-class	CUIHudStatesWnd;
-class	CUIMotionIcon;
+class CUIPdaMsgListItem;
+class CLAItem;
+class CUIZoneMap;
+class CUIScrollView;
+struct GAME_NEWS_DATA;
+class CMissile;
+class CInventoryItem;
+class CUIHudStatesWnd;
+class CUIMotionIcon;
+class CUIBoostStatesWnd;
 
 class CUIMainIngameWnd: public CUIWindow  
 {
@@ -27,30 +28,21 @@ public:
 
 protected:
 	
-	CUIStatic*			UIStaticDiskIO;
-	CUITextWnd*			UIStaticQuickHelp;
-	CUIMotionIcon*		UIMotionIcon;
-	CUIZoneMap*			UIZoneMap;
+	CUIStatic*			UIStaticDiskIO{};
+	CUITextWnd*			UIStaticQuickHelp{};
+	CUIMotionIcon*		UIMotionIcon{};
+	CUIZoneMap*			UIZoneMap{};
 
-	CUIHudStatesWnd*	m_ui_hud_states;
+	CUIHudStatesWnd*	m_ui_hud_states{};
+	CUIBoostStatesWnd* m_ui_boost_states{};
 
-	CUIStatic*			m_ind_bleeding;
-	CUIStatic*			m_ind_radiation;
-	CUIStatic*			m_ind_starvation;
-	CUIStatic*			m_ind_weapon_broken;
-	CUIStatic*			m_ind_helmet_broken;
-	CUIStatic*			m_ind_outfit_broken;
-	CUIStatic*			m_ind_overweight;
-
-public:
-	CUIStatic*			m_ind_boost_psy;
-	CUIStatic*			m_ind_boost_radia;
-	CUIStatic*			m_ind_boost_chem;
-	CUIStatic*			m_ind_boost_wound;
-	CUIStatic*			m_ind_boost_weight;
-	CUIStatic*			m_ind_boost_health;
-	CUIStatic*			m_ind_boost_power;
-	CUIStatic*			m_ind_boost_rad;
+	CUIStatic*			m_ind_bleeding{};
+	CUIStatic*			m_ind_radiation{};
+	CUIStatic*			m_ind_starvation{};
+	CUIStatic*			m_ind_weapon_broken{};
+	CUIStatic*			m_ind_helmet_broken{};
+	CUIStatic*			m_ind_outfit_broken{};
+	CUIStatic*			m_ind_overweight{};
 
 public:
 		void			ShowZoneMap(bool status);

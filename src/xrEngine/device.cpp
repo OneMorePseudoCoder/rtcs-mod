@@ -156,7 +156,7 @@ ENGINE_API xr_list<LOADING_EVENT> g_loading_events;
 
 bool CRenderDevice::bMainMenuActive()
 {
-    return  g_pGamePersistent && g_pGamePersistent->m_pMainMenu && g_pGamePersistent->m_pMainMenu->IsActive();
+    return g_pGamePersistent && g_pGamePersistent->m_pMainMenu && g_pGamePersistent->m_pMainMenu->IsActive();
 }
 
 void CRenderDevice::on_idle()
@@ -315,13 +315,13 @@ void CRenderDevice::on_idle()
     }
 
     syncFrameDone.Wait(); // wait until secondary thread finish its job
+
     if (!b_is_Active)
         Sleep(1);
 }
 
 void CRenderDevice::message_loop()
 {
-
     MSG msg;
     PeekMessage(&msg, NULL, 0U, 0U, PM_NOREMOVE);
     while (msg.message != WM_QUIT)
@@ -339,7 +339,6 @@ void CRenderDevice::message_loop()
 
 void CRenderDevice::Run()
 {
-    // DUMP_PHASE;
     g_bLoaded = FALSE;
     Log("Starting engine...");
     thread_name("X-RAY Primary thread");
@@ -362,7 +361,6 @@ void CRenderDevice::Run()
     // Message cycle
     seqAppStart.Process(rp_AppStart);
 
-    //CHK_DX(HW.pDevice->Clear(0,0,D3DCLEAR_TARGET,D3DCOLOR_XRGB(0,0,0),1,0));
     m_pRender->ClearTarget();
 
     message_loop();
@@ -373,9 +371,8 @@ void CRenderDevice::Run()
     mt_bMustExit = TRUE;
     syncProcessFrame.Set();
     syncThreadExit.Wait();
-    while (mt_bMustExit) Sleep(0);
-    // DeleteCriticalSection (&mt_csEnter);
-    // DeleteCriticalSection (&mt_csLeave);
+    while (mt_bMustExit)
+        Sleep(0);
 }
 
 u32 app_inactive_time = 0;
@@ -392,12 +389,6 @@ void CRenderDevice::FrameMove()
 
     if (psDeviceFlags.test(rsConstantFPS))
     {
-        // 20ms = 50fps
-        //fTimeDelta = 0.020f;
-        //fTimeGlobal += 0.020f;
-        //dwTimeDelta = 20;
-        //dwTimeGlobal += 20;
-        // 33ms = 30fps
         fTimeDelta = 0.033f;
         fTimeGlobal += 0.033f;
         dwTimeDelta = 33;
