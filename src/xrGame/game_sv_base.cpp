@@ -13,7 +13,6 @@
 #include "string_table.h"
 
 #include "debug_renderer.h"
-#include "xrGameSpyServer.h"
 
 #define			MAPROT_LIST_NAME		"maprot_list.ltx"
 string_path		MAPROT_LIST		= "";
@@ -701,11 +700,7 @@ void game_sv_GameState::OnEvent (NET_Packet &tNetPacket, u16 type, u32 time, Cli
 	case GAME_EVENT_CREATE_PLAYER_STATE:
 		{
 			xrClientData* CL		=	m_server->ID_to_client(sender);
-			R_ASSERT2(CL,
-				make_string("M_CREATE_PLAYER_STATE: client 0x%08x not found", 
-					sender.value()
-				).c_str()
-			);
+			R_ASSERT2(CL, make_string("M_CREATE_PLAYER_STATE: client 0x%08x not found", sender.value()).c_str());
 			CL->ps					= createPlayerState(&tNetPacket);
 			CL->ps->m_online_time	= Level().timeServer();
 			CL->ps->DeathTime		= Device.dwTimeGlobal;
@@ -725,18 +720,13 @@ void game_sv_GameState::OnEvent (NET_Packet &tNetPacket, u16 type, u32 time, Cli
 
 bool game_sv_GameState::CheckNewPlayer(xrClientData* CL)
 {
-	xrGameSpyServer*		gs_server = smart_cast<xrGameSpyServer*>(m_server);
-	R_ASSERT				(gs_server);
+	xrServer* gs_server = smart_cast<xrServer*>(m_server);
+	R_ASSERT(gs_server);
 	
-	char const *			error_msg = NULL;
-	ClientID				tmp_client_id(CL->ID);
+	char const* error_msg = NULL;
+	ClientID tmp_client_id(CL->ID);
 	
-	if (gs_server->IsPublicServer())
-	{
-	} else
-	{
-			CheckPlayerName(CL);
-	}
+	CheckPlayerName(CL);
 
 	if (error_msg)
 	{

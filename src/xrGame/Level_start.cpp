@@ -1,10 +1,9 @@
 #include "stdafx.h"
 #include "level.h"
 #include "Level_Bullet_Manager.h"
-#include "xrserver.h"
+#include "xrServer.h"
 #include "game_cl_base.h"
 #include "xrmessages.h"
-#include "xrGameSpyServer.h"
 #include "../xrEngine/x_ray.h"
 #include "../xrEngine/device.h"
 #include "../xrEngine/IGame_Persistent.h"
@@ -80,8 +79,6 @@ bool CLevel::net_Start(const char* op_server, const char* op_client)
 	return net_start_result_total;
 }
 
-shared_str level_version(const shared_str &server_options);
-shared_str level_name(const shared_str &server_options);
 bool CLevel::net_start1				()
 {
 	// Start client and server if need it
@@ -90,10 +87,10 @@ bool CLevel::net_start1				()
 //		g_pGamePersistent->LoadTitle("st_server_starting");
 
 		typedef IGame_Persistent::params params;
-		params							&p = g_pGamePersistent->m_game_params;
+		params& p = g_pGamePersistent->m_game_params;
 		// Connect  - ???
 		g_allow_heap_min = false;
-		Server = xr_new<xrGameSpyServer>();
+		Server = xr_new<xrServer>();
 
 		if (xr_strcmp(p.m_alife,"alife"))
 		{
@@ -112,7 +109,8 @@ bool CLevel::net_start1				()
 				return true;
 			}
 		}
-	} else
+	} 
+	else
 	{
 		g_allow_heap_min = false;
 	}

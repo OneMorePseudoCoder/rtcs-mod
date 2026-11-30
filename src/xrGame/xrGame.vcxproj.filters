@@ -2089,9 +2089,6 @@
     <Filter Include="Core\Server\ServerProcess">
       <UniqueIdentifier>{b7dbcdc1-4f07-4c2b-b204-220fe12afc17}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Core\Server\xrGameSpyServer">
-      <UniqueIdentifier>{963eebca-4495-44e2-8fb5-bee1a28330af}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Core\Server\ServerConnect">
       <UniqueIdentifier>{7511649f-4c16-42db-9516-70367199c4dd}</UniqueIdentifier>
     </Filter>
@@ -6057,9 +6054,6 @@
     <ClInclude Include="xrServer_svclient_validation.h">
       <Filter>Core\Server\ServerProcess</Filter>
     </ClInclude>
-    <ClInclude Include="xrGameSpyServer.h">
-      <Filter>Core\Server\xrGameSpyServer</Filter>
-    </ClInclude>
     <ClInclude Include="ui_base.h">
       <Filter>UI</Filter>
     </ClInclude>
@@ -9061,9 +9055,6 @@
     </ClCompile>
     <ClCompile Include="xrServer_svclient_validation.cpp">
       <Filter>Core\Server\ServerProcess</Filter>
-    </ClCompile>
-    <ClCompile Include="xrGameSpyServer.cpp">
-      <Filter>Core\Server\xrGameSpyServer</Filter>
     </ClCompile>
     <ClCompile Include="xrServer_CL_connect.cpp">
       <Filter>Core\Server\ServerConnect</Filter>
