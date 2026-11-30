@@ -141,20 +141,19 @@ void CPhysicsShellHolder::init			()
 	m_pPhysicsShell				=	NULL		;
 	b_sheduled					=	false		;
 }
+
 bool	 CPhysicsShellHolder::has_shell_collision_place( const CPhysicsShellHolder* obj ) const
 {
-	if(character_physics_support())
-			return character_physics_support()->has_shell_collision_place( obj );
+	if (character_physics_support())
+		return character_physics_support()->has_shell_collision_place( obj );
 	return false;
 }
+
 void	CPhysicsShellHolder::on_child_shell_activate ( CPhysicsShellHolder* obj )
 {
-	
-	if(character_physics_support())
+	if (character_physics_support())
 		character_physics_support()->on_child_shell_activate ( obj );
-
 }
-
 
 void CPhysicsShellHolder::correct_spawn_pos()
 {
@@ -179,27 +178,13 @@ void CPhysicsShellHolder::correct_spawn_pos()
 	Fvector								ap = Fvector().set(0,0,0);
 	ActivateShapePhysShellHolder		( this, XFORM(), size, c, ap );
 
-////	VERIFY								(valid_pos(activation_shape.Position(),phBoundaries));
-//	if (!valid_pos(activation_shape.Position(),phBoundaries)) {
-//		CPHActivationShape				activation_shape;
-//		activation_shape.Create			(c,size,this);
-//		activation_shape.set_rotation	(XFORM());
-//		activation_shape.Activate		(size,1,1.f,M_PI/8.f);
-////		VERIFY							(valid_pos(activation_shape.Position(),phBoundaries));
-//	}
-	
 	PPhysicsShell()->EnableCollision	();
-
-	
-
-
 	
 	Fmatrix								trans;
 	trans.identity						();
 	trans.c.sub							(ap,c);
 	PPhysicsShell()->TransformPosition	(trans, mh_clear );
 	PPhysicsShell()->GetGlobalTransformDynamic(&XFORM());
-
 }
 
 void CPhysicsShellHolder::activate_physic_shell()
@@ -300,8 +285,6 @@ void CPhysicsShellHolder::PHSetLinearVell(Fvector& velocity)
 	m_pPhysicsShell->set_LinearVel(velocity);
 }
 
-
-
 f32 CPhysicsShellHolder::GetMass()
 {
 	return m_pPhysicsShell ? m_pPhysicsShell->getMass() : 0;
@@ -318,11 +301,11 @@ CPHSynchronize*	CPhysicsShellHolder::PHGetSyncItem	(u16 item)
 	if(m_pPhysicsShell) return m_pPhysicsShell->get_ElementSync(item);
 	else				return 0;
 }
+
 void	CPhysicsShellHolder::PHUnFreeze	()
 {
 	if(m_pPhysicsShell) m_pPhysicsShell->UnFreeze();
 }
-
 
 void	CPhysicsShellHolder::PHFreeze()
 {
@@ -346,45 +329,40 @@ void CPhysicsShellHolder::OnChangeVisual()
 	}
 }
 
-void CPhysicsShellHolder::UpdateCL	()
+void CPhysicsShellHolder::UpdateCL()
 {
-	inherited::UpdateCL	();
+	inherited::UpdateCL();
 	//обновить присоединенные партиклы
-	UpdateParticles		();
+	UpdateParticles();
 }
+
 float CPhysicsShellHolder::EffectiveGravity()
 {
 	return physics_world()->Gravity();
 }
 
-void		CPhysicsShellHolder::	save				(NET_Packet &output_packet)
+void CPhysicsShellHolder::save(NET_Packet& output_packet)
 {
 	inherited::save(output_packet);
-	u8 enable_state=(u8)stNotDefitnite;
-	if(PPhysicsShell()&&PPhysicsShell()->isActive())
+	u8 enable_state = (u8)stNotDefitnite;
+	if (PPhysicsShell() && PPhysicsShell()->isActive())
 	{
-		enable_state=u8(PPhysicsShell()->isEnabled() ? stEnable:stDisable);
+		enable_state = u8(PPhysicsShell()->isEnabled() ? stEnable:stDisable);
 	}
 	output_packet.w_u8(enable_state);
 }
 
-void		CPhysicsShellHolder::	load				(IReader &input_packet)
+void CPhysicsShellHolder::load(IReader& input_packet)
 {
 	inherited::load(input_packet);
-	st_enable_state=input_packet.r_u8();
-
+	st_enable_state = input_packet.r_u8();
 }
 
 void CPhysicsShellHolder::PHSaveState(NET_Packet &P)
 {
+	IKinematics* K = smart_cast<IKinematics*>(Visual());
 
-	//CPhysicsShell* pPhysicsShell=PPhysicsShell();
-	IKinematics* K	=smart_cast<IKinematics*>(Visual());
-	//Flags8 lflags;
-	//if(pPhysicsShell&&pPhysicsShell->isActive())			lflags.set(CSE_PHSkeleton::flActive,pPhysicsShell->isEnabled());
-
-//	P.w_u8 (lflags.get());
-	if(K)
+	if (K)
 	{
 		P.w_u64(K->LL_GetBonesVisible());
 		P.w_u16(K->LL_GetBoneRoot());
@@ -394,15 +372,13 @@ void CPhysicsShellHolder::PHSaveState(NET_Packet &P)
 		P.w_u64(u64(-1));
 		P.w_u16(0);
 	}
-	/////////////////////////////
-	Fvector min,max;
 
-	min.set(flt_max,flt_max,flt_max);
+	Fvector min, max;
+	min.set(flt_max, flt_max, flt_max);
 	max.set(-flt_max,-flt_max,-flt_max);
-	/////////////////////////////////////
 
-	u16 bones_number=PHGetSyncItemsNumber();
-	for(u16 i=0;i<bones_number;i++)
+	u16 bones_number = PHGetSyncItemsNumber();
+	for (u16 i = 0; i < bones_number; i++)
 	{
 		SPHNetState state;
 		PHGetSyncItem(i)->get_State(state);
@@ -425,36 +401,34 @@ void CPhysicsShellHolder::PHSaveState(NET_Packet &P)
 
 	P.w_u16(bones_number);
 
-	for(u16 i=0;i<bones_number;i++)
+	for (u16 i = 0 ; i < bones_number; i++)
 	{
 		SPHNetState state;
 		PHGetSyncItem(i)->get_State(state);
-		state.net_Save(P,min,max);
+		state.net_Save(P, min, max);
 	}
 }
-void
-CPhysicsShellHolder::PHLoadState(IReader &P)
+
+void CPhysicsShellHolder::PHLoadState(IReader& P)
 {
-	
-//	Flags8 lflags;
-	IKinematics* K=smart_cast<IKinematics*>(Visual());
-//	P.r_u8 (lflags.flags);
-	if(K)
+	IKinematics* K = smart_cast<IKinematics*>(Visual());
+
+	if (K)
 	{
 		K->LL_SetBonesVisible(P.r_u64());
 		K->LL_SetBoneRoot(P.r_u16());
 	}
 
-	Fvector min=P.r_vec3();
-	Fvector max=P.r_vec3();
+	Fvector min = P.r_vec3();
+	Fvector max = P.r_vec3();
 	
 	VERIFY(!min.similar(max));
 
-	u16 bones_number=P.r_u16();
-	for(u16 i=0;i<bones_number;i++)
+	u16 bones_number = P.r_u16();
+	for (u16 i = 0; i < bones_number; i++)
 	{
 		SPHNetState state;
-		state.net_Load(P,min,max);
+		state.net_Load(P, min, max);
 		PHGetSyncItem(i)->set_State(state);
 	}
 }
@@ -473,34 +447,42 @@ Fmatrix& CPhysicsShellHolder::ObjectXFORM()
 {
 	return XFORM();
 }
+
 Fvector& CPhysicsShellHolder::ObjectPosition()
 {
 	return Position();
 }
+
 LPCSTR CPhysicsShellHolder::ObjectName()const
 {
 	return cName().c_str();
 }
+
 LPCSTR CPhysicsShellHolder::ObjectNameVisual()const
 {
 	return cNameVisual().c_str();
 }
+
 LPCSTR CPhysicsShellHolder::ObjectNameSect()const
 {
 	return cNameSect().c_str();
 }
+
 bool CPhysicsShellHolder::ObjectGetDestroy()const
 {
-	return !!getDestroy();
+	return !!CGameObject::getDestroy();
 }
+
 ICollisionHitCallback* CPhysicsShellHolder::ObjectGetCollisionHitCallback()
 {
 	return get_collision_hit_callback ();
 }
+
 u16	CPhysicsShellHolder::ObjectID()const
 {
 	return ID();
 }
+
 ICollisionForm* CPhysicsShellHolder::ObjectCollisionModel()
 {
 	return collidable.model;
@@ -511,71 +493,71 @@ IKinematics	*CPhysicsShellHolder::ObjectKinematics()
 	VERIFY(Visual());
 	return Visual()->dcast_PKinematics();
 }
+
 IDamageSource* CPhysicsShellHolder::ObjectCastIDamageSource()
 {
 	return cast_IDamageSource();
 }
+
 void CPhysicsShellHolder::ObjectProcessingDeactivate()
 {
 	processing_deactivate();
 }
+
 void CPhysicsShellHolder::ObjectProcessingActivate()
 {
 	processing_activate();
 }
+
 void CPhysicsShellHolder::ObjectSpatialMove()
 {
 	spatial_move();
 }
+
 CPhysicsShell*& CPhysicsShellHolder::ObjectPPhysicsShell()
 {
 	return PPhysicsShell();
 }
-//void CPhysicsShellHolder::enable_notificate()
-//{
-//	
-//}
+
 bool CPhysicsShellHolder::has_parent_object()
 {
 	return !!H_Parent();
 }
-//void CPhysicsShellHolder::on_physics_disable()
-//{
-//
-//}
+
 IPHCapture*	CPhysicsShellHolder::PHCapture()
 {
 	CCharacterPhysicsSupport* ph_sup = character_physics_support();
-	if( !ph_sup )
+	if (!ph_sup)
 		return 0;
-	CPHMovementControl	*mov = ph_sup->movement();
-	if( !mov )
+	CPHMovementControl* mov = ph_sup->movement();
+	if (!mov)
 		return 0;
 	return mov->PHCapture();
 }
+
 bool CPhysicsShellHolder::IsInventoryItem()
 {
 	return !!cast_inventory_item();
 }
+
 bool CPhysicsShellHolder::IsActor()
 {
 	return !!cast_actor();
 }
+
 bool CPhysicsShellHolder::IsStalker()	
 {
 	return !!cast_stalker();
 }
-//void						SetWeaponHideState( u16 State, bool bSet )
-void CPhysicsShellHolder::HideAllWeapons( bool v )	
-{
 
-}
+void CPhysicsShellHolder::HideAllWeapons(bool v)	
+{}
 
-void	CPhysicsShellHolder::MovementCollisionEnable				( bool enable )
+void CPhysicsShellHolder::MovementCollisionEnable(bool enable)
 {
- 	VERIFY( character_physics_support() );
-	VERIFY( character_physics_support()->movement() );
-	character_physics_support()->movement()->CollisionEnable( enable );
+ 	VERIFY(character_physics_support());
+	VERIFY(character_physics_support()->movement());
+	character_physics_support()->movement()->CollisionEnable(enable);
 }
 
 ICollisionDamageReceiver* CPhysicsShellHolder::ObjectPhCollisionDamageReceiver()						
@@ -583,13 +565,11 @@ ICollisionDamageReceiver* CPhysicsShellHolder::ObjectPhCollisionDamageReceiver()
 	return PHCollisionDamageReceiver();
 }
 
-void	CPhysicsShellHolder::BonceDamagerCallback(float &damage_factor)	
+void CPhysicsShellHolder::BonceDamagerCallback(float &damage_factor)	
 {
-		//CCharacterPhysicsSupport* phs=static_cast<CPhysicsShellHolder*>(o_damager)->character_physics_support();
-		//if(phs->IsSpecificDamager())damager_material_factor=phs->BonceDamageFactor();
-		CCharacterPhysicsSupport* phs=character_physics_support();
-		if(phs->IsSpecificDamager())
-			damage_factor=phs->BonceDamageFactor();
+	CCharacterPhysicsSupport* phs=character_physics_support();
+	if (phs->IsSpecificDamager())
+		damage_factor=phs->BonceDamageFactor();
 }
 
 #ifdef	DEBUG
