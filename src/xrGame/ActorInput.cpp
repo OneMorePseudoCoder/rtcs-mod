@@ -6,7 +6,7 @@
 #include "../xrEngine/CameraBase.h"
 
 #ifdef DEBUG
-#	include "PHDebug.h"
+#include "PHDebug.h"
 #endif
 
 #include "hit.h"
@@ -17,7 +17,6 @@
 #include "level.h"
 #include "game_cl_base.h"
 #include "xr_level_controller.h"
-#include "UsableScriptObject.h"
 #include "actorcondition.h"
 #include "actor_input_handler.h"
 #include "string_table.h"
@@ -385,9 +384,11 @@ bool CActor::use_Holder(CHolderCustom* holder)
 			}
 		}
 
-		if (inventory().ActiveItem()) {
+		if (inventory().ActiveItem()) 
+		{
 			CHudItem* hi = smart_cast<CHudItem*>(inventory().ActiveItem());
-			if (hi) hi->OnAnimationEnd(hi->GetState());
+			if (hi)
+				hi->OnAnimationEnd(hi->GetState());
 		}
 
 		return b;
@@ -399,7 +400,7 @@ void CActor::ActorUse()
 	if (m_holder)
 	{
 		CGameObject* GO = smart_cast<CGameObject*>(m_holder);
-		NET_Packet		P;
+		NET_Packet P;
 		CGameObject::u_EventGen(P, GEG_PLAYER_DETACH_HOLDER, ID());
 		P.w_u16(GO->ID());
 		CGameObject::u_EventSend(P);
@@ -409,11 +410,9 @@ void CActor::ActorUse()
 	if (character_physics_support()->movement()->PHCapture())
 		character_physics_support()->movement()->PHReleaseObject();
 
-
-
-	if (m_pUsableObject && NULL == m_pObjectWeLookingAt->cast_inventory_item())
+	if (m_pObjectWeLookingAt && NULL == m_pObjectWeLookingAt->cast_inventory_item())
 	{
-		m_pUsableObject->use(this);
+		m_pObjectWeLookingAt->use(this);
 	}
 
 	if (m_pInvBoxWeLookingAt && m_pInvBoxWeLookingAt->nonscript_usable())
@@ -429,7 +428,7 @@ void CActor::ActorUse()
 		return;
 	}
 
-	if (!m_pUsableObject || m_pUsableObject->nonscript_usable())
+	if (!m_pObjectWeLookingAt || m_pObjectWeLookingAt->nonscript_usable())
 	{
 		if (m_pPersonWeLookingAt)
 		{
@@ -449,9 +448,8 @@ void CActor::ActorUse()
 				{
 					if (!m_pPersonWeLookingAt->deadbody_closed_status())
 					{
-						if (pEntityAliveWeLookingAt->AlreadyDie() &&
-							pEntityAliveWeLookingAt->GetLevelDeathTime() + 3000 < Device.dwTimeGlobal)
-							// 99.9% dead
+						// 99.9% dead
+						if (pEntityAliveWeLookingAt->AlreadyDie() && pEntityAliveWeLookingAt->GetLevelDeathTime() + 3000 < Device.dwTimeGlobal)
 							pGameSP->StartCarBody(this, m_pPersonWeLookingAt);
 					}
 				}
@@ -470,9 +468,7 @@ void CActor::ActorUse()
 			if (b_allow && !character_physics_support()->movement()->PHCapture())
 			{
 				character_physics_support()->movement()->PHCaptureObject(object, element);
-
 			}
-
 		}
 		else
 		{
@@ -484,15 +480,13 @@ void CActor::ActorUse()
 				CGameObject::u_EventSend(P);
 				return;
 			}
-
 		}
 	}
 }
 
 BOOL CActor::HUDview()const
 {
-	return IsFocused() && (cam_active == eacFirstEye) &&
-		((!m_holder) || (m_holder && m_holder->allowWeapon() && m_holder->HUDView()));
+	return IsFocused() && (cam_active == eacFirstEye) && ((!m_holder) || (m_holder && m_holder->allowWeapon() && m_holder->HUDView()));
 }
 
 static	u16 SlotsToCheck[] = {

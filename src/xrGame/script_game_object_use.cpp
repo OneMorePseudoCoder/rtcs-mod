@@ -1,7 +1,6 @@
 #include "pch_script.h"
 #include "script_game_object.h"
 #include "script_game_object_impl.h"
-#include "UsableScriptObject.h"
 #include "GameObject.h"
 #include "script_storage_space.h"
 #include "script_engine.h"
@@ -20,44 +19,33 @@
 #include "../xrphysics/iphworld.h"
 #include "doors_manager.h"
 
-void CScriptGameObject::SetTipText (LPCSTR tip_text)
+void CScriptGameObject::SetTipText(LPCSTR tip_text)
 {
-	CUsableScriptObject	*l_tpUseableScriptObject = smart_cast<CUsableScriptObject*>(&object());
-	if (!l_tpUseableScriptObject)
-		ai().script_engine().script_log			(ScriptStorage::eLuaMessageTypeError,"SetTipText. Reason: the object is not usable");
-	else l_tpUseableScriptObject->set_tip_text(tip_text);
+	object().set_tip_text(tip_text);
 }
 
-void CScriptGameObject::SetTipTextDefault ()
+void CScriptGameObject::SetTipTextDefault()
 {
-	CUsableScriptObject	*l_tpUseableScriptObject = smart_cast<CUsableScriptObject*>(&object());
-	if (!l_tpUseableScriptObject)
-		ai().script_engine().script_log			(ScriptStorage::eLuaMessageTypeError,"SetTipTextDefault . Reason: the object is not usable");
-	else l_tpUseableScriptObject->set_tip_text_default();
+	object().set_tip_text_default();
 }
 
 void CScriptGameObject::SetNonscriptUsable(bool nonscript_usable)
 {
-	CUsableScriptObject	*l_tpUseableScriptObject = smart_cast<CUsableScriptObject*>(&object());
-	if (!l_tpUseableScriptObject)
-		ai().script_engine().script_log			(ScriptStorage::eLuaMessageTypeError,"SetNonscriptUsable . Reason: the object is not usable");
-	else l_tpUseableScriptObject->set_nonscript_usable(nonscript_usable);
+	object().set_nonscript_usable(nonscript_usable);
 }
-
 
 Fvector CScriptGameObject::GetCurrentDirection()
 {
-	CProjector	*obj = smart_cast<CProjector*>(&object());
-	if (!obj) {
-		ai().script_engine().script_log		(ScriptStorage::eLuaMessageTypeError,"Script Object : cannot access class member GetCurrentDirection!");
+	CProjector* obj = smart_cast<CProjector*>(&object());
+	if (!obj) 
+	{
+		ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "Script Object : cannot access class member GetCurrentDirection!");
 		return Fvector().set(0.f,0.f,0.f);
 	}
 	return obj->GetCurrentDirection();
 }
 
-CScriptGameObject::CScriptGameObject		(CGameObject *game_object) :
-	m_game_object	( game_object ),
-	m_door			( 0 )
+CScriptGameObject::CScriptGameObject(CGameObject* game_object) : m_game_object(game_object), m_door(0)
 {
 	R_ASSERT2		( m_game_object, "Null actual object passed!" );
 }

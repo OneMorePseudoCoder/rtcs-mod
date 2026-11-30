@@ -2,7 +2,7 @@
 #include "Actor_Flags.h"
 #include "hudmanager.h"
 #ifdef DEBUG
-#	include "PHDebug.h"
+#include "PHDebug.h"
 #endif // DEBUG
 #include "alife_space.h"
 #include "hit.h"
@@ -27,7 +27,7 @@
 
 // breakpoints
 #include "../xrEngine/xr_input.h"
-//
+
 #include "Actor.h"
 #include "ActorAnimation.h"
 #include "actor_anim_defs.h"
@@ -42,7 +42,6 @@
 #include "game_cl_single.h"
 #include "xrmessages.h"
 #include "string_table.h"
-#include "usablescriptobject.h"
 #include "../xrEngine/cl_intersect.h"
 #include "alife_registry_wrappers.h"
 #include "../Include/xrRender/Kinematics.h"
@@ -175,9 +174,6 @@ CActor::CActor() : CEntityAlive()
 
 	m_fSprintFactor			= 4.f;
 
-	m_pUsableObject			= NULL;
-
-
 	m_anims					= xr_new<SActorMotions>();
 //.	m_vehicle_anims			= xr_new<SActorVehicleAnims>();
 	m_entity_condition		= NULL;
@@ -201,7 +197,6 @@ CActor::CActor() : CEntityAlive()
     // Alex ADD: for smooth crouch fix
     CurrentHeight = -1.f;
 }
-
 
 CActor::~CActor()
 {
@@ -235,8 +230,6 @@ void CActor::reinit	()
 
 	character_physics_support()->in_Init		();
 	material().reinit							();
-
-	m_pUsableObject								= NULL;
 
 	memory().reinit							();
 	
@@ -1163,15 +1156,14 @@ void CActor::shedule_Update	(u32 DT)
 		m_pObjectWeLookingAt			= smart_cast<CGameObject*>(RQ.O);
 		
 		CGameObject* game_object = smart_cast<CGameObject*>(RQ.O);
-		m_pUsableObject					= smart_cast<CUsableScriptObject*>(game_object);
 		m_pInvBoxWeLookingAt			= smart_cast<CInventoryBox*>(game_object);
 		m_pPersonWeLookingAt			= game_object->cast_inventory_owner();
 		m_pVehicleWeLookingAt			= smart_cast<CHolderCustom*>(game_object);
 		CEntityAlive* pEntityAlive		= smart_cast<CEntityAlive*>(game_object);
 		
-		if (m_pUsableObject && m_pUsableObject->tip_text())
+		if (game_object->tip_text())
 		{
-			m_sDefaultObjAction = CStringTable().translate( m_pUsableObject->tip_text() );
+			m_sDefaultObjAction = CStringTable().translate(game_object->tip_text());
 		}
 		else
 		{
@@ -1216,7 +1208,6 @@ void CActor::shedule_Update	(u32 DT)
 	{
 		m_pPersonWeLookingAt	= NULL;
 		m_sDefaultObjAction		= NULL;
-		m_pUsableObject			= NULL;
 		m_pObjectWeLookingAt	= NULL;
 		m_pVehicleWeLookingAt	= NULL;
 		m_pInvBoxWeLookingAt	= NULL;

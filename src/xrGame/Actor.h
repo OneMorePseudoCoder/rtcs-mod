@@ -28,6 +28,7 @@ class CGameTaskRegistryWrapper;
 class CGameNewsRegistryWrapper;
 class CCharacterPhysicsSupport;
 class CActorCameraManager;
+
 // refs
 class ENGINE_API CCameraBase;
 class ENGINE_API CBoneInstance;
@@ -35,15 +36,14 @@ class ENGINE_API CBlend;
 class CWeaponList;
 class CEffectorBobbing;
 class CHolderCustom;
-class CUsableScriptObject;
 
 struct SShootingEffector;
 struct SSleepEffector;
-class  CSleepEffectorPP;
+class CSleepEffectorPP;
 class CInventoryBox;
 
-class	CHudItem;
-class   CArtefact;
+class CHudItem;
+class CArtefact;
 
 struct SActorMotions;
 struct SActorVehicleAnims;
@@ -123,7 +123,8 @@ public:
 	void			 DumpTasks();
 #endif
 
-struct SDefNewsMsg{
+	struct SDefNewsMsg
+	{
 		GAME_NEWS_DATA*	news_data;
 		u32				time;
 		bool operator < (const SDefNewsMsg& other) const {return time>other.time;}
@@ -336,6 +337,7 @@ protected:
 public:						
 	float					fFPCamYawMagnitude;			//--#SM+#--
 	float					fFPCamPitchMagnitude;		//--#SM+#--
+
 public:
 	virtual void			feel_touch_new				(CObject* O);
 	virtual void			feel_touch_delete			(CObject* O);
@@ -345,8 +347,8 @@ public:
 	CGameObject*			ObjectWeLookingAt			() {return m_pObjectWeLookingAt;}
 	CInventoryOwner*		PersonWeLookingAt			() {return m_pPersonWeLookingAt;}
 	LPCSTR					GetDefaultActionForObject	() {return *m_sDefaultObjAction;}
+
 protected:
-	CUsableScriptObject*	m_pUsableObject;
 	// Person we're looking at
 	CInventoryOwner*		m_pPersonWeLookingAt;
 	CHolderCustom*			m_pVehicleWeLookingAt;
@@ -363,7 +365,6 @@ protected:
 	shared_str				m_sInventoryItemUseAction;
 	shared_str				m_sInventoryBoxUseAction;
 	
-//	shared_str				m_quick_use_slots[4];
 	//режим подбирания предметов
 	bool					m_bPickupMode;
 	//расстояние (в метрах) на котором актер чувствует гранату (любую)

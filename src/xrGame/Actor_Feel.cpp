@@ -5,9 +5,9 @@
 #include "inventory.h"
 #include "character_info.h"
 #include "xr_level_controller.h"
-#include "UsableScriptObject.h"
-#include "customzone.h"
+#include "CustomZone.h"
 #include "../xrEngine/gamemtllib.h"
+#include "../xrEngine/CameraBase.h"
 #include "ui/UIMainIngameWnd.h"
 #include "UIGameCustom.h"
 #include "Grenade.h"
@@ -116,33 +116,28 @@ BOOL CActor::CanPickItem(const CFrustum& frustum, const Fvector& from, CObject* 
 
 void CActor::PickupModeUpdate()
 {
-	if(!m_bPickupMode)				return; // kUSE key pressed
+	if (!m_bPickupMode)
+		return; // kUSE key pressed
 
 	//подбирание объекта
-	if(	m_pObjectWeLookingAt									&& 
-		m_pObjectWeLookingAt->cast_inventory_item()				&& 
-		m_pObjectWeLookingAt->cast_inventory_item()->Useful()	&&
-		m_pUsableObject											&& 
-		!m_pUsableObject->nonscript_usable()					&&
-		!Level().m_feel_deny.is_object_denied(m_pObjectWeLookingAt) )
+	if (m_pObjectWeLookingAt && m_pObjectWeLookingAt->cast_inventory_item() && m_pObjectWeLookingAt->cast_inventory_item()->Useful() && !m_pObjectWeLookingAt->nonscript_usable() && !Level().m_feel_deny.is_object_denied(m_pObjectWeLookingAt))
 	{
-		m_pUsableObject->use(this);
+		m_pObjectWeLookingAt->use(this);
 		Game().SendPickUpEvent(ID(), m_pObjectWeLookingAt->ID());
 	}
 
-	feel_touch_update	(Position(), m_fPickupInfoRadius);
+	feel_touch_update(Position(), m_fPickupInfoRadius);
 	
 	CFrustum frustum;
-	frustum.CreateFromMatrix(Device.mFullTransform, FRUSTUM_P_LRTB|FRUSTUM_P_FAR);
+	frustum.CreateFromMatrix(Device.mFullTransform, FRUSTUM_P_LRTB | FRUSTUM_P_FAR);
 
-	for(xr_vector<CObject*>::iterator it = feel_touch.begin(); it != feel_touch.end(); it++)
+	for (xr_vector<CObject*>::iterator it = feel_touch.begin(); it != feel_touch.end(); it++)
 	{
 		if (CanPickItem(frustum, Device.vCameraPosition, *it)) 
 			PickupInfoDraw(*it);
 	}
 }
 
-#include "../xrEngine/CameraBase.h"
 void	CActor::PickupModeUpdate_COD	()
 {
 	if (Level().CurrentViewEntity() != this) return;
@@ -194,30 +189,32 @@ void	CActor::PickupModeUpdate_COD	()
 		};
 	}
 
-	if(pNearestItem)
+	if (pNearestItem)
 	{
-		CFrustum					frustum;
-		frustum.CreateFromMatrix	(Device.mFullTransform,FRUSTUM_P_LRTB|FRUSTUM_P_FAR);
+		CFrustum frustum;
+		frustum.CreateFromMatrix(Device.mFullTransform,FRUSTUM_P_LRTB|FRUSTUM_P_FAR);
 		if (!CanPickItem(frustum, Device.vCameraPosition, &pNearestItem->object()))
 			pNearestItem = NULL;
 	}
+
 	if (pNearestItem && pNearestItem->cast_game_object())
 	{
 		if (Level().m_feel_deny.is_object_denied(pNearestItem->cast_game_object()))
-				pNearestItem = NULL;
+			pNearestItem = NULL;
 	}
+
 	if (pNearestItem && pNearestItem->cast_game_object())
 	{
-		if(!pNearestItem->cast_game_object()->getVisible())
-				pNearestItem = NULL;
+		if (!pNearestItem->cast_game_object()->getVisible())
+			pNearestItem = NULL;
 	}
 
 	CurrentGameUI()->UIMainIngameWnd->SetPickUpItem(pNearestItem);
 
 	if (pNearestItem && m_bPickupMode)
 	{
-		CUsableScriptObject*	pUsableObject = smart_cast<CUsableScriptObject*>(pNearestItem);
-		if(pUsableObject && (!m_pUsableObject))
+		CGameObject* pUsableObject = smart_cast<CGameObject*>(pNearestItem);
+		if (pUsableObject && (!m_pObjectWeLookingAt))
 			pUsableObject->use(this);
 
 		//подбирание объекта
