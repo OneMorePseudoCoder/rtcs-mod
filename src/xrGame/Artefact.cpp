@@ -40,41 +40,49 @@ CArtefact::CArtefact()
 	m_activationObj				= NULL;
 	m_detectorObj				= NULL;
 	m_additional_weight			= 0.0f;
+	
+	m_bVolumetricLights			= false;
+	m_fVolumetricQuality		= 1.0f;
+	m_fVolumetricDistance		= 0.3f;
+	m_fVolumetricIntensity		= 0.5f;
 }
-
 
 CArtefact::~CArtefact() 
 {}
 
 void CArtefact::Load(LPCSTR section) 
 {
-	inherited::Load			(section);
-
+	inherited::Load(section);
 
 	if (pSettings->line_exist(section, "particles"))
-		m_sParticlesName	= pSettings->r_string(section, "particles");
+		m_sParticlesName = pSettings->r_string(section, "particles");
 
-	m_bLightsEnabled		= !!pSettings->r_bool(section, "lights_enabled");
-	if(m_bLightsEnabled){
-		sscanf(pSettings->r_string(section,"trail_light_color"), "%f,%f,%f", 
-			&m_TrailLightColor.r, &m_TrailLightColor.g, &m_TrailLightColor.b);
-		m_fTrailLightRange	= pSettings->r_float(section,"trail_light_range");
-	}
-
-
-	m_fHealthRestoreSpeed    = pSettings->r_float	(section,"health_restore_speed"		);
-	m_fRadiationRestoreSpeed = pSettings->r_float	(section,"radiation_restore_speed"	);
-	m_fSatietyRestoreSpeed   = pSettings->r_float	(section,"satiety_restore_speed"	);
-	m_fPowerRestoreSpeed     = pSettings->r_float	(section,"power_restore_speed"		);
-	m_fBleedingRestoreSpeed  = pSettings->r_float	(section,"bleeding_restore_speed"	);
-	
-	if(pSettings->section_exist(pSettings->r_string(section,"hit_absorbation_sect")))
+	m_bLightsEnabled = !!pSettings->r_bool(section, "lights_enabled");
+	if (m_bLightsEnabled)
 	{
-		m_ArtefactHitImmunities.LoadImmunities(pSettings->r_string(section,"hit_absorbation_sect"),pSettings);
+		sscanf(pSettings->r_string(section, "trail_light_color"), "%f,%f,%f", &m_TrailLightColor.r, &m_TrailLightColor.g, &m_TrailLightColor.b);
+		m_fTrailLightRange = pSettings->r_float(section, "trail_light_range");
 	}
+
+	m_fHealthRestoreSpeed    = pSettings->r_float(section, "health_restore_speed"		);
+	m_fRadiationRestoreSpeed = pSettings->r_float(section, "radiation_restore_speed"	);
+	m_fSatietyRestoreSpeed   = pSettings->r_float(section, "satiety_restore_speed"	);
+	m_fPowerRestoreSpeed     = pSettings->r_float(section, "power_restore_speed"		);
+	m_fBleedingRestoreSpeed  = pSettings->r_float(section, "bleeding_restore_speed"	);
+	
+	if (pSettings->section_exist(pSettings->r_string(section, "hit_absorbation_sect")))
+	{
+		m_ArtefactHitImmunities.LoadImmunities(pSettings->r_string(section, "hit_absorbation_sect"), pSettings);
+	}
+
 	m_bCanSpawnZone			= !!pSettings->line_exist("artefact_spawn_zones", section);
 	m_af_rank				= pSettings->r_u8(section, "af_rank");
 	m_additional_weight		= pSettings->r_float(section,"additional_inventory_weight");
+	
+	m_bVolumetricLights = READ_IF_EXISTS(pSettings, r_bool, section, "volumetric_lights", false);
+	m_fVolumetricQuality = READ_IF_EXISTS(pSettings, r_float, section, "volumetric_quality", 1.0f);
+	m_fVolumetricDistance = READ_IF_EXISTS(pSettings, r_float, section, "volumetric_distance", 0.3f);
+	m_fVolumetricIntensity = READ_IF_EXISTS(pSettings, r_float, section, "volumetric_intensity", 0.5f);
 }
 
 BOOL CArtefact::net_Spawn(CSE_Abstract* DC) 
@@ -87,8 +95,8 @@ BOOL CArtefact::net_Spawn(CSE_Abstract* DC)
 
 	StartLights();
 	m_CarringBoneID					= u16(-1);
-	IKinematicsAnimated	*K			= smart_cast<IKinematicsAnimated*>(Visual());
-	if(K)
+	IKinematicsAnimated* K			= smart_cast<IKinematicsAnimated*>(Visual());
+	if (K)
 		K->PlayCycle("idle");
 	
 	o_fastmode						= FALSE;		// start initially with fast-mode enabled
@@ -137,17 +145,18 @@ void CArtefact::OnH_B_Independent(bool just_before_destroy)
 
 void CArtefact::SwitchAfParticles(bool bOn)
 {
-	if(m_sParticlesName.size()==0)
+	if (m_sParticlesName.size()==0)
 		return;
 
-	if(bOn)
+	if (bOn)
 	{
-			Fvector dir;
-			dir.set(0,1,0);
-			CParticlesPlayer::StartParticles(m_sParticlesName,dir,ID(),-1, false);
-	}else
+		Fvector dir;
+		dir.set(0,1,0);
+		CParticlesPlayer::StartParticles(m_sParticlesName,dir,ID(),-1, false);
+	}
+	else
 	{
-			CParticlesPlayer::StopParticles(m_sParticlesName, BI_NONE, true);
+		CParticlesPlayer::StopParticles(m_sParticlesName, BI_NONE, true);
 	}
 }
 
@@ -158,7 +167,6 @@ void CArtefact::UpdateCL		()
 	
 	if (o_fastmode || m_activationObj)
 		UpdateWorkload			(Device.dwTimeDelta);	
-
 }
 
 void CArtefact::Interpolate()
@@ -225,28 +233,33 @@ void CArtefact::shedule_Update		(u32 dt)
 	}
 }
 
-
 void CArtefact::create_physic_shell	()
 {
-	m_pPhysicsShell=P_build_Shell(this,false);
+	m_pPhysicsShell = P_build_Shell(this, false);
 	m_pPhysicsShell->Deactivate();
 }
 
 void CArtefact::StartLights()
 {
 	VERIFY(!physics_world()->Processing());
-	if(!m_bLightsEnabled)		return;
+	if (!m_bLightsEnabled)
+		return;
 
-	VERIFY						(m_pTrailLight == NULL);
-	m_pTrailLight				= ::Render->light_create();
-	bool const b_light_shadow	= !!pSettings->r_bool(cNameSect(), "idle_light_shadow");
+	VERIFY(m_pTrailLight == NULL);
+	m_pTrailLight = ::Render->light_create();
+	bool const b_light_shadow = !!pSettings->r_bool(cNameSect(), "idle_light_shadow");
 
-	m_pTrailLight->set_shadow	(b_light_shadow);
+	m_pTrailLight->set_shadow(b_light_shadow);
 
-	m_pTrailLight->set_color	(m_TrailLightColor); 
-	m_pTrailLight->set_range	(m_fTrailLightRange);
-	m_pTrailLight->set_position	(Position()); 
-	m_pTrailLight->set_active	(true);
+	m_pTrailLight->set_color(m_TrailLightColor); 
+	m_pTrailLight->set_range(m_fTrailLightRange);
+	m_pTrailLight->set_position(Position()); 
+	m_pTrailLight->set_active(true);
+	
+	m_pTrailLight->set_volumetric(m_bVolumetricLights);
+	m_pTrailLight->set_volumetric_quality(m_fVolumetricQuality);
+	m_pTrailLight->set_volumetric_distance(m_fVolumetricDistance);
+	m_pTrailLight->set_volumetric_intensity(m_fVolumetricIntensity);
 }
 
 void CArtefact::StopLights()
