@@ -48,15 +48,12 @@ CPHMovementControl::CPHMovementControl(CObject* parent)
 
 #endif
 
-	m_material			=0;
 	m_capture			=NULL;
 	b_exect_position	=true;
 	m_start_index		=0;
 	eOldEnvironment =	peInAir;
 	eEnvironment =		peInAir;
 	aabb.set			(-def_X_SIZE_2,0,-def_Z_SIZE_2, def_X_SIZE_2, def_Y_SIZE_2*2, def_Z_SIZE_2);
-	///vFootCenter.set		(0,0,0);
-	//vFootExt.set		(0,0,0);
 	fMass				= 100;
 	fMinCrashSpeed		= 12.0f;
 	fMaxCrashSpeed		= 25.0f;
@@ -66,10 +63,6 @@ CPHMovementControl::CPHMovementControl(CObject* parent)
 	bExernalImpulse		=false;
 	fLastMotionMag		= 1.f;
 	SetPathDir			(Fvector().set(0,0,1));
-	//fAirFriction		= AIR_FRICTION;
-	//fWallFriction		= WALL_FRICTION;
-	//fGroundFriction		= GROUND_FRICTION;
-	//fFriction			= fAirFriction;
 	bIsAffectedByGravity= TRUE;
 	fActualVelocity		= 0;
 	m_fGroundDelayFactor= 1.f;
@@ -1142,17 +1135,13 @@ void CPHMovementControl::GetJumpParam(Fvector &velocity, JumpType &type,const Fv
 
 void CPHMovementControl::SetMaterial(u16 material)
 {
-	m_material=material;
-	if(m_character)
-	{
-		m_character->SetMaterial(material);
-	}
+	m_character->SetMaterial(material);
 }
+
 void CPHMovementControl::CreateCharacter()
 {	
 	dVector3 size={aabb.x2-aabb.x1,aabb.y2-aabb.y1,aabb.z2-aabb.z1};
 	m_character->Create(size);
-	m_character->SetMaterial(m_material);
 	m_character->SetAirControlFactor(fAirControlParam);
 #ifdef DEBUG
 	if(ph_dbg_draw_mask1.test(ph_m1_DbgTrackObject)&&(!!pObject->cName())&&stricmp(PH_DBG_ObjectTrackName(),*pObject->cName())==0)

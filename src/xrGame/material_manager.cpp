@@ -11,6 +11,7 @@
 #include "alife_space.h"
 #include "phmovementcontrol.h"
 #include "entity_alive.h"
+#include "ai/monsters/basemonster/base_monster.h"
 #include "CharacterPhysicsSupport.h"
 #include "../Include/xrRender/Kinematics.h"
 
@@ -39,18 +40,18 @@ void CMaterialManager::Load			(LPCSTR section)
 	m_my_material_idx		= GMLib.GetMaterialIdx(pSettings->r_string(section,"material"));
 
 #ifdef	DEBUG
-		if( debug_character_material_load )
-		{
-			CEntityAlive			*entity_alive = smart_cast<CEntityAlive*>(m_object);
-			if( entity_alive )
-				{	
-				VERIFY( GAMEMTL_NONE_IDX != m_my_material_idx );
-				SGameMtl *m = GMLib.GetMaterialByIdx( m_my_material_idx );
+	if( debug_character_material_load )
+	{
+		CEntityAlive			*entity_alive = smart_cast<CEntityAlive*>(m_object);
+		if( entity_alive )
+		{	
+			VERIFY( GAMEMTL_NONE_IDX != m_my_material_idx );
+			SGameMtl *m = GMLib.GetMaterialByIdx( m_my_material_idx );
 
-				VERIFY( m );
-				Msg( "(CMaterialManager::Load(LPCSTR section)) material: %s loaded for %s, from section: %s ", m->m_Name.c_str(), entity_alive->cName().c_str(), section ); 
-			}
+			VERIFY( m );
+			Msg( "(CMaterialManager::Load(LPCSTR section)) material: %s loaded for %s, from section: %s ", m->m_Name.c_str(), entity_alive->cName().c_str(), section ); 
 		}
+	}
 #endif
 }
 
@@ -60,24 +61,20 @@ void CMaterialManager::reinit		()
 	m_step_id				= 0;
 	m_run_mode				= false;
 
-	CEntityAlive			*entity_alive = smart_cast<CEntityAlive*>(m_object);
-	if (entity_alive) {
-		//VERIFY( entity_alive->character_physics_support()->movement()->CharacterExist() );
-		entity_alive->character_physics_support()->movement()->SetPLastMaterialIDX	(&m_last_material_idx);
+	CEntityAlive* entity_alive = smart_cast<CEntityAlive*>(m_object);
+	if (entity_alive) 
+	{
+		if (!smart_cast<CBaseMonster*>(entity_alive)) // для мобов не нужно устанавливть реальный материал, у них нет эти настроек материало
+			entity_alive->character_physics_support()->movement()->SetPLastMaterialIDX(&m_last_material_idx);
 
-//		if (entity_alive->use_simplified_visual()) {
-//			IKinematics			*kinematics = smart_cast<IKinematics*>(entity_alive->Visual());
-//			m_my_material_idx	= kinematics->LL_GetData(kinematics->LL_GetBoneRoot()).game_mtl_idx;
-//		}
-
-		entity_alive->character_physics_support()->movement()->SetMaterial		(m_my_material_idx);
-#ifdef	DEBUG
-		if( debug_character_material_load )
+		entity_alive->character_physics_support()->movement()->SetMaterial(m_my_material_idx);
+#ifdef DEBUG
+		if (debug_character_material_load)
 		{
-			VERIFY( GAMEMTL_NONE_IDX != m_my_material_idx );
-			SGameMtl *m = GMLib.GetMaterialByIdx( m_my_material_idx );
-			VERIFY( m );
-			Msg( "(CMaterialManager::reinit) material: %s loaded for %s ", m->m_Name.c_str(), entity_alive->cName().c_str() ); 
+			VERIFY(GAMEMTL_NONE_IDX != m_my_material_idx);
+			SGameMtl* m = GMLib.GetMaterialByIdx( m_my_material_idx);
+			VERIFY(m);
+			Msg("(CMaterialManager::reinit) material: %s loaded for %s ", m->m_Name.c_str(), entity_alive->cName().c_str() ); 
 		}
 #endif
 	}

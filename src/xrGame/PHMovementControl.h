@@ -2,16 +2,17 @@
 #ifndef CPHMOVEMENT_CONTROL_H
 #define CPHMOVEMENT_CONTROL_H
 
-//#include "../xrphysics/PHCharacter.h"
-//#include "../xrphysics/MathUtils.h"
 #include "../xrphysics/physicsexternalcommon.h"
 #include "../xrphysics/mathutils.h"
 #include "../xrphysics/movementboxdynamicactivate.h"
-namespace ALife {
+
+namespace ALife 
+{
 	enum EHitType;
 };
 
-namespace DetailPathManager {
+namespace DetailPathManager 
+{
 	struct STravelPathPoint;
 };
 
@@ -29,10 +30,7 @@ class IPHCapture;
 class CPHCharacter;
 class IPhysicsElement;
 
-
-
-class CPHMovementControl :
-	public IPHMovementControl
+class CPHMovementControl : public IPHMovementControl
 {
 	collide::rq_results		storage;
 
@@ -132,9 +130,7 @@ private:
 	int					m_path_size;
 	int					m_start_index;
 
-
 	float				m_path_distance;
-	u16					m_material;
 
 	float				fLastMotionMag;
 
