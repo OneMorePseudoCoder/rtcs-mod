@@ -20,6 +20,7 @@
 #ifdef DEBUG
 #include "phdebug.h"
 #endif
+
 static const float	s_fLandingTime1		= 0.1f;// через сколько снять флаг Landing1 (т.е. включить следующую анимацию)
 static const float	s_fLandingTime2		= 0.3f;// через сколько снять флаг Landing2 (т.е. включить следующую анимацию)
 static const float	s_fJumpTime			= 0.3f;
@@ -585,7 +586,6 @@ bool CActor::CanMove()
 			CurrentGameUI()->AddCustomStatic("cant_walk_weight", true);
 		}
 		return false;
-	
 	}
 
 	if(IsTalking())
@@ -625,22 +625,20 @@ float CActor::MaxWalkWeight() const
 	max_w      += get_additional_weight();
 	return max_w;
 }
+
 #include "artefact.h"
 float CActor::get_additional_weight() const
 {
 	float res = 0.0f ;
-	CCustomOutfit* outfit	= GetOutfit();
-	if ( outfit )
-	{
-		res				+= outfit->m_additional_weight;
-	}
+	CCustomOutfit* outfit = GetOutfit();
+	if (outfit)
+		res += outfit->m_additional_weight;
 
-	for(TIItemContainer::const_iterator it = inventory().m_belt.begin(); 
-		inventory().m_belt.end() != it; ++it) 
+   for (auto& it : inventory().m_belt)
 	{
-		CArtefact*	artefact = smart_cast<CArtefact*>(*it);
-		if(artefact)
-			res			+= artefact->AdditionalInventoryWeight();
+		CArtefact* artefact = smart_cast<CArtefact*>(it);
+		if (artefact)
+            res += artefact->AdditionalInventoryWeight() * artefact->GetCondition();
 	}
 
 	return res;

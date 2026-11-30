@@ -1,7 +1,6 @@
 #pragma once
 #include "uiwindow.h"
 
-
 class CInventoryItem;
 class CUIStatic;
 class CUITextWnd;
@@ -16,9 +15,9 @@ class CUIOutfitInfo;
 class CUIBoosterInfo;
 class CUICellItem;
 
-extern const char * const 		fieldsCaptionColor;
+extern const char* const fieldsCaptionColor;
 
-class CUIItemInfo: public CUIWindow
+class CUIItemInfo : public CUIWindow
 {
 private:
 	typedef CUIWindow inherited;
@@ -38,10 +37,9 @@ public:
 	void				InitItemInfo		(LPCSTR xml_name);
 	void				InitItem			(CUICellItem* pCellItem, CInventoryItem* pCompareItem = NULL, u32 item_price=u32(-1), LPCSTR trade_tip=NULL);
 
-
 	void				TryAddConditionInfo	(CInventoryItem& pInvItem, CInventoryItem* pCompareItem);
 	void				TryAddWpnInfo		(CInventoryItem& pInvItem, CInventoryItem* pCompareItem);
-	void				TryAddArtefactInfo	(const shared_str& af_section);
+	void				TryAddArtefactInfo	(const CInventoryItem& pInvItem);
 	void				TryAddOutfitInfo	(CInventoryItem& pInvItem, CInventoryItem* pCompareItem);
 	void				TryAddUpgradeInfo	(CInventoryItem& pInvItem);
 	void				TryAddBoosterInfo	(CInventoryItem& pInvItem);

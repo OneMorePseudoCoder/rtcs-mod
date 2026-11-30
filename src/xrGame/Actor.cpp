@@ -1477,35 +1477,35 @@ void CActor::UpdateArtefactsOnBeltAndOutfit()
 
 	float f_update_time = 0;
 
-	if(update_time<ARTEFACTS_UPDATE_TIME)
+	if (update_time < ARTEFACTS_UPDATE_TIME)
 	{
 		update_time += conditions().fdelta_time();
 		return;
 	}
 	else
 	{
-		f_update_time	= update_time;
-		update_time		= 0.0f;
+		f_update_time = update_time;
+		update_time = 0.0f;
 	}
 
-	for(TIItemContainer::iterator it = inventory().m_belt.begin(); 
-		inventory().m_belt.end() != it; ++it) 
+	for (TIItemContainer::iterator it = inventory().m_belt.begin(); inventory().m_belt.end() != it; ++it) 
 	{
-		CArtefact*	artefact = smart_cast<CArtefact*>(*it);
-		if(artefact)
+		CArtefact* artefact = smart_cast<CArtefact*>(*it);
+		if (artefact)
 		{
-			conditions().ChangeBleeding		(artefact->m_fBleedingRestoreSpeed  * f_update_time);
-			conditions().ChangeHealth		(artefact->m_fHealthRestoreSpeed    * f_update_time);
-			conditions().ChangePower		(artefact->m_fPowerRestoreSpeed     * f_update_time);
-			conditions().ChangeSatiety		(artefact->m_fSatietyRestoreSpeed   * f_update_time);
-			if(artefact->m_fRadiationRestoreSpeed>0.0f) 
+            float art_cond = artefact->GetCondition();
+            conditions().ChangeBleeding(artefact->m_fBleedingRestoreSpeed * art_cond * f_update_time);
+            conditions().ChangeHealth(artefact->m_fHealthRestoreSpeed * art_cond * f_update_time);
+            conditions().ChangePower(artefact->m_fPowerRestoreSpeed * art_cond * f_update_time);
+            conditions().ChangeSatiety(artefact->m_fSatietyRestoreSpeed * art_cond * f_update_time);
+            if (artefact->m_fRadiationRestoreSpeed * art_cond > 0.0f)
 			{
-				float val = artefact->m_fRadiationRestoreSpeed - conditions().GetBoostRadiationImmunity();
+				float val = artefact->m_fRadiationRestoreSpeed * art_cond - conditions().GetBoostRadiationImmunity();
 				clamp(val, 0.0f, val);
 				conditions().ChangeRadiation(val * f_update_time);
 			}
 			else
-				conditions().ChangeRadiation(artefact->m_fRadiationRestoreSpeed	* f_update_time);
+				conditions().ChangeRadiation(artefact->m_fRadiationRestoreSpeed	* art_cond * f_update_time);
 		}
 	}
 	CCustomOutfit* outfit = GetOutfit();
@@ -1540,7 +1540,7 @@ float	CActor::HitArtefactsOnBelt(float hit_power, ALife::EHitType hit_type)
 		CArtefact*	artefact = smart_cast<CArtefact*>(*it);
 		if ( artefact )
 		{
-			hit_power -= artefact->m_ArtefactHitImmunities.AffectHit( 1.0f, hit_type );
+			hit_power -= artefact->m_ArtefactHitImmunities.AffectHit( 1.0f, hit_type ) * artefact->GetCondition();
 		}
 	}
 	clamp(hit_power, 0.0f, flt_max);
@@ -1558,7 +1558,7 @@ float CActor::GetProtection_ArtefactsOnBelt( ALife::EHitType hit_type )
 		CArtefact*	artefact = smart_cast<CArtefact*>(*it);
 		if ( artefact )
 		{
-			sum += artefact->m_ArtefactHitImmunities.AffectHit( 1.0f, hit_type );
+			sum += artefact->m_ArtefactHitImmunities.AffectHit( 1.0f, hit_type ) * artefact->GetCondition();
 		}
 	}
 	return sum;
@@ -1566,14 +1566,18 @@ float CActor::GetProtection_ArtefactsOnBelt( ALife::EHitType hit_type )
 
 void	CActor::SetZoomRndSeed		(s32 Seed)
 {
-	if (0 != Seed) m_ZoomRndSeed = Seed;
-	else m_ZoomRndSeed = s32(Level().timeServer_Async());
+	if (0 != Seed)
+		m_ZoomRndSeed = Seed;
+	else
+		m_ZoomRndSeed = s32(Level().timeServer_Async());
 };
 
 void	CActor::SetShotRndSeed		(s32 Seed)
 {
-	if (0 != Seed) m_ShotRndSeed = Seed;
-	else m_ShotRndSeed = s32(Level().timeServer_Async());
+	if (0 != Seed)
+		m_ShotRndSeed = Seed;
+	else
+		m_ShotRndSeed = s32(Level().timeServer_Async());
 };
 
 void CActor::spawn_supplies			()
@@ -1582,13 +1586,11 @@ void CActor::spawn_supplies			()
 	CInventoryOwner::spawn_supplies	();
 }
 
-
 void CActor::AnimTorsoPlayCallBack(CBlend* B)
 {
 	CActor* actor		= (CActor*)B->CallbackParam;
 	actor->m_bAnimTorsoPlayed = FALSE;
 }
-
 
 /*
 void CActor::UpdateMotionIcon(u32 mstate_rl)
@@ -1619,13 +1621,12 @@ void CActor::UpdateMotionIcon(u32 mstate_rl)
 }
 */
 
-
 CPHDestroyable*	CActor::ph_destroyable	()
 {
 	return smart_cast<CPHDestroyable*>(character_physics_support());
 }
 
-CEntityConditionSimple *CActor::create_entity_condition	(CEntityConditionSimple* ec)
+CEntityConditionSimple* CActor::create_entity_condition	(CEntityConditionSimple* ec)
 {
 	if(!ec)
 		m_entity_condition		= xr_new<CActorCondition>(this);
@@ -1635,7 +1636,7 @@ CEntityConditionSimple *CActor::create_entity_condition	(CEntityConditionSimple*
 	return		(inherited::create_entity_condition(m_entity_condition));
 }
 
-DLL_Pure *CActor::_construct			()
+DLL_Pure* CActor::_construct			()
 {
 	m_pPhysics_support				=	xr_new<CCharacterPhysicsSupport>(CCharacterPhysicsSupport::etActor,this);
 	CEntityAlive::_construct		();
@@ -1698,10 +1699,9 @@ bool CActor::is_on_ground()
 	return (character_physics_support()->movement()->Environment() != CPHMovementControl::peInAir);
 }
 
-
 bool CActor::is_ai_obstacle				() const
 {
-	return							(false);//true);
+	return							(false);
 }
 
 float CActor::GetRestoreSpeed( ALife::EConditionRestoreType const& type )
@@ -1721,7 +1721,7 @@ float CActor::GetRestoreSpeed( ALife::EConditionRestoreType const& type )
 			CArtefact*	artefact = smart_cast<CArtefact*>( *itb );
 			if ( artefact )
 			{
-				res += artefact->m_fHealthRestoreSpeed;
+				res += artefact->m_fHealthRestoreSpeed * artefact->GetCondition();
 			}
 		}
 		CCustomOutfit* outfit = GetOutfit();
@@ -1740,7 +1740,7 @@ float CActor::GetRestoreSpeed( ALife::EConditionRestoreType const& type )
 			CArtefact*	artefact = smart_cast<CArtefact*>( *itb );
 			if ( artefact )
 			{
-				res += artefact->m_fRadiationRestoreSpeed;
+				res += artefact->m_fRadiationRestoreSpeed * artefact->GetCondition();
 			}
 		}
 		CCustomOutfit* outfit = GetOutfit();
@@ -1761,7 +1761,7 @@ float CActor::GetRestoreSpeed( ALife::EConditionRestoreType const& type )
 			CArtefact*	artefact = smart_cast<CArtefact*>( *itb );
 			if ( artefact )
 			{
-				res += artefact->m_fSatietyRestoreSpeed;
+				res += artefact->m_fSatietyRestoreSpeed * artefact->GetCondition();
 			}
 		}
 		CCustomOutfit* outfit = GetOutfit();
@@ -1782,7 +1782,7 @@ float CActor::GetRestoreSpeed( ALife::EConditionRestoreType const& type )
 			CArtefact*	artefact = smart_cast<CArtefact*>( *itb );
 			if ( artefact )
 			{
-				res += artefact->m_fPowerRestoreSpeed;
+				res += artefact->m_fPowerRestoreSpeed * artefact->GetCondition();
 			}
 		}
 		CCustomOutfit* outfit = GetOutfit();
@@ -1807,7 +1807,7 @@ float CActor::GetRestoreSpeed( ALife::EConditionRestoreType const& type )
 			CArtefact*	artefact = smart_cast<CArtefact*>( *itb );
 			if ( artefact )
 			{
-				res += artefact->m_fBleedingRestoreSpeed;
+				res += artefact->m_fBleedingRestoreSpeed * artefact->GetCondition();
 			}
 		}
 		CCustomOutfit* outfit = GetOutfit();
@@ -1821,7 +1821,6 @@ float CActor::GetRestoreSpeed( ALife::EConditionRestoreType const& type )
 
 	return res;
 }
-
 
 void CActor::On_SetEntity()
 {

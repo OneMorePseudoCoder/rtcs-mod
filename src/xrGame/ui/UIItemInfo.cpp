@@ -291,7 +291,7 @@ void CUIItemInfo::InitItem(CUICellItem* pCellItem, CInventoryItem* pCompareItem,
 		}
 		TryAddConditionInfo					(*pInvItem, pCompareItem);
 		TryAddWpnInfo						(*pInvItem, pCompareItem);
-		TryAddArtefactInfo					(pInvItem->object().cNameSect());
+		TryAddArtefactInfo					(*pInvItem);
 		TryAddOutfitInfo					(*pInvItem, pCompareItem);
 		TryAddUpgradeInfo					(*pInvItem);
 		TryAddBoosterInfo					(*pInvItem);
@@ -336,32 +336,32 @@ void CUIItemInfo::InitItem(CUICellItem* pCellItem, CInventoryItem* pCompareItem,
 	}
 }
 
-void CUIItemInfo::TryAddConditionInfo( CInventoryItem& pInvItem, CInventoryItem* pCompareItem )
+void CUIItemInfo::TryAddConditionInfo(CInventoryItem& pInvItem, CInventoryItem* pCompareItem)
 {
-	CWeapon*		weapon = smart_cast<CWeapon*>( &pInvItem );
-	CCustomOutfit*	outfit = smart_cast<CCustomOutfit*>( &pInvItem );
-	if ( weapon || outfit )
+	CWeapon* weapon = smart_cast<CWeapon*>(&pInvItem);
+	CCustomOutfit* outfit = smart_cast<CCustomOutfit*>(&pInvItem);
+	if (weapon || outfit)
 	{
-//		UIConditionWnd->SetInfo( pCompareItem, pInvItem );
-//		UIDesc->AddWindow( UIConditionWnd, false );
+//		UIConditionWnd->SetInfo(pCompareItem, pInvItem);
+//		UIDesc->AddWindow(UIConditionWnd, false);
 	}
 }
 
-void CUIItemInfo::TryAddWpnInfo( CInventoryItem& pInvItem, CInventoryItem* pCompareItem )
+void CUIItemInfo::TryAddWpnInfo(CInventoryItem& pInvItem, CInventoryItem* pCompareItem)
 {
-	if ( UIWpnParams->Check( pInvItem.object().cNameSect() ) )
+	if (UIWpnParams->Check(pInvItem.object().cNameSect()))
 	{
-		UIWpnParams->SetInfo( pCompareItem, pInvItem );
-		UIDesc->AddWindow( UIWpnParams, false );
+		UIWpnParams->SetInfo(pCompareItem, pInvItem);
+		UIDesc->AddWindow(UIWpnParams, false);
 	}
 }
 
-void CUIItemInfo::TryAddArtefactInfo	(const shared_str& af_section)
+void CUIItemInfo::TryAddArtefactInfo(const CInventoryItem& pInvItem)
 {
-	if ( UIArtefactParams->Check( af_section ) )
+    if (UIArtefactParams->Check(pInvItem.object().cNameSect()))
 	{
-		UIArtefactParams->SetInfo( af_section );
-		UIDesc->AddWindow( UIArtefactParams, false );
+        UIArtefactParams->SetInfo(pInvItem);
+		UIDesc->AddWindow(UIArtefactParams, false);
 	}
 }
 
