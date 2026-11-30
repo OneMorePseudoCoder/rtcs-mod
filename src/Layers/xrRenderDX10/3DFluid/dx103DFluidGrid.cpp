@@ -18,7 +18,8 @@ inline void ComputeRowColsForFlat3DTexture( int depth, int *outCols, int *outRow
 	// (in this configuration all the slices in the volume are spread in a single 2D texture)
 	int m_iRows =(int)floorf(_sqrt((float)depth));
 	int m_iCols = m_iRows;
-	while( m_iRows * m_iCols < depth ) {
+	while( m_iRows * m_iCols < depth ) 
+	{
 		m_iCols++;
 	}
 	VERIFY( m_iRows*m_iCols >= depth );
@@ -38,6 +39,11 @@ dx103DFluidGrid::dx103DFluidGrid()
 }
 
 dx103DFluidGrid::~dx103DFluidGrid()
+{
+    DestroyVertexBuffers();
+}
+
+void dx103DFluidGrid::DestroyVertexBuffers()
 {
     _RELEASE(m_pRenderQuadBuffer);
     _RELEASE(m_pSlicesBuffer);
