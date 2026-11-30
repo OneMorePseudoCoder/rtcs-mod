@@ -41,7 +41,6 @@ IGame_Level::~IGame_Level()
     Device.seqRender.Remove(this);
     Device.seqFrame.Remove(this);
     CCameraManager::ResetPP();
-    ///////////////////////////////////////////
     Sound->set_geometry_occ(NULL);
     Sound->set_handler(NULL);
     Device.DumpResourcesMemoryUsage();
@@ -64,12 +63,12 @@ void IGame_Level::net_Stop()
     bReady = false;
 }
 
-//-------------------------------------------------------------------------------------------
-//extern CStatTimer tscreate;
 void __stdcall _sound_event(ref_sound_data_ptr S, float range)
 {
-    if (g_pGameLevel && S && S->feedback) g_pGameLevel->SoundEvent_Register(S, range);
+    if (g_pGameLevel && S && S->feedback)
+		g_pGameLevel->SoundEvent_Register(S, range);
 }
+
 static void __stdcall build_callback(Fvector* V, int Vcnt, CDB::TRI* T, int Tcnt, void* params)
 {
     g_pGameLevel->Load_GameSpecific_CFORM(T, Tcnt);
@@ -85,7 +84,7 @@ bool IGame_Level::Load(u32 dwNum)
     pLevel = xr_new<CInifile>(temp);
 
     // Open
-    // g_pGamePersistent->LoadTitle ("st_opening_stream");
+    g_pGamePersistent->SetLoadStageTitle("st_opening_stream");
     g_pGamePersistent->LoadTitle();
     IReader* LL_Stream = FS.r_open("$level$", "level");
     IReader& fs = *LL_Stream;
@@ -96,7 +95,7 @@ bool IGame_Level::Load(u32 dwNum)
     R_ASSERT2(XRCL_PRODUCTION_VERSION == H.XRLC_version, "Incompatible level version.");
 
     // CForms
-    // g_pGamePersistent->LoadTitle ("st_loading_cform");
+    g_pGamePersistent->SetLoadStageTitle("st_loading_cform");
     g_pGamePersistent->LoadTitle();
     ObjectSpace.Load(build_callback);
     Sound->set_geometry_occ(ObjectSpace.GetStaticModel());
@@ -169,7 +168,6 @@ void IGame_Level::OnFrame()
         }
     }
 }
-// ==================================================================================================
 
 void CServerInfo::AddItem(LPCSTR name_, LPCSTR value_, u32 color_)
 {
@@ -216,10 +214,20 @@ void IGame_Level::SetViewEntity(CObject* O)
 
 void IGame_Level::SoundEvent_Register(ref_sound_data_ptr S, float range)
 {
-    if (!g_bLoaded) return;
-    if (!S) return;
-    if (S->g_object && S->g_object->getDestroy()) { S->g_object = 0; return; }
-    if (0 == S->feedback) return;
+    if (!g_bLoaded)
+		return;
+
+    if (!S)
+		return;
+
+    if (S->g_object && S->g_object->getDestroy())
+	{ 
+		S->g_object = 0;
+		return; 
+	}
+
+    if (0 == S->feedback)
+		return;
 
     clamp(range, 0.1f, 500.f);
 
@@ -246,15 +254,18 @@ void IGame_Level::SoundEvent_Register(ref_sound_data_ptr S, float range)
     for (; it != end; ++it)
     {
         Feel::Sound* L = (*it)->dcast_FeelSound();
-        if (0 == L) continue;
+        if (0 == L)
+			continue;
         CObject* CO = (*it)->dcast_CObject();
         VERIFY(CO);
-        if (CO->getDestroy()) continue;
+        if (CO->getDestroy())
+			continue;
 
         // Energy and signal
         VERIFY(_valid((*it)->spatial.sphere.P));
         float dist = snd_position.distance_to((*it)->spatial.sphere.P);
-        if (dist > p->max_ai_distance) continue;
+        if (dist > p->max_ai_distance)
+			continue;
         VERIFY(_valid(dist));
         VERIFY2(!fis_zero(p->max_ai_distance), S->handle->file_name());
         float Power = (1.f - dist / p->max_ai_distance)*p->volume;
@@ -316,9 +327,7 @@ void IGame_Level::SoundEvent_OnDestDestroy(Feel::Sound* obj)
 }
 
 void IGame_Level::ApplyCamera()
-{
-
-}
+{}
 
 void IGame_Level::LL_CheckTextures()
 {
@@ -328,21 +337,4 @@ void IGame_Level::LL_CheckTextures()
 
     Msg("* t-report - base: %d, %d K", c_base, m_base / 1024);
     Msg("* t-report - lmap: %d, %d K", c_lmaps, m_lmaps / 1024);
-    BOOL bError = FALSE;
-    if (m_base > 64 * 1024 * 1024 || c_base > 400)
-    {
-#ifdef DEBUG
-        LPCSTR msg = "Too many base-textures (limit: 400 textures or 64M).\n        Reduce number of textures (better) or their resolution (worse).";
-        Msg ("***FATAL***: %s", msg);
-#endif // #ifdef DEBUG
-        bError = TRUE;
-    }
-    if (m_lmaps > 32 * 1024 * 1024 || c_lmaps > 8)
-    {
-#ifdef DEBUG
-        LPCSTR msg = "Too many lmap-textures (limit: 8 textures or 32M).\n        Reduce pixel density (worse) or use more vertex lighting (better).";
-        Msg("***FATAL***: %s", msg);
-#endif // #ifdef DEBUG
-        bError = TRUE;
-    }
 }

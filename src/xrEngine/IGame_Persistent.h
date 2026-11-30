@@ -97,6 +97,7 @@ public:
 
     virtual void LoadTitle(bool change_tip = false, shared_str map_name = "") {}
     virtual bool CanBePaused() { return true; }
+    virtual void SetLoadStageTitle(pcstr /*ls_title*/) {}
 };
 
 class IMainMenu

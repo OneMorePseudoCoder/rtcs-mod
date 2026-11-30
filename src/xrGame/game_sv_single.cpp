@@ -144,13 +144,6 @@ void game_sv_Single::OnDetach(u16 eid_who, u16 eid_what)
 void	game_sv_Single::Update			()
 {
 	inherited::Update	();
-/*	switch(phase) 	{
-		case GAME_PHASE_PENDING : {
-			OnRoundStart();
-			switch_Phase(GAME_PHASE_INPROGRESS);
-			break;
-		}
-	}*/
 }
 
 ALife::_TIME_ID game_sv_Single::GetStartGameTime	()
@@ -332,8 +325,8 @@ void game_sv_Single::restart_simulator			(LPCSTR saved_game_name)
 	pApp->ls_tip[0] = '\0';
 	pApp->LoadBegin			();
 	m_alife_simulator		= xr_new<CALifeSimulator>(&server(),&options);
-//	g_pGamePersistent->LoadTitle		("st_client_synchronising");
-	g_pGamePersistent->LoadTitle		();
+	g_pGamePersistent->SetLoadStageTitle("st_client_synchronising");
+	g_pGamePersistent->LoadTitle();
 	Device.PreCache			(60, true, true);
 	pApp->LoadEnd			();
 }

@@ -21,26 +21,25 @@ bool CLevel::net_Start_client	( const char* options )
 }
 
 #include "string_table.h"
-bool	CLevel::net_start_client1				()
+bool CLevel::net_start_client1()
 {
-	pApp->LoadBegin	();
+	pApp->LoadBegin();
 	// name_of_server
-	string64					name_of_server = "";
-//	xr_strcpy						(name_of_server,*m_caClientOptions);
+	string64 name_of_server = "";
+
 	if (strchr(*m_caClientOptions, '/'))
 		strncpy_s(name_of_server,*m_caClientOptions, strchr(*m_caClientOptions, '/')-*m_caClientOptions);
 
-	if (strchr(name_of_server,'/'))	*strchr(name_of_server,'/') = 0;
+	if (strchr(name_of_server,'/'))
+		*strchr(name_of_server,'/') = 0;
 
 	// Startup client
-/*
-	string256					temp;
-	xr_sprintf						(temp,"%s %s",
-								CStringTable().translate("st_client_connecting_to").c_str(), name_of_server);
+    string256 temp;
+    xr_sprintf(temp, "%s %s", CStringTable().translate("st_client_connecting_to").c_str(), name_of_server);
 
-	g_pGamePersistent->LoadTitle				(temp);
-*/
-	g_pGamePersistent->LoadTitle();
+    pApp->SetLoadStageTitle(temp);
+    pApp->LoadStage();
+
 	return true;
 }
 
@@ -64,34 +63,35 @@ bool	CLevel::net_start_client2				()
 
 	return true;
 }
+
 void rescan_mp_archives()
 {
 	FS_Path* mp_archs_path = FS.get_path("$game_arch_mp$");
-	FS.rescan_path(mp_archs_path->m_Path,
-		mp_archs_path->m_Flags.is(FS_Path::flRecurse)
-	);
+	FS.rescan_path(mp_archs_path->m_Path, mp_archs_path->m_Flags.is(FS_Path::flRecurse));
 }
 
-bool	CLevel::net_start_client3				()
+bool CLevel::net_start_client3()
 {
-	if(connected_to_server)
+	if (connected_to_server)
 	{
-		LPCSTR					level_name = NULL;
-		LPCSTR					level_ver = NULL;
-		LPCSTR					download_url = NULL;
+		LPCSTR level_name = NULL;
+		LPCSTR level_ver = NULL;
+		LPCSTR download_url = NULL;
 
 		if (psNET_direct_connect)	//single
 		{
-			shared_str const & server_options = Server->GetConnectOptions();
-			level_name	= name().c_str();//Server->level_name		(server_options).c_str();
-			level_ver	= Server->level_version		(server_options).c_str(); //1.0
-		} else					//multiplayer
+			shared_str const& server_options = Server->GetConnectOptions();
+			level_name = name().c_str();
+			level_ver = Server->level_version(server_options).c_str(); //1.0
+		} 
+		else					//multiplayer
 		{
-			level_name		= get_net_DescriptionData().map_name;
-			level_ver		= get_net_DescriptionData().map_version;
-			download_url	= get_net_DescriptionData().download_url;
+			level_name = get_net_DescriptionData().map_name;
+			level_ver = get_net_DescriptionData().map_version;
+			download_url = get_net_DescriptionData().download_url;
 			rescan_mp_archives(); //because if we are using psNET_direct_connect, we not download map...
 		}
+
 		// Determine internal level-ID
 		int						level_id = pApp->Level_ID(level_name, level_ver, true);
 		if (level_id==-1)	
@@ -99,8 +99,7 @@ bool	CLevel::net_start_client3				()
 			Disconnect			();
 
 			connected_to_server = FALSE;
-			Msg("! Level (name:%s), (version:%s), not found, try to download from:%s",
-				level_name, level_ver, download_url);
+			Msg("! Level (name:%s), (version:%s), not found, try to download from:%s", level_name, level_ver, download_url);
 			map_data.m_name					= level_name;
 			map_data.m_map_version			= level_ver;
 			map_data.m_map_download_url		= download_url;
@@ -123,68 +122,57 @@ bool	CLevel::net_start_client3				()
 	return true;
 }
 
-bool	CLevel::net_start_client4				()
+bool CLevel::net_start_client4()
 {
-	if(connected_to_server){
+	if (connected_to_server)
+	{
 		// Begin spawn
-//		g_pGamePersistent->LoadTitle		("st_client_spawning");
-		g_pGamePersistent->LoadTitle		();
+		g_pGamePersistent->SetLoadStageTitle("st_client_spawning");
+		g_pGamePersistent->LoadTitle();
 
 		// Send physics to single or multithreaded mode
-		
-		create_physics_world				(!!psDeviceFlags.test(mtPhysics),&ObjectSpace,&Objects,&Device);
+		create_physics_world(!!psDeviceFlags.test(mtPhysics),&ObjectSpace,&Objects,&Device);
 
+		R_ASSERT(physics_world());
 
-
-		R_ASSERT							(physics_world());
-
-		m_ph_commander_physics_worldstep	= xr_new<CPHCommander>();
-		physics_world()->set_update_callback( m_ph_commander_physics_worldstep );
+		m_ph_commander_physics_worldstep = xr_new<CPHCommander>();
+		physics_world()->set_update_callback(m_ph_commander_physics_worldstep);
 
 		physics_world()->set_default_contact_shotmark( ContactShotMark );
 		physics_world()->set_default_character_contact_shotmark( CharacterContactShotMark );
 
-		VERIFY						( physics_world() );
-		physics_world()->set_step_time_callback( (PhysicsStepTimeCallback*) &PhisStepsCallback );
-
+		VERIFY(physics_world());
+		physics_world()->set_step_time_callback((PhysicsStepTimeCallback*)&PhisStepsCallback);
 
 		// Send network to single or multithreaded mode
 		// *note: release version always has "mt_*" enabled
-		Device.seqFrameMT.Remove			(g_pNetProcessor);
-		Device.seqFrame.Remove				(g_pNetProcessor);
-		if (psDeviceFlags.test(mtNetwork))	Device.seqFrameMT.Add	(g_pNetProcessor,REG_PRIORITY_HIGH	+ 2);
-		else								Device.seqFrame.Add		(g_pNetProcessor,REG_PRIORITY_LOW	- 2);
+		Device.seqFrameMT.Remove(g_pNetProcessor);
+		Device.seqFrame.Remove(g_pNetProcessor);
+		if (psDeviceFlags.test(mtNetwork))
+			Device.seqFrameMT.Add(g_pNetProcessor,REG_PRIORITY_HIGH	+ 2);
+		else
+			Device.seqFrame.Add(g_pNetProcessor,REG_PRIORITY_LOW - 2);
 
-		if(!psNET_direct_connect)
+		if (!psNET_direct_connect)
 		{
 			// Waiting for connection/configuration completition
-			CTimer	timer_sync	;	timer_sync.Start	();
-			while	(!net_isCompleted_Connect())	Sleep	(5);
-			Msg		("* connection sync: %d ms", timer_sync.GetElapsed_ms());
-			while	(!net_isCompleted_Sync())	{ ClientReceive(); Sleep(5); }
-		}
-/*
-		if(psNET_direct_connect)
-		{
-			ClientReceive(); 
-			if(Server)
-					Server->Update()	;
-			Sleep(5);
-		}else
-
-			while(!game_configured)			
+			CTimer timer_sync;
+			timer_sync.Start();
+			while (!net_isCompleted_Connect())
+				Sleep(5);
+			Msg("* connection sync: %d ms", timer_sync.GetElapsed_ms());
+			while(!net_isCompleted_Sync())
 			{ 
-				ClientReceive(); 
-				if(Server)
-					Server->Update()	;
+				ClientReceive();
 				Sleep(5); 
 			}
-*/
 		}
+	}
+
 	return true;
 }
 
-void CLevel::ClientSendProfileData	()
+void CLevel::ClientSendProfileData()
 {
 #ifdef DEBUG
 	Msg("* Sending profile data");
@@ -196,17 +184,14 @@ void CLevel::ClientSendProfileData	()
 	SecureSend								(NP,net_flags(TRUE, TRUE, TRUE, TRUE));
 }
 
-
-bool	CLevel::net_start_client5				()
+bool CLevel::net_start_client5()
 {
 	if (connected_to_server)
 	{
 		// Textures
-//		g_pGamePersistent->LoadTitle		("st_loading_textures");
+		g_pGamePersistent->SetLoadStageTitle("st_loading_textures");
 		g_pGamePersistent->LoadTitle		();
-		//Device.Resources->DeferredLoad	(FALSE);
 		Device.m_pRender->DeferredLoad		(FALSE);
-		//Device.Resources->DeferredUpload	();
 		Device.m_pRender->ResourcesDeferredUpload();
 		LL_CheckTextures					();
 		sended_request_connection_data	= FALSE;
@@ -215,9 +200,10 @@ bool	CLevel::net_start_client5				()
 	return true;
 }
 
-bool	CLevel::net_start_client6				()
+bool CLevel::net_start_client6()
 {
-	if (connected_to_server) {
+	if (connected_to_server) 
+	{
 		// Sync
 		if (!synchronize_map_data				())
 			return false;
@@ -240,12 +226,13 @@ bool	CLevel::net_start_client6				()
 			game->OnConnected				();
 		}
 
-//		g_pGamePersistent->LoadTitle		("st_client_synchronising");
-		g_pGamePersistent->LoadTitle		();
+		g_pGamePersistent->SetLoadStageTitle("st_client_synchronising");
+		g_pGamePersistent->LoadTitle();
 		Device.PreCache						(60, true, true);
 		net_start_result_total				= TRUE;
-
-	}else{
+	}
+	else
+	{
 		net_start_result_total				= FALSE;
 	}
 

@@ -88,7 +88,8 @@ void IGame_Persistent::Start(LPCSTR op)
         if (g_hud)
             DEL_INSTANCE(g_hud);
     }
-    else UpdateGameType();
+    else
+        UpdateGameType();
 
     VERIFY(ps_destroy.empty());
 }
@@ -104,7 +105,7 @@ void IGame_Persistent::Disconnect()
 
 void IGame_Persistent::OnGameStart()
 {
-    // LoadTitle("st_prefetching_objects");
+    SetLoadStageTitle("st_prefetching_objects");
     LoadTitle();
     if (!strstr(Core.Params, "-noprefetch"))
         Prefetch();
@@ -113,7 +114,7 @@ void IGame_Persistent::OnGameStart()
 void IGame_Persistent::Prefetch()
 {
     // prefetch game objects & models
-    float p_time = 1000.f*Device.GetTimerGlobal()->GetElapsed_sec();
+    float p_time = 1000.f * Device.GetTimerGlobal()->GetElapsed_sec();
     u64 before_memory = Device.Statistic->GetTotalRAMConsumption();
 
     //Log("Loading sounds...");
@@ -124,7 +125,7 @@ void IGame_Persistent::Prefetch()
     Render->models_Prefetch();
     Device.m_pRender->ResourcesDeferredUpload();
     s64 memory_used = (s64)Device.Statistic->GetTotalRAMConsumption() - (s64)before_memory;
-    p_time = 1000.f*Device.GetTimerGlobal()->GetElapsed_sec() - p_time;
+    p_time = 1000.f * Device.GetTimerGlobal()->GetElapsed_sec() - p_time;
 
     Msg("* [prefetch] Time:   [%d ms]", iFloor(p_time));
 	Msg("* [prefetch] Memory: [%u K]", memory_used / 1024);

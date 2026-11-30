@@ -3,15 +3,14 @@
 #pragma once
 
 #include "../xrEngine/IGame_Persistent.h"
+
 class CMainMenu;
 class CUICursor;
 class CParticlesObject;
 class CUISequencer;
 class ui_core;
 
-class CGamePersistent: 
-	public IGame_Persistent, 
-	public IEventReceiver
+class CGamePersistent : public IGame_Persistent, public IEventReceiver
 {
 	// ambient particles
 	CParticlesObject*	ambient_particles; 
@@ -83,6 +82,7 @@ public:
 	virtual void		OnRenderPPUI_main		();
 	virtual void		OnRenderPPUI_PP			();
 	virtual	void		LoadTitle				(bool change_tip = false, shared_str map_name = "");
+			void 		SetLoadStageTitle		(pcstr ls_title = nullptr) override;
 
 	virtual bool		CanBePaused				();
 

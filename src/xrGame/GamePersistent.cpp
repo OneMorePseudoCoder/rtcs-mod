@@ -462,9 +462,10 @@ extern CUISequencer * g_tutorial2;
 
 void CGamePersistent::OnFrame	()
 {
-	if(Device.dwPrecacheFrame==5 && m_intro_event.empty())
+	if (Device.dwPrecacheFrame == 5 && m_intro_event.empty())
 	{
-		m_intro_event.bind			(this,&CGamePersistent::game_loaded);
+        SetLoadStageTitle();
+		m_intro_event.bind(this, &CGamePersistent::game_loaded);
 	}
 
 	if(g_tutorial2)
@@ -596,10 +597,6 @@ void CGamePersistent::OnFrame	()
 		}
 	}
 
-#ifdef DEBUG
-	if ((m_last_stats_frame + 1) < m_frame_counter)
-		//profiler().clear		();
-#endif
 	UpdateDof();
 }
 
@@ -721,6 +718,18 @@ void CGamePersistent::LoadTitle(bool change_tip, shared_str map_name)
 
 		pApp->LoadTitleInt		(CStringTable().translate("ls_header").c_str(), tmp.c_str(), CStringTable().translate(buff).c_str());
 	}
+}
+
+void CGamePersistent::SetLoadStageTitle(pcstr ls_title)
+{
+    string256 buff;
+    if (ls_title)
+    {
+        xr_sprintf(buff, "%s%s", CStringTable().translate(ls_title).c_str(), "...");
+        pApp->SetLoadStageTitle(buff);
+    }
+    else
+        pApp->SetLoadStageTitle("");
 }
 
 bool CGamePersistent::CanBePaused()
