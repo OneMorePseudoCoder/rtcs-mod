@@ -803,7 +803,7 @@ void CWeaponMagazined::switch2_Fire()
 	if (!(io && (ii == io->inventory().ActiveItem())))
 	{
 		CAI_Stalker* stalker = smart_cast<CAI_Stalker*>(H_Parent());
-		if (stalker) 
+		if (stalker)
 		{
 			stalker->planner().show();
 			stalker->planner().show_current_world_state();

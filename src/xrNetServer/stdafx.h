@@ -16,7 +16,7 @@
 #include <DPlay/dplay8.h>
 #pragma warning(pop)
 
-#include "NET_Shared.h"	
+#include "NET_Shared.h"
 
 #define _vsnprintf vsnprintf
 

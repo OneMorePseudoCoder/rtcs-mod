@@ -22,18 +22,18 @@ struct SStraightLineParams : public SBaseParameters<
 	Fvector			m_dest_point;
 	_dist_type		m_distance;
 
-	IC	SStraightLineParams (
-			const Fvector			&start_point,
-			const Fvector			&dest_point,
-			_dist_type				max_range = _dist_type(6000),
-			_iteration_type			max_iteration_count = _iteration_type(-1),
-			u32						max_visited_node_count = u32(-1)
-		)
+	IC	SStraightLineParams(
+		const Fvector& start_point,
+		const Fvector& dest_point,
+		_dist_type				max_range = _dist_type(6000),
+		_iteration_type			max_iteration_count = _iteration_type(-1),
+		u32						max_visited_node_count = u32(-1)
+	)
 		:
 		SBaseParameters<
-			_dist_type,
-			_index_type,
-			_iteration_type
+		_dist_type,
+		_index_type,
+		_iteration_type
 		>(
 			max_range,
 			max_iteration_count,
@@ -44,4 +44,3 @@ struct SStraightLineParams : public SBaseParameters<
 	{
 	}
 };
-

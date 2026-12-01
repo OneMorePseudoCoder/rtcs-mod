@@ -1307,8 +1307,7 @@ bool CWeapon::SwitchAmmoType(u32 flags)
 		l_newType = u8((u32(l_newType + 1)) % m_ammoTypes.size());
 		b1 = (l_newType != m_ammoType);
 		b2 = unlimited_ammo() ? false : (!m_pInventory->GetAny(m_ammoTypes[l_newType].c_str()));
-	} 
-	while (b1 && b2);
+	} while (b1 && b2);
 
 	if (l_newType != m_ammoType)
 	{

@@ -1,4 +1,3 @@
-
 //! This macro quickly finds the min & max values among 3 variables
 #define FINDMINMAX(x0, x1, x2, min, max)	\
 	min = max = x0;							\
@@ -11,13 +10,13 @@
 inline_ BOOL planeBoxOverlap(const Point& normal, const float d, const Point& maxbox)
 {
 	Point vmin, vmax;
-	for(udword q=0;q<=2;q++)
+	for (udword q = 0; q <= 2; q++)
 	{
-		if(((const float*)normal)[q]>0.0f)	{ ((float*)vmin)[q]=-((const float*)maxbox)[q]; ((float*)vmax)[q]=((const float*)maxbox)[q]; }
-		else								{ ((float*)vmin)[q]=((const float*)maxbox)[q]; ((float*)vmax)[q]=-((const float*)maxbox)[q]; }
+		if (((const float*)normal)[q] > 0.0f) { ((float*)vmin)[q] = -((const float*)maxbox)[q]; ((float*)vmax)[q] = ((const float*)maxbox)[q]; }
+		else { ((float*)vmin)[q] = ((const float*)maxbox)[q]; ((float*)vmax)[q] = -((const float*)maxbox)[q]; }
 	}
-	if((normal|vmin)+d>0.0f) return FALSE;
-	if((normal|vmax)+d>=0.0f) return TRUE;
+	if ((normal | vmin) + d > 0.0f) return FALSE;
+	if ((normal | vmax) + d >= 0.0f) return TRUE;
 
 	return FALSE;
 }
@@ -114,21 +113,21 @@ inline_ BOOL planeBoxOverlap(const Point& normal, const float d, const Point& ma
  *	\param		extents		[in] box extents
  *	\return		true if triangle & box overlap
  */
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 inline_ BOOL AABBTreeCollider::TriBoxOverlap(const Point& center, const Point& extents)
 {
 	// Stats
 	mNbBVPrimTests++;
 
-	// use separating axis theorem to test overlap between triangle and box 
-	// need to test for overlap in these directions: 
-	// 1) the {x,y,z}-directions (actually, since we use the AABB of the triangle 
-	//    we do not even need to test these) 
-	// 2) normal of the triangle 
-	// 3) crossproduct(edge from tri, {x,y,z}-directin) 
-	//    this gives 3x3=9 more tests 
+	// use separating axis theorem to test overlap between triangle and box
+	// need to test for overlap in these directions:
+	// 1) the {x,y,z}-directions (actually, since we use the AABB of the triangle
+	//    we do not even need to test these)
+	// 2) normal of the triangle
+	// 3) crossproduct(edge from tri, {x,y,z}-directin)
+	//    this gives 3x3=9 more tests
 
-	// move everything so that the boxcenter is in (0,0,0) 
+	// move everything so that the boxcenter is in (0,0,0)
 	Point v0, v1, v2;
 	v0.x = mLeafVerts[0].x - center.x;
 	v1.x = mLeafVerts[1].x - center.x;
@@ -137,29 +136,29 @@ inline_ BOOL AABBTreeCollider::TriBoxOverlap(const Point& center, const Point& e
 	// First, test overlap in the {x,y,z}-directions
 #ifdef OPC_USE_FCOMI
 	// find min, max of the triangle in x-direction, and test for overlap in X
-	if(FCMin3(v0.x, v1.x, v2.x)>extents.x)	return FALSE;
-	if(FCMax3(v0.x, v1.x, v2.x)<-extents.x)	return FALSE;
+	if (FCMin3(v0.x, v1.x, v2.x) > extents.x)	return FALSE;
+	if (FCMax3(v0.x, v1.x, v2.x) < -extents.x)	return FALSE;
 
 	// same for Y
 	v0.y = mLeafVerts[0].y - center.y;
 	v1.y = mLeafVerts[1].y - center.y;
 	v2.y = mLeafVerts[2].y - center.y;
 
-	if(FCMin3(v0.y, v1.y, v2.y)>extents.y)	return FALSE;
-	if(FCMax3(v0.y, v1.y, v2.y)<-extents.y)	return FALSE;
+	if (FCMin3(v0.y, v1.y, v2.y) > extents.y)	return FALSE;
+	if (FCMax3(v0.y, v1.y, v2.y) < -extents.y)	return FALSE;
 
 	// same for Z
 	v0.z = mLeafVerts[0].z - center.z;
 	v1.z = mLeafVerts[1].z - center.z;
 	v2.z = mLeafVerts[2].z - center.z;
 
-	if(FCMin3(v0.z, v1.z, v2.z)>extents.z)	return FALSE;
-	if(FCMax3(v0.z, v1.z, v2.z)<-extents.z)	return FALSE;
+	if (FCMin3(v0.z, v1.z, v2.z) > extents.z)	return FALSE;
+	if (FCMax3(v0.z, v1.z, v2.z) < -extents.z)	return FALSE;
 #else
-	float min,max;
+	float min, max;
 	// Find min, max of the triangle in x-direction, and test for overlap in X
 	FINDMINMAX(v0.x, v1.x, v2.x, min, max);
-	if(min>extents.x || max<-extents.x) return FALSE;
+	if (min > extents.x || max < -extents.x) return FALSE;
 
 	// Same for Y
 	v0.y = mLeafVerts[0].y - center.y;
@@ -167,7 +166,7 @@ inline_ BOOL AABBTreeCollider::TriBoxOverlap(const Point& center, const Point& e
 	v2.y = mLeafVerts[2].y - center.y;
 
 	FINDMINMAX(v0.y, v1.y, v2.y, min, max);
-	if(min>extents.y || max<-extents.y) return FALSE;
+	if (min > extents.y || max < -extents.y) return FALSE;
 
 	// Same for Z
 	v0.z = mLeafVerts[0].z - center.z;
@@ -175,7 +174,7 @@ inline_ BOOL AABBTreeCollider::TriBoxOverlap(const Point& center, const Point& e
 	v2.z = mLeafVerts[2].z - center.z;
 
 	FINDMINMAX(v0.z, v1.z, v2.z, min, max);
-	if(min>extents.z || max<-extents.z) return FALSE;
+	if (min > extents.z || max < -extents.z) return FALSE;
 #endif
 	// 2) Test if the box intersects the plane of the triangle
 	// compute plane equation of triangle: normal*x+d=0
@@ -183,11 +182,11 @@ inline_ BOOL AABBTreeCollider::TriBoxOverlap(const Point& center, const Point& e
 	const Point e0 = v1 - v0;
 	const Point e1 = v2 - v1;
 	const Point normal = e0 ^ e1;
-	const float d = -normal|v0;
-	if(!planeBoxOverlap(normal, d, extents)) return FALSE;
+	const float d = -normal | v0;
+	if (!planeBoxOverlap(normal, d, extents)) return FALSE;
 
 	// 3) "Class III" tests
-	if(mFullPrimBoxTest)
+	if (mFullPrimBoxTest)
 	{
 		IMPLEMENT_CLASS3_TESTS
 	}
@@ -206,38 +205,38 @@ inline_ BOOL OBBCollider::TriBoxOverlap()
 	const Point& v1 = mLeafVerts[1];
 	const Point& v2 = mLeafVerts[2];
 
-	// use separating axis theorem to test overlap between triangle and box 
-	// need to test for overlap in these directions: 
-	// 1) the {x,y,z}-directions (actually, since we use the AABB of the triangle 
-	//    we do not even need to test these) 
-	// 2) normal of the triangle 
-	// 3) crossproduct(edge from tri, {x,y,z}-directin) 
-	//    this gives 3x3=9 more tests 
+	// use separating axis theorem to test overlap between triangle and box
+	// need to test for overlap in these directions:
+	// 1) the {x,y,z}-directions (actually, since we use the AABB of the triangle
+	//    we do not even need to test these)
+	// 2) normal of the triangle
+	// 3) crossproduct(edge from tri, {x,y,z}-directin)
+	//    this gives 3x3=9 more tests
 
 	// Box center is already in (0,0,0)
 
 	// First, test overlap in the {x,y,z}-directions
 #ifdef OPC_USE_FCOMI
 	// find min, max of the triangle in x-direction, and test for overlap in X
-	if(FCMin3(v0.x, v1.x, v2.x)>mBoxExtents.x)	return FALSE;
-	if(FCMax3(v0.x, v1.x, v2.x)<-mBoxExtents.x)	return FALSE;
+	if (FCMin3(v0.x, v1.x, v2.x) > mBoxExtents.x)	return FALSE;
+	if (FCMax3(v0.x, v1.x, v2.x) < -mBoxExtents.x)	return FALSE;
 
-	if(FCMin3(v0.y, v1.y, v2.y)>mBoxExtents.y)	return FALSE;
-	if(FCMax3(v0.y, v1.y, v2.y)<-mBoxExtents.y)	return FALSE;
+	if (FCMin3(v0.y, v1.y, v2.y) > mBoxExtents.y)	return FALSE;
+	if (FCMax3(v0.y, v1.y, v2.y) < -mBoxExtents.y)	return FALSE;
 
-	if(FCMin3(v0.z, v1.z, v2.z)>mBoxExtents.z)	return FALSE;
-	if(FCMax3(v0.z, v1.z, v2.z)<-mBoxExtents.z)	return FALSE;
+	if (FCMin3(v0.z, v1.z, v2.z) > mBoxExtents.z)	return FALSE;
+	if (FCMax3(v0.z, v1.z, v2.z) < -mBoxExtents.z)	return FALSE;
 #else
-	float min,max;
+	float min, max;
 	// Find min, max of the triangle in x-direction, and test for overlap in X
 	FINDMINMAX(v0.x, v1.x, v2.x, min, max);
-	if(min>mBoxExtents.x || max<-mBoxExtents.x) return FALSE;
+	if (min > mBoxExtents.x || max < -mBoxExtents.x) return FALSE;
 
 	FINDMINMAX(v0.y, v1.y, v2.y, min, max);
-	if(min>mBoxExtents.y || max<-mBoxExtents.y) return FALSE;
+	if (min > mBoxExtents.y || max < -mBoxExtents.y) return FALSE;
 
 	FINDMINMAX(v0.z, v1.z, v2.z, min, max);
-	if(min>mBoxExtents.z || max<-mBoxExtents.z) return FALSE;
+	if (min > mBoxExtents.z || max < -mBoxExtents.z) return FALSE;
 #endif
 	// 2) Test if the box intersects the plane of the triangle
 	// compute plane equation of triangle: normal*x+d=0
@@ -245,8 +244,8 @@ inline_ BOOL OBBCollider::TriBoxOverlap()
 	const Point e0 = v1 - v0;
 	const Point e1 = v2 - v1;
 	const Point normal = e0 ^ e1;
-	const float d = -normal|v0;
-	if(!planeBoxOverlap(normal, d, mBoxExtents)) return FALSE;
+	const float d = -normal | v0;
+	if (!planeBoxOverlap(normal, d, mBoxExtents)) return FALSE;
 
 	// 3) "Class III" tests - here we always do full tests since the box is a primitive (not a BV)
 	{
@@ -262,18 +261,18 @@ inline_ BOOL AABBCollider::TriBoxOverlap()
 	mNbVolumePrimTests++;
 
 	// Hook
-	const Point& center		= mBox.mCenter;
-	const Point& extents	= mBox.mExtents;
+	const Point& center = mBox.mCenter;
+	const Point& extents = mBox.mExtents;
 
-	// use separating axis theorem to test overlap between triangle and box 
-	// need to test for overlap in these directions: 
-	// 1) the {x,y,z}-directions (actually, since we use the AABB of the triangle 
-	//    we do not even need to test these) 
-	// 2) normal of the triangle 
-	// 3) crossproduct(edge from tri, {x,y,z}-directin) 
-	//    this gives 3x3=9 more tests 
+	// use separating axis theorem to test overlap between triangle and box
+	// need to test for overlap in these directions:
+	// 1) the {x,y,z}-directions (actually, since we use the AABB of the triangle
+	//    we do not even need to test these)
+	// 2) normal of the triangle
+	// 3) crossproduct(edge from tri, {x,y,z}-directin)
+	//    this gives 3x3=9 more tests
 
-	// move everything so that the boxcenter is in (0,0,0) 
+	// move everything so that the boxcenter is in (0,0,0)
 	Point v0, v1, v2;
 	v0.x = mLeafVerts[0].x - center.x;
 	v1.x = mLeafVerts[1].x - center.x;
@@ -282,29 +281,29 @@ inline_ BOOL AABBCollider::TriBoxOverlap()
 	// First, test overlap in the {x,y,z}-directions
 #ifdef OPC_USE_FCOMI
 	// find min, max of the triangle in x-direction, and test for overlap in X
-	if(FCMin3(v0.x, v1.x, v2.x)>extents.x)	return FALSE;
-	if(FCMax3(v0.x, v1.x, v2.x)<-extents.x)	return FALSE;
+	if (FCMin3(v0.x, v1.x, v2.x) > extents.x)	return FALSE;
+	if (FCMax3(v0.x, v1.x, v2.x) < -extents.x)	return FALSE;
 
 	// same for Y
 	v0.y = mLeafVerts[0].y - center.y;
 	v1.y = mLeafVerts[1].y - center.y;
 	v2.y = mLeafVerts[2].y - center.y;
 
-	if(FCMin3(v0.y, v1.y, v2.y)>extents.y)	return FALSE;
-	if(FCMax3(v0.y, v1.y, v2.y)<-extents.y)	return FALSE;
+	if (FCMin3(v0.y, v1.y, v2.y) > extents.y)	return FALSE;
+	if (FCMax3(v0.y, v1.y, v2.y) < -extents.y)	return FALSE;
 
 	// same for Z
 	v0.z = mLeafVerts[0].z - center.z;
 	v1.z = mLeafVerts[1].z - center.z;
 	v2.z = mLeafVerts[2].z - center.z;
 
-	if(FCMin3(v0.z, v1.z, v2.z)>extents.z)	return FALSE;
-	if(FCMax3(v0.z, v1.z, v2.z)<-extents.z)	return FALSE;
+	if (FCMin3(v0.z, v1.z, v2.z) > extents.z)	return FALSE;
+	if (FCMax3(v0.z, v1.z, v2.z) < -extents.z)	return FALSE;
 #else
-	float min,max;
+	float min, max;
 	// Find min, max of the triangle in x-direction, and test for overlap in X
 	FINDMINMAX(v0.x, v1.x, v2.x, min, max);
-	if(min>extents.x || max<-extents.x) return FALSE;
+	if (min > extents.x || max < -extents.x) return FALSE;
 
 	// Same for Y
 	v0.y = mLeafVerts[0].y - center.y;
@@ -312,7 +311,7 @@ inline_ BOOL AABBCollider::TriBoxOverlap()
 	v2.y = mLeafVerts[2].y - center.y;
 
 	FINDMINMAX(v0.y, v1.y, v2.y, min, max);
-	if(min>extents.y || max<-extents.y) return FALSE;
+	if (min > extents.y || max < -extents.y) return FALSE;
 
 	// Same for Z
 	v0.z = mLeafVerts[0].z - center.z;
@@ -320,7 +319,7 @@ inline_ BOOL AABBCollider::TriBoxOverlap()
 	v2.z = mLeafVerts[2].z - center.z;
 
 	FINDMINMAX(v0.z, v1.z, v2.z, min, max);
-	if(min>extents.z || max<-extents.z) return FALSE;
+	if (min > extents.z || max < -extents.z) return FALSE;
 #endif
 	// 2) Test if the box intersects the plane of the triangle
 	// compute plane equation of triangle: normal*x+d=0
@@ -328,8 +327,8 @@ inline_ BOOL AABBCollider::TriBoxOverlap()
 	const Point e0 = v1 - v0;
 	const Point e1 = v2 - v1;
 	const Point normal = e0 ^ e1;
-	const float d = -normal|v0;
-	if(!planeBoxOverlap(normal, d, extents)) return FALSE;
+	const float d = -normal | v0;
+	if (!planeBoxOverlap(normal, d, extents)) return FALSE;
 
 	// 3) "Class III" tests - here we always do full tests since the box is a primitive (not a BV)
 	{

@@ -1,9 +1,8 @@
-
 #pragma once
 
 #define	MTL_EXPORT_API
 #define ENGINE_API
-#define DLL_API		
+#define DLL_API
 #define ECORE_API
 //#include "../xrEngine/stdafx.h"
 
@@ -13,7 +12,6 @@
 //#include "../xrEngine/pure.h"
 //#include "../xrEngine/engineapi.h"
 //#include "../xrEngine/eventapi.h"
-
 
 #include "../xrcdb/xrcdb.h"
 #include "../xrsound/sound.h"
@@ -31,7 +29,7 @@
 //	return *g_pGameLevel;
 //}
 class CGameMtlLibrary;
-IC CGameMtlLibrary &GMLibrary()
+IC CGameMtlLibrary& GMLibrary()
 {
 	VERIFY(PGMLib);
 	return *PGMLib;

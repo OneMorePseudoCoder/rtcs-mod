@@ -4,7 +4,7 @@
  * 07/Aug/2001 Davide Pizzolato - www.xdp.it
  * CxImage version 6.0.0 02/Feb/2008
  */
- 
+
 #include "ximajpg.h"
 
 #if CXIMAGE_SUPPORT_JPG
@@ -16,7 +16,7 @@
 #undef XMD_H
 
 #include "ximaiter.h"
-         
+
 #include <setjmp.h>
 
 struct jpg_error_mgr {
@@ -24,24 +24,24 @@ struct jpg_error_mgr {
 	jmp_buf setjmp_buffer;		/* for return to caller */
 	char* buffer;				/* error message <CSC>*/
 };
-typedef jpg_error_mgr *jpg_error_ptr;
+typedef jpg_error_mgr* jpg_error_ptr;
 
 ////////////////////////////////////////////////////////////////////////////////
 // Here's the routine that will replace the standard error_exit method:
 ////////////////////////////////////////////////////////////////////////////////
 static void
-ima_jpeg_error_exit (j_common_ptr cinfo)
+ima_jpeg_error_exit(j_common_ptr cinfo)
 {
 	/* cinfo->err really points to a my_error_mgr struct, so coerce pointer */
-	jpg_error_ptr myerr = (jpg_error_ptr) cinfo->err;
+	jpg_error_ptr myerr = (jpg_error_ptr)cinfo->err;
 	/* Create the message */
-	myerr->pub.format_message (cinfo, myerr->buffer);
+	myerr->pub.format_message(cinfo, myerr->buffer);
 	/* Send it to stderr, adding a newline */
 	/* Return control to the setjmp point */
 	longjmp(myerr->setjmp_buffer, 1);
 }
 ////////////////////////////////////////////////////////////////////////////////
-CxImageJPG::CxImageJPG(): CxImage(CXIMAGE_FORMAT_JPG)
+CxImageJPG::CxImageJPG() : CxImage(CXIMAGE_FORMAT_JPG)
 {
 #if CXIMAGEJPG_SUPPORT_EXIF
 	m_exif = NULL;
@@ -57,15 +57,16 @@ CxImageJPG::~CxImageJPG()
 }
 ////////////////////////////////////////////////////////////////////////////////
 #if CXIMAGEJPG_SUPPORT_EXIF
-bool CxImageJPG::DecodeExif(CxFile * hFile)
+bool CxImageJPG::DecodeExif(CxFile* hFile)
 {
 	m_exif = new CxExifInfo(&m_exifinfo);
-	if (m_exif){
-		long pos=hFile->Tell();
+	if (m_exif) {
+		long pos = hFile->Tell();
 		m_exif->DecodeExif(hFile);
-		hFile->Seek(pos,SEEK_SET);
+		hFile->Seek(pos, SEEK_SET);
 		return m_exif->m_exifinfo->IsExif;
-	} else {
+	}
+	else {
 		return false;
 	}
 }
@@ -73,9 +74,8 @@ bool CxImageJPG::DecodeExif(CxFile * hFile)
 ////////////////////////////////////////////////////////////////////////////////
 #if CXIMAGE_SUPPORT_DECODE
 ////////////////////////////////////////////////////////////////////////////////
-bool CxImageJPG::Decode(CxFile * hFile)
+bool CxImageJPG::Decode(CxFile* hFile)
 {
-
 	bool is_exif = false;
 #if CXIMAGEJPG_SUPPORT_EXIF
 	is_exif = DecodeExif(hFile);
@@ -88,7 +88,7 @@ bool CxImageJPG::Decode(CxFile * hFile)
 	struct jpeg_decompress_struct cinfo;
 	/* We use our private extension JPEG error handler. <CSC> */
 	struct jpg_error_mgr jerr;
-	jerr.buffer=info.szLastError;
+	jerr.buffer = info.szLastError;
 	/* More stuff */
 	JSAMPARRAY buffer;	/* Output row buffer */
 	int row_stride;		/* physical row width in output buffer */
@@ -121,10 +121,10 @@ bool CxImageJPG::Decode(CxFile * hFile)
 	/* Step 2: specify data source (eg, a file) */
 	//jpeg_stdio_src(&cinfo, infile);
 	CxFileJpg src(hFile);
-    cinfo.src = &src;
+	cinfo.src = &src;
 
 	/* Step 3: read file parameters with jpeg_read_header() */
-	(void) jpeg_read_header(&cinfo, TRUE);
+	(void)jpeg_read_header(&cinfo, TRUE);
 
 	/* Step 4 <chupeev> handle decoder options*/
 	if ((GetCodecOption(CXIMAGE_FORMAT_JPG) & DECODE_GRAYSCALE) != 0)
@@ -140,15 +140,15 @@ bool CxImageJPG::Decode(CxFile * hFile)
 	if ((GetCodecOption(CXIMAGE_FORMAT_JPG) & DECODE_NOSMOOTH) != 0)
 		cinfo.do_fancy_upsampling = FALSE;
 
-//<DP>: Load true color images as RGB (no quantize) 
-/* Step 4: set parameters for decompression */
-/*  if (cinfo.jpeg_color_space!=JCS_GRAYSCALE) {
- *	cinfo.quantize_colors = TRUE;
- *	cinfo.desired_number_of_colors = 128;
- *}
- */ //</DP>
+	//<DP>: Load true color images as RGB (no quantize)
+	/* Step 4: set parameters for decompression */
+	/*  if (cinfo.jpeg_color_space!=JCS_GRAYSCALE) {
+	 *	cinfo.quantize_colors = TRUE;
+	 *	cinfo.desired_number_of_colors = 128;
+	 *}
+	 */ //</DP>
 
-	// Set the scale <ignacio>
+	 // Set the scale <ignacio>
 	cinfo.scale_denom = GetJpegScale();
 
 	// Borrowed the idea from GIF implementation <ignacio>
@@ -172,22 +172,23 @@ bool CxImageJPG::Decode(CxFile * hFile)
 	*/
 	//Create the image using output dimensions <ignacio>
 	//Create(cinfo.image_width, cinfo.image_height, 8*cinfo.output_components, CXIMAGE_FORMAT_JPG);
-	Create(cinfo.output_width, cinfo.output_height, 8*cinfo.output_components, CXIMAGE_FORMAT_JPG);
+	Create(cinfo.output_width, cinfo.output_height, 8 * cinfo.output_components, CXIMAGE_FORMAT_JPG);
 
 	if (!pDib) longjmp(jerr.setjmp_buffer, 1);  //<DP> check if the image has been created
 
-	if (is_exif){
+	if (is_exif) {
 #if CXIMAGEJPG_SUPPORT_EXIF
-	if ((m_exifinfo.Xresolution != 0.0) && (m_exifinfo.ResolutionUnit != 0))
-		SetXDPI((long)(m_exifinfo.Xresolution/m_exifinfo.ResolutionUnit));
-	if ((m_exifinfo.Yresolution != 0.0) && (m_exifinfo.ResolutionUnit != 0))
-		SetYDPI((long)(m_exifinfo.Yresolution/m_exifinfo.ResolutionUnit));
+		if ((m_exifinfo.Xresolution != 0.0) && (m_exifinfo.ResolutionUnit != 0))
+			SetXDPI((long)(m_exifinfo.Xresolution / m_exifinfo.ResolutionUnit));
+		if ((m_exifinfo.Yresolution != 0.0) && (m_exifinfo.ResolutionUnit != 0))
+			SetYDPI((long)(m_exifinfo.Yresolution / m_exifinfo.ResolutionUnit));
 #endif
-	} else {
+	}
+	else {
 		switch (cinfo.density_unit) {
 		case 0:	// [andy] fix for aspect ratio...
-			if((cinfo.Y_density > 0) && (cinfo.X_density > 0)){
-				SetYDPI((long)(GetXDPI()*(float(cinfo.Y_density)/float(cinfo.X_density))));
+			if ((cinfo.Y_density > 0) && (cinfo.X_density > 0)) {
+				SetYDPI((long)(GetXDPI() * (float(cinfo.Y_density) / float(cinfo.X_density))));
 			}
 			break;
 		case 2: // [andy] fix: cinfo.X/Y_density is pixels per centimeter
@@ -200,15 +201,17 @@ bool CxImageJPG::Decode(CxFile * hFile)
 		}
 	}
 
-	if (cinfo.out_color_space==JCS_GRAYSCALE){
+	if (cinfo.out_color_space == JCS_GRAYSCALE) {
 		SetGrayPalette();
-		head.biClrUsed =256;
-	} else {
-		if (cinfo.quantize_colors){
+		head.biClrUsed = 256;
+	}
+	else {
+		if (cinfo.quantize_colors) {
 			SetPalette(cinfo.actual_number_of_colors, cinfo.colormap[0], cinfo.colormap[1], cinfo.colormap[2]);
-			head.biClrUsed=cinfo.actual_number_of_colors;
-		} else {
-			head.biClrUsed=0;
+			head.biClrUsed = cinfo.actual_number_of_colors;
+		}
+		else {
+			head.biClrUsed = 0;
 		}
 	}
 
@@ -217,7 +220,7 @@ bool CxImageJPG::Decode(CxFile * hFile)
 
 	/* Make a one-row-high sample array that will go away when done with image */
 	buffer = (*cinfo.mem->alloc_sarray)
-		((j_common_ptr) &cinfo, JPOOL_IMAGE, row_stride, 1);
+		((j_common_ptr)&cinfo, JPOOL_IMAGE, row_stride, 1);
 
 	/* Step 6: while (scan lines remain to be read) */
 	/*           jpeg_read_scanlines(...); */
@@ -226,43 +229,43 @@ bool CxImageJPG::Decode(CxFile * hFile)
 	*/
 	iter.Upset();
 	while (cinfo.output_scanline < cinfo.output_height) {
-
 		if (info.nEscape) longjmp(jerr.setjmp_buffer, 1); // <vho> - cancel decoding
-		
-		(void) jpeg_read_scanlines(&cinfo, buffer, 1);
+
+		(void)jpeg_read_scanlines(&cinfo, buffer, 1);
 		// info.nProgress = (long)(100*cinfo.output_scanline/cinfo.output_height);
-		//<DP> Step 6a: CMYK->RGB */ 
-		if ((cinfo.num_components==4)&&(cinfo.quantize_colors==FALSE)){
-			BYTE k,*dst,*src;
-			dst=iter.GetRow();
-			src=buffer[0];
-			for(long x3=0,x4=0; x3<(long)info.dwEffWidth && x4<row_stride; x3+=3, x4+=4){
-				k=src[x4+3];
-				dst[x3]  =(BYTE)((k * src[x4+2])/255);
-				dst[x3+1]=(BYTE)((k * src[x4+1])/255);
-				dst[x3+2]=(BYTE)((k * src[x4+0])/255);
+		//<DP> Step 6a: CMYK->RGB */
+		if ((cinfo.num_components == 4) && (cinfo.quantize_colors == FALSE)) {
+			BYTE k, * dst, * src;
+			dst = iter.GetRow();
+			src = buffer[0];
+			for (long x3 = 0, x4 = 0; x3 < (long)info.dwEffWidth && x4 < row_stride; x3 += 3, x4 += 4) {
+				k = src[x4 + 3];
+				dst[x3] = (BYTE)((k * src[x4 + 2]) / 255);
+				dst[x3 + 1] = (BYTE)((k * src[x4 + 1]) / 255);
+				dst[x3 + 2] = (BYTE)((k * src[x4 + 0]) / 255);
 			}
-		} else {
+		}
+		else {
 			/* Assume put_scanline_someplace wants a pointer and sample count. */
 			iter.SetRow(buffer[0], row_stride);
 		}
-			iter.PrevRow();
+		iter.PrevRow();
 	}
 
 	/* Step 7: Finish decompression */
-	(void) jpeg_finish_decompress(&cinfo);
+	(void)jpeg_finish_decompress(&cinfo);
 	/* We can ignore the return value since suspension is not possible
 	* with the stdio data source.
 	*/
 
 	//<DP> Step 7A: Swap red and blue components
 	// not necessary if swapped red and blue definition in jmorecfg.h;ln322 <W. Morrison>
-	if ((cinfo.num_components==3)&&(cinfo.quantize_colors==FALSE)){
-		BYTE* r0=GetBits();
-		for(long y=0;y<head.biHeight;y++){
+	if ((cinfo.num_components == 3) && (cinfo.quantize_colors == FALSE)) {
+		BYTE* r0 = GetBits();
+		for (long y = 0; y < head.biHeight; y++) {
 			if (info.nEscape) longjmp(jerr.setjmp_buffer, 1); // <vho> - cancel decoding
-			RGBtoBGR(r0,3*head.biWidth);
-			r0+=info.dwEffWidth;
+			RGBtoBGR(r0, 3 * head.biWidth);
+			r0 += info.dwEffWidth;
 		}
 	}
 
@@ -282,17 +285,17 @@ bool CxImageJPG::Decode(CxFile * hFile)
 ////////////////////////////////////////////////////////////////////////////////
 #if CXIMAGE_SUPPORT_ENCODE
 ////////////////////////////////////////////////////////////////////////////////
-bool CxImageJPG::Encode(CxFile * hFile)
+bool CxImageJPG::Encode(CxFile* hFile)
 {
 	if (EncodeSafeCheck(hFile)) return false;
 
-	if (head.biClrUsed!=0 && !IsGrayScale()){
-		strcpy(info.szLastError,"JPEG can save only RGB or GreyScale images");
+	if (head.biClrUsed != 0 && !IsGrayScale()) {
+		strcpy(info.szLastError, "JPEG can save only RGB or GreyScale images");
 		return false;
-	}	
+	}
 
 	// necessary for EXIF, and for roll backs
-	long pos=hFile->Tell();
+	long pos = hFile->Tell();
 
 	/* This struct contains the JPEG compression parameters and pointers to
 	* working space (which is allocated as needed by the JPEG library).
@@ -312,7 +315,7 @@ bool CxImageJPG::Encode(CxFile * hFile)
 	//struct jpeg_error_mgr jerr;
 	/* We use our private extension JPEG error handler. <CSC> */
 	struct jpg_error_mgr jerr;
-	jerr.buffer=info.szLastError;
+	jerr.buffer = info.szLastError;
 	/* More stuff */
 	int row_stride;		/* physical row width in image buffer */
 	JSAMPARRAY buffer;		/* Output row buffer */
@@ -340,7 +343,7 @@ bool CxImageJPG::Encode(CxFile * hFile)
 		jpeg_destroy_compress(&cinfo);
 		return 0;
 	}
-	
+
 	/* Now we can initialize the JPEG compression object. */
 	jpeg_create_compress(&cinfo);
 	/* Step 2: specify data destination (eg, a file) */
@@ -353,7 +356,7 @@ bool CxImageJPG::Encode(CxFile * hFile)
 
 	//jpeg_stdio_dest(&cinfo, outfile);
 	CxFileJpg dest(hFile);
-    cinfo.dest = &dest;
+	cinfo.dest = &dest;
 
 	/* Step 3: set parameters for compression */
 	/* First we supply a description of the input image.
@@ -362,10 +365,11 @@ bool CxImageJPG::Encode(CxFile * hFile)
 	cinfo.image_width = GetWidth(); 	// image width and height, in pixels
 	cinfo.image_height = GetHeight();
 
-	if (IsGrayScale()){
+	if (IsGrayScale()) {
 		cinfo.input_components = 1;			// # of color components per pixel
 		cinfo.in_color_space = JCS_GRAYSCALE; /* colorspace of input image */
-	} else {
+	}
+	else {
 		cinfo.input_components = 3; 	// # of color components per pixel
 		cinfo.in_color_space = JCS_RGB; /* colorspace of input image */
 	}
@@ -379,15 +383,15 @@ bool CxImageJPG::Encode(CxFile * hFile)
 	* Here we just illustrate the use of quality (quantization table) scaling:
 	*/
 
-//#ifdef C_ARITH_CODING_SUPPORTED
+	//#ifdef C_ARITH_CODING_SUPPORTED
 	if ((GetCodecOption(CXIMAGE_FORMAT_JPG) & ENCODE_ARITHMETIC) != 0)
 		cinfo.arith_code = TRUE;
-//#endif
+	//#endif
 
-//#ifdef ENTROPY_OPT_SUPPORTED
+	//#ifdef ENTROPY_OPT_SUPPORTED
 	if ((GetCodecOption(CXIMAGE_FORMAT_JPG) & ENCODE_OPTIMIZE) != 0)
 		cinfo.optimize_coding = TRUE;
-//#endif
+	//#endif
 
 	if ((GetCodecOption(CXIMAGE_FORMAT_JPG) & ENCODE_GRAYSCALE) != 0)
 		jpeg_set_colorspace(&cinfo, JCS_GRAYSCALE);
@@ -397,10 +401,10 @@ bool CxImageJPG::Encode(CxFile * hFile)
 
 	jpeg_set_quality(&cinfo, GetJpegQuality(), (GetCodecOption(CXIMAGE_FORMAT_JPG) & ENCODE_BASELINE) != 0);
 
-//#ifdef C_PROGRESSIVE_SUPPORTED
+	//#ifdef C_PROGRESSIVE_SUPPORTED
 	if ((GetCodecOption(CXIMAGE_FORMAT_JPG) & ENCODE_PROGRESSIVE) != 0)
 		jpeg_simple_progression(&cinfo);
-//#endif
+	//#endif
 
 #ifdef C_LOSSLESS_SUPPORTED
 	if ((GetCodecOption(CXIMAGE_FORMAT_JPG) & ENCODE_LOSSLESS) != 0)
@@ -410,14 +414,14 @@ bool CxImageJPG::Encode(CxFile * hFile)
 	//SetCodecOption(ENCODE_SUBSAMPLE_444 | GetCodecOption(CXIMAGE_FORMAT_JPG),CXIMAGE_FORMAT_JPG);
 
 		// 2x2, 1x1, 1x1 (4:1:1) : High (default sub sampling)
-		cinfo.comp_info[0].h_samp_factor = 2;
-		cinfo.comp_info[0].v_samp_factor = 2;
-		cinfo.comp_info[1].h_samp_factor = 1;
-		cinfo.comp_info[1].v_samp_factor = 1;
-		cinfo.comp_info[2].h_samp_factor = 1;
-		cinfo.comp_info[2].v_samp_factor = 1;
+	cinfo.comp_info[0].h_samp_factor = 2;
+	cinfo.comp_info[0].v_samp_factor = 2;
+	cinfo.comp_info[1].h_samp_factor = 1;
+	cinfo.comp_info[1].v_samp_factor = 1;
+	cinfo.comp_info[2].h_samp_factor = 1;
+	cinfo.comp_info[2].v_samp_factor = 1;
 
-	if ((GetCodecOption(CXIMAGE_FORMAT_JPG) & ENCODE_SUBSAMPLE_422) != 0){
+	if ((GetCodecOption(CXIMAGE_FORMAT_JPG) & ENCODE_SUBSAMPLE_422) != 0) {
 		// 2x1, 1x1, 1x1 (4:2:2) : Medium
 		cinfo.comp_info[0].h_samp_factor = 2;
 		cinfo.comp_info[0].v_samp_factor = 1;
@@ -427,7 +431,7 @@ bool CxImageJPG::Encode(CxFile * hFile)
 		cinfo.comp_info[2].v_samp_factor = 1;
 	}
 
-	if ((GetCodecOption(CXIMAGE_FORMAT_JPG) & ENCODE_SUBSAMPLE_444) != 0){
+	if ((GetCodecOption(CXIMAGE_FORMAT_JPG) & ENCODE_SUBSAMPLE_444) != 0) {
 		// 1x1 1x1 1x1 (4:4:4) : None
 		cinfo.comp_info[0].h_samp_factor = 1;
 		cinfo.comp_info[0].v_samp_factor = 1;
@@ -437,9 +441,9 @@ bool CxImageJPG::Encode(CxFile * hFile)
 		cinfo.comp_info[2].v_samp_factor = 1;
 	}
 
-	cinfo.density_unit=1;
-	cinfo.X_density=(unsigned short)GetXDPI();
-	cinfo.Y_density=(unsigned short)GetYDPI();
+	cinfo.density_unit = 1;
+	cinfo.X_density = (unsigned short)GetXDPI();
+	cinfo.Y_density = (unsigned short)GetYDPI();
 
 	/* Step 4: Start compressor */
 	/* TRUE ensures that we will write a complete interchange-JPEG file.
@@ -458,7 +462,7 @@ bool CxImageJPG::Encode(CxFile * hFile)
 
 	//<DP> "8+row_stride" fix heap deallocation problem during debug???
 	buffer = (*cinfo.mem->alloc_sarray)
-		((j_common_ptr) &cinfo, JPOOL_IMAGE, 8+row_stride, 1);
+		((j_common_ptr)&cinfo, JPOOL_IMAGE, 8 + row_stride, 1);
 
 	CImageIterator iter(this);
 
@@ -472,17 +476,16 @@ bool CxImageJPG::Encode(CxFile * hFile)
 		// info.nProgress = (long)(100*cinfo.next_scanline/cinfo.image_height);
 		iter.GetRow(buffer[0], row_stride);
 		// not necessary if swapped red and blue definition in jmorecfg.h;ln322 <W. Morrison>
-		if (head.biClrUsed==0){				 // swap R & B for RGB images
+		if (head.biClrUsed == 0) {				 // swap R & B for RGB images
 			RGBtoBGR(buffer[0], row_stride); // Lance : 1998/09/01 : Bug ID: EXP-2.1.1-9
 		}
 		iter.PrevRow();
-		(void) jpeg_write_scanlines(&cinfo, buffer, 1);
+		(void)jpeg_write_scanlines(&cinfo, buffer, 1);
 	}
 
 #ifdef DEBUG
 	Msg("JPEG compressing cycle time : %u ms", tmp_dbg_timer.GetElapsed_ms());
 #endif
-
 
 	/* Step 6: Finish compression */
 	jpeg_finish_compress(&cinfo);
@@ -491,20 +494,18 @@ bool CxImageJPG::Encode(CxFile * hFile)
 	/* This is an important step since it will release a good deal of memory. */
 	jpeg_destroy_compress(&cinfo);
 
-
 #if CXIMAGEJPG_SUPPORT_EXIF
-	if (m_exif && m_exif->m_exifinfo->IsExif){
+	if (m_exif && m_exif->m_exifinfo->IsExif) {
 		// discard useless sections (if any) read from original image
 		m_exif->DiscardAllButExif();
 		// read new created image, to split the sections
-		hFile->Seek(pos,SEEK_SET);
-		m_exif->DecodeExif(hFile,EXIF_READ_IMAGE);
+		hFile->Seek(pos, SEEK_SET);
+		m_exif->DecodeExif(hFile, EXIF_READ_IMAGE);
 		// save back the image, adding EXIF section
-		hFile->Seek(pos,SEEK_SET);
+		hFile->Seek(pos, SEEK_SET);
 		m_exif->EncodeExif(hFile);
 	}
 #endif
-
 
 	/* And we're done! */
 	return true;
@@ -513,4 +514,3 @@ bool CxImageJPG::Encode(CxFile * hFile)
 #endif // CXIMAGE_SUPPORT_ENCODE
 ////////////////////////////////////////////////////////////////////////////////
 #endif // CXIMAGE_SUPPORT_JPG
-

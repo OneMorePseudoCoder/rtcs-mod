@@ -28,17 +28,17 @@ float u_P(s16 v)
 }
 s16	q_P(float v)
 {
-	int		_v = clampr(iFloor(v*(32767.f / 12.f)), -32768, 32767);
+	int		_v = clampr(iFloor(v * (32767.f / 12.f)), -32768, 32767);
 	return	s16(_v);
 }
 u8	q_N(float v)
 {
-	int		_v = clampr(iFloor((v + 1.f)*127.5f), 0, 255);
+	int		_v = clampr(iFloor((v + 1.f) * 127.5f), 0, 255);
 	return	u8(_v);
 }
 s16	q_tc(float v)
 {
-	int		_v = clampr(iFloor(v*(32767.f / 16.f)), -32768, 32767);
+	int		_v = clampr(iFloor(v * (32767.f / 16.f)), -32768, 32767);
 	return	s16(_v);
 }
 #ifdef _DEBUG
@@ -126,7 +126,7 @@ struct	vertHW_2W
 		_P[1] = P.y;
 		_P[2] = P.z;
 		_P[3] = 1.f;
-		_N_w = color_rgba(q_N(N.x), q_N(N.y), q_N(N.z), u8(clampr(iFloor(w*255.f + .5f), 0, 255)));
+		_N_w = color_rgba(q_N(N.x), q_N(N.y), q_N(N.z), u8(clampr(iFloor(w * 255.f + .5f), 0, 255)));
 		_T = color_rgba(q_N(T.x), q_N(T.y), q_N(T.z), 0);
 		_B = color_rgba(q_N(B.x), q_N(B.y), q_N(B.z), 0);
 		_tc_i[0] = tc.x;
@@ -183,8 +183,8 @@ struct	vertHW_3W
 		_P[1] = P.y;
 		_P[2] = P.z;
 		_P[3] = 1.f;
-		_N_w = color_rgba(q_N(N.x), q_N(N.y), q_N(N.z), u8(clampr(iFloor(w0*255.f + .5f), 0, 255)));
-		_T_w = color_rgba(q_N(T.x), q_N(T.y), q_N(T.z), u8(clampr(iFloor(w1*255.f + .5f), 0, 255)));
+		_N_w = color_rgba(q_N(N.x), q_N(N.y), q_N(N.z), u8(clampr(iFloor(w0 * 255.f + .5f), 0, 255)));
+		_T_w = color_rgba(q_N(T.x), q_N(T.y), q_N(T.z), u8(clampr(iFloor(w1 * 255.f + .5f), 0, 255)));
 		_B_i = color_rgba(q_N(B.x), q_N(B.y), q_N(B.z), u8(index2));
 		_tc_i[0] = tc.x;
 		_tc_i[1] = tc.y;
@@ -265,9 +265,9 @@ struct	vertHW_4W
 		_P[1] = P.y;
 		_P[2] = P.z;
 		_P[3] = 1.f;
-		_N_w = color_rgba(q_N(N.x), q_N(N.y), q_N(N.z), u8(clampr(iFloor(w0*255.f + .5f), 0, 255)));
-		_T_w = color_rgba(q_N(T.x), q_N(T.y), q_N(T.z), u8(clampr(iFloor(w1*255.f + .5f), 0, 255)));
-		_B_w = color_rgba(q_N(B.x), q_N(B.y), q_N(B.z), u8(clampr(iFloor(w2*255.f + .5f), 0, 255)));
+		_N_w = color_rgba(q_N(N.x), q_N(N.y), q_N(N.z), u8(clampr(iFloor(w0 * 255.f + .5f), 0, 255)));
+		_T_w = color_rgba(q_N(T.x), q_N(T.y), q_N(T.z), u8(clampr(iFloor(w1 * 255.f + .5f), 0, 255)));
+		_B_w = color_rgba(q_N(B.x), q_N(B.y), q_N(B.z), u8(clampr(iFloor(w2 * 255.f + .5f), 0, 255)));
 		_tc[0] = tc.x;
 		_tc[1] = tc.y;
 		_i = color_rgba(u8(index0), u8(index1), u8(index2), u8(index3));
@@ -336,16 +336,16 @@ struct	vertHW_4W
 //////////////////////////////////////////////////////////////////////
 // Body Part
 //////////////////////////////////////////////////////////////////////
-void CSkeletonX_PM::Copy(dxRender_Visual *V)
+void CSkeletonX_PM::Copy(dxRender_Visual* V)
 {
 	inherited1::Copy(V);
-	CSkeletonX_PM *X = (CSkeletonX_PM*)(V);
+	CSkeletonX_PM* X = (CSkeletonX_PM*)(V);
 	_Copy((CSkeletonX*)X);
 }
-void CSkeletonX_ST::Copy(dxRender_Visual *P)
+void CSkeletonX_ST::Copy(dxRender_Visual* P)
 {
 	inherited1::Copy(P);
-	CSkeletonX_ST *X = (CSkeletonX_ST*)P;
+	CSkeletonX_ST* X = (CSkeletonX_ST*)P;
 	_Copy((CSkeletonX*)X);
 }
 //////////////////////////////////////////////////////////////////////
@@ -354,7 +354,7 @@ void CSkeletonX_PM::Render(float LOD)
 	int lod_id = inherited1::last_lod;
 	if (LOD >= 0.f) {
 		clamp(LOD, 0.f, 1.f);
-		lod_id = iFloor((1.f - LOD)*float(nSWI.count - 1) + 0.5f);
+		lod_id = iFloor((1.f - LOD) * float(nSWI.count - 1) + 0.5f);
 		inherited1::last_lod = lod_id;
 	}
 	VERIFY(lod_id >= 0 && lod_id<int(nSWI.count));
@@ -376,10 +376,10 @@ void CSkeletonX_ST::Release()
 	inherited1::Release();
 }
 //////////////////////////////////////////////////////////////////////
-void CSkeletonX_PM::Load(const char* N, IReader *data, u32 dwFlags)
+void CSkeletonX_PM::Load(const char* N, IReader* data, u32 dwFlags)
 {
 	_Load(N, data, vCount);
-	void*	_verts_ = data->pointer();
+	void* _verts_ = data->pointer();
 	inherited1::Load(N, data, dwFlags | VLOAD_NOVERTICES);
 	::Render->shader_option_skinning(-1);
 #if defined(USE_DX10) || defined(USE_DX11)
@@ -388,10 +388,10 @@ void CSkeletonX_PM::Load(const char* N, IReader *data, u32 dwFlags)
 	vBase = 0;
 	_Load_hw(*this, _verts_);
 }
-void CSkeletonX_ST::Load(const char* N, IReader *data, u32 dwFlags)
+void CSkeletonX_ST::Load(const char* N, IReader* data, u32 dwFlags)
 {
 	_Load(N, data, vCount);
-	void*	_verts_ = data->pointer();
+	void* _verts_ = data->pointer();
 	inherited1::Load(N, data, dwFlags | VLOAD_NOVERTICES);
 	::Render->shader_option_skinning(-1);
 #if defined(USE_DX10) || defined(USE_DX11)
@@ -403,7 +403,7 @@ void CSkeletonX_ST::Load(const char* N, IReader *data, u32 dwFlags)
 
 #if defined(USE_DX10) || defined(USE_DX11)
 
-void CSkeletonX_ext::_Load_hw(Fvisual& V, void *	_verts_)
+void CSkeletonX_ext::_Load_hw(Fvisual& V, void* _verts_)
 {
 	// Create HW VB in case this is possible
 //	BOOL	bSoft				= HW.Caps.geometry.bSoftware;
@@ -436,16 +436,16 @@ void CSkeletonX_ext::_Load_hw(Fvisual& V, void *	_verts_)
 		//V.p_rm_Vertices->Unlock	();
 
 		//	TODO: DX10: Check for memory fragmentation
-		vertHW_1W*		dstOriginal = xr_alloc<vertHW_1W>(V.vCount);
-		vertHW_1W*		dst = dstOriginal;
-		vertBoned1W*	src = (vertBoned1W*)_verts_;
+		vertHW_1W* dstOriginal = xr_alloc<vertHW_1W>(V.vCount);
+		vertHW_1W* dst = dstOriginal;
+		vertBoned1W* src = (vertBoned1W*)_verts_;
 		for (u32 it = 0; it < V.vCount; it++) {
 			Fvector2	uv; uv.set(src->u, src->v);
 			dst->set(src->P, src->N, src->T, src->B, uv, src->matrix * 3);
 			dst++; src++;
 		}
 		//R_CHK				(HW.pDevice->CreateVertexBuffer(V.vCount*vStride,dwUsage,0,D3DPOOL_MANAGED,&V.p_rm_Vertices,0));
-		R_CHK(dx10BufferUtils::CreateVertexBuffer(&V.p_rm_Vertices, dstOriginal, V.vCount*vStride));
+		R_CHK(dx10BufferUtils::CreateVertexBuffer(&V.p_rm_Vertices, dstOriginal, V.vCount * vStride));
 		HW.stats_manager.increment_stats_vb(V.p_rm_Vertices);
 		xr_free(dstOriginal);
 
@@ -470,7 +470,7 @@ void CSkeletonX_ext::_Load_hw(Fvisual& V, void *	_verts_)
 		//vertHW_2W* dst		= (vertHW_2W*)bytes;
 		//vertBoned2W* src	= (vertBoned2W*)_verts_;
 
-		//for (u32 it=0; it<V.vCount; ++it)	
+		//for (u32 it=0; it<V.vCount; ++it)
 		//{
 		//	Fvector2	uv; uv.set(src->u,src->v);
 		//	dst->set	(src->P,src->N,src->T,src->B,uv,int(src->matrix0)*3,int(src->matrix1)*3,src->w);
@@ -479,15 +479,15 @@ void CSkeletonX_ext::_Load_hw(Fvisual& V, void *	_verts_)
 		//V.p_rm_Vertices->Unlock	();
 
 		//	TODO: DX10: Check for memory fragmentation
-		vertHW_2W*		dstOriginal = xr_alloc<vertHW_2W>(V.vCount);
-		vertHW_2W*		dst = dstOriginal;
-		vertBoned2W*	src = (vertBoned2W*)_verts_;
+		vertHW_2W* dstOriginal = xr_alloc<vertHW_2W>(V.vCount);
+		vertHW_2W* dst = dstOriginal;
+		vertBoned2W* src = (vertBoned2W*)_verts_;
 		for (u32 it = 0; it < V.vCount; it++) {
 			Fvector2	uv; uv.set(src->u, src->v);
 			dst->set(src->P, src->N, src->T, src->B, uv, int(src->matrix0) * 3, int(src->matrix1) * 3, src->w);
 			dst++;		src++;
 		}
-		R_CHK(dx10BufferUtils::CreateVertexBuffer(&V.p_rm_Vertices, dstOriginal, V.vCount*vStride));
+		R_CHK(dx10BufferUtils::CreateVertexBuffer(&V.p_rm_Vertices, dstOriginal, V.vCount * vStride));
 		HW.stats_manager.increment_stats_vb(V.p_rm_Vertices);
 		xr_free(dstOriginal);
 
@@ -511,19 +511,19 @@ void CSkeletonX_ext::_Load_hw(Fvisual& V, void *	_verts_)
 		//vertHW_3W* dst			= (vertHW_3W*)bytes;
 		//vertBoned3W* src		= (vertBoned3W*)_verts_;
 
-		//for (u32 it=0; it<V.vCount; ++it)	
+		//for (u32 it=0; it<V.vCount; ++it)
 		//{
 		//	Fvector2	uv; uv.set(src->u,src->v);
 		//	dst->set	(src->P,src->N,src->T,src->B,uv,int(src->m[0])*3,int(src->m[1])*3,int(src->m[2])*3,src->w[0],src->w[1]);
-		//	dst++;		
+		//	dst++;
 		//	src++;
 		//}
 		//V.p_rm_Vertices->Unlock	();
 
 		//	TODO: DX10: Check for memory fragmentation
-		vertHW_3W*		dstOriginal = xr_alloc<vertHW_3W>(V.vCount);
-		vertHW_3W*		dst = dstOriginal;
-		vertBoned3W*	src = (vertBoned3W*)_verts_;
+		vertHW_3W* dstOriginal = xr_alloc<vertHW_3W>(V.vCount);
+		vertHW_3W* dst = dstOriginal;
+		vertBoned3W* src = (vertBoned3W*)_verts_;
 		for (u32 it = 0; it < V.vCount; it++)
 		{
 			Fvector2	uv; uv.set(src->u, src->v);
@@ -531,7 +531,7 @@ void CSkeletonX_ext::_Load_hw(Fvisual& V, void *	_verts_)
 			dst++;
 			src++;
 		}
-		R_CHK(dx10BufferUtils::CreateVertexBuffer(&V.p_rm_Vertices, dstOriginal, V.vCount*vStride));
+		R_CHK(dx10BufferUtils::CreateVertexBuffer(&V.p_rm_Vertices, dstOriginal, V.vCount * vStride));
 		HW.stats_manager.increment_stats_vb(V.p_rm_Vertices);
 		xr_free(dstOriginal);
 
@@ -559,15 +559,15 @@ void CSkeletonX_ext::_Load_hw(Fvisual& V, void *	_verts_)
 		//{
 		//	Fvector2	uv; uv.set(src->u,src->v);
 		//	dst->set	(src->P,src->N,src->T,src->B,uv,int(src->m[0])*3,int(src->m[1])*3,int(src->m[2])*3,int(src->m[3])*3,src->w[0],src->w[1],src->w[2]);
-		//	dst++;		
+		//	dst++;
 		//	src++;
 		//}
 		//V.p_rm_Vertices->Unlock	();
 
 		//	TODO: DX10: Check for memory fragmentation
-		vertHW_4W*		dstOriginal = xr_alloc<vertHW_4W>(V.vCount);
-		vertHW_4W*		dst = dstOriginal;
-		vertBoned4W*	src = (vertBoned4W*)_verts_;
+		vertHW_4W* dstOriginal = xr_alloc<vertHW_4W>(V.vCount);
+		vertHW_4W* dst = dstOriginal;
+		vertBoned4W* src = (vertBoned4W*)_verts_;
 		for (u32 it = 0; it < V.vCount; it++)
 		{
 			Fvector2	uv; uv.set(src->u, src->v);
@@ -575,7 +575,7 @@ void CSkeletonX_ext::_Load_hw(Fvisual& V, void *	_verts_)
 			dst++;
 			src++;
 		}
-		R_CHK(dx10BufferUtils::CreateVertexBuffer(&V.p_rm_Vertices, dstOriginal, V.vCount*vStride));
+		R_CHK(dx10BufferUtils::CreateVertexBuffer(&V.p_rm_Vertices, dstOriginal, V.vCount * vStride));
 		HW.stats_manager.increment_stats_vb(V.p_rm_Vertices);
 		xr_free(dstOriginal);
 
@@ -586,7 +586,7 @@ void CSkeletonX_ext::_Load_hw(Fvisual& V, void *	_verts_)
 
 #else	//	USE_DX10
 
-void CSkeletonX_ext::_Load_hw(Fvisual& V, void *	_verts_)
+void CSkeletonX_ext::_Load_hw(Fvisual& V, void* _verts_)
 {
 	// Create HW VB in case this is possible
 	BOOL	bSoft = HW.Caps.geometry.bSoftware;
@@ -598,13 +598,13 @@ void CSkeletonX_ext::_Load_hw(Fvisual& V, void *	_verts_)
 	{
 		u32		vStride = D3DXGetDeclVertexSize(dwDecl_01W, 0);
 		VERIFY(vStride == sizeof(vertHW_1W));
-		BYTE*	bytes = 0;
+		BYTE* bytes = 0;
 		VERIFY(NULL == V.p_rm_Vertices);
-		R_CHK(HW.pDevice->CreateVertexBuffer(V.vCount*vStride, dwUsage, 0, D3DPOOL_MANAGED, &V.p_rm_Vertices, 0));
+		R_CHK(HW.pDevice->CreateVertexBuffer(V.vCount * vStride, dwUsage, 0, D3DPOOL_MANAGED, &V.p_rm_Vertices, 0));
 		HW.stats_manager.increment_stats_vb(V.p_rm_Vertices);
 		R_CHK(V.p_rm_Vertices->Lock(0, 0, (void**)&bytes, 0));
-		vertHW_1W*		dst = (vertHW_1W*)bytes;
-		vertBoned1W*	src = (vertBoned1W*)_verts_;
+		vertHW_1W* dst = (vertHW_1W*)bytes;
+		vertBoned1W* src = (vertBoned1W*)_verts_;
 		for (u32 it = 0; it < V.vCount; it++) {
 			Fvector2	uv; uv.set(src->u, src->v);
 			dst->set(src->P, src->N, src->T, src->B, uv, src->matrix * 3);
@@ -620,7 +620,7 @@ void CSkeletonX_ext::_Load_hw(Fvisual& V, void *	_verts_)
 		VERIFY(vStride == sizeof(vertHW_2W));
 		BYTE* bytes = 0;
 		VERIFY(NULL == V.p_rm_Vertices);
-		R_CHK(HW.pDevice->CreateVertexBuffer(V.vCount*vStride, dwUsage, 0, D3DPOOL_MANAGED, &V.p_rm_Vertices, 0));
+		R_CHK(HW.pDevice->CreateVertexBuffer(V.vCount * vStride, dwUsage, 0, D3DPOOL_MANAGED, &V.p_rm_Vertices, 0));
 		HW.stats_manager.increment_stats_vb(V.p_rm_Vertices);
 		R_CHK(V.p_rm_Vertices->Lock(0, 0, (void**)&bytes, 0));
 		vertHW_2W* dst = (vertHW_2W*)bytes;
@@ -639,9 +639,9 @@ void CSkeletonX_ext::_Load_hw(Fvisual& V, void *	_verts_)
 	{
 		u32		vStride = D3DXGetDeclVertexSize(dwDecl_3W, 0);
 		VERIFY(vStride == sizeof(vertHW_3W));
-		BYTE*	bytes = 0;
+		BYTE* bytes = 0;
 		VERIFY(NULL == V.p_rm_Vertices);
-		R_CHK(HW.pDevice->CreateVertexBuffer(V.vCount*vStride, dwUsage, 0, D3DPOOL_MANAGED, &V.p_rm_Vertices, 0));
+		R_CHK(HW.pDevice->CreateVertexBuffer(V.vCount * vStride, dwUsage, 0, D3DPOOL_MANAGED, &V.p_rm_Vertices, 0));
 		HW.stats_manager.increment_stats_vb(V.p_rm_Vertices);
 		R_CHK(V.p_rm_Vertices->Lock(0, 0, (void**)&bytes, 0));
 		vertHW_3W* dst = (vertHW_3W*)bytes;
@@ -661,9 +661,9 @@ void CSkeletonX_ext::_Load_hw(Fvisual& V, void *	_verts_)
 	{
 		u32 vStride = D3DXGetDeclVertexSize(dwDecl_4W, 0);
 		VERIFY(vStride == sizeof(vertHW_4W));
-		BYTE*	bytes = 0;
+		BYTE* bytes = 0;
 		VERIFY(NULL == V.p_rm_Vertices);
-		R_CHK(HW.pDevice->CreateVertexBuffer(V.vCount*vStride, dwUsage, 0, D3DPOOL_MANAGED, &V.p_rm_Vertices, 0));
+		R_CHK(HW.pDevice->CreateVertexBuffer(V.vCount * vStride, dwUsage, 0, D3DPOOL_MANAGED, &V.p_rm_Vertices, 0));
 		HW.stats_manager.increment_stats_vb(V.p_rm_Vertices);
 		R_CHK(V.p_rm_Vertices->Lock(0, 0, (void**)&bytes, 0));
 		vertHW_4W* dst = (vertHW_4W*)bytes;
@@ -691,7 +691,7 @@ void CSkeletonX_ext::_Load_hw(Fvisual& V, void *	_verts_)
 #ifdef	DEBUG
 
 template	< typename vertex_type >
-static void verify_vertex(const vertex_type& v, const Fvisual* V, const CKinematics *Parent, u32 iBase, u32 iCount, const u16 *indices, u32 vertex_idx, u32 idx)
+static void verify_vertex(const vertex_type& v, const Fvisual* V, const CKinematics* Parent, u32 iBase, u32 iCount, const u16* indices, u32 vertex_idx, u32 idx)
 {
 	VERIFY(Parent);
 	for (u8 i = 0; i < vertex_type::bones_count; ++i)
@@ -704,7 +704,7 @@ static void verify_vertex(const vertex_type& v, const Fvisual* V, const CKinemat
 			Msg("Parent->dbg_name: %s ", Parent->dbg_name.c_str());
 			FlushLog();
 			FATAL("v.get_bone_id(i) >= Parent->LL_BoneCount()");
-		}      
+		}
 }
 #endif
 
@@ -720,7 +720,6 @@ void CSkeletonX_ext::_CollectBoneFaces(Fvisual* V, u32 iBase, u32 iCount)
 	indices += iBase;
 
 #if defined(USE_DX10) || defined(USE_DX11)
-
 
 	if (*Vertices1W)
 	{
@@ -792,8 +791,6 @@ void CSkeletonX_ext::_CollectBoneFaces(Fvisual* V, u32 iBase, u32 iCount)
 					R_ASSERT2(0, "not implemented yet");
 
 #endif	//	USE_DX10
-
-
 
 #if !defined(USE_DX10) && !defined(USE_DX11)	//	Don't use hardware buffers in DX10 since we can't read them
 	switch (RenderMode)
@@ -886,20 +883,20 @@ IC void get_pos_bones(const T& v, Fvector& p, CKinematics* Parent)
 	v.get_pos_bones(p, Parent);
 }
 
-BOOL CSkeletonX_ext::_PickBoneHW1W(IKinematics::pick_result &r, float dist, const Fvector& S, const Fvector& D, Fvisual* V, u16* indices, CBoneData::FacesVec& faces)
+BOOL CSkeletonX_ext::_PickBoneHW1W(IKinematics::pick_result& r, float dist, const Fvector& S, const Fvector& D, Fvisual* V, u16* indices, CBoneData::FacesVec& faces)
 {
 	return pick_bone<vertHW_1W>(Parent, r, dist, S, D, V, indices, faces);
 }
-BOOL CSkeletonX_ext::_PickBoneHW2W(IKinematics::pick_result &r, float dist, const Fvector& S, const Fvector& D, Fvisual* V, u16* indices, CBoneData::FacesVec& faces)
+BOOL CSkeletonX_ext::_PickBoneHW2W(IKinematics::pick_result& r, float dist, const Fvector& S, const Fvector& D, Fvisual* V, u16* indices, CBoneData::FacesVec& faces)
 {
 	return pick_bone<vertHW_2W>(Parent, r, dist, S, D, V, indices, faces);
 }
 
-BOOL CSkeletonX_ext::_PickBoneHW3W(IKinematics::pick_result &r, float dist, const Fvector& S, const Fvector& D, Fvisual* V, u16* indices, CBoneData::FacesVec& faces)
+BOOL CSkeletonX_ext::_PickBoneHW3W(IKinematics::pick_result& r, float dist, const Fvector& S, const Fvector& D, Fvisual* V, u16* indices, CBoneData::FacesVec& faces)
 {
 	return pick_bone<vertHW_3W>(Parent, r, dist, S, D, V, indices, faces);
 }
-BOOL CSkeletonX_ext::_PickBoneHW4W(IKinematics::pick_result &r, float dist, const Fvector& S, const Fvector& D, Fvisual* V, u16* indices, CBoneData::FacesVec& faces)
+BOOL CSkeletonX_ext::_PickBoneHW4W(IKinematics::pick_result& r, float dist, const Fvector& S, const Fvector& D, Fvisual* V, u16* indices, CBoneData::FacesVec& faces)
 {
 	return pick_bone<vertHW_4W>(Parent, r, dist, S, D, V, indices, faces);
 }
@@ -1004,11 +1001,11 @@ BOOL CSkeletonX_ext::_PickBoneHW4W(Fvector& normal, float& dist, const Fvector& 
 }
 */
 
-BOOL CSkeletonX_ext::_PickBone(IKinematics::pick_result &r, float dist, const Fvector& start, const Fvector& dir, Fvisual* V, u16 bone_id, u32 iBase, u32 iCount)
+BOOL CSkeletonX_ext::_PickBone(IKinematics::pick_result& r, float dist, const Fvector& start, const Fvector& dir, Fvisual* V, u16 bone_id, u32 iBase, u32 iCount)
 {
 	VERIFY(Parent && (ChildIDX != u16(-1)));
 	CBoneData& BD = Parent->LL_GetData(bone_id);
-	CBoneData::FacesVec*	faces = &BD.child_faces[ChildIDX];
+	CBoneData::FacesVec* faces = &BD.child_faces[ChildIDX];
 	BOOL result = FALSE;
 	u16* indices = 0;
 #if defined(USE_DX10) || defined(USE_DX11)
@@ -1041,23 +1038,22 @@ BOOL CSkeletonX_ext::_PickBone(IKinematics::pick_result &r, float dist, const Fv
 
 	return result;
 }
-BOOL CSkeletonX_ST::PickBone(IKinematics::pick_result &r, float dist, const Fvector& start, const Fvector& dir, u16 bone_id)
+BOOL CSkeletonX_ST::PickBone(IKinematics::pick_result& r, float dist, const Fvector& start, const Fvector& dir, u16 bone_id)
 {
 	return inherited2::_PickBone(r, dist, start, dir, this, bone_id, iBase, iCount);
 }
-BOOL CSkeletonX_PM::PickBone(IKinematics::pick_result &r, float dist, const Fvector& start, const Fvector& dir, u16 bone_id)
+BOOL CSkeletonX_PM::PickBone(IKinematics::pick_result& r, float dist, const Fvector& start, const Fvector& dir, u16 bone_id)
 {
 	FSlideWindow& SW = nSWI.sw[0];
 	return inherited2::_PickBone(r, dist, start, dir, this, bone_id, iBase + SW.offset, SW.num_tris * 3);
 }
 
-
-void	CSkeletonX_ST::EnumBoneVertices(SEnumVerticesCallback &C, u16 bone_id)
+void	CSkeletonX_ST::EnumBoneVertices(SEnumVerticesCallback& C, u16 bone_id)
 {
 	inherited2::_EnumBoneVertices(C, this, bone_id, iBase, iCount);
 }
 
-void	CSkeletonX_PM::EnumBoneVertices(SEnumVerticesCallback &C, u16 bone_id)
+void	CSkeletonX_PM::EnumBoneVertices(SEnumVerticesCallback& C, u16 bone_id)
 {
 	FSlideWindow& SW = nSWI.sw[0];
 	inherited2::_EnumBoneVertices(C, this, bone_id, iBase + SW.offset, SW.num_tris * 3);
@@ -1088,7 +1084,7 @@ void CSkeletonX_ext::_FillVerticesHW4W(const Fmatrix& view, CSkeletonWallmark& w
 
 void CSkeletonX_ext::_FillVerticesHW1W(const Fmatrix& view, CSkeletonWallmark& wm, const Fvector& normal, float size, Fvisual* V, u16* indices, CBoneData::FacesVec& faces)
 {
-	vertHW_1W*			vertices;
+	vertHW_1W* vertices;
 	CHK_DX(V->p_rm_Vertices->Lock(V->vBase, V->vCount, (void**)&vertices, D3DLOCK_READONLY));
 	for (CBoneData::FacesVecIt it = faces.begin(); it != faces.end(); it++) {
 		Fvector			p[3];
@@ -1113,8 +1109,8 @@ void CSkeletonX_ext::_FillVerticesHW1W(const Fmatrix& view, CSkeletonWallmark& w
 			for (u32 k = 0; k < 3; k++) {
 				Fvector2& uv = F.uv[k];
 				view.transform_tiny(UV, p[k]);
-				uv.x = (1 + UV.x)*.5f;
-				uv.y = (1 - UV.y)*.5f;
+				uv.x = (1 + UV.x) * .5f;
+				uv.y = (1 - UV.y) * .5f;
 			}
 			wm.m_Faces.push_back(F);
 		}
@@ -1123,7 +1119,7 @@ void CSkeletonX_ext::_FillVerticesHW1W(const Fmatrix& view, CSkeletonWallmark& w
 }
 void CSkeletonX_ext::_FillVerticesHW2W(const Fmatrix& view, CSkeletonWallmark& wm, const Fvector& normal, float size, Fvisual* V, u16* indices, CBoneData::FacesVec& faces)
 {
-	vertHW_2W*			vertices;
+	vertHW_2W* vertices;
 	CHK_DX(V->p_rm_Vertices->Lock(V->vBase, V->vCount, (void**)&vertices, D3DLOCK_READONLY));
 
 	for (CBoneData::FacesVecIt it = faces.begin(); it != faces.end(); ++it)
@@ -1157,8 +1153,8 @@ void CSkeletonX_ext::_FillVerticesHW2W(const Fmatrix& view, CSkeletonWallmark& w
 			for (u32 k = 0; k < 3; k++) {
 				Fvector2& uv = F.uv[k];
 				view.transform_tiny(UV, p[k]);
-				uv.x = (1 + UV.x)*.5f;
-				uv.y = (1 - UV.y)*.5f;
+				uv.x = (1 + UV.x) * .5f;
+				uv.y = (1 - UV.y) * .5f;
 			}
 			wm.m_Faces.push_back(F);
 		}
@@ -1176,7 +1172,6 @@ void CSkeletonX_ext::_FillVerticesHW4W(const Fmatrix& view, CSkeletonWallmark& w
 	R_ASSERT2(0, "CSkeletonX_ext::_FillVerticesHW4W not implemented");
 }
 #endif	//	USE_DX10
-
 
 void CSkeletonX_ext::_FillVertices(const Fmatrix& view, CSkeletonWallmark& wm, const Fvector& normal, float size, Fvisual* V, u16 bone_id, u32 iBase, u32 iCount)
 {
@@ -1218,7 +1213,6 @@ void CSkeletonX_PM::FillVertices(const Fmatrix& view, CSkeletonWallmark& wm, con
 	inherited2::_FillVertices(view, wm, normal, size, this, bone_id, iBase + SW.offset, SW.num_tris * 3);
 }
 
-
 /*
 template < typename _Pred >
 IC void EnumFaces( _Pred &pred, CBoneData::FacesVec& faces)
@@ -1234,7 +1228,6 @@ void CSkeletonX_ext::TEnumBoneVertices	( Vertices1W &verteses, u16 bone_id, u16*
 		for (u32 k=0; k<3; k++){
 			vertBoned1W& vert		= Vertices1W[indices[idx+k]];
 		}}
-
 }
 void CSkeletonX_ext::TEnumBoneVertices	( Vertices2W &verteses, u16 bone_id, u16* indices, CBoneData::FacesVec& faces, SEnumVerticesCallback &C ) const
 {
@@ -1245,7 +1238,6 @@ void CSkeletonX_ext::TEnumBoneVertices	( Vertices2W &verteses, u16 bone_id, u16*
 			Fvector		P0,P1;
 			vertBoned2W& vert		= Vertices2W[indices[idx+k]];
 		}}
-
 }
 void CSkeletonX_ext::TEnumBoneVertices	( vertHW_1W &verteses, u16 bone_id, u16* indices, CBoneData::FacesVec& faces, SEnumVerticesCallback &C ) const
 {
@@ -1255,7 +1247,6 @@ void CSkeletonX_ext::TEnumBoneVertices	( vertHW_1W &verteses, u16 bone_id, u16* 
 		CSkeletonWallmark::WMFace F;
 		for (u32 k=0; k<3; k++){
 			vertHW_1W& vert			= vertices[indices[idx+k]];
-
 }
 void CSkeletonX_ext::TEnumBoneVertices	( vertHW_2W &verteses, u16 bone_id, u16* indices, CBoneData::FacesVec& faces, SEnumVerticesCallback &C ) const
 {
@@ -1266,15 +1257,12 @@ void CSkeletonX_ext::TEnumBoneVertices	( vertHW_2W &verteses, u16 bone_id, u16* 
 		for (u32 k=0; k<3; k++){
 			Fvector		P0,P1;
 			vertHW_2W& vert			= vertices[indices[idx+k]];
-
 		}}
-
 }
 */
 
-
 template <typename vertex_buffer_type>
-IC void TEnumBoneVertices(vertex_buffer_type vertices, u16* indices, CBoneData::FacesVec& faces, SEnumVerticesCallback &C)
+IC void TEnumBoneVertices(vertex_buffer_type vertices, u16* indices, CBoneData::FacesVec& faces, SEnumVerticesCallback& C)
 {
 	for (CBoneData::FacesVecIt it = faces.begin(); it != faces.end(); it++) {
 		u32 idx = (*it) * 3;
@@ -1286,12 +1274,11 @@ IC void TEnumBoneVertices(vertex_buffer_type vertices, u16* indices, CBoneData::
 	}
 }
 
-void	CSkeletonX_ext::_EnumBoneVertices(SEnumVerticesCallback &C, Fvisual* V, u16 bone_id, u32 iBase, u32 iCount) const
+void	CSkeletonX_ext::_EnumBoneVertices(SEnumVerticesCallback& C, Fvisual* V, u16 bone_id, u32 iBase, u32 iCount) const
 {
-
 	VERIFY(Parent && (ChildIDX != u16(-1)));
 	CBoneData& BD = Parent->LL_GetData(bone_id);
-	CBoneData::FacesVec*	faces = &BD.child_faces[ChildIDX];
+	CBoneData::FacesVec* faces = &BD.child_faces[ChildIDX];
 	u16* indices = 0;
 	//.	R_CHK				(V->pIndices->Lock(iBase,iCount,		(void**)&indices,	D3DLOCK_READONLY));
 
@@ -1313,7 +1300,7 @@ void	CSkeletonX_ext::_EnumBoneVertices(SEnumVerticesCallback &C, Fvisual* V, u16
 #else	USE_DX10
 	CHK_DX(V->p_rm_Indices->Lock(0, V->dwPrimitives * 3, (void**)&indices, D3DLOCK_READONLY));
 	// fill vertices
-	void				*vertices = 0;
+	void* vertices = 0;
 
 	CHK_DX(V->p_rm_Vertices->Lock(V->vBase, V->vCount, (void**)&vertices, D3DLOCK_READONLY));
 

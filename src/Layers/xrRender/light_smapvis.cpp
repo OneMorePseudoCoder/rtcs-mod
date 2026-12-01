@@ -18,7 +18,7 @@ void smapvis::invalidate()
 {
 	state = state_counting;
 	testQ_V = 0;
-	frame_sleep	= Device.dwFrame + ps_r__LightSleepFrames;
+	frame_sleep = Device.dwFrame + ps_r__LightSleepFrames;
 	invisible.clear();
 	resetoccq();
 }
@@ -28,7 +28,7 @@ void smapvis::begin()
 	RImplementation.clear_Counters();
 	switch (state)
 	{
-	case state_counting:	
+	case state_counting:
 		// do nothing -> we just prepare for testing process
 		break;
 	case state_working:
@@ -54,11 +54,11 @@ void smapvis::end()
 	RImplementation.stats.ic_total += ts;
 	RImplementation.set_Feedback(0, 0);
 
-	switch (state)			
+	switch (state)
 	{
 	case state_counting:
 		// switch to 'working'
-		if (sleep())		
+		if (sleep())
 		{
 			test_count = ts;
 			test_current = 0;
@@ -97,14 +97,14 @@ void smapvis::flushoccq()
 	if (state != state_working || !testQ_V)
 		return;
 
-	if (fragments == 0)		
+	if (fragments == 0)
 	{
 		// this is invisible shadow-caster, register it
 		// next time we will not get this caster, so 'test_current' remains the same
-		invisible.push_back	(testQ_V);
+		invisible.push_back(testQ_V);
 		test_count--;
-	} 
-	else 
+	}
+	else
 	{
 		// this is visible shadow-caster, advance testing
 		test_current++;
@@ -112,7 +112,7 @@ void smapvis::flushoccq()
 
 	testQ_V = 0;
 
-	if (test_current == test_count)	
+	if (test_current == test_count)
 	{
 		// we are at the end of list
 		if (state == state_working)
@@ -123,7 +123,7 @@ void smapvis::flushoccq()
 void smapvis::resetoccq()
 {
 	testQ_frame = Device.dwFrame;
-	if (pending) 
+	if (pending)
 	{
 		RImplementation.occq_free(testQ_id);
 		pending = false;
@@ -132,7 +132,7 @@ void smapvis::resetoccq()
 
 void smapvis::mark()
 {
-	RImplementation.stats.ic_culled	+= invisible.size();
+	RImplementation.stats.ic_culled += invisible.size();
 	u32 marker = RImplementation.marker + 1;	// we are called befor marker increment
 	for (u32 it = 0; it < invisible.size(); it++)
 		invisible[it]->vis.marker = marker;				// this effectively disables processing

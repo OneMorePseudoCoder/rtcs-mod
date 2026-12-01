@@ -206,7 +206,7 @@ bool bfCreateNamespaceTable(CLuaVirtualMachine* tpLuaVM, LPCSTR caNamespaceName)
 		}
 		LPSTR S1 = strchr(S, '.');
 		if (S1)
-			* S1 = 0;
+			*S1 = 0;
 		lua_pushstring(tpLuaVM, S);
 		lua_gettable(tpLuaVM, -2);
 		if (lua_isnil(tpLuaVM, -1))
@@ -373,7 +373,7 @@ bool Script::bfGetNamespaceTable(CLuaVirtualMachine* tpLuaVM, LPCSTR N)
 	{
 		if (!xr_strlen(S)) return (false);
 		LPSTR S1 = strchr(S, '.');
-		if (S1)* S1 = 0;
+		if (S1)*S1 = 0;
 		lua_pushstring(tpLuaVM, S);
 		lua_gettable(tpLuaVM, -2);
 		if (lua_isnil(tpLuaVM, -1))
@@ -409,7 +409,7 @@ CLuaVirtualMachine* Script::get_namespace_table(CLuaVirtualMachine* tpLuaVM, LPC
 			return (0);
 		LPSTR S1 = strchr(S, '.');
 		if (S1)
-			* S1 = 0;
+			*S1 = 0;
 		lua_pushstring(tpLuaVM, S);
 		lua_gettable(tpLuaVM, -2);
 		if (lua_isnil(tpLuaVM, -1))

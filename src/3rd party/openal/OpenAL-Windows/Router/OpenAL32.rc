@@ -27,37 +27,36 @@ LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 6,14,357,21
- PRODUCTVERSION 6,14,357,21
- FILEFLAGSMASK 0x3fL
+FILEVERSION 6, 14, 357, 21
+PRODUCTVERSION 6, 14, 357, 21
+FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
- FILEFLAGS 0x1L
+FILEFLAGS 0x1L
 #else
- FILEFLAGS 0x0L
+FILEFLAGS 0x0L
 #endif
- FILEOS 0x40004L
- FILETYPE 0x2L
- FILESUBTYPE 0x0L
+FILEOS 0x40004L
+FILETYPE 0x2L
+FILESUBTYPE 0x0L
 BEGIN
-    BLOCK "StringFileInfo"
-    BEGIN
-        BLOCK "040904b0"
-        BEGIN
-            VALUE "CompanyName", "Portions (C) Creative Labs Inc. and NVIDIA Corp."
-            VALUE "FileDescription", "Standard OpenAL(TM) Implementation"
-            VALUE "FileVersion", "6.14.0357.21"
-            VALUE "LegalCopyright", "Copyright (C) 2000-2006"
-            VALUE "OriginalFilename", "OpenAL32.dll"
-            VALUE "ProductName", "Standard OpenAL(TM) Library"
-            VALUE "ProductVersion", "6.14.0357.21"
-        END
-    END
-    BLOCK "VarFileInfo"
-    BEGIN
-        VALUE "Translation", 0x409, 1200
-    END
+BLOCK "StringFileInfo"
+BEGIN
+BLOCK "040904b0"
+BEGIN
+VALUE "CompanyName", "Portions (C) Creative Labs Inc. and NVIDIA Corp."
+VALUE "FileDescription", "Standard OpenAL(TM) Implementation"
+VALUE "FileVersion", "6.14.0357.21"
+VALUE "LegalCopyright", "Copyright (C) 2000-2006"
+VALUE "OriginalFilename", "OpenAL32.dll"
+VALUE "ProductName", "Standard OpenAL(TM) Library"
+VALUE "ProductVersion", "6.14.0357.21"
 END
-
+END
+BLOCK "VarFileInfo"
+BEGIN
+VALUE "Translation", 0x409, 1200
+END
+END
 
 #ifdef APSTUDIO_INVOKED
 /////////////////////////////////////////////////////////////////////////////
@@ -65,21 +64,21 @@ END
 // TEXTINCLUDE
 //
 
-1 TEXTINCLUDE 
+1 TEXTINCLUDE
 BEGIN
-    "resource.h\0"
+"resource.h\0"
 END
 
-2 TEXTINCLUDE 
+2 TEXTINCLUDE
 BEGIN
-    "#include ""afxres.h""\r\n"
-    "\0"
+"#include ""afxres.h""\r\n"
+"\0"
 END
 
-3 TEXTINCLUDE 
+3 TEXTINCLUDE
 BEGIN
-    "\r\n"
-    "\0"
+"\r\n"
+"\0"
 END
 
 #endif    // APSTUDIO_INVOKED
@@ -87,15 +86,11 @@ END
 #endif    // English (U.S.) resources
 /////////////////////////////////////////////////////////////////////////////
 
-
-
 #ifndef APSTUDIO_INVOKED
 /////////////////////////////////////////////////////////////////////////////
 //
 // Generated from the TEXTINCLUDE 3 resource.
 //
 
-
 /////////////////////////////////////////////////////////////////////////////
 #endif    // not APSTUDIO_INVOKED
-

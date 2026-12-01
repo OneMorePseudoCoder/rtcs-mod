@@ -1,6 +1,5 @@
 #pragma once
 
-
 #define DECLARE_MT_LOCK(lock) xrCriticalSection lock
 #define DECLARE_MT_SCOPE_LOCK(lock) ScopeLock scope(&lock); UNUSED(scope)
 

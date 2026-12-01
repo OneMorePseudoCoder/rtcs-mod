@@ -10,25 +10,24 @@ private:
 	typedef CInventoryItem	inherited;
 
 protected:
-	CPhysicItem		*m_physic_item;
+	CPhysicItem* m_physic_item;
 
 public:
-							CEatableItem				();
-	virtual					~CEatableItem				();
-	virtual	DLL_Pure*		_construct					();
-	virtual CEatableItem	*cast_eatable_item			()	{return this;}
+	CEatableItem();
+	virtual					~CEatableItem();
+	virtual	DLL_Pure* _construct();
+	virtual CEatableItem* cast_eatable_item() { return this; }
 
-	virtual void			Load						(LPCSTR section);
-	virtual bool			Useful						() const;
+	virtual void			Load(LPCSTR section);
+	virtual bool			Useful() const;
 
-	virtual BOOL			net_Spawn					(CSE_Abstract* DC);
+	virtual BOOL			net_Spawn(CSE_Abstract* DC);
 
-	virtual void			OnH_B_Independent			(bool just_before_destroy);
-	virtual void			OnH_A_Independent			();
-	virtual	bool			UseBy						(CEntityAlive* npc);
-	virtual	bool			Empty						()						{return PortionsNum()==0;};
-			int				PortionsNum					()	const				{return m_iPortionsNum;}
-protected:	
+	virtual void			OnH_B_Independent(bool just_before_destroy);
+	virtual void			OnH_A_Independent();
+	virtual	bool			UseBy(CEntityAlive* npc);
+	virtual	bool			Empty() { return PortionsNum() == 0; };
+	int				PortionsNum()	const { return m_iPortionsNum; }
+protected:
 	int						m_iPortionsNum;
 };
-

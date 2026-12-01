@@ -10,8 +10,7 @@ class ENGINE_API CMotionDef;
 //заканчиваем стрельбу, только, если кончились патроны
 #define WEAPON_ININITE_QUEUE -1
 
-
-class CWeaponMagazined: public CWeapon
+class CWeaponMagazined : public CWeapon
 {
 private:
 	typedef CWeapon inherited;
@@ -39,84 +38,83 @@ public:
 	virtual void    CheckMagazine();
 	virtual void	UnloadMagazine(bool spawn_ammo = true);
 	virtual void	OnMotionMark(u32 state, const motion_marks& M);
-	virtual int     CheckAmmoBeforeReload(u8 &v_ammoType);
+	virtual int     CheckAmmoBeforeReload(u8& v_ammoType);
 
 	bool            m_bNeedBulletInGun;
 	bool            m_bCustomShotSounds;
 protected:
 
-	virtual void	OnMagazineEmpty	();
+	virtual void	OnMagazineEmpty();
 
-	virtual void	switch2_Idle	();
-	virtual void	switch2_Fire	();
-	virtual void	switch2_Empty	();
-	virtual void	switch2_Reload	();
-	virtual void	switch2_Hiding	();
-	virtual void	switch2_Hidden	();
-	virtual void	switch2_Showing	();
-	virtual void    switch2_Unmis	();
+	virtual void	switch2_Idle();
+	virtual void	switch2_Fire();
+	virtual void	switch2_Empty();
+	virtual void	switch2_Reload();
+	virtual void	switch2_Hiding();
+	virtual void	switch2_Hidden();
+	virtual void	switch2_Showing();
+	virtual void    switch2_Unmis();
 
-	virtual void	OnShot			();	
-	
-	virtual void	OnEmptyClick	();
+	virtual void	OnShot();
 
-	virtual void	OnAnimationEnd	(u32 state);
-	virtual void	OnStateSwitch	(u32 S);
+	virtual void	OnEmptyClick();
 
-	virtual void	UpdateSounds	();
+	virtual void	OnAnimationEnd(u32 state);
+	virtual void	OnStateSwitch(u32 S);
 
-	bool			TryReload		();
+	virtual void	UpdateSounds();
+
+	bool			TryReload();
 
 protected:
 	virtual void	ReloadMagazine();
-			void	ApplySilencerKoeffs();
-			void	ResetSilencerKoeffs();
+	void	ApplySilencerKoeffs();
+	void	ResetSilencerKoeffs();
 
-	virtual void	state_Fire		(float dt);
-	virtual void	state_MagEmpty	(float dt);
-	virtual void	state_Misfire	(float dt);
+	virtual void	state_Fire(float dt);
+	virtual void	state_MagEmpty(float dt);
+	virtual void	state_Misfire(float dt);
 public:
-					CWeaponMagazined	(ESoundTypes eSoundType=SOUND_TYPE_WEAPON_SUBMACHINEGUN);
-	virtual			~CWeaponMagazined	();
+	CWeaponMagazined(ESoundTypes eSoundType = SOUND_TYPE_WEAPON_SUBMACHINEGUN);
+	virtual			~CWeaponMagazined();
 
-	virtual void	Load			(LPCSTR section);
-			void	LoadSilencerKoeffs();
-	virtual CWeaponMagazined*cast_weapon_magazined	()		 {return this;}
-	virtual bool    UseScopeTexture ();
-	virtual void	SetDefaults		();
-	virtual void	FireStart		();
-	virtual void	FireEnd			();
-	virtual void	Reload			();
-	
+	virtual void	Load(LPCSTR section);
+	void	LoadSilencerKoeffs();
+	virtual CWeaponMagazined* cast_weapon_magazined() { return this; }
+	virtual bool    UseScopeTexture();
+	virtual void	SetDefaults();
+	virtual void	FireStart();
+	virtual void	FireEnd();
+	virtual void	Reload();
 
-	virtual	void	UpdateCL		();
-	virtual void	net_Destroy		();
-	virtual void	net_Export		(NET_Packet& P);
-	virtual void	net_Import		(NET_Packet& P);
+	virtual	void	UpdateCL();
+	virtual void	net_Destroy();
+	virtual void	net_Export(NET_Packet& P);
+	virtual void	net_Import(NET_Packet& P);
 
-	virtual void	OnH_A_Chield		();
+	virtual void	OnH_A_Chield();
 
-	virtual bool	Attach			(PIItem pIItem, bool b_send_event);
-	virtual bool	Detach			(const char* item_section_name, bool b_spawn_item);
-			bool	DetachScope		(const char* item_section_name, bool b_spawn_item);
-	virtual bool	CanAttach		(PIItem pIItem);
-	virtual bool	CanDetach		(const char* item_section_name);
+	virtual bool	Attach(PIItem pIItem, bool b_send_event);
+	virtual bool	Detach(const char* item_section_name, bool b_spawn_item);
+	bool	DetachScope(const char* item_section_name, bool b_spawn_item);
+	virtual bool	CanAttach(PIItem pIItem);
+	virtual bool	CanDetach(const char* item_section_name);
 
-	virtual void	InitAddons		();
+	virtual void	InitAddons();
 
-	virtual bool	Action			(u16 cmd, u32 flags);
-	bool			IsAmmoAvailable	();
+	virtual bool	Action(u16 cmd, u32 flags);
+	bool			IsAmmoAvailable();
 
-	virtual bool	GetBriefInfo	(II_BriefInfo& info);
+	virtual bool	GetBriefInfo(II_BriefInfo& info);
 
 public:
-	virtual bool	SwitchMode				();
-	virtual bool	SingleShotMode			()			{return 1 == m_iQueueSize;}
-	virtual void	SetQueueSize			(int size);
-	IC		int		GetQueueSize			() const	{return m_iQueueSize;};
-	virtual bool	StopedAfterQueueFired	()			{return m_bStopedAfterQueueFired; }
-	virtual void	StopedAfterQueueFired	(bool value){m_bStopedAfterQueueFired = value; }
-	virtual float	GetFireDispersion		(float cartridge_k, bool for_crosshair = false);
+	virtual bool	SwitchMode();
+	virtual bool	SingleShotMode() { return 1 == m_iQueueSize; }
+	virtual void	SetQueueSize(int size);
+	IC		int		GetQueueSize() const { return m_iQueueSize; };
+	virtual bool	StopedAfterQueueFired() { return m_bStopedAfterQueueFired; }
+	virtual void	StopedAfterQueueFired(bool value) { m_bStopedAfterQueueFired = value; }
+	virtual float	GetFireDispersion(float cartridge_k, bool for_crosshair = false);
 
 protected:
 	//максимальный размер очереди, которой можно стрельнуть
@@ -147,33 +145,33 @@ protected:
 	bool m_bLockType;
 
 public:
-	virtual void	OnZoomIn			();
-	virtual void	OnZoomOut			();
-			void	OnNextFireMode		();
-			void	OnPrevFireMode		();
-			bool	HasFireModes		() { return m_bHasDifferentFireModes; };
-	virtual	int		GetCurrentFireMode	() { return m_aFireModes[m_iCurFireMode]; };	
+	virtual void	OnZoomIn();
+	virtual void	OnZoomOut();
+	void	OnNextFireMode();
+	void	OnPrevFireMode();
+	bool	HasFireModes() { return m_bHasDifferentFireModes; };
+	virtual	int		GetCurrentFireMode() { return m_aFireModes[m_iCurFireMode]; };
 
-	virtual void	save				(NET_Packet &output_packet);
-	virtual void	load				(IReader &input_packet);
-
-protected:
-	virtual bool	install_upgrade_impl( LPCSTR section, bool test );
+	virtual void	save(NET_Packet& output_packet);
+	virtual void	load(IReader& input_packet);
 
 protected:
-	virtual bool	AllowFireWhileWorking() {return false;}
+	virtual bool	install_upgrade_impl(LPCSTR section, bool test);
+
+protected:
+	virtual bool	AllowFireWhileWorking() { return false; }
 
 	//виртуальные функции для проигрывания анимации HUD
-	virtual void	PlayAnimShow		();
-	virtual void	PlayAnimHide		();
-	virtual void	PlayAnimReload		();
-	virtual void	PlayAnimIdle		();
-	virtual void	PlayAnimShoot		();
-	virtual void	PlayReloadSound		();
-	virtual void	PlayAnimAim			();
-	virtual void	PlayAnimBore		();
-	virtual void	PlayAnimIdleSprint	();
-	virtual void	PlayAnimIdleMoving	();
+	virtual void	PlayAnimShow();
+	virtual void	PlayAnimHide();
+	virtual void	PlayAnimReload();
+	virtual void	PlayAnimIdle();
+	virtual void	PlayAnimShoot();
+	virtual void	PlayReloadSound();
+	virtual void	PlayAnimAim();
+	virtual void	PlayAnimBore();
+	virtual void	PlayAnimIdleSprint();
+	virtual void	PlayAnimIdleMoving();
 
 	xr_unordered_map<LPCSTR, bool> psAnimationList;
 
@@ -183,16 +181,14 @@ protected:
 
 	bool WeaponSoundExist(LPCSTR section, LPCSTR sound_name) const;
 
-	virtual	int		ShotsFired			() { return m_iShotNum; }
-	virtual float	GetWeaponDeterioration	();
+	virtual	int		ShotsFired() { return m_iShotNum; }
+	virtual float	GetWeaponDeterioration();
 
-
-	virtual void	FireBullet			(const Fvector& pos, 
-        								 const Fvector& dir, 
-										 float fire_disp,
-										 const CCartridge& cartridge,
-										 u16 parent_id,
-										 u16 weapon_id,
-										 bool send_hit);
-
+	virtual void	FireBullet(const Fvector& pos,
+		const Fvector& dir,
+		float fire_disp,
+		const CCartridge& cartridge,
+		u16 parent_id,
+		u16 weapon_id,
+		bool send_hit);
 };

@@ -10,7 +10,6 @@
 #include "../xrRenderDX9/dx9r_constants_cache.h"
 #endif	//	USE_DX10
 
-
 /*
 template <class T, u32 limit>
 class	R_constant_cache

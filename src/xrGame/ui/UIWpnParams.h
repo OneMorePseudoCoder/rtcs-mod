@@ -10,15 +10,15 @@ class CInventoryItem;
 
 struct SLuaWpnParams;
 
-class CUIWpnParams : public CUIWindow 
+class CUIWpnParams : public CUIWindow
 {
 public:
-							CUIWpnParams		();
-	virtual					~CUIWpnParams		();
+	CUIWpnParams();
+	virtual					~CUIWpnParams();
 
-	void 					InitFromXml			(CUIXml& xml_doc);
-	void					SetInfo				(CInventoryItem* slot_wpn, CInventoryItem& cur_wpn);
-	bool 					Check				(const shared_str& wpn_section);
+	void 					InitFromXml(CUIXml& xml_doc);
+	void					SetInfo(CInventoryItem* slot_wpn, CInventoryItem& cur_wpn);
+	bool 					Check(const shared_str& wpn_section);
 
 protected:
 	CUIDoubleProgressBar	m_progressAccuracy; // red or green
@@ -43,7 +43,7 @@ protected:
 	CUIStatic				m_stAmmoType1;
 	CUIStatic				m_stAmmoType2;
 	CUIStatic				m_Prop_line;
-	
+
 	CUITextWnd				m_textAccuracy_inc;
 	CUITextWnd				m_textHandling_inc;
 	CUITextWnd				m_textDamage_inc;
@@ -56,14 +56,14 @@ protected:
 
 // -------------------------------------------------------------------------------------------------
 
-class CUIConditionParams : public CUIWindow 
+class CUIConditionParams : public CUIWindow
 {
 public:
-							CUIConditionParams	();
-	virtual					~CUIConditionParams	();
+	CUIConditionParams();
+	virtual					~CUIConditionParams();
 
-	void 					InitFromXml			(CUIXml& xml_doc);
-	void					SetInfo				(CInventoryItem const* slot_wpn, CInventoryItem const& cur_wpn);
+	void 					InitFromXml(CUIXml& xml_doc);
+	void					SetInfo(CInventoryItem const* slot_wpn, CInventoryItem const& cur_wpn);
 
 protected:
 	CUIDoubleProgressBar	m_progress; // red or green

@@ -108,7 +108,7 @@ private:
 	}
 
 public:
-	IC CTimerFactored() : m_time_factor(1.f), m_real_ticks(0), m_ticks(0), timerStarted_(false) { }
+	IC CTimerFactored() : m_time_factor(1.f), m_real_ticks(0), m_ticks(0), timerStarted_(false) {}
 
 	ICF	void Start() override
 	{
@@ -162,7 +162,6 @@ public:
 };
 
 class XRCORE_API CTimer_paused_ex : public CTimerFactored {
-
 	u64							save_clock;
 
 public:
@@ -200,7 +199,6 @@ public:
 	virtual ~CTimer_paused() { g_pauseMngr.UnRegister(this); }
 };
 
-
 extern XRCORE_API BOOL			g_bEnableStatGather;
 class XRCORE_API CStatTimer
 {
@@ -233,7 +231,6 @@ public:
 
 	IC	float	GetElapsed_sec() const
 	{
-
 		float _result = float(double(GetElapsed_mcs()) / 1000000);
 
 		return _result;

@@ -19,7 +19,7 @@ CHW HW;
 D3DCAPS9 caps;
 
 #ifdef DEBUG
-IDirect3DStateBlock9*	dwDebugSB = 0;
+IDirect3DStateBlock9* dwDebugSB = 0;
 #endif
 
 CHW::CHW() :
@@ -64,7 +64,7 @@ void CHW::Reset(HWND hwnd)
 	}
 
 	bool bNoManagedTex = !!RImplementation.o.managed_tex_disabled;
-	while (TRUE) 
+	while (TRUE)
 	{
 		HRESULT result;
 
@@ -100,7 +100,7 @@ void CHW::CreateD3D()
 	LPCSTR _name = "d3d9.dll";
 	hD3D = LoadLibrary(_name);
 	R_ASSERT2(hD3D, "Can't find 'd3d9.dll'\nPlease install latest version of DirectX before running this program");
-	typedef IDirect3D9 * WINAPI _Direct3DCreate9(UINT SDKVersion);
+	typedef IDirect3D9* WINAPI _Direct3DCreate9(UINT SDKVersion);
 	_Direct3DCreate9* createD3D = (_Direct3DCreate9*)GetProcAddress(hD3D, "Direct3DCreate9");	R_ASSERT(createD3D);
 	this->pD3D = createD3D(D3D_SDK_VERSION);
 	R_ASSERT2(this->pD3D, "Please install DirectX 9.0c");
@@ -126,10 +126,10 @@ D3DFORMAT CHW::selectDepthStencil(D3DFORMAT fTarget)
 	static	D3DFORMAT	fDS_Try1[6] =
 	{ D3DFMT_D24S8,D3DFMT_D24X4S4,D3DFMT_D32,D3DFMT_D24X8,D3DFMT_D16,D3DFMT_D15S1 };
 
-	D3DFORMAT*	fDS_Try = fDS_Try1;
+	D3DFORMAT* fDS_Try = fDS_Try1;
 	int			fDS_Cnt = 6;
 
-	for (int it = 0; it < fDS_Cnt; it++) 
+	for (int it = 0; it < fDS_Cnt; it++)
 	{
 		if (SUCCEEDED(pD3D->CheckDeviceFormat(DevAdapter, DevT, fTarget, D3DUSAGE_DEPTHSTENCIL, D3DRTYPE_SURFACE, fDS_Try[it])))
 		{
@@ -156,13 +156,13 @@ void CHW::DestroyDevice()
 
 	_SHOW_REF("DeviceREF:", HW.pDevice);
 	_RELEASE(HW.pDevice);
-  
+
 	DestroyD3D();
 
 	free_vid_mode_list();
 }
 
-void	CHW::selectResolution(u32 &dwWidth, u32 &dwHeight, BOOL bWindowed)
+void	CHW::selectResolution(u32& dwWidth, u32& dwHeight, BOOL bWindowed)
 {
 	fill_vid_mode_list(this);
 
@@ -212,7 +212,6 @@ void		CHW::CreateDevice(HWND m_hWnd, bool move_window)
 	}
 #endif	//	MASTER_GOLD
 
-
 	// Display the name of video board
 	D3DADAPTER_IDENTIFIER9	adapterID;
 	R_CHK(pD3D->GetAdapterIdentifier(DevAdapter, 0, &adapterID));
@@ -232,8 +231,8 @@ void		CHW::CreateDevice(HWND m_hWnd, bool move_window)
 	R_CHK(pD3D->GetAdapterDisplayMode(DevAdapter, &mWindowed));
 
 	// Select back-buffer & depth-stencil format
-	D3DFORMAT&	fTarget = Caps.fTarget;
-	D3DFORMAT&	fDepth = Caps.fDepth;
+	D3DFORMAT& fTarget = Caps.fTarget;
+	D3DFORMAT& fDepth = Caps.fDepth;
 	if (bWindowed)
 	{
 		fTarget = mWindowed.Format;
@@ -271,7 +270,7 @@ void		CHW::CreateDevice(HWND m_hWnd, bool move_window)
 		fDepth = selectDepthStencil(fTarget);
 	}
 
-	if ((D3DFMT_UNKNOWN == fTarget)) 
+	if ((D3DFMT_UNKNOWN == fTarget))
 	{
 		Msg("Failed to initialize graphics hardware.\n"
 			"Please try to restart the game.\n"
@@ -282,9 +281,8 @@ void		CHW::CreateDevice(HWND m_hWnd, bool move_window)
 		TerminateProcess(GetCurrentProcess(), 0);
 	}
 
-
 	// Set up the presentation parameters
-	D3DPRESENT_PARAMETERS&	P = DevPP;
+	D3DPRESENT_PARAMETERS& P = DevPP;
 	ZeroMemory(&P, sizeof(P));
 
 	selectResolution(P.BackBufferWidth, P.BackBufferHeight, bWindowed);
@@ -399,7 +397,6 @@ u32 CHW::selectGPU()
 	BOOL isIntelGMA = FALSE;
 
 	if (Caps.id_vendor == 0x8086) { // Intel
-
 #define GMA_SL_SIZE 43
 
 		DWORD IntelGMA_SoftList[GMA_SL_SIZE] = {
@@ -445,11 +442,11 @@ u32 CHW::selectGPU()
 
 	pD3D->GetDeviceCaps(DevAdapter, DevT, &caps);
 
-	if (caps.DevCaps&D3DDEVCAPS_HWTRANSFORMANDLIGHT)
+	if (caps.DevCaps & D3DDEVCAPS_HWTRANSFORMANDLIGHT)
 	{
 		if (Caps.bForceGPU_NonPure)	return D3DCREATE_HARDWARE_VERTEXPROCESSING;
 		else {
-			if (caps.DevCaps&D3DDEVCAPS_PUREDEVICE) return D3DCREATE_HARDWARE_VERTEXPROCESSING | D3DCREATE_PUREDEVICE;
+			if (caps.DevCaps & D3DDEVCAPS_PUREDEVICE) return D3DCREATE_HARDWARE_VERTEXPROCESSING | D3DCREATE_PUREDEVICE;
 			else return D3DCREATE_HARDWARE_VERTEXPROCESSING;
 		}
 		// return D3DCREATE_MIXED_VERTEXPROCESSING;
@@ -533,7 +530,6 @@ void	CHW::updateWindowProps(HWND m_hWnd)
 		SetWindowLongPtr(m_hWnd, GWL_STYLE, dwWindowStyle = (WS_POPUP | WS_VISIBLE));
 		SetWindowLongPtr(m_hWnd, GWL_EXSTYLE, WS_EX_TOPMOST);
 	}
-
 
 	ShowCursor(FALSE);
 	SetForegroundWindow(m_hWnd);

@@ -27,4 +27,3 @@ extern XRCORE_API xr_vector<shared_str>* LogFile;
 extern XRCORE_API BOOL LogExecCB;
 
 #endif
-

@@ -6,6 +6,6 @@
 #ifndef XRGAME_EXPORTS
 void  GameTypeChooser::FillProp(LPCSTR pref, PropItemVec& items)
 {
-	PHelper().CreateGameType		(items, PrepareKey(pref, "Game Type"), this);
+	PHelper().CreateGameType(items, PrepareKey(pref, "Game Type"), this);
 }
 #endif // #ifndef XRGAME_EXPORTS

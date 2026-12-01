@@ -13,11 +13,11 @@ enum ViewPort;
 class dxRenderDeviceRender : public IRenderDeviceRender
 {
 public:
-	static dxRenderDeviceRender& Instance() {  return *((dxRenderDeviceRender*)(&*Device.m_pRender));}
+	static dxRenderDeviceRender& Instance() { return *((dxRenderDeviceRender*)(&*Device.m_pRender)); }
 
 	dxRenderDeviceRender();
 
-	virtual void	Copy(IRenderDeviceRender &_in);
+	virtual void	Copy(IRenderDeviceRender& _in);
 
 	//	Gamma correction functions
 	virtual void	setGamma(float fGamma);
@@ -26,15 +26,15 @@ public:
 	virtual void	updateGamma();
 
 	//	Destroy
-	virtual void	OnDeviceDestroy( BOOL bKeepTextures);
+	virtual void	OnDeviceDestroy(BOOL bKeepTextures);
 	virtual void	ValidateHW();
 	virtual void	DestroyHW();
-	virtual void	Reset( HWND hWnd, u32 &dwWidth, u32 &dwHeight, float &fWidth_2, float &fHeight_2);
+	virtual void	Reset(HWND hWnd, u32& dwWidth, u32& dwHeight, float& fWidth_2, float& fHeight_2);
 	//	Init
 	virtual void	SetupStates();
 	virtual void	OnDeviceCreate(LPCSTR shName);
-	virtual void	Create( HWND hWnd, u32 &dwWidth, u32 &dwHeight, float &fWidth_2, float &fHeight_2, bool);
-	virtual void	SetupGPU( BOOL bForceGPU_SW, BOOL bForceGPU_NonPure, BOOL bForceGPU_REF);
+	virtual void	Create(HWND hWnd, u32& dwWidth, u32& dwHeight, float& fWidth_2, float& fHeight_2, bool);
+	virtual void	SetupGPU(BOOL bForceGPU_SW, BOOL bForceGPU_NonPure, BOOL bForceGPU_REF);
 	//	Overdraw
 	virtual void	overdrawBegin();
 	virtual void	overdrawEnd();
@@ -60,11 +60,11 @@ public:
 	virtual void	End();
 	virtual void	ClearTarget();
 	virtual void	SwitchViewPortRTZB(ViewPort vp);
-	virtual void	SetCacheXform(Fmatrix &mView, Fmatrix &mProject);
+	virtual void	SetCacheXform(Fmatrix& mView, Fmatrix& mProject);
 	virtual void	OnAssetsChanged();
 
 public:
-	CResourceManager*	Resources;
+	CResourceManager* Resources;
 	ref_shader			m_WireShader;
 	ref_shader			m_SelectionShader;
 

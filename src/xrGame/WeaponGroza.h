@@ -8,7 +8,7 @@ class CWeaponGroza :
 {
 	typedef CWeaponMagazinedWGrenade inherited;
 public:
-				CWeaponGroza();
+	CWeaponGroza();
 	virtual		~CWeaponGroza();
 
 	DECLARE_SCRIPT_REGISTER_FUNCTION

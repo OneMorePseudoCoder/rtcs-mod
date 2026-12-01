@@ -27,7 +27,7 @@ void CRenderTarget::phase_cut()
 	float d_Z = 1.f, d_W = 1.f;
 
 	// Fill vertex buffer
-	FVF::TL* pv = (FVF::TL*) RCache.Vertex.Lock(4, g_combine->vb_stride, Offset);
+	FVF::TL* pv = (FVF::TL*)RCache.Vertex.Lock(4, g_combine->vb_stride, Offset);
 
 	pv->set(EPS, float(_h + EPS), d_Z, d_W, C, p0.x, p1.y);	pv++;
 	pv->set(EPS, EPS, d_Z, d_W, C, p0.x, p0.y); pv++;

@@ -18,30 +18,26 @@
  * Or go to http://www.gnu.org/copyleft/lgpl.html
  */
 
-
-
-
 #include "alList.h"
 #include <windows.h>
 #include <stdio.h>
 #include <stdlib.h>
 
+ //****************************************************************************
+ //****************************************************************************
+ //
+ // Defines
+ //
+ //****************************************************************************
+ //****************************************************************************
 
-//****************************************************************************
-//****************************************************************************
-//
-// Defines
-//
-//****************************************************************************
-//****************************************************************************
-
-//
-// Some occasionally useful debugging stuff.
-//
+ //
+ // Some occasionally useful debugging stuff.
+ //
 #if(DBG)
-    #ifndef ASSERT
-    static ALint alListDebugAssertsEnabled = 1;
-    #define ASSERT(exp)                                                     \
+#ifndef ASSERT
+static ALint alListDebugAssertsEnabled = 1;
+#define ASSERT(exp)                                                     \
         {                                                                   \
             if(!(exp) && alListDebugAssertsEnabled)                         \
             {                                                               \
@@ -58,14 +54,12 @@
             }                                                               \
         }
 
-    #endif
-#else
-    #ifndef ASSERT
-    #define ASSERT(exp)
-    #endif
 #endif
-
-
+#else
+#ifndef ASSERT
+#define ASSERT(exp)
+#endif
+#endif
 
 //****************************************************************************
 //****************************************************************************
@@ -82,67 +76,65 @@
 //
 ALvoid alListAddEntry
 (
-    IN  ALlist* pList,
-    IN  ALlistEntry* pEntry
+	IN  ALlist* pList,
+	IN  ALlistEntry* pEntry
 )
 {
 #if(DBG)
-    ALlistEntry* pCurrent = 0;
+	ALlistEntry* pCurrent = 0;
 #endif
 
-    ASSERT(pList);
-    ASSERT(pEntry);
-    ASSERT(pList->Locked);
-    ASSERT(!pEntry->Next);
-    ASSERT(!pEntry->Previous);
+	ASSERT(pList);
+	ASSERT(pEntry);
+	ASSERT(pList->Locked);
+	ASSERT(!pEntry->Next);
+	ASSERT(!pEntry->Previous);
 
-    //
-    // Verify the entry doesn't already exist.
-    //
+	//
+	// Verify the entry doesn't already exist.
+	//
 #if(DBG)
-    pCurrent = pList->Head;
-    while(pCurrent)
-    {
-        if(pCurrent == pEntry)
-        {
-            break;
-        }
+	pCurrent = pList->Head;
+	while (pCurrent)
+	{
+		if (pCurrent == pEntry)
+		{
+			break;
+		}
 
-        pCurrent = pCurrent->Next;
-    }
+		pCurrent = pCurrent->Next;
+	}
 
-    if(pCurrent)
-    {
-        // Duplicate entries are not supported.
-        ASSERT(0);
-        return;
-    }
+	if (pCurrent)
+	{
+		// Duplicate entries are not supported.
+		ASSERT(0);
+		return;
+	}
 #endif
 
+	//
+	// Add the item to the tail of the list.
+	//
+	if (pList->Tail)
+	{
+		pList->Tail->Next = pEntry;
+	}
 
-    //
-    // Add the item to the tail of the list.
-    //
-    if(pList->Tail)
-    {
-        pList->Tail->Next = pEntry;
-    }
+	pEntry->Previous = pList->Tail;
+	pList->Tail = pEntry;
 
-    pEntry->Previous = pList->Tail;
-    pList->Tail = pEntry;
+	//
+	// Check if this is the first entry.
+	//
+	if (!pList->Head)
+	{
+		pList->Head = pEntry;
+		pList->Current = pEntry;
+	}
 
-    //
-    // Check if this is the first entry.
-    //
-    if(!pList->Head)
-    {
-        pList->Head = pEntry;
-        pList->Current = pEntry;
-    }
-
-    pList->NumberOfEntries++;
+	pList->NumberOfEntries++;
 }
-
 
 //*****************************************************************************
 // alListAddEntryToHead
@@ -151,66 +143,64 @@ ALvoid alListAddEntry
 //
 ALvoid alListAddEntryToHead
 (
-    IN  ALlist* pList,
-    IN  ALlistEntry* pEntry
+	IN  ALlist* pList,
+	IN  ALlistEntry* pEntry
 )
 {
 #if(DBG)
-    ALlistEntry* pCurrent = 0;
+	ALlistEntry* pCurrent = 0;
 #endif
-    ASSERT(pList);
-    ASSERT(pEntry);
-    ASSERT(pList->Locked);
-    ASSERT(!pEntry->Next);
-    ASSERT(!pEntry->Previous);
+	ASSERT(pList);
+	ASSERT(pEntry);
+	ASSERT(pList->Locked);
+	ASSERT(!pEntry->Next);
+	ASSERT(!pEntry->Previous);
 
-    //
-    // Verify the entry doesn't already exist.
-    //
+	//
+	// Verify the entry doesn't already exist.
+	//
 #if(DBG)
-    pCurrent = pList->Head;
-    while(pCurrent)
-    {
-        if(pCurrent == pEntry)
-        {
-            break;
-        }
+	pCurrent = pList->Head;
+	while (pCurrent)
+	{
+		if (pCurrent == pEntry)
+		{
+			break;
+		}
 
-        pCurrent = pCurrent->Next;
-    }
+		pCurrent = pCurrent->Next;
+	}
 
-    if(pCurrent)
-    {
-        // Duplicate entries are not supported.
-        ASSERT(0);
-        return;
-    }
+	if (pCurrent)
+	{
+		// Duplicate entries are not supported.
+		ASSERT(0);
+		return;
+	}
 #endif
 
+	//
+	// Add the item to the head of the list.
+	//
+	if (pList->Head)
+	{
+		pList->Head->Previous = pEntry;
+	}
 
-    //
-    // Add the item to the head of the list.
-    //
-    if(pList->Head)
-    {
-        pList->Head->Previous = pEntry;
-    }
+	pEntry->Next = pList->Head;
+	pList->Head = pEntry;
 
-    pEntry->Next = pList->Head;
-    pList->Head = pEntry;
+	//
+	// Check if this is the first entry.
+	//
+	if (!pList->Tail)
+	{
+		pList->Tail = pEntry;
+		pList->Current = pEntry;
+	}
 
-    //
-    // Check if this is the first entry.
-    //
-    if(!pList->Tail)
-    {
-        pList->Tail = pEntry;
-        pList->Current = pEntry;
-    }
-
-    pList->NumberOfEntries++;
+	pList->NumberOfEntries++;
 }
-
 
 //*****************************************************************************
 // alListAcquireLock
@@ -220,22 +210,21 @@ ALvoid alListAddEntryToHead
 //
 ALvoid alListAcquireLock
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ASSERT(pList);
+	ASSERT(pList);
 
-    EnterCriticalSection(&pList->Lock);
+	EnterCriticalSection(&pList->Lock);
 #if(DBG)
-    pList->Locked++;
+	pList->Locked++;
 #endif
 
-    //
-    // Check that only one person has the lock.
-    //
-    ASSERT(pList->Locked == 1);
+	//
+	// Check that only one person has the lock.
+	//
+	ASSERT(pList->Locked == 1);
 }
-
 
 //*****************************************************************************
 // alListCreate
@@ -244,32 +233,31 @@ ALvoid alListAcquireLock
 //
 ALboolean alListCreate
 (
-    OUT ALlist** ppList
+	OUT ALlist** ppList
 )
 {
-    ALlist* pList = 0;
+	ALlist* pList = 0;
 
-    ASSERT(ppList);
+	ASSERT(ppList);
 
-    //
-    // Allocate and initialize the list context.
-    //
-    *ppList = 0;
-    pList = (ALlist*)malloc(sizeof(ALlist));
-    if(!pList)
-    {
-        // Failed to allocate the list!
-        ASSERT(0);
-        return FALSE;
-    }
+	//
+	// Allocate and initialize the list context.
+	//
+	*ppList = 0;
+	pList = (ALlist*)malloc(sizeof(ALlist));
+	if (!pList)
+	{
+		// Failed to allocate the list!
+		ASSERT(0);
+		return FALSE;
+	}
 
-    memset(pList, 0, sizeof(ALlist));
-    InitializeCriticalSection(&pList->Lock);
-    pList->NumberOfEntries = 0;
-    *ppList = pList;
-    return TRUE;
+	memset(pList, 0, sizeof(ALlist));
+	InitializeCriticalSection(&pList->Lock);
+	pList->NumberOfEntries = 0;
+	*ppList = pList;
+	return TRUE;
 }
-
 
 //*****************************************************************************
 // alListFree
@@ -278,24 +266,23 @@ ALboolean alListCreate
 //
 ALvoid alListFree
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ASSERT(pList);
-    ASSERT(!pList->Head);
+	ASSERT(pList);
+	ASSERT(!pList->Head);
 
-    //
-    // Free the resources allocated during the creation.
-    //
-    if(pList)
-    {
-        DeleteCriticalSection(&pList->Lock);
-        free(pList);
-    }
+	//
+	// Free the resources allocated during the creation.
+	//
+	if (pList)
+	{
+		DeleteCriticalSection(&pList->Lock);
+		free(pList);
+	}
 
-    return;
+	return;
 }
-
 
 //*****************************************************************************
 // alListGetData
@@ -304,14 +291,13 @@ ALvoid alListFree
 //
 ALvoid* alListGetData
 (
-    IN  ALlistEntry* pEntry
+	IN  ALlistEntry* pEntry
 )
 {
-    ASSERT(pEntry);
+	ASSERT(pEntry);
 
-    return pEntry->Data;
+	return pEntry->Data;
 }
-
 
 //*****************************************************************************
 // alListGetEntryAt
@@ -320,26 +306,25 @@ ALvoid* alListGetData
 //
 ALlistEntry* alListGetEntryAt
 (
-    IN  ALlist* pList,
-    IN  ALint Index
+	IN  ALlist* pList,
+	IN  ALint Index
 )
 {
-    ALlistEntry* pEntry = 0;
-    ALint i;
+	ALlistEntry* pEntry = 0;
+	ALint i;
 
-    ASSERT(pList);
-    ASSERT(pList->Locked);
-    ASSERT(Index < pList->NumberOfEntries);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
+	ASSERT(Index < pList->NumberOfEntries);
 
-    pEntry = pList->Head;
-    for(i = 0; i < Index && pEntry; i++)
-    {
-        pEntry = pEntry->Next;
-    }
+	pEntry = pList->Head;
+	for (i = 0; i < Index && pEntry; i++)
+	{
+		pEntry = pEntry->Next;
+	}
 
-    return pEntry;
+	return pEntry;
 }
-
 
 //*****************************************************************************
 // alListGetEntryCount
@@ -348,13 +333,12 @@ ALlistEntry* alListGetEntryAt
 //
 ALint alListGetEntryCount
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ASSERT(pList->Locked);
-    return pList->NumberOfEntries;
+	ASSERT(pList->Locked);
+	return pList->NumberOfEntries;
 }
-
 
 //*****************************************************************************
 // alListGetHead
@@ -363,15 +347,14 @@ ALint alListGetEntryCount
 //
 ALlistEntry* alListGetHead
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    return pList->Head;
+	return pList->Head;
 }
-
 
 //*****************************************************************************
 // alListGetNext
@@ -382,20 +365,19 @@ ALlistEntry* alListGetHead
 //
 ALlistEntry* alListGetNext
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    if(!pList->Current)
-    {
-        return 0;
-    }
+	if (!pList->Current)
+	{
+		return 0;
+	}
 
-    return pList->Current->Next;
+	return pList->Current->Next;
 }
-
 
 //*****************************************************************************
 // alListGetPrevious
@@ -405,20 +387,19 @@ ALlistEntry* alListGetNext
 //
 ALlistEntry* alListGetPrevious
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    if(!pList->Current)
-    {
-        return 0;
-    }
+	if (!pList->Current)
+	{
+		return 0;
+	}
 
-    return pList->Current->Previous;
+	return pList->Current->Previous;
 }
-
 
 //*****************************************************************************
 // alListGetTail
@@ -427,15 +408,14 @@ ALlistEntry* alListGetPrevious
 //
 ALlistEntry* alListGetTail
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    return pList->Tail;
+	return pList->Tail;
 }
-
 
 //*****************************************************************************
 // alListInitializeEntry
@@ -444,17 +424,16 @@ ALlistEntry* alListGetTail
 //
 ALvoid alListInitializeEntry
 (
-    ALlistEntry* pEntry,
-    ALvoid* pData
+	ALlistEntry* pEntry,
+	ALvoid* pData
 )
 {
-    ASSERT(pEntry);
+	ASSERT(pEntry);
 
-    pEntry->Data = pData;
-    pEntry->Next = 0;
-    pEntry->Previous = 0;
+	pEntry->Data = pData;
+	pEntry->Next = 0;
+	pEntry->Previous = 0;
 }
-
 
 //*****************************************************************************
 // alListIsEmpty
@@ -463,15 +442,14 @@ ALvoid alListInitializeEntry
 //
 ALboolean alListIsEmpty
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    return (pList->Head == 0);
+	return (pList->Head == 0);
 }
-
 
 //*****************************************************************************
 // alListIteratorGet
@@ -480,15 +458,14 @@ ALboolean alListIsEmpty
 //
 ALlistEntry* alListIteratorGet
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    return pList->Current;
+	return pList->Current;
 }
-
 
 //*****************************************************************************
 // alListIteratorFindData
@@ -498,33 +475,32 @@ ALlistEntry* alListIteratorGet
 //
 ALlistEntry* alListIteratorFindData
 (
-    IN  ALlist* pList,
-    IN  ALvoid* pData
+	IN  ALlist* pList,
+	IN  ALvoid* pData
 )
 {
-    ALlistEntry* pCurrent = 0;
+	ALlistEntry* pCurrent = 0;
 
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    //
-    // Find the item.
-    //
-    pCurrent = pList->Head;
-    while(pCurrent)
-    {
-        if(pCurrent->Data == pData)
-        {
-            break;
-        }
+	//
+	// Find the item.
+	//
+	pCurrent = pList->Head;
+	while (pCurrent)
+	{
+		if (pCurrent->Data == pData)
+		{
+			break;
+		}
 
-        pCurrent = pCurrent->Next;
-    }
+		pCurrent = pCurrent->Next;
+	}
 
-    pList->Current = pCurrent;
-    return pCurrent;
+	pList->Current = pCurrent;
+	return pCurrent;
 }
-
 
 //*****************************************************************************
 // alListIteratorNext
@@ -534,21 +510,20 @@ ALlistEntry* alListIteratorFindData
 //
 ALlistEntry* alListIteratorNext
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    if(!pList->Current)
-    {
-        return 0;
-    }
+	if (!pList->Current)
+	{
+		return 0;
+	}
 
-    pList->Current = pList->Current->Next;
-    return pList->Current;
+	pList->Current = pList->Current->Next;
+	return pList->Current;
 }
-
 
 //*****************************************************************************
 // alListIteratorPrevious
@@ -558,21 +533,20 @@ ALlistEntry* alListIteratorNext
 //
 ALlistEntry* alListIteratorPrevious
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    if(!pList->Current)
-    {
-        return 0;
-    }
+	if (!pList->Current)
+	{
+		return 0;
+	}
 
-    pList->Current = pList->Current->Previous;
-    return pList->Current;
+	pList->Current = pList->Current->Previous;
+	return pList->Current;
 }
-
 
 //*****************************************************************************
 // alListIteratorRemove
@@ -582,74 +556,73 @@ ALlistEntry* alListIteratorPrevious
 //
 ALlistEntry* alListIteratorRemove
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ALlistEntry* pEntry = 0;
+	ALlistEntry* pEntry = 0;
 
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    //
-    // Make sure we aren't at the end of the list.
-    //
-    if(!pList->Current)
-    {
-        return 0;
-    }
+	//
+	// Make sure we aren't at the end of the list.
+	//
+	if (!pList->Current)
+	{
+		return 0;
+	}
 
-    //
-    // Remove the item from the list.
-    //
-    pEntry = pList->Current;
+	//
+	// Remove the item from the list.
+	//
+	pEntry = pList->Current;
 
-    //
-    // Fix up the next item in the list.
-    //
-    if(pEntry->Next)
-    {
-        pEntry->Next->Previous = pEntry->Previous;
-    }
+	//
+	// Fix up the next item in the list.
+	//
+	if (pEntry->Next)
+	{
+		pEntry->Next->Previous = pEntry->Previous;
+	}
 
-    //
-    // Fix up the previous item in the list.
-    //
-    if(pEntry->Previous)
-    {
-        pEntry->Previous->Next = pEntry->Next;
-    }
+	//
+	// Fix up the previous item in the list.
+	//
+	if (pEntry->Previous)
+	{
+		pEntry->Previous->Next = pEntry->Next;
+	}
 
-    //
-    // Fix up the current pointer.
-    //
-    pList->Current = pEntry->Next;
+	//
+	// Fix up the current pointer.
+	//
+	pList->Current = pEntry->Next;
 
-    //
-    // Check the head pointer.
-    //
-    if(pList->Head == pEntry)
-    {
-        pList->Head = pEntry->Next;
-    }
+	//
+	// Check the head pointer.
+	//
+	if (pList->Head == pEntry)
+	{
+		pList->Head = pEntry->Next;
+	}
 
-    //
-    // Check the tail pointer.
-    //
-    if(pList->Tail == pEntry)
-    {
-        pList->Tail = pEntry->Previous;
-    }
+	//
+	// Check the tail pointer.
+	//
+	if (pList->Tail == pEntry)
+	{
+		pList->Tail = pEntry->Previous;
+	}
 
-    //
-    // Set the entry pointers.
-    //
-    pEntry->Next = 0;
-    pEntry->Previous = 0;
-    pList->NumberOfEntries--;
-    ASSERT(0 <= pList->NumberOfEntries);
-    return pEntry;
+	//
+	// Set the entry pointers.
+	//
+	pEntry->Next = 0;
+	pEntry->Previous = 0;
+	pList->NumberOfEntries--;
+	ASSERT(0 <= pList->NumberOfEntries);
+	return pEntry;
 }
-
 
 //*****************************************************************************
 // alListIteratorReset
@@ -658,16 +631,15 @@ ALlistEntry* alListIteratorRemove
 //
 ALlistEntry* alListIteratorReset
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    pList->Current = pList->Head;
-    return pList->Current;
+	pList->Current = pList->Head;
+	return pList->Current;
 }
-
 
 //*****************************************************************************
 // alListIteratorSet
@@ -677,30 +649,29 @@ ALlistEntry* alListIteratorReset
 //
 ALlistEntry* alListIteratorSet
 (
-    IN  ALlist* pList,
-    IN  ALlistEntry* pEntry
+	IN  ALlist* pList,
+	IN  ALlistEntry* pEntry
 )
 {
-    ALlistEntry* pCurrent = 0;
+	ALlistEntry* pCurrent = 0;
 
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    pCurrent = pList->Head;
-    while(pCurrent)
-    {
-        if(pCurrent == pEntry)
-        {
-            break;
-        }
+	pCurrent = pList->Head;
+	while (pCurrent)
+	{
+		if (pCurrent == pEntry)
+		{
+			break;
+		}
 
-        pCurrent = pCurrent->Next;
-    }
+		pCurrent = pCurrent->Next;
+	}
 
-    pList->Current = pCurrent;
-    return pList->Current;
+	pList->Current = pCurrent;
+	return pList->Current;
 }
-
 
 //*****************************************************************************
 // alListMatchEntry
@@ -710,37 +681,36 @@ ALlistEntry* alListIteratorSet
 //
 ALvoid* alListMatchEntry
 (
-    IN  ALlist* pList,
-    IN  ALlistEntry* pEntry
+	IN  ALlist* pList,
+	IN  ALlistEntry* pEntry
 )
 {
-    ALlistEntry* pCurrent = 0;
+	ALlistEntry* pCurrent = 0;
 
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    //
-    // Find the item.
-    //
-    pCurrent = pList->Head;
-    while(pCurrent)
-    {
-        if(pCurrent == pEntry)
-        {
-            break;
-        }
+	//
+	// Find the item.
+	//
+	pCurrent = pList->Head;
+	while (pCurrent)
+	{
+		if (pCurrent == pEntry)
+		{
+			break;
+		}
 
-        pCurrent = pCurrent->Next;
-    }
+		pCurrent = pCurrent->Next;
+	}
 
-    if(!pCurrent)
-    {
-        return 0;
-    }
+	if (!pCurrent)
+	{
+		return 0;
+	}
 
-    return pCurrent->Data;
+	return pCurrent->Data;
 }
-
 
 //*****************************************************************************
 // alListMatchData
@@ -750,32 +720,31 @@ ALvoid* alListMatchEntry
 //
 ALlistEntry* alListMatchData
 (
-    IN  ALlist* pList,
-    IN  ALvoid* pData
+	IN  ALlist* pList,
+	IN  ALvoid* pData
 )
 {
-    ALlistEntry* pCurrent = 0;
+	ALlistEntry* pCurrent = 0;
 
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    //
-    // Find the item.
-    //
-    pCurrent = pList->Head;
-    while(pCurrent)
-    {
-        if(pCurrent->Data == pData)
-        {
-            break;
-        }
+	//
+	// Find the item.
+	//
+	pCurrent = pList->Head;
+	while (pCurrent)
+	{
+		if (pCurrent->Data == pData)
+		{
+			break;
+		}
 
-        pCurrent = pCurrent->Next;
-    }
+		pCurrent = pCurrent->Next;
+	}
 
-    return pCurrent;
+	return pCurrent;
 }
-
 
 //*****************************************************************************
 // alListReleaseLock
@@ -784,20 +753,19 @@ ALlistEntry* alListMatchData
 //
 ALvoid alListReleaseLock
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
 #if(DBG)
-    pList->Locked--;
-    ASSERT(pList->Locked == 0);
+	pList->Locked--;
+	ASSERT(pList->Locked == 0);
 #endif
 
-    LeaveCriticalSection(&pList->Lock);
+	LeaveCriticalSection(&pList->Lock);
 }
-
 
 //*****************************************************************************
 // alListRemoveEntry
@@ -808,85 +776,84 @@ ALvoid alListReleaseLock
 //
 ALvoid* alListRemoveEntry
 (
-    IN  ALlist* pList,
-    IN  ALlistEntry* pEntry
+	IN  ALlist* pList,
+	IN  ALlistEntry* pEntry
 )
 {
-    ALlistEntry* pCurrent = 0;
+	ALlistEntry* pCurrent = 0;
 
-    ASSERT(pList);
-    ASSERT(pList->Locked);
-    ASSERT(pEntry);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
+	ASSERT(pEntry);
 
-    //
-    // Release the item from the list.
-    //
-    pCurrent = pList->Head;
-    while(pCurrent)
-    {
-        if(pCurrent == pEntry)
-        {
-            break;
-        }
+	//
+	// Release the item from the list.
+	//
+	pCurrent = pList->Head;
+	while (pCurrent)
+	{
+		if (pCurrent == pEntry)
+		{
+			break;
+		}
 
-        pCurrent = pCurrent->Next;
-    }
+		pCurrent = pCurrent->Next;
+	}
 
-    if(!pCurrent)
-    {
-        return 0;
-    }
+	if (!pCurrent)
+	{
+		return 0;
+	}
 
-    //
-    // Fix up the next item in the list.
-    //
-    if(pEntry->Next)
-    {
-        pEntry->Next->Previous = pEntry->Previous;
-    }
+	//
+	// Fix up the next item in the list.
+	//
+	if (pEntry->Next)
+	{
+		pEntry->Next->Previous = pEntry->Previous;
+	}
 
-    //
-    // Fix up the previous item in the list.
-    //
-    if(pEntry->Previous)
-    {
-        pEntry->Previous->Next = pEntry->Next;
-    }
+	//
+	// Fix up the previous item in the list.
+	//
+	if (pEntry->Previous)
+	{
+		pEntry->Previous->Next = pEntry->Next;
+	}
 
-    //
-    // Fix up the current pointer.
-    //
-    if(pCurrent == pList->Current)
-    {
-        pList->Current = pEntry->Next;
-    }
+	//
+	// Fix up the current pointer.
+	//
+	if (pCurrent == pList->Current)
+	{
+		pList->Current = pEntry->Next;
+	}
 
-    //
-    // Check the head pointer.
-    //
-    if(pList->Head == pEntry)
-    {
-        pList->Head = pEntry->Next;
-    }
+	//
+	// Check the head pointer.
+	//
+	if (pList->Head == pEntry)
+	{
+		pList->Head = pEntry->Next;
+	}
 
-    //
-    // Check the tail pointer.
-    //
-    if(pList->Tail == pEntry)
-    {
-        pList->Tail = pEntry->Previous;
-    }
+	//
+	// Check the tail pointer.
+	//
+	if (pList->Tail == pEntry)
+	{
+		pList->Tail = pEntry->Previous;
+	}
 
-    //
-    // Set the entry pointers.
-    //
-    pEntry->Next = 0;
-    pEntry->Previous = 0;
-    pList->NumberOfEntries--;
-    ASSERT(0 <= pList->NumberOfEntries);
-    return pEntry->Data;
+	//
+	// Set the entry pointers.
+	//
+	pEntry->Next = 0;
+	pEntry->Previous = 0;
+	pList->NumberOfEntries--;
+	ASSERT(0 <= pList->NumberOfEntries);
+	return pEntry->Data;
 }
-
 
 //*****************************************************************************
 // alListRemoveHead
@@ -896,67 +863,66 @@ ALvoid* alListRemoveEntry
 //
 ALlistEntry* alListRemoveHead
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ALlistEntry* pCurrent = 0;
+	ALlistEntry* pCurrent = 0;
 
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    //
-    // Release the item from the list.
-    //
-    pCurrent = pList->Head;
-    if(!pCurrent)
-    {
-        return 0;
-    }
+	//
+	// Release the item from the list.
+	//
+	pCurrent = pList->Head;
+	if (!pCurrent)
+	{
+		return 0;
+	}
 
-    //
-    // Fix up the next item in the list.
-    //
-    if(pCurrent->Next)
-    {
-        pCurrent->Next->Previous = 0;
-    }
+	//
+	// Fix up the next item in the list.
+	//
+	if (pCurrent->Next)
+	{
+		pCurrent->Next->Previous = 0;
+	}
 
-    //
-    // Fix up the previous item in the list.
-    //
-    ASSERT(!pCurrent->Previous)
+	//
+	// Fix up the previous item in the list.
+	//
+	ASSERT(!pCurrent->Previous)
 
-    //
-    // Fix up the current pointer.
-    //
-    if(pCurrent == pList->Current)
-    {
-        pList->Current = pCurrent->Next;
-    }
+		//
+		// Fix up the current pointer.
+		//
+		if (pCurrent == pList->Current)
+		{
+			pList->Current = pCurrent->Next;
+		}
 
-    //
-    // Check the head pointer.
-    //
-    pList->Head = pCurrent->Next;
+	//
+	// Check the head pointer.
+	//
+	pList->Head = pCurrent->Next;
 
-    //
-    // Check the tail pointer.
-    //
-    if(pList->Tail == pCurrent)
-    {
-        pList->Tail = 0;
-    }
+	//
+	// Check the tail pointer.
+	//
+	if (pList->Tail == pCurrent)
+	{
+		pList->Tail = 0;
+	}
 
-    //
-    // Set the entry pointers.
-    //
-    pCurrent->Next = 0;
-    pCurrent->Previous = 0;
-    pList->NumberOfEntries--;
-    ASSERT(0 <= pList->NumberOfEntries);
-    return pCurrent;
+	//
+	// Set the entry pointers.
+	//
+	pCurrent->Next = 0;
+	pCurrent->Previous = 0;
+	pList->NumberOfEntries--;
+	ASSERT(0 <= pList->NumberOfEntries);
+	return pCurrent;
 }
-
 
 //*****************************************************************************
 // alListRemoveTail
@@ -966,64 +932,63 @@ ALlistEntry* alListRemoveHead
 //
 ALlistEntry* alListRemoveTail
 (
-    IN  ALlist* pList
+	IN  ALlist* pList
 )
 {
-    ALlistEntry* pCurrent = 0;
+	ALlistEntry* pCurrent = 0;
 
-    ASSERT(pList);
-    ASSERT(pList->Locked);
+	ASSERT(pList);
+	ASSERT(pList->Locked);
 
-    //
-    // Release the item from the list.
-    //
-    pCurrent = pList->Tail;
-    if(!pCurrent)
-    {
-        return 0;
-    }
+	//
+	// Release the item from the list.
+	//
+	pCurrent = pList->Tail;
+	if (!pCurrent)
+	{
+		return 0;
+	}
 
-    //
-    // Fix up the next item in the list.
-    //
-    ASSERT(!pCurrent->Next)
+	//
+	// Fix up the next item in the list.
+	//
+	ASSERT(!pCurrent->Next)
 
-    //
-    // Fix up the previous item in the list.
-    //
-    if(pCurrent->Previous)
-    {
-        pCurrent->Previous->Next = 0;
-    }
+		//
+		// Fix up the previous item in the list.
+		//
+		if (pCurrent->Previous)
+		{
+			pCurrent->Previous->Next = 0;
+		}
 
-    //
-    // Fix up the current pointer.
-    //
-    if(pCurrent == pList->Current)
-    {
-        pList->Current = 0;
-    }
+	//
+	// Fix up the current pointer.
+	//
+	if (pCurrent == pList->Current)
+	{
+		pList->Current = 0;
+	}
 
-    //
-    // Check the head pointer.
-    //
-    if(pList->Head == pCurrent)
-    {
-        pList->Head = 0;
-    }
+	//
+	// Check the head pointer.
+	//
+	if (pList->Head == pCurrent)
+	{
+		pList->Head = 0;
+	}
 
-    //
-    // Check the tail pointer.
-    //
-    pList->Tail = pCurrent->Previous;
+	//
+	// Check the tail pointer.
+	//
+	pList->Tail = pCurrent->Previous;
 
-    //
-    // Set the entry pointers.
-    //
-    pCurrent->Next = 0;
-    pCurrent->Previous = 0;
-    pList->NumberOfEntries--;
-    ASSERT(0 <= pList->NumberOfEntries);
-    return pCurrent;
+	//
+	// Set the entry pointers.
+	//
+	pCurrent->Next = 0;
+	pCurrent->Previous = 0;
+	pList->NumberOfEntries--;
+	ASSERT(0 <= pList->NumberOfEntries);
+	return pCurrent;
 }
-

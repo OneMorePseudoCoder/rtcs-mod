@@ -15,92 +15,90 @@ extern ENGINE_API float psHUD_FOV;
 
 void CEnvironment::RenderSky()
 {
-    if (0 == g_pGameLevel)
+	if (0 == g_pGameLevel)
 		return;
 
-    m_pRender->RenderSky(*this);
+	m_pRender->RenderSky(*this);
 }
 
 void CEnvironment::RenderClouds()
 {
-    if (0 == g_pGameLevel)
+	if (0 == g_pGameLevel)
 		return;
 
-    // draw clouds
-    if (fis_zero(CurrentEnv->clouds_color.w, EPS_L))
+	// draw clouds
+	if (fis_zero(CurrentEnv->clouds_color.w, EPS_L))
 		return;
 
-    m_pRender->RenderClouds(*this);
+	m_pRender->RenderClouds(*this);
 }
 
 void CEnvironment::RenderFlares()
 {
-    if (0 == g_pGameLevel)
+	if (0 == g_pGameLevel)
 		return;
 
-    eff_LensFlare->Render(FALSE, TRUE, TRUE);
+	eff_LensFlare->Render(FALSE, TRUE, TRUE);
 }
 
 void CEnvironment::RenderLast()
 {
-    if (0 == g_pGameLevel)
+	if (0 == g_pGameLevel)
 		return;
 
-    eff_Rain->Render();
-    eff_Thunderbolt->Render();
+	eff_Rain->Render();
+	eff_Thunderbolt->Render();
 }
 
 void CEnvironment::OnDeviceCreate()
 {
-    m_pRender->OnDeviceCreate();
+	m_pRender->OnDeviceCreate();
 
-    // weathers
-    {
-        EnvsMapIt _I, _E;
-        _I = WeatherCycles.begin();
-        _E = WeatherCycles.end();
-        for (; _I != _E; _I++)
-            for (EnvIt it = _I->second.begin(); it != _I->second.end(); it++)
-                (*it)->on_device_create();
-    }
-    // effects
-    {
-        EnvsMapIt _I, _E;
-        _I = WeatherFXs.begin();
-        _E = WeatherFXs.end();
-        for (; _I != _E; _I++)
-            for (EnvIt it = _I->second.begin(); it != _I->second.end(); it++)
-                (*it)->on_device_create();
-    }
+	// weathers
+	{
+		EnvsMapIt _I, _E;
+		_I = WeatherCycles.begin();
+		_E = WeatherCycles.end();
+		for (; _I != _E; _I++)
+			for (EnvIt it = _I->second.begin(); it != _I->second.end(); it++)
+				(*it)->on_device_create();
+	}
+	// effects
+	{
+		EnvsMapIt _I, _E;
+		_I = WeatherFXs.begin();
+		_E = WeatherFXs.end();
+		for (; _I != _E; _I++)
+			for (EnvIt it = _I->second.begin(); it != _I->second.end(); it++)
+				(*it)->on_device_create();
+	}
 
-
-    Invalidate();
-    OnFrame();
+	Invalidate();
+	OnFrame();
 }
 
 void CEnvironment::OnDeviceDestroy()
 {
-    m_pRender->OnDeviceDestroy();
+	m_pRender->OnDeviceDestroy();
 
-    // weathers
-    {
-        EnvsMapIt _I, _E;
-        _I = WeatherCycles.begin();
-        _E = WeatherCycles.end();
-        for (; _I != _E; _I++)
-            for (EnvIt it = _I->second.begin(); it != _I->second.end(); it++)
-                (*it)->on_device_destroy();
-    }
+	// weathers
+	{
+		EnvsMapIt _I, _E;
+		_I = WeatherCycles.begin();
+		_E = WeatherCycles.end();
+		for (; _I != _E; _I++)
+			for (EnvIt it = _I->second.begin(); it != _I->second.end(); it++)
+				(*it)->on_device_destroy();
+	}
 
-    // effects
-    {
-        EnvsMapIt _I, _E;
-        _I = WeatherFXs.begin();
-        _E = WeatherFXs.end();
-        for (; _I != _E; _I++)
-            for (EnvIt it = _I->second.begin(); it != _I->second.end(); it++)
-                (*it)->on_device_destroy();
-    }
-    CurrentEnv->destroy();
+	// effects
+	{
+		EnvsMapIt _I, _E;
+		_I = WeatherFXs.begin();
+		_E = WeatherFXs.end();
+		for (; _I != _E; _I++)
+			for (EnvIt it = _I->second.begin(); it != _I->second.end(); it++)
+				(*it)->on_device_destroy();
+	}
+	CurrentEnv->destroy();
 }
-

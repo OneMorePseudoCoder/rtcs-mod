@@ -7,10 +7,10 @@
 
 #if CXIMAGE_SUPPORT_LAYERS
 
-////////////////////////////////////////////////////////////////////////////////
-/**
- * If the object is an internal layer, GetParent return its parent in the hierarchy.
- */
+ ////////////////////////////////////////////////////////////////////////////////
+ /**
+  * If the object is an internal layer, GetParent return its parent in the hierarchy.
+  */
 CxImage* CxImage::GetParent() const
 {
 	return info.pParent;
@@ -29,30 +29,31 @@ long CxImage::GetNumLayers() const
  */
 bool CxImage::LayerCreate(long position)
 {
-	if ( position < 0 || position > info.nNumLayers ) position = info.nNumLayers;
+	if (position < 0 || position > info.nNumLayers) position = info.nNumLayers;
 
-	CxImage** ptmp = new CxImage*[info.nNumLayers + 1];
-	if (ptmp==0) return false;
+	CxImage** ptmp = new CxImage * [info.nNumLayers + 1];
+	if (ptmp == 0) return false;
 
-	int i=0;
-	for (int n=0; n<info.nNumLayers; n++){
-		if (position == n){
+	int i = 0;
+	for (int n = 0; n < info.nNumLayers; n++) {
+		if (position == n) {
 			ptmp[n] = new CxImage();
-			i=1;
+			i = 1;
 		}
-		ptmp[n+i]=ppLayers[n];
+		ptmp[n + i] = ppLayers[n];
 	}
-	if (i==0) ptmp[info.nNumLayers] = new CxImage();
+	if (i == 0) ptmp[info.nNumLayers] = new CxImage();
 
-	if (ptmp[position]){
+	if (ptmp[position]) {
 		ptmp[position]->info.pParent = this;
-	} else {
+	}
+	else {
 		cxfree(ptmp);//free(ptmp);
 		return false;
 	}
 
 	info.nNumLayers++;
-	delete [] ppLayers;
+	delete[] ppLayers;
 	ppLayers = ptmp;
 	return true;
 }
@@ -62,31 +63,30 @@ bool CxImage::LayerCreate(long position)
  */
 bool CxImage::LayerDelete(long position)
 {
-	if ( position >= info.nNumLayers ) return false;
-	if ( position < 0) position = info.nNumLayers - 1;
-	if ( position < 0) return false;
+	if (position >= info.nNumLayers) return false;
+	if (position < 0) position = info.nNumLayers - 1;
+	if (position < 0) return false;
 
-	if (info.nNumLayers>1){
+	if (info.nNumLayers > 1) {
+		CxImage** ptmp = new CxImage * [info.nNumLayers - 1];
+		if (ptmp == 0) return false;
 
-		CxImage** ptmp = new CxImage*[info.nNumLayers - 1];
-		if (ptmp==0) return false;
-
-		int i=0;
-		for (int n=0; n<info.nNumLayers; n++){
-			if (position == n){
+		int i = 0;
+		for (int n = 0; n < info.nNumLayers; n++) {
+			if (position == n) {
 				delete ppLayers[n];
-				i=1;
+				i = 1;
 			}
-			ptmp[n]=ppLayers[n+i];
+			ptmp[n] = ppLayers[n + i];
 		}
 
 		info.nNumLayers--;
-		delete [] ppLayers;
+		delete[] ppLayers;
 		ppLayers = ptmp;
-
-	} else {
+	}
+	else {
 		delete ppLayers[0];
-		delete [] ppLayers;
+		delete[] ppLayers;
 		ppLayers = 0;
 		info.nNumLayers = 0;
 	}
@@ -95,9 +95,9 @@ bool CxImage::LayerDelete(long position)
 ////////////////////////////////////////////////////////////////////////////////
 void CxImage::LayerDeleteAll()
 {
-	if (ppLayers) { 
-		for(long n=0; n<info.nNumLayers;n++){ delete ppLayers[n]; }
-		delete [] ppLayers; ppLayers=0; info.nNumLayers = 0;
+	if (ppLayers) {
+		for (long n = 0; n < info.nNumLayers; n++) { delete ppLayers[n]; }
+		delete[] ppLayers; ppLayers = 0; info.nNumLayers = 0;
 	}
 }
 ////////////////////////////////////////////////////////////////////////////////
@@ -106,10 +106,10 @@ void CxImage::LayerDeleteAll()
  */
 CxImage* CxImage::GetLayer(long position)
 {
-	if ( ppLayers == NULL) return NULL;
-	if ( info.nNumLayers == 0) return NULL;
-	if ( position >= info.nNumLayers ) return NULL;
-	if ( position < 0) position = info.nNumLayers - 1;
+	if (ppLayers == NULL) return NULL;
+	if (info.nNumLayers == 0) return NULL;
+	if (position >= info.nNumLayers) return NULL;
+	if (position < 0) position = info.nNumLayers - 1;
 	return ppLayers[position];
 }
 ////////////////////////////////////////////////////////////////////////////////

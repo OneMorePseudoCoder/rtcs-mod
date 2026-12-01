@@ -7,9 +7,9 @@
 using dx10StateUtils::operator==;
 
 template <class IDeviceState, class StateDecs>
-IDeviceState* 
+IDeviceState*
 dx10StateCache<IDeviceState, StateDecs>
-::GetState( SimulatorStates& state_code )
+::GetState(SimulatorStates& state_code)
 {
 	StateDecs		desc;
 	dx10StateUtils::ResetDescription(desc);
@@ -36,17 +36,17 @@ dx10StateCache<IDeviceState, StateDecs>
 }
 
 template <class IDeviceState, class StateDecs>
-IDeviceState* 
+IDeviceState*
 dx10StateCache<IDeviceState, StateDecs>
-::GetState( StateDecs& desc )
+::GetState(StateDecs& desc)
 {
-	IDeviceState*	pResult;
+	IDeviceState* pResult;
 
 	dx10StateUtils::ValidateState(desc);
 
 	u32 crc = dx10StateUtils::GetHash(desc);
 
-	pResult = FindState( desc, crc);
+	pResult = FindState(desc, crc);
 
 	if (!pResult)
 	{
@@ -61,23 +61,23 @@ dx10StateCache<IDeviceState, StateDecs>
 }
 
 template <class IDeviceState, class StateDecs>
-IDeviceState* 
+IDeviceState*
 dx10StateCache<IDeviceState, StateDecs>
-::FindState( const StateDecs& desc, u32 StateCRC )
+::FindState(const StateDecs& desc, u32 StateCRC)
 {
-    u32 res = 0xffffffff;
-	for (u32 i=0; i<m_StateArray.size(); ++i)
+	u32 res = 0xffffffff;
+	for (u32 i = 0; i < m_StateArray.size(); ++i)
 	{
-		if (m_StateArray[i].m_crc==StateCRC)
+		if (m_StateArray[i].m_crc == StateCRC)
 		{
 			StateDecs	descCandidate;
 			m_StateArray[i].m_pState->GetDesc(&descCandidate);
 			//if ( !memcmp(&descCandidate, &desc, sizeof(desc)) )
-			if (descCandidate==desc)
+			if (descCandidate == desc)
 				//break;
 			//	TEST
 			{
-                res = i;
+				res = i;
 				break;
 			}
 			//else
@@ -87,16 +87,16 @@ dx10StateCache<IDeviceState, StateDecs>
 		}
 	}
 
-	if (res!=0xffffffff)
+	if (res != 0xffffffff)
 		return m_StateArray[res].m_pState;
 	else
 		return NULL;
-    /*
+	/*
 	if (i!=m_StateArray.size())
 		return m_StateArray[i].m_pState;
 	else
 		return NULL;
-        */
+		*/
 }
 
 #endif	//	dx10StateCacheImpl_included

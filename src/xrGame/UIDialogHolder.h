@@ -6,8 +6,8 @@ class CUIWindow;
 class dlgItem
 {
 public:
-	dlgItem			(CUIWindow* pWnd);
-	CUIWindow*		wnd;
+	dlgItem(CUIWindow* pWnd);
+	CUIWindow* wnd;
 	bool			enabled;
 	bool operator < (const dlgItem& itm) const;
 };
@@ -16,12 +16,12 @@ class recvItem
 {
 public:
 	enum
-	{	
-		eCrosshair		= (1<<0),
-		eIndicators		= (1<<1)
+	{
+		eCrosshair = (1 << 0),
+		eIndicators = (1 << 1)
 	};
-	recvItem		(CUIDialogWnd*);
-	CUIDialogWnd*	m_item;
+	recvItem(CUIDialogWnd*);
+	CUIDialogWnd* m_item;
 	Flags8			m_flags;
 };
 
@@ -33,31 +33,31 @@ class CDialogHolder : public pureFrame
 	xr_vector<dlgItem>										m_dialogsToRender_new;
 	bool													m_b_in_update;
 
-	void					StartMenu						(CUIDialogWnd* pDialog, bool bDoHideIndicators);
-	void					StopMenu						(CUIDialogWnd* pDialog);
-	void					SetMainInputReceiver			(CUIDialogWnd* ir, bool _find_remove);
+	void					StartMenu(CUIDialogWnd* pDialog, bool bDoHideIndicators);
+	void					StopMenu(CUIDialogWnd* pDialog);
+	void					SetMainInputReceiver(CUIDialogWnd* ir, bool _find_remove);
 protected:
-	void					DoRenderDialogs					();
-	void					CleanInternals					();
+	void					DoRenderDialogs();
+	void					CleanInternals();
 public:
-							CDialogHolder					();
-	virtual					~CDialogHolder					();
+	CDialogHolder();
+	virtual					~CDialogHolder();
 
 	//dialogs
-	void					OnExternalHideIndicators		();
-	CUIDialogWnd*			TopInputReceiver				();
-	void					AddDialogToRender				(CUIWindow* pDialog);
-	void					RemoveDialogToRender			(CUIWindow* pDialog);
-	virtual void	_BCL	OnFrame							();
-	virtual bool			UseIndicators					()						{return true;}
+	void					OnExternalHideIndicators();
+	CUIDialogWnd* TopInputReceiver();
+	void					AddDialogToRender(CUIWindow* pDialog);
+	void					RemoveDialogToRender(CUIWindow* pDialog);
+	virtual void	_BCL	OnFrame();
+	virtual bool			UseIndicators() { return true; }
 
-	virtual void			StartDialog						(CUIDialogWnd* pDialog, bool bDoHideIndicators);
-	virtual void			StopDialog						(CUIDialogWnd* pDialog);
-	virtual bool			IgnorePause						()	{return false;}
+	virtual void			StartDialog(CUIDialogWnd* pDialog, bool bDoHideIndicators);
+	virtual void			StopDialog(CUIDialogWnd* pDialog);
+	virtual bool			IgnorePause() { return false; }
 
-	virtual bool 			IR_UIOnKeyboardPress			(int dik);
-	virtual bool 			IR_UIOnKeyboardRelease			(int dik);
-	virtual bool 			IR_UIOnMouseMove				(int dx, int dy);
-	virtual bool 			IR_UIOnMouseWheel				(int direction);
-	virtual bool 			IR_UIOnKeyboardHold				(int dik);
+	virtual bool 			IR_UIOnKeyboardPress(int dik);
+	virtual bool 			IR_UIOnKeyboardRelease(int dik);
+	virtual bool 			IR_UIOnMouseMove(int dx, int dy);
+	virtual bool 			IR_UIOnMouseWheel(int direction);
+	virtual bool 			IR_UIOnKeyboardHold(int dik);
 };

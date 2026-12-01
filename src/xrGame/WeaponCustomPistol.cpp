@@ -10,7 +10,7 @@ CWeaponCustomPistol::CWeaponCustomPistol() : CWeaponMagazined(SOUND_TYPE_WEAPON_
 CWeaponCustomPistol::~CWeaponCustomPistol()
 {
 }
-void CWeaponCustomPistol::switch2_Fire	()
+void CWeaponCustomPistol::switch2_Fire()
 {
 	if (GetCurrentFireMode() == 1)
 	{
@@ -23,15 +23,14 @@ void CWeaponCustomPistol::switch2_Fire	()
 	{
 		inherited::switch2_Fire();
 	}
-
 }
 
-void CWeaponCustomPistol::FireEnd() 
+void CWeaponCustomPistol::FireEnd()
 {
-	if(fShotTimeCounter<=0 && GetCurrentFireMode() == 1)
+	if (fShotTimeCounter <= 0 && GetCurrentFireMode() == 1)
 	{
-		SetPending			(FALSE);
-		inherited::FireEnd	();
+		SetPending(FALSE);
+		inherited::FireEnd();
 	}
 	else
 	{
@@ -39,7 +38,7 @@ void CWeaponCustomPistol::FireEnd()
 	}
 }
 
-int	CWeaponCustomPistol::GetCurrentFireMode() 
-{ 
+int	CWeaponCustomPistol::GetCurrentFireMode()
+{
 	return m_bHasDifferentFireModes ? m_aFireModes[m_iCurFireMode] : 1;
 };

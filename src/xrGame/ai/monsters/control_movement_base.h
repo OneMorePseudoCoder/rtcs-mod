@@ -14,20 +14,19 @@ class CControlMovementBase : public CControl_ComBase {
 	float				m_accel;
 
 public:
-	virtual void	load			(LPCSTR section);
+	virtual void	load(LPCSTR section);
 
-	virtual void	reinit			();
-	virtual void	update_frame	();
+	virtual void	reinit();
+	virtual void	update_frame();
 
-	void			load_velocity	(LPCSTR section, LPCSTR line, u32 param);
-	SVelocityParam	&get_velocity	(u32 velocity_id);
+	void			load_velocity(LPCSTR section, LPCSTR line, u32 param);
+	SVelocityParam& get_velocity(u32 velocity_id);
 
+	void	stop();
+	void	stop_accel();
+	void	set_velocity(float val, bool max_acc = false);
+	void	set_accel(float val) { m_accel = val; }
 
-			void	stop					();
-			void	stop_accel				();
-			void	set_velocity			(float val, bool max_acc = false); 
-			void	set_accel				(float val) {m_accel = val;}
-	
 	// services
-			float	get_velocity_from_path	();
+	float	get_velocity_from_path();
 };

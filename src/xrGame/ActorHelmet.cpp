@@ -21,20 +21,20 @@ CHelmet::~CHelmet()
 	xr_delete(m_boneProtection);
 }
 
-void CHelmet::Load(LPCSTR section) 
+void CHelmet::Load(LPCSTR section)
 {
 	inherited::Load(section);
 
-	m_HitTypeProtection[ALife::eHitTypeBurn] = pSettings->r_float(section,"burn_protection");
-	m_HitTypeProtection[ALife::eHitTypeStrike] = pSettings->r_float(section,"strike_protection");
-	m_HitTypeProtection[ALife::eHitTypeShock] = pSettings->r_float(section,"shock_protection");
-	m_HitTypeProtection[ALife::eHitTypeWound] = pSettings->r_float(section,"wound_protection");
-	m_HitTypeProtection[ALife::eHitTypeRadiation] = pSettings->r_float(section,"radiation_protection");
-	m_HitTypeProtection[ALife::eHitTypeTelepatic] = pSettings->r_float(section,"telepatic_protection");
-	m_HitTypeProtection[ALife::eHitTypeChemicalBurn] = pSettings->r_float(section,"chemical_burn_protection");
-	m_HitTypeProtection[ALife::eHitTypeExplosion] = pSettings->r_float(section,"explosion_protection");
+	m_HitTypeProtection[ALife::eHitTypeBurn] = pSettings->r_float(section, "burn_protection");
+	m_HitTypeProtection[ALife::eHitTypeStrike] = pSettings->r_float(section, "strike_protection");
+	m_HitTypeProtection[ALife::eHitTypeShock] = pSettings->r_float(section, "shock_protection");
+	m_HitTypeProtection[ALife::eHitTypeWound] = pSettings->r_float(section, "wound_protection");
+	m_HitTypeProtection[ALife::eHitTypeRadiation] = pSettings->r_float(section, "radiation_protection");
+	m_HitTypeProtection[ALife::eHitTypeTelepatic] = pSettings->r_float(section, "telepatic_protection");
+	m_HitTypeProtection[ALife::eHitTypeChemicalBurn] = pSettings->r_float(section, "chemical_burn_protection");
+	m_HitTypeProtection[ALife::eHitTypeExplosion] = pSettings->r_float(section, "explosion_protection");
 	m_HitTypeProtection[ALife::eHitTypeFireWound] = 0.0f;//pSettings->r_float(section,"fire_wound_protection");
-//	m_HitTypeProtection[ALife::eHitTypePhysicStrike]= pSettings->r_float(section,"physic_strike_protection");
+	//	m_HitTypeProtection[ALife::eHitTypePhysicStrike]= pSettings->r_float(section,"physic_strike_protection");
 	m_HitTypeProtection[ALife::eHitTypeLightBurn] = m_HitTypeProtection[ALife::eHitTypeBurn];
 	m_boneProtection->m_fHitFracActor = pSettings->r_float(section, "hit_fraction_actor");
 
@@ -51,8 +51,8 @@ void CHelmet::Load(LPCSTR section)
 	m_fPowerLoss = READ_IF_EXISTS(pSettings, r_float, section, "power_loss", 1.0f);
 	clamp(m_fPowerLoss, 0.0f, 1.0f);
 
-	m_BonesProtectionSect = READ_IF_EXISTS(pSettings, r_string, section, "bones_koeff_protection",  "");
-	m_fShowNearestEnemiesDistance = READ_IF_EXISTS(pSettings, r_float, section, "nearest_enemies_show_dist",  0.0f);
+	m_BonesProtectionSect = READ_IF_EXISTS(pSettings, r_string, section, "bones_koeff_protection", "");
+	m_fShowNearestEnemiesDistance = READ_IF_EXISTS(pSettings, r_float, section, "nearest_enemies_show_dist", 0.0f);
 }
 
 void CHelmet::ReloadBonesProtection()
@@ -128,14 +128,14 @@ void CHelmet::Hit(float hit_power, ALife::EHitType hit_type)
 
 float CHelmet::GetDefHitTypeProtection(ALife::EHitType hit_type)
 {
-	return m_HitTypeProtection[hit_type]*GetCondition();
+	return m_HitTypeProtection[hit_type] * GetCondition();
 }
 
 float CHelmet::GetHitTypeProtection(ALife::EHitType hit_type, s16 element)
 {
-	float fBase = m_HitTypeProtection[hit_type]*GetCondition();
+	float fBase = m_HitTypeProtection[hit_type] * GetCondition();
 	float bone = m_boneProtection->getBoneProtection(element);
-	return fBase*bone;
+	return fBase * bone;
 }
 
 float CHelmet::GetBoneArmor(s16 element)
@@ -172,9 +172,9 @@ bool CHelmet::install_upgrade_impl(LPCSTR section, bool test)
 	result |= process_if_exists(section, "bleeding_restore_speed", &CInifile::r_float, m_fBleedingRestoreSpeed, test);
 
 	result |= process_if_exists(section, "power_loss", &CInifile::r_float, m_fPowerLoss, test);
-	clamp( m_fPowerLoss, 0.0f, 1.0f);
+	clamp(m_fPowerLoss, 0.0f, 1.0f);
 
-	result |= process_if_exists(section, "nearest_enemies_show_dist",  &CInifile::r_float, m_fShowNearestEnemiesDistance,  test);
+	result |= process_if_exists(section, "nearest_enemies_show_dist", &CInifile::r_float, m_fShowNearestEnemiesDistance, test);
 
 	result2 = process_if_exists_set(section, "bones_koeff_protection", &CInifile::r_string, str, test);
 	if (result2 && !test)

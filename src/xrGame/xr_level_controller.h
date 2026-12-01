@@ -10,21 +10,21 @@ enum	EGameActions
 	kCROUCH,
 	kACCEL,
 	kSPRINT_TOGGLE,
-						
+
 	kFWD,
 	kBACK,
 	kL_STRAFE,
 	kR_STRAFE,
-						
+
 	kL_LOOKOUT,
 	kR_LOOKOUT,
-						
+
 	kCAM_1,
 	kCAM_2,
 	kCAM_3,
 	kCAM_ZOOM_IN,
 	kCAM_ZOOM_OUT,
-						
+
 	kTORCH,
 	kNIGHT_VISION,
 	kDETECTOR,
@@ -44,7 +44,7 @@ enum	EGameActions
 	kWPN_FUNC,
 	kWPN_FIREMODE_PREV,
 	kWPN_FIREMODE_NEXT,
-						
+
 	kPAUSE,
 	kDROP,
 	kUSE,
@@ -59,24 +59,24 @@ enum	EGameActions
 	kSKIN,
 	kTEAM,
 	kACTIVE_JOBS,
-						
+
 	kVOTE_BEGIN,
 	kSHOW_ADMIN_MENU,
 	kVOTE,
 	kVOTEYES,
 	kVOTENO,
-						
+
 	kNEXT_SLOT,
 	kPREV_SLOT,
-						
+
 	kSPEECH_MENU_0,
 	kSPEECH_MENU_1,
-						
+
 	kQUICK_USE_1,
-	kQUICK_USE_2,		
-	kQUICK_USE_3,		
-	kQUICK_USE_4,		
-	
+	kQUICK_USE_2,
+	kQUICK_USE_3,
+	kQUICK_USE_4,
+
 	kQUICK_SAVE,
 	kQUICK_LOAD,
 	kALIFE_CMD,
@@ -84,19 +84,19 @@ enum	EGameActions
 
 	kLASTACTION,
 	kNOTBINDED,
-	kFORCEDWORD		= u32(-1)
+	kFORCEDWORD = u32(-1)
 };
 
-struct _keyboard		
+struct _keyboard
 {
 	LPCSTR		key_name;
 	int			dik;
 	xr_string	key_local_name;
 };
-enum _key_group{
-	_both	=	(1<<0)			,
-	_sp		=	_both | (1<<1)	,
-	_mp		=	_both | (1<<2)	,
+enum _key_group {
+	_both = (1 << 0),
+	_sp = _both | (1 << 1),
+	_mp = _both | (1 << 2),
 };
 
 extern _key_group g_current_keygroup;
@@ -110,50 +110,50 @@ struct _action
 	_key_group		key_group;
 };
 
-LPCSTR			dik_to_keyname			(int _dik);
-int				keyname_to_dik			(LPCSTR _name);
-_keyboard*		keyname_to_ptr			(LPCSTR _name);
-_keyboard*		dik_to_ptr				(int _dik, bool bSafe);
+LPCSTR			dik_to_keyname(int _dik);
+int				keyname_to_dik(LPCSTR _name);
+_keyboard* keyname_to_ptr(LPCSTR _name);
+_keyboard* dik_to_ptr(int _dik, bool bSafe);
 
-LPCSTR			id_to_action_name		(EGameActions _id);
-EGameActions	action_name_to_id		(LPCSTR _name);
-_action*		action_name_to_ptr		(LPCSTR _name);
+LPCSTR			id_to_action_name(EGameActions _id);
+EGameActions	action_name_to_id(LPCSTR _name);
+_action* action_name_to_ptr(LPCSTR _name);
 
-extern _action		actions		[];
+extern _action		actions[];
 //extern _keyboard	keyboards	[];
 //extern xr_vector< _keyboard >	keyboards;
 
 #define bindings_count kLASTACTION
 struct _binding
 {
-	_action*		m_action;
-	_keyboard*		m_keyboard[2];
+	_action* m_action;
+	_keyboard* m_keyboard[2];
 };
 
 extern _binding g_key_bindings[];
 
-bool				is_binded			(EGameActions action_id, int dik);
-int					get_action_dik		(EGameActions action_id, int idx=-1);
-EGameActions		get_binded_action	(int dik);
+bool				is_binded(EGameActions action_id, int dik);
+int					get_action_dik(EGameActions action_id, int idx = -1);
+EGameActions		get_binded_action(int dik);
 
 extern void		CCC_RegisterInput();
 
-struct _conCmd	{
+struct _conCmd {
 	shared_str	cmd;
 };
 
-class ConsoleBindCmds{
+class ConsoleBindCmds {
 public:
-	xr_map<int,_conCmd>		m_bindConsoleCmds;
+	xr_map<int, _conCmd>		m_bindConsoleCmds;
 
-	void 	bind			(int dik, LPCSTR N);
-	void 	unbind			(int dik);
-	bool 	execute			(int dik);
-	void 	clear			();
-	void 	save			(IWriter* F);
+	void 	bind(int dik, LPCSTR N);
+	void 	unbind(int dik);
+	bool 	execute(int dik);
+	void 	clear();
+	void 	save(IWriter* F);
 };
 
-void GetActionAllBinding	(LPCSTR action, char* dst_buff, int dst_buff_sz);
+void GetActionAllBinding(LPCSTR action, char* dst_buff, int dst_buff_sz);
 
 extern ConsoleBindCmds		bindConsoleCmds;
 

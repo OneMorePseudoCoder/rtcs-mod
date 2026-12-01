@@ -1,5 +1,5 @@
 // Copyright NVIDIA Corporation 2008 -- Ignacio Castano <icastano@nvidia.com>
-// 
+//
 // Permission is hereby granted, free of charge, to any person
 // obtaining a copy of this software and associated documentation
 // files (the "Software"), to deal in the Software without
@@ -8,10 +8,10 @@
 // copies of the Software, and to permit persons to whom the
 // Software is furnished to do so, subject to the following
 // conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
 // OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -46,14 +46,11 @@
 #include "cuda/CudaUtils.h"
 #include "cuda/CudaCompressDXT.h"
 
-
 using namespace nv;
 using namespace nvtt;
 
-
 namespace
 {
-
 	static int blockSize(Format format)
 	{
 		if (format == Format_DXT1 || format == Format_DXT1a) {
@@ -92,7 +89,6 @@ namespace
 			return ((w + 3) / 4) * ((h + 3) / 4) * blockSize(format);
 		}
 	}
-
 } // namespace
 
 namespace nvtt
@@ -107,7 +103,7 @@ namespace nvtt
 		~Mipmap() {}
 
 		// Reference input image.
-		void setFromInput(const InputOptions::Private & inputOptions, uint idx)
+		void setFromInput(const InputOptions::Private& inputOptions, uint idx)
 		{
 			m_inputImage = inputOptions.image(idx);
 			m_fixedImage = NULL;
@@ -115,16 +111,15 @@ namespace nvtt
 		}
 
 		// Assign and take ownership of given image.
-		void setImage(FloatImage * image)
+		void setImage(FloatImage* image)
 		{
 			m_inputImage = NULL;
 			m_fixedImage = NULL;
 			m_floatImage = image;
 		}
 
-
 		// Convert linear float image to fixed image ready for compression.
-		void toFixedImage(const InputOptions::Private & inputOptions)
+		void toFixedImage(const InputOptions::Private& inputOptions)
 		{
 			if (m_floatImage != NULL) // apfaffe - We should check that we have a float image, if so convert it!
 			{
@@ -140,7 +135,7 @@ namespace nvtt
 		}
 
 		// Convert input image to linear float image.
-		void toFloatImage(const InputOptions::Private & inputOptions)
+		void toFloatImage(const InputOptions::Private& inputOptions)
 		{
 			if (m_floatImage == NULL)
 			{
@@ -161,17 +156,17 @@ namespace nvtt
 			}
 		}
 
-		const FloatImage * asFloatImage() const
+		const FloatImage* asFloatImage() const
 		{
 			return m_floatImage.ptr();
 		}
 
-		FloatImage * asFloatImage()
+		FloatImage* asFloatImage()
 		{
 			return m_floatImage.ptr();
 		}
 
-		const Image * asFixedImage() const
+		const Image* asFixedImage() const
 		{
 			// - apfaffe - switched logic to return the 'processed image' rather than the input!
 			if (m_fixedImage != NULL && m_fixedImage.ptr() != NULL)
@@ -181,7 +176,7 @@ namespace nvtt
 			return m_inputImage;
 		}
 
-		Image * asMutableFixedImage()
+		Image* asMutableFixedImage()
 		{
 			if (m_inputImage != NULL)
 			{
@@ -192,15 +187,12 @@ namespace nvtt
 			return m_fixedImage.ptr();
 		}
 
-
 	private:
-		const Image * m_inputImage;
+		const Image* m_inputImage;
 		AutoPtr<Image> m_fixedImage;
 		AutoPtr<FloatImage> m_floatImage;
 	};
-
 } // nvtt namespace
-
 
 Compressor::Compressor() : m(*new Compressor::Private())
 {
@@ -215,9 +207,8 @@ Compressor::Compressor() : m(*new Compressor::Private())
 Compressor::~Compressor()
 {
 	enableCudaAcceleration(false);
-	delete &m;
+	delete& m;
 }
-
 
 /// Enable CUDA acceleration.
 void Compressor::enableCudaAcceleration(bool enable)
@@ -261,24 +252,19 @@ bool Compressor::isCudaAccelerationEnabled() const
 	return m.cudaEnabled;
 }
 
-
 /// Compress the input texture with the given compression options.
-bool Compressor::process(const InputOptions & inputOptions, const CompressionOptions & compressionOptions, const OutputOptions & outputOptions) const
+bool Compressor::process(const InputOptions& inputOptions, const CompressionOptions& compressionOptions, const OutputOptions& outputOptions) const
 {
 	return m.compress(inputOptions.m, compressionOptions.m, outputOptions.m);
 }
 
-
 /// Estimate the size of compressing the input with the given options.
-int Compressor::estimateSize(const InputOptions & inputOptions, const CompressionOptions & compressionOptions) const
+int Compressor::estimateSize(const InputOptions& inputOptions, const CompressionOptions& compressionOptions) const
 {
 	return m.estimateSize(inputOptions.m, compressionOptions.m);
 }
 
-
-
-
-bool Compressor::Private::compress(const InputOptions::Private & inputOptions, const CompressionOptions::Private & compressionOptions, const OutputOptions::Private & outputOptions) const
+bool Compressor::Private::compress(const InputOptions::Private& inputOptions, const CompressionOptions::Private& compressionOptions, const OutputOptions::Private& outputOptions) const
 {
 	// Make sure enums match.
 	nvStaticCheck(FloatImage::WrapMode_Clamp == (FloatImage::WrapMode)WrapMode_Clamp);
@@ -313,9 +299,8 @@ bool Compressor::Private::compress(const InputOptions::Private & inputOptions, c
 	return true;
 }
 
-
 // Output DDS header.
-bool Compressor::Private::outputHeader(const InputOptions::Private & inputOptions, const CompressionOptions::Private & compressionOptions, const OutputOptions::Private & outputOptions) const
+bool Compressor::Private::outputHeader(const InputOptions::Private& inputOptions, const CompressionOptions::Private& compressionOptions, const OutputOptions::Private& outputOptions) const
 {
 	// Output DDS header.
 	if (outputOptions.outputHandler == NULL || !outputOptions.outputHeader)
@@ -338,7 +323,7 @@ bool Compressor::Private::outputHeader(const InputOptions::Private & inputOption
 	}
 	else if (inputOptions.textureType == TextureType_Cube) {
 		header.setTextureCube();
-	}		
+	}
 	/*else if (inputOptions.textureType == TextureType_3D) {
 	header.setTexture3D();
 	header.setDepth(inputOptions.targetDepth);
@@ -395,8 +380,7 @@ bool Compressor::Private::outputHeader(const InputOptions::Private & inputOption
 	return writeSucceed;
 }
 
-
-bool Compressor::Private::compressMipmaps(uint f, const InputOptions::Private & inputOptions, const CompressionOptions::Private & compressionOptions, const OutputOptions::Private & outputOptions) const
+bool Compressor::Private::compressMipmaps(uint f, const InputOptions::Private& inputOptions, const CompressionOptions::Private& compressionOptions, const OutputOptions::Private& outputOptions) const
 {
 	uint w = inputOptions.targetWidth;
 	uint h = inputOptions.targetHeight;
@@ -441,7 +425,7 @@ bool Compressor::Private::compressMipmaps(uint f, const InputOptions::Private & 
 	return true;
 }
 
-bool Compressor::Private::initMipmap(Mipmap & mipmap, const InputOptions::Private & inputOptions, uint w, uint h, uint d, uint f, uint m) const
+bool Compressor::Private::initMipmap(Mipmap& mipmap, const InputOptions::Private& inputOptions, uint w, uint h, uint d, uint f, uint m) const
 {
 	// Find image from input.
 	int inputIdx = findExactMipmap(inputOptions, w, h, d, f);
@@ -482,12 +466,12 @@ bool Compressor::Private::initMipmap(Mipmap & mipmap, const InputOptions::Privat
 	return true;
 }
 
-int Compressor::Private::findExactMipmap(const InputOptions::Private & inputOptions, uint w, uint h, uint d, uint f) const
+int Compressor::Private::findExactMipmap(const InputOptions::Private& inputOptions, uint w, uint h, uint d, uint f) const
 {
 	for (int m = 0; m < int(inputOptions.mipmapCount); m++)
 	{
 		int idx = f * inputOptions.mipmapCount + m;
-		const InputOptions::Private::InputImage & inputImage = inputOptions.images[idx];
+		const InputOptions::Private::InputImage& inputImage = inputOptions.images[idx];
 
 		if (inputImage.width == int(w) && inputImage.height == int(h) && inputImage.depth == int(d))
 		{
@@ -506,14 +490,14 @@ int Compressor::Private::findExactMipmap(const InputOptions::Private & inputOpti
 	return -1;
 }
 
-int Compressor::Private::findClosestMipmap(const InputOptions::Private & inputOptions, uint w, uint h, uint d, uint f) const
+int Compressor::Private::findClosestMipmap(const InputOptions::Private& inputOptions, uint w, uint h, uint d, uint f) const
 {
 	int bestIdx = -1;
 
 	for (int m = 0; m < int(inputOptions.mipmapCount); m++)
 	{
 		int idx = f * inputOptions.mipmapCount + m;
-		const InputOptions::Private::InputImage & inputImage = inputOptions.images[idx];
+		const InputOptions::Private::InputImage& inputImage = inputOptions.images[idx];
 
 		if (inputImage.data != NULL)
 		{
@@ -537,12 +521,12 @@ int Compressor::Private::findClosestMipmap(const InputOptions::Private & inputOp
 }
 
 // Create mipmap from the given image.
-void Compressor::Private::downsampleMipmap(Mipmap & mipmap, const InputOptions::Private & inputOptions) const
+void Compressor::Private::downsampleMipmap(Mipmap& mipmap, const InputOptions::Private& inputOptions) const
 {
 	// Make sure that floating point linear representation is available.
 	mipmap.toFloatImage(inputOptions);
 
-	const FloatImage * floatImage = mipmap.asFloatImage();
+	const FloatImage* floatImage = mipmap.asFloatImage();
 
 	if (inputOptions.mipmapFilter == MipmapFilter_Box)
 	{
@@ -569,22 +553,20 @@ void Compressor::Private::downsampleMipmap(Mipmap & mipmap, const InputOptions::
 	}
 }
 
-
-void Compressor::Private::scaleMipmap(Mipmap & mipmap, const InputOptions::Private & inputOptions, uint w, uint h, uint d) const
+void Compressor::Private::scaleMipmap(Mipmap& mipmap, const InputOptions::Private& inputOptions, uint w, uint h, uint d) const
 {
 	mipmap.toFloatImage(inputOptions);
 
 	// @@ Add more filters.
 	// @@ Select different filters for downscaling and reconstruction.
 
-	// Resize image. 
+	// Resize image.
 	BoxFilter boxFilter;
 	mipmap.setImage(mipmap.asFloatImage()->resize(boxFilter, w, h, (FloatImage::WrapMode)inputOptions.wrapMode));
 }
 
-
 // Process an input image: Convert to normal map, normalize, or convert to linear space.
-void Compressor::Private::processInputImage(Mipmap & mipmap, const InputOptions::Private & inputOptions) const
+void Compressor::Private::processInputImage(Mipmap& mipmap, const InputOptions::Private& inputOptions) const
 {
 	if (inputOptions.convertToNormalMap)
 	{
@@ -600,7 +582,7 @@ void Compressor::Private::processInputImage(Mipmap & mipmap, const InputOptions:
 			// If floating point image available, normalize in place.
 			if (mipmap.asFloatImage() == NULL)
 			{
-				FloatImage * floatImage = new FloatImage(mipmap.asFixedImage());
+				FloatImage* floatImage = new FloatImage(mipmap.asFixedImage());
 				normalizeNormalMap(floatImage);
 				mipmap.setImage(floatImage);
 			}
@@ -620,9 +602,8 @@ void Compressor::Private::processInputImage(Mipmap & mipmap, const InputOptions:
 	}
 }
 
-
 // Quantize the given mipmap according to the compression options.
-void Compressor::Private::quantizeMipmap(Mipmap & mipmap, const CompressionOptions::Private & compressionOptions) const
+void Compressor::Private::quantizeMipmap(Mipmap& mipmap, const CompressionOptions::Private& compressionOptions) const
 {
 	nvDebugCheck(mipmap.asFixedImage() != NULL);
 
@@ -684,11 +665,10 @@ void Compressor::Private::quantizeMipmap(Mipmap & mipmap, const CompressionOptio
 	}
 }
 
-
 // Compress the given mipmap.
-bool Compressor::Private::compressMipmap(const Mipmap & mipmap, const InputOptions::Private & inputOptions, const CompressionOptions::Private & compressionOptions, const OutputOptions::Private & outputOptions) const
+bool Compressor::Private::compressMipmap(const Mipmap& mipmap, const InputOptions::Private& inputOptions, const CompressionOptions::Private& compressionOptions, const OutputOptions::Private& outputOptions) const
 {
-	const Image * image = mipmap.asFixedImage();
+	const Image* image = mipmap.asFixedImage();
 	nvDebugCheck(image != NULL);
 
 	FastCompressor fast;
@@ -820,8 +800,7 @@ bool Compressor::Private::compressMipmap(const Mipmap & mipmap, const InputOptio
 	return true;
 }
 
-
-int Compressor::Private::estimateSize(const InputOptions::Private & inputOptions, const CompressionOptions::Private & compressionOptions) const
+int Compressor::Private::estimateSize(const InputOptions::Private& inputOptions, const CompressionOptions::Private& compressionOptions) const
 {
 	const Format format = compressionOptions.format;
 	const uint bitCount = compressionOptions.bitcount;

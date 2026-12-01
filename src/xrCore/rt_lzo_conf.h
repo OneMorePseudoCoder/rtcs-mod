@@ -33,12 +33,10 @@
    http://www.oberhumer.com/opensource/lzo/
  */
 
-
-/* WARNING: this file should *not* be used by applications. It is
-   part of the implementation of the library and is subject
-   to change.
- */
-
+ /* WARNING: this file should *not* be used by applications. It is
+	part of the implementation of the library and is subject
+	to change.
+  */
 
 #ifndef __LZO_CONF_H
 #define __LZO_CONF_H
@@ -66,10 +64,9 @@
 #  error "version mismatch"
 #endif
 
-
-/***********************************************************************
-// pragmas
-************************************************************************/
+  /***********************************************************************
+  // pragmas
+  ************************************************************************/
 
 #if (LZO_CC_BORLANDC && LZO_ARCH_I086)
 #  pragma option -h         /* enable fast huge pointers */
@@ -79,12 +76,11 @@
 #  pragma warning(disable: 4127 4701)
 #endif
 #if (LZO_CC_MSC && (_MSC_VER >= 1300))
-   /* avoid `-Wall' warnings in system header files */
+  /* avoid `-Wall' warnings in system header files */
 #  pragma warning(disable: 4820)
    /* avoid warnings about inlining */
 #  pragma warning(disable: 4514 4710 4711)
 #endif
-
 
 /***********************************************************************
 //
@@ -105,7 +101,6 @@
 #  define ACC_WANT_ACC_INCD_H 1
 #endif
 #include "rt_miniacc.h"
-
 
 #if defined(LZO_CFG_FREESTANDING)
 #  undef HAVE_MEMCMP
@@ -139,7 +134,6 @@
 #  define lzo_memset(a,b,c)     memset(a,b,c)
 #endif
 
-
 #undef NDEBUG
 #if defined(LZO_CFG_FREESTANDING)
 #  undef LZO_DEBUG
@@ -169,7 +163,6 @@
 #if !defined(__lzo_noinline)
 #  define __lzo_noinline
 #endif
-
 
 /***********************************************************************
 //
@@ -203,13 +196,12 @@
 #if !defined(DMUL)
 #if 0
    /* 32*32 multiplies may be faster than 64*64 on some 64-bit machines,
-    * but then we need extra casts from unsigned<->size_t */
+	* but then we need extra casts from unsigned<->size_t */
 #  define DMUL(a,b) ((lzo_xint) ((lzo_uint32)(a) * (lzo_uint32)(b)))
 #else
 #  define DMUL(a,b) ((lzo_xint) ((a) * (b)))
 #endif
 #endif
-
 
 /***********************************************************************
 // compiler and architecture specific stuff
@@ -232,14 +224,13 @@
 #endif
 
 #if defined(LZO_UNALIGNED_OK_2)
-  LZO_COMPILE_TIME_ASSERT_HEADER(sizeof(short) == 2)
+LZO_COMPILE_TIME_ASSERT_HEADER(sizeof(short) == 2)
 #endif
 #if defined(LZO_UNALIGNED_OK_4)
-  LZO_COMPILE_TIME_ASSERT_HEADER(sizeof(lzo_uint32) == 4)
+LZO_COMPILE_TIME_ASSERT_HEADER(sizeof(lzo_uint32) == 4)
 #elif defined(LZO_ALIGNED_OK_4)
-  LZO_COMPILE_TIME_ASSERT_HEADER(sizeof(lzo_uint32) == 4)
+LZO_COMPILE_TIME_ASSERT_HEADER(sizeof(lzo_uint32) == 4)
 #endif
-
 
 /* Fast memcpy that copies multiples of 8 byte chunks.
  * len is the number of bytes.
@@ -256,22 +247,19 @@
 #define MEMCPY_DS(dest,src,len) \
     do *dest++ = *src++; while (--len > 0)
 
+ /***********************************************************************
+ // some globals
+ ************************************************************************/
 
-/***********************************************************************
-// some globals
-************************************************************************/
-
-__LZO_EXTERN_C int __lzo_init_done;
+	__LZO_EXTERN_C int __lzo_init_done;
 __LZO_EXTERN_C const char __lzo_copyright[];
 LZO_EXTERN(const lzo_bytep) lzo_copyright(void);
-
 
 /***********************************************************************
 //
 ************************************************************************/
 
 #include "rt_lzo_ptr.h"
-
 
 /* Generate compressed data in a deterministic way.
  * This is fully portable, and compression can be faster as well.
@@ -281,7 +269,6 @@ LZO_EXTERN(const lzo_bytep) lzo_copyright(void);
  * magnitude for compression speed.
  */
 #define LZO_DETERMINISTIC
-
 
 #define LZO_DICT_USE_PTR
 #if 0 && (LZO_ARCH_I086)
@@ -296,10 +283,8 @@ LZO_EXTERN(const lzo_bytep) lzo_copyright(void);
 #  define lzo_dict_p    lzo_dict_t __LZO_MMODEL *
 #endif
 
-
 #endif /* already included */
 
-/*
-vi:ts=4:et
-*/
-
+ /*
+ vi:ts=4:et
+ */

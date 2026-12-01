@@ -15,11 +15,11 @@ private:
 	typedef static_obstacles_avoider		inherited;
 
 protected:
-	virtual	void		query				();
-	virtual	bool		process_query		(const bool &change_path_state);
+	virtual	void		query();
+	virtual	bool		process_query(const bool& change_path_state);
 
 public:
-			bool		movement_enabled	() const;
+	bool		movement_enabled() const;
 };
 
 #include "dynamic_obstacles_avoider_inline.h"

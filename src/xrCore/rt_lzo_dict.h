@@ -33,12 +33,10 @@
    http://www.oberhumer.com/opensource/lzo/
  */
 
-
-/* WARNING: this file should *not* be used by applications. It is
-   part of the implementation of the library and is subject
-   to change.
- */
-
+ /* WARNING: this file should *not* be used by applications. It is
+	part of the implementation of the library and is subject
+	to change.
+  */
 
 #ifndef __LZO_DICT_H
 #define __LZO_DICT_H
@@ -47,13 +45,11 @@
 extern "C" {
 #endif
 
+	/***********************************************************************
+	// dictionary size
+	************************************************************************/
 
-
-/***********************************************************************
-// dictionary size
-************************************************************************/
-
-/* dictionary needed for compression */
+	/* dictionary needed for compression */
 #if !defined(D_BITS) && defined(DBITS)
 #  define D_BITS        DBITS
 #endif
@@ -68,7 +64,6 @@ extern "C" {
 #  define D_MASK        LZO_UMASK(D_BITS)
 #endif
 #define D_HIGH          ((D_MASK >> 1) + 1)
-
 
 /* dictionary depth */
 #if !defined(DD_BITS)
@@ -89,7 +84,6 @@ extern "C" {
 #  define DL_MASK       LZO_UMASK(DL_BITS)
 #endif
 
-
 #if (D_BITS != DL_BITS + DD_BITS)
 #  error "D_BITS does not match"
 #endif
@@ -103,15 +97,12 @@ extern "C" {
 #  error "invalid DD_BITS"
 #endif
 
-
 #if !defined(DL_MIN_LEN)
 #  define DL_MIN_LEN    3
 #endif
 #if !defined(DL_SHIFT)
 #  define DL_SHIFT      ((DL_BITS + (DL_MIN_LEN - 1)) / DL_MIN_LEN)
 #endif
-
-
 
 /***********************************************************************
 // dictionary access
@@ -158,13 +149,12 @@ extern "C" {
 #define DMS(v,s)        ((lzo_uint) (((v) & (D_MASK >> (s))) << (s)))
 #define DM(v)           DMS(v,0)
 
-
 #if (LZO_HASH == LZO_HASH_GZIP)
-   /* hash function like in gzip/zlib (deflate) */
+/* hash function like in gzip/zlib (deflate) */
 #  define _DINDEX(dv,p)     (_DV_A((p),DL_SHIFT))
 
 #elif (LZO_HASH == LZO_HASH_GZIP_INCREMENTAL)
-   /* incremental hash like in gzip/zlib (deflate) */
+/* incremental hash like in gzip/zlib (deflate) */
 #  define __LZO_HASH_INCREMENTAL
 #  define DVAL_FIRST(dv,p)  dv = _DV_A((p),DL_SHIFT)
 #  define DVAL_NEXT(dv,p)   dv = (((dv) << DL_SHIFT) ^ p[2])
@@ -172,7 +162,7 @@ extern "C" {
 #  define DVAL_LOOKAHEAD    DL_MIN_LEN
 
 #elif (LZO_HASH == LZO_HASH_LZO_INCREMENTAL_A)
-   /* incremental LZO hash version A */
+/* incremental LZO hash version A */
 #  define __LZO_HASH_INCREMENTAL
 #  define DVAL_FIRST(dv,p)  dv = _DV_A((p),5)
 #  define DVAL_NEXT(dv,p) \
@@ -181,7 +171,7 @@ extern "C" {
 #  define DVAL_LOOKAHEAD    DL_MIN_LEN
 
 #elif (LZO_HASH == LZO_HASH_LZO_INCREMENTAL_B)
-   /* incremental LZO hash version B */
+/* incremental LZO hash version B */
 #  define __LZO_HASH_INCREMENTAL
 #  define DVAL_FIRST(dv,p)  dv = _DV_B((p),5)
 #  define DVAL_NEXT(dv,p) \
@@ -193,7 +183,6 @@ extern "C" {
 #  error "choose a hashing strategy"
 #endif
 
-
 #ifndef DINDEX
 #define DINDEX(dv,p)        ((lzo_uint)((_DINDEX(dv,p)) & DL_MASK) << DD_BITS)
 #endif
@@ -204,29 +193,24 @@ extern "C" {
 #define DINDEX2             D_INDEX2
 #endif
 
-
-
 #if !defined(__LZO_HASH_INCREMENTAL)
 #  define DVAL_FIRST(dv,p)  ((void) 0)
 #  define DVAL_NEXT(dv,p)   ((void) 0)
 #  define DVAL_LOOKAHEAD    0
 #endif
 
-
 #if !defined(DVAL_ASSERT)
 #if defined(__LZO_HASH_INCREMENTAL) && !defined(NDEBUG)
-static void DVAL_ASSERT(lzo_xint dv, const lzo_bytep p)
-{
-    lzo_xint df;
-    DVAL_FIRST(df,(p));
-    assert(DINDEX(dv,p) == DINDEX(df,p));
-}
+	static void DVAL_ASSERT(lzo_xint dv, const lzo_bytep p)
+	{
+		lzo_xint df;
+		DVAL_FIRST(df, (p));
+		assert(DINDEX(dv, p) == DINDEX(df, p));
+	}
 #else
 #  define DVAL_ASSERT(dv,p) ((void) 0)
 #endif
 #endif
-
-
 
 /***********************************************************************
 // dictionary updating
@@ -239,7 +223,6 @@ static void DVAL_ASSERT(lzo_xint dv, const lzo_bytep p)
 #  define DENTRY(p,in)                          ((lzo_uint) ((p)-(in)))
 #  define GINDEX(m_pos,m_off,dict,dindex,in)    m_off = dict[dindex]
 #endif
-
 
 #if (DD_BITS == 0)
 
@@ -257,7 +240,6 @@ static void DVAL_ASSERT(lzo_xint dv, const lzo_bytep p)
         (ptr) [ drun++ ] = DENTRY(p,in); drun &= DD_MASK
 
 #endif
-
 
 /***********************************************************************
 // test for a match
@@ -291,14 +273,11 @@ static void DVAL_ASSERT(lzo_xint dv, const lzo_bytep p)
 
 #endif
 
-
 #if defined(LZO_DETERMINISTIC)
 #  define LZO_CHECK_MPOS    LZO_CHECK_MPOS_DET
 #else
 #  define LZO_CHECK_MPOS    LZO_CHECK_MPOS_NON_DET
 #endif
-
-
 
 #ifdef __cplusplus
 } /* extern "C" */
@@ -309,4 +288,3 @@ static void DVAL_ASSERT(lzo_xint dv, const lzo_bytep p)
 /*
 vi:ts=4:et
 */
-

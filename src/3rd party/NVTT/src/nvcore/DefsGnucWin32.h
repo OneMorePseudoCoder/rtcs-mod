@@ -12,7 +12,7 @@
 #	define NV_CDECL 	__attribute__((cdecl))
 #	define NV_STDCALL	__attribute__((stdcall))
 #else
-#	define NV_CDECL 
+#	define NV_CDECL
 #	define NV_STDCALL
 #endif
 
@@ -40,7 +40,6 @@
 #endif
 
 #define restrict	__restrict__
-
 
 // Type definitions
 typedef unsigned char		uint8;

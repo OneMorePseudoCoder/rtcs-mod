@@ -8,23 +8,23 @@
 
 #pragma once
 
-IC	CScriptMonsterAction::CScriptMonsterAction	()
+IC	CScriptMonsterAction::CScriptMonsterAction()
 {
-	m_tObject		= NULL;
-	m_tAction		= MonsterSpace::eGA_None;
-	m_bCompleted	= true;
+	m_tObject = NULL;
+	m_tAction = MonsterSpace::eGA_None;
+	m_bCompleted = true;
 }
 
-IC	CScriptMonsterAction::CScriptMonsterAction	(MonsterSpace::EScriptMonsterGlobalAction action)
+IC	CScriptMonsterAction::CScriptMonsterAction(MonsterSpace::EScriptMonsterGlobalAction action)
 {
-	m_tObject		= NULL;
-	m_tAction		= action;
-	m_bCompleted	= false;
+	m_tObject = NULL;
+	m_tAction = action;
+	m_bCompleted = false;
 }
 
-IC	CScriptMonsterAction::CScriptMonsterAction	(MonsterSpace::EScriptMonsterGlobalAction action, CScriptGameObject *tObj)
+IC	CScriptMonsterAction::CScriptMonsterAction(MonsterSpace::EScriptMonsterGlobalAction action, CScriptGameObject* tObj)
 {
-	m_tAction		= action;
-	m_bCompleted	= false;
-	SetObject		(tObj);
+	m_tAction = action;
+	m_bCompleted = false;
+	SetObject(tObj);
 }

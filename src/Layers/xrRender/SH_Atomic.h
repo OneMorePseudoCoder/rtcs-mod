@@ -10,75 +10,74 @@
 
 #pragma pack(push,4)
 
-
 //////////////////////////////////////////////////////////////////////////
 // Atomic resources
 //////////////////////////////////////////////////////////////////////////
 #if defined(USE_DX10) || defined(USE_DX11)
 struct ECORE_API SInputSignature : public xr_resource_flagged
 {
-	ID3DBlob*							signature;
+	ID3DBlob* signature;
 	SInputSignature(ID3DBlob* pBlob);
 	~SInputSignature();
 };
-typedef	resptr_core<SInputSignature,resptr_base<SInputSignature> >	ref_input_sign;
+typedef	resptr_core<SInputSignature, resptr_base<SInputSignature> >	ref_input_sign;
 #endif	//	USE_DX10
 //////////////////////////////////////////////////////////////////////////
-struct ECORE_API SVS : public xr_resource_named							
+struct ECORE_API SVS : public xr_resource_named
 {
-	ID3DVertexShader*					vs;
+	ID3DVertexShader* vs;
 	R_constant_table					constants;
 #if defined(USE_DX10) || defined(USE_DX11)
 	ref_input_sign						signature;
 #endif	//	USE_DX10
-	SVS				();
-	~SVS			();
+	SVS();
+	~SVS();
 };
-typedef	resptr_core<SVS,resptr_base<SVS> >	ref_vs;
+typedef	resptr_core<SVS, resptr_base<SVS> >	ref_vs;
 
 //////////////////////////////////////////////////////////////////////////
 struct ECORE_API SPS : public xr_resource_named
 {
-	ID3DPixelShader*					ps;
+	ID3DPixelShader* ps;
 	R_constant_table					constants;
-	~SPS			();
+	~SPS();
 };
-typedef	resptr_core<SPS,resptr_base<SPS> > ref_ps;
+typedef	resptr_core<SPS, resptr_base<SPS> > ref_ps;
 
 #if defined(USE_DX10) || defined(USE_DX11)
 //////////////////////////////////////////////////////////////////////////
 struct ECORE_API SGS : public xr_resource_named
 {
-	ID3DGeometryShader*					gs;
+	ID3DGeometryShader* gs;
 	R_constant_table					constants;
-	~SGS			();
+	~SGS();
 };
-typedef	resptr_core<SGS,resptr_base<SGS> > ref_gs;
+typedef	resptr_core<SGS, resptr_base<SGS> > ref_gs;
 #endif	//	USE_DX10
 
 #ifdef USE_DX11
 
 struct ECORE_API SHS : public xr_resource_named
 {
-	ID3D11HullShader*					sh;
+	ID3D11HullShader* sh;
 	R_constant_table					constants;
-	~SHS			();
+	~SHS();
 };
 typedef	resptr_core< SHS, resptr_base<SHS> >	ref_hs;
 
 struct ECORE_API SDS : public xr_resource_named
 {
-	ID3D11DomainShader*					sh;
+	ID3D11DomainShader* sh;
 	R_constant_table					constants;
-	~SDS			();
+	~SDS();
 };
 typedef	resptr_core< SDS, resptr_base<SDS> >	ref_ds;
 
 struct ECORE_API SCS : public xr_resource_named
 {
-	ID3D11ComputeShader*					sh;
+	ID3D11ComputeShader* sh;
 	R_constant_table					constants;
-	~SCS			();
+	~SCS();
 };
 typedef	resptr_core< SCS, resptr_base<SCS> >	ref_cs;
 
@@ -87,11 +86,11 @@ typedef	resptr_core< SCS, resptr_base<SCS> >	ref_cs;
 //////////////////////////////////////////////////////////////////////////
 struct ECORE_API SState : public xr_resource_flagged
 {
-	ID3DState*							state;
+	ID3DState* state;
 	SimulatorStates						state_code;
-	~SState			();
+	~SState();
 };
-typedef	resptr_core<SState,resptr_base<SState> >	ref_state;
+typedef	resptr_core<SState, resptr_base<SState> >	ref_state;
 
 //////////////////////////////////////////////////////////////////////////
 struct ECORE_API SDeclaration : public xr_resource_flagged
@@ -101,15 +100,15 @@ struct ECORE_API SDeclaration : public xr_resource_flagged
 	xr_map<ID3DBlob*, ID3DInputLayout*>		vs_to_layout;
 	xr_vector<D3D_INPUT_ELEMENT_DESC>		dx10_dcl_code;
 #else	//	USE_DX10	//	Don't need it: use ID3DInputLayout instead
-					//	which is per ( declaration, VS input layout) pair
-	IDirect3DVertexDeclaration9*		dcl;
+	//	which is per ( declaration, VS input layout) pair
+	IDirect3DVertexDeclaration9* dcl;
 #endif	//	USE_DX10
 
 	//	Use this for DirectX10 to cache DX9 declaration for comparison purpose only
 	xr_vector<D3DVERTEXELEMENT9>		dcl_code;
-	~SDeclaration	();
+	~SDeclaration();
 };
-typedef	resptr_core<SDeclaration,resptr_base<SDeclaration> >	ref_declaration;
+typedef	resptr_core<SDeclaration, resptr_base<SDeclaration> >	ref_declaration;
 
 #pragma pack(pop)
 #endif //sh_atomicH

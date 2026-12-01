@@ -31,62 +31,62 @@
  * WARNING WARNING WARNING WARNING WARNING WARNING WARNING WARNING
  */
 
-/* Written by Richard Levitte (richard@levitte.org) for the OpenSSL
- * project 2001.
- */
-/* ====================================================================
- * Copyright (c) 1998-2002 The OpenSSL Project.  All rights reserved.
- *
- * Redistribution and use in source and binary forms, with or without
- * modification, are permitted provided that the following conditions
- * are met:
- *
- * 1. Redistributions of source code must retain the above copyright
- *    notice, this list of conditions and the following disclaimer. 
- *
- * 2. Redistributions in binary form must reproduce the above copyright
- *    notice, this list of conditions and the following disclaimer in
- *    the documentation and/or other materials provided with the
- *    distribution.
- *
- * 3. All advertising materials mentioning features or use of this
- *    software must display the following acknowledgment:
- *    "This product includes software developed by the OpenSSL Project
- *    for use in the OpenSSL Toolkit. (http://www.openssl.org/)"
- *
- * 4. The names "OpenSSL Toolkit" and "OpenSSL Project" must not be used to
- *    endorse or promote products derived from this software without
- *    prior written permission. For written permission, please contact
- *    openssl-core@openssl.org.
- *
- * 5. Products derived from this software may not be called "OpenSSL"
- *    nor may "OpenSSL" appear in their names without prior written
- *    permission of the OpenSSL Project.
- *
- * 6. Redistributions of any form whatsoever must retain the following
- *    acknowledgment:
- *    "This product includes software developed by the OpenSSL Project
- *    for use in the OpenSSL Toolkit (http://www.openssl.org/)"
- *
- * THIS SOFTWARE IS PROVIDED BY THE OpenSSL PROJECT ``AS IS'' AND ANY
- * EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
- * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
- * PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE OpenSSL PROJECT OR
- * ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
- * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
- * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
- * STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
- * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
- * OF THE POSSIBILITY OF SUCH DAMAGE.
- * ====================================================================
- *
- * This product includes cryptographic software written by Eric Young
- * (eay@cryptsoft.com).  This product includes software written by Tim
- * Hudson (tjh@cryptsoft.com).
- *
- */
+ /* Written by Richard Levitte (richard@levitte.org) for the OpenSSL
+  * project 2001.
+  */
+  /* ====================================================================
+   * Copyright (c) 1998-2002 The OpenSSL Project.  All rights reserved.
+   *
+   * Redistribution and use in source and binary forms, with or without
+   * modification, are permitted provided that the following conditions
+   * are met:
+   *
+   * 1. Redistributions of source code must retain the above copyright
+   *    notice, this list of conditions and the following disclaimer.
+   *
+   * 2. Redistributions in binary form must reproduce the above copyright
+   *    notice, this list of conditions and the following disclaimer in
+   *    the documentation and/or other materials provided with the
+   *    distribution.
+   *
+   * 3. All advertising materials mentioning features or use of this
+   *    software must display the following acknowledgment:
+   *    "This product includes software developed by the OpenSSL Project
+   *    for use in the OpenSSL Toolkit. (http://www.openssl.org/)"
+   *
+   * 4. The names "OpenSSL Toolkit" and "OpenSSL Project" must not be used to
+   *    endorse or promote products derived from this software without
+   *    prior written permission. For written permission, please contact
+   *    openssl-core@openssl.org.
+   *
+   * 5. Products derived from this software may not be called "OpenSSL"
+   *    nor may "OpenSSL" appear in their names without prior written
+   *    permission of the OpenSSL Project.
+   *
+   * 6. Redistributions of any form whatsoever must retain the following
+   *    acknowledgment:
+   *    "This product includes software developed by the OpenSSL Project
+   *    for use in the OpenSSL Toolkit (http://www.openssl.org/)"
+   *
+   * THIS SOFTWARE IS PROVIDED BY THE OpenSSL PROJECT ``AS IS'' AND ANY
+   * EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+   * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+   * PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE OpenSSL PROJECT OR
+   * ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+   * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+   * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+   * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+   * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
+   * STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+   * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+   * OF THE POSSIBILITY OF SUCH DAMAGE.
+   * ====================================================================
+   *
+   * This product includes cryptographic software written by Eric Young
+   * (eay@cryptsoft.com).  This product includes software written by Tim
+   * Hudson (tjh@cryptsoft.com).
+   *
+   */
 
 #ifndef HEADER_DES_H
 #define HEADER_DES_H
@@ -120,14 +120,14 @@ extern "C" {
 #undef _
 #endif
 
-typedef unsigned char _ossl_old_des_cblock[8];
-typedef struct _ossl_old_des_ks_struct
+	typedef unsigned char _ossl_old_des_cblock[8];
+	typedef struct _ossl_old_des_ks_struct
 	{
-	union	{
-		_ossl_old_des_cblock _;
-		/* make sure things are correct size on machines with
-		 * 8 byte longs */
-		DES_LONG pad[2];
+		union {
+			_ossl_old_des_cblock _;
+			/* make sure things are correct size on machines with
+			 * 8 byte longs */
+			DES_LONG pad[2];
 		} ks;
 	} _ossl_old_des_key_schedule[16];
 
@@ -219,7 +219,6 @@ typedef struct _ossl_old_des_ks_struct
 	DES_cfb64_encrypt((i),(o),(l),&(ks),(iv),(n),(e))
 #define des_ofb64_encrypt(i,o,l,ks,iv,n)\
 	DES_ofb64_encrypt((i),(o),(l),&(ks),(iv),(n))
-		
 
 #define des_ecb2_encrypt(i,o,k1,k2,e) \
 	des_ecb3_encrypt((i),(o),(k1),(k2),(k1),(e))
@@ -236,8 +235,8 @@ typedef struct _ossl_old_des_ks_struct
 #define des_check_key DES_check_key
 #define des_rw_mode DES_rw_mode
 #else /* libdes compatibility */
-/* Map all symbol names to _ossl_old_des_* form, so we avoid all
-   clashes with libdes */
+	/* Map all symbol names to _ossl_old_des_* form, so we avoid all
+	   clashes with libdes */
 #define des_cblock _ossl_old_des_cblock
 #define des_key_schedule _ossl_old_des_key_schedule
 #define des_ecb3_encrypt(i,o,k1,k2,k3,e)\
@@ -314,7 +313,6 @@ typedef struct _ossl_old_des_ks_struct
 	_ossl_old_des_cfb64_encrypt((i),(o),(l),(ks),(iv),(n),(e))
 #define des_ofb64_encrypt(i,o,l,ks,iv,n)\
 	_ossl_old_des_ofb64_encrypt((i),(o),(l),(ks),(iv),(n))
-		
 
 #define des_ecb2_encrypt(i,o,k1,k2,e) \
 	des_ecb3_encrypt((i),(o),(k1),(k2),(k1),(e))
@@ -332,78 +330,78 @@ typedef struct _ossl_old_des_ks_struct
 #define des_rw_mode DES_rw_mode
 #endif
 
-const char *_ossl_old_des_options(void);
-void _ossl_old_des_ecb3_encrypt(_ossl_old_des_cblock *input,_ossl_old_des_cblock *output,
-	_ossl_old_des_key_schedule ks1,_ossl_old_des_key_schedule ks2,
-	_ossl_old_des_key_schedule ks3, int enc);
-DES_LONG _ossl_old_des_cbc_cksum(_ossl_old_des_cblock *input,_ossl_old_des_cblock *output,
-	long length,_ossl_old_des_key_schedule schedule,_ossl_old_des_cblock *ivec);
-void _ossl_old_des_cbc_encrypt(_ossl_old_des_cblock *input,_ossl_old_des_cblock *output,long length,
-	_ossl_old_des_key_schedule schedule,_ossl_old_des_cblock *ivec,int enc);
-void _ossl_old_des_ncbc_encrypt(_ossl_old_des_cblock *input,_ossl_old_des_cblock *output,long length,
-	_ossl_old_des_key_schedule schedule,_ossl_old_des_cblock *ivec,int enc);
-void _ossl_old_des_xcbc_encrypt(_ossl_old_des_cblock *input,_ossl_old_des_cblock *output,long length,
-	_ossl_old_des_key_schedule schedule,_ossl_old_des_cblock *ivec,
-	_ossl_old_des_cblock *inw,_ossl_old_des_cblock *outw,int enc);
-void _ossl_old_des_cfb_encrypt(unsigned char *in,unsigned char *out,int numbits,
-	long length,_ossl_old_des_key_schedule schedule,_ossl_old_des_cblock *ivec,int enc);
-void _ossl_old_des_ecb_encrypt(_ossl_old_des_cblock *input,_ossl_old_des_cblock *output,
-	_ossl_old_des_key_schedule ks,int enc);
-void _ossl_old_des_encrypt(DES_LONG *data,_ossl_old_des_key_schedule ks, int enc);
-void _ossl_old_des_encrypt2(DES_LONG *data,_ossl_old_des_key_schedule ks, int enc);
-void _ossl_old_des_encrypt3(DES_LONG *data, _ossl_old_des_key_schedule ks1,
-	_ossl_old_des_key_schedule ks2, _ossl_old_des_key_schedule ks3);
-void _ossl_old_des_decrypt3(DES_LONG *data, _ossl_old_des_key_schedule ks1,
-	_ossl_old_des_key_schedule ks2, _ossl_old_des_key_schedule ks3);
-void _ossl_old_des_ede3_cbc_encrypt(_ossl_old_des_cblock *input, _ossl_old_des_cblock *output, 
-	long length, _ossl_old_des_key_schedule ks1, _ossl_old_des_key_schedule ks2, 
-	_ossl_old_des_key_schedule ks3, _ossl_old_des_cblock *ivec, int enc);
-void _ossl_old_des_ede3_cfb64_encrypt(unsigned char *in, unsigned char *out,
-	long length, _ossl_old_des_key_schedule ks1, _ossl_old_des_key_schedule ks2,
-	_ossl_old_des_key_schedule ks3, _ossl_old_des_cblock *ivec, int *num, int enc);
-void _ossl_old_des_ede3_ofb64_encrypt(unsigned char *in, unsigned char *out,
-	long length, _ossl_old_des_key_schedule ks1, _ossl_old_des_key_schedule ks2,
-	_ossl_old_des_key_schedule ks3, _ossl_old_des_cblock *ivec, int *num);
+	const char* _ossl_old_des_options(void);
+	void _ossl_old_des_ecb3_encrypt(_ossl_old_des_cblock* input, _ossl_old_des_cblock* output,
+		_ossl_old_des_key_schedule ks1, _ossl_old_des_key_schedule ks2,
+		_ossl_old_des_key_schedule ks3, int enc);
+	DES_LONG _ossl_old_des_cbc_cksum(_ossl_old_des_cblock* input, _ossl_old_des_cblock* output,
+		long length, _ossl_old_des_key_schedule schedule, _ossl_old_des_cblock* ivec);
+	void _ossl_old_des_cbc_encrypt(_ossl_old_des_cblock* input, _ossl_old_des_cblock* output, long length,
+		_ossl_old_des_key_schedule schedule, _ossl_old_des_cblock* ivec, int enc);
+	void _ossl_old_des_ncbc_encrypt(_ossl_old_des_cblock* input, _ossl_old_des_cblock* output, long length,
+		_ossl_old_des_key_schedule schedule, _ossl_old_des_cblock* ivec, int enc);
+	void _ossl_old_des_xcbc_encrypt(_ossl_old_des_cblock* input, _ossl_old_des_cblock* output, long length,
+		_ossl_old_des_key_schedule schedule, _ossl_old_des_cblock* ivec,
+		_ossl_old_des_cblock* inw, _ossl_old_des_cblock* outw, int enc);
+	void _ossl_old_des_cfb_encrypt(unsigned char* in, unsigned char* out, int numbits,
+		long length, _ossl_old_des_key_schedule schedule, _ossl_old_des_cblock* ivec, int enc);
+	void _ossl_old_des_ecb_encrypt(_ossl_old_des_cblock* input, _ossl_old_des_cblock* output,
+		_ossl_old_des_key_schedule ks, int enc);
+	void _ossl_old_des_encrypt(DES_LONG* data, _ossl_old_des_key_schedule ks, int enc);
+	void _ossl_old_des_encrypt2(DES_LONG* data, _ossl_old_des_key_schedule ks, int enc);
+	void _ossl_old_des_encrypt3(DES_LONG* data, _ossl_old_des_key_schedule ks1,
+		_ossl_old_des_key_schedule ks2, _ossl_old_des_key_schedule ks3);
+	void _ossl_old_des_decrypt3(DES_LONG* data, _ossl_old_des_key_schedule ks1,
+		_ossl_old_des_key_schedule ks2, _ossl_old_des_key_schedule ks3);
+	void _ossl_old_des_ede3_cbc_encrypt(_ossl_old_des_cblock* input, _ossl_old_des_cblock* output,
+		long length, _ossl_old_des_key_schedule ks1, _ossl_old_des_key_schedule ks2,
+		_ossl_old_des_key_schedule ks3, _ossl_old_des_cblock* ivec, int enc);
+	void _ossl_old_des_ede3_cfb64_encrypt(unsigned char* in, unsigned char* out,
+		long length, _ossl_old_des_key_schedule ks1, _ossl_old_des_key_schedule ks2,
+		_ossl_old_des_key_schedule ks3, _ossl_old_des_cblock* ivec, int* num, int enc);
+	void _ossl_old_des_ede3_ofb64_encrypt(unsigned char* in, unsigned char* out,
+		long length, _ossl_old_des_key_schedule ks1, _ossl_old_des_key_schedule ks2,
+		_ossl_old_des_key_schedule ks3, _ossl_old_des_cblock* ivec, int* num);
 #if 0
-void _ossl_old_des_xwhite_in2out(_ossl_old_des_cblock (*des_key), _ossl_old_des_cblock (*in_white),
-	_ossl_old_des_cblock (*out_white));
+	void _ossl_old_des_xwhite_in2out(_ossl_old_des_cblock(*des_key), _ossl_old_des_cblock(*in_white),
+		_ossl_old_des_cblock(*out_white));
 #endif
 
-int _ossl_old_des_enc_read(int fd,char *buf,int len,_ossl_old_des_key_schedule sched,
-	_ossl_old_des_cblock *iv);
-int _ossl_old_des_enc_write(int fd,char *buf,int len,_ossl_old_des_key_schedule sched,
-	_ossl_old_des_cblock *iv);
-char *_ossl_old_des_fcrypt(const char *buf,const char *salt, char *ret);
-char *_ossl_old_des_crypt(const char *buf,const char *salt);
+	int _ossl_old_des_enc_read(int fd, char* buf, int len, _ossl_old_des_key_schedule sched,
+		_ossl_old_des_cblock* iv);
+	int _ossl_old_des_enc_write(int fd, char* buf, int len, _ossl_old_des_key_schedule sched,
+		_ossl_old_des_cblock* iv);
+	char* _ossl_old_des_fcrypt(const char* buf, const char* salt, char* ret);
+	char* _ossl_old_des_crypt(const char* buf, const char* salt);
 #if !defined(PERL5) && !defined(NeXT)
-char *_ossl_old_crypt(const char *buf,const char *salt);
+	char* _ossl_old_crypt(const char* buf, const char* salt);
 #endif
-void _ossl_old_des_ofb_encrypt(unsigned char *in,unsigned char *out,
-	int numbits,long length,_ossl_old_des_key_schedule schedule,_ossl_old_des_cblock *ivec);
-void _ossl_old_des_pcbc_encrypt(_ossl_old_des_cblock *input,_ossl_old_des_cblock *output,long length,
-	_ossl_old_des_key_schedule schedule,_ossl_old_des_cblock *ivec,int enc);
-DES_LONG _ossl_old_des_quad_cksum(_ossl_old_des_cblock *input,_ossl_old_des_cblock *output,
-	long length,int out_count,_ossl_old_des_cblock *seed);
-void _ossl_old_des_random_seed(_ossl_old_des_cblock key);
-void _ossl_old_des_random_key(_ossl_old_des_cblock ret);
-int _ossl_old_des_read_password(_ossl_old_des_cblock *key,const char *prompt,int verify);
-int _ossl_old_des_read_2passwords(_ossl_old_des_cblock *key1,_ossl_old_des_cblock *key2,
-	const char *prompt,int verify);
-void _ossl_old_des_set_odd_parity(_ossl_old_des_cblock *key);
-int _ossl_old_des_is_weak_key(_ossl_old_des_cblock *key);
-int _ossl_old_des_set_key(_ossl_old_des_cblock *key,_ossl_old_des_key_schedule schedule);
-int _ossl_old_des_key_sched(_ossl_old_des_cblock *key,_ossl_old_des_key_schedule schedule);
-void _ossl_old_des_string_to_key(char *str,_ossl_old_des_cblock *key);
-void _ossl_old_des_string_to_2keys(char *str,_ossl_old_des_cblock *key1,_ossl_old_des_cblock *key2);
-void _ossl_old_des_cfb64_encrypt(unsigned char *in, unsigned char *out, long length,
-	_ossl_old_des_key_schedule schedule, _ossl_old_des_cblock *ivec, int *num, int enc);
-void _ossl_old_des_ofb64_encrypt(unsigned char *in, unsigned char *out, long length,
-	_ossl_old_des_key_schedule schedule, _ossl_old_des_cblock *ivec, int *num);
+	void _ossl_old_des_ofb_encrypt(unsigned char* in, unsigned char* out,
+		int numbits, long length, _ossl_old_des_key_schedule schedule, _ossl_old_des_cblock* ivec);
+	void _ossl_old_des_pcbc_encrypt(_ossl_old_des_cblock* input, _ossl_old_des_cblock* output, long length,
+		_ossl_old_des_key_schedule schedule, _ossl_old_des_cblock* ivec, int enc);
+	DES_LONG _ossl_old_des_quad_cksum(_ossl_old_des_cblock* input, _ossl_old_des_cblock* output,
+		long length, int out_count, _ossl_old_des_cblock* seed);
+	void _ossl_old_des_random_seed(_ossl_old_des_cblock key);
+	void _ossl_old_des_random_key(_ossl_old_des_cblock ret);
+	int _ossl_old_des_read_password(_ossl_old_des_cblock* key, const char* prompt, int verify);
+	int _ossl_old_des_read_2passwords(_ossl_old_des_cblock* key1, _ossl_old_des_cblock* key2,
+		const char* prompt, int verify);
+	void _ossl_old_des_set_odd_parity(_ossl_old_des_cblock* key);
+	int _ossl_old_des_is_weak_key(_ossl_old_des_cblock* key);
+	int _ossl_old_des_set_key(_ossl_old_des_cblock* key, _ossl_old_des_key_schedule schedule);
+	int _ossl_old_des_key_sched(_ossl_old_des_cblock* key, _ossl_old_des_key_schedule schedule);
+	void _ossl_old_des_string_to_key(char* str, _ossl_old_des_cblock* key);
+	void _ossl_old_des_string_to_2keys(char* str, _ossl_old_des_cblock* key1, _ossl_old_des_cblock* key2);
+	void _ossl_old_des_cfb64_encrypt(unsigned char* in, unsigned char* out, long length,
+		_ossl_old_des_key_schedule schedule, _ossl_old_des_cblock* ivec, int* num, int enc);
+	void _ossl_old_des_ofb64_encrypt(unsigned char* in, unsigned char* out, long length,
+		_ossl_old_des_key_schedule schedule, _ossl_old_des_cblock* ivec, int* num);
 
-void _ossl_096_des_random_seed(des_cblock *key);
+	void _ossl_096_des_random_seed(des_cblock* key);
 
-/* The following definitions provide compatibility with the MIT Kerberos
- * library. The _ossl_old_des_key_schedule structure is not binary compatible. */
+	/* The following definitions provide compatibility with the MIT Kerberos
+	 * library. The _ossl_old_des_key_schedule structure is not binary compatible. */
 
 #define _KERBEROS_DES_H
 

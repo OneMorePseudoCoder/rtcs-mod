@@ -28,139 +28,138 @@
 
 #include <imdexlib/identity.hpp>
 
-namespace luabind { namespace detail {
+namespace luabind {
+	namespace detail {
+		template<class W, class T> struct unwrap_parameter_type;
+		template<class Derived> struct operator_ {};
 
-    template<class W, class T> struct unwrap_parameter_type;
-    template<class Derived> struct operator_ {};
+		struct operator_void_return {};
 
-    struct operator_void_return {};
-
-    template<class T>
-    T const& operator,(T const& x, operator_void_return)
-    {
-        return x;
-    }
-
-}} // namespace luabind
-
-namespace luabind { namespace operators {
-
-    template<typename Self, typename... Args>
-    struct call_operator : detail::operator_<call_operator<Self, Args...>>
-    {
-        call_operator(int) {}
-
-        template<typename T, typename... Policies>
-        struct apply
-        {
-            static void execute(lua_State* L,
-                                typename detail::unwrap_parameter_type<T, Self>::type self,
-                                typename detail::unwrap_parameter_type<T, Args>::type... args)
-            {
-                detail::operator_result(L, (self(args...), detail::operator_void_return()), detail::policy_cons<Policies...>());
-            }
-        };
-
-        static constexpr char const* name() noexcept { return "__call"; }
-    };
-    
-}} // namespace luabind::operators
-
-namespace luabind { namespace detail {
-
-    template<class Derived>
-    struct self_base
-    {
-        template<typename... Args>
-        operators::call_operator<Derived, Args...> operator()(Args const&...) const { return 0; }
-    };
-
-    struct self_type : self_base<self_type>
-    {
-    };
-
-    struct const_self_type : self_base<const_self_type>
-    {
-    };
-
-    template<typename W, typename T>
-    struct unwrap_parameter_type
-    {
-        using type = std::conditional_t<
-            std::is_same_v<T, self_type>,
-            imdex::identity_t<W&>,
-            std::conditional_t<
-                std::is_same_v<T, const_self_type>,
-                imdex::identity_t<W const&>,
-                typename unwrap_other<T>::type
-            >
-        >;
-    };
-
-    template<typename Derived, typename A, typename B>
-    struct binary_operator 
-        : operator_<binary_operator<Derived, A, B> >
-    {
-        binary_operator(int) {}
-
-        template<typename T, typename... Policies>
-        struct apply 
-        {
-            typedef typename unwrap_parameter_type<T, A>::type arg0;
-            typedef typename unwrap_parameter_type<T, B>::type arg1;
-
-            static void execute(lua_State* L, arg0 _0, arg1 _1)
-            {
-                Derived::template apply<arg0, arg1, Policies...>::execute(L, _0, _1);
-            }
-        };
-
-        static constexpr char const* name() noexcept
-        {
-            return Derived::name();
-        }
-    };
-
-    template<typename Derived, typename A>
-    struct unary_operator 
-        : operator_<unary_operator<Derived, A> >
-    {
-        unary_operator(int) {}
-        
-        template<typename T, typename... Policies>
-        struct apply
-        {
-            typedef typename unwrap_parameter_type<T, A>::type arg0;
-
-            static void execute(lua_State* L, arg0 _0)
-            {
-                Derived::template apply<arg0, Policies...>::execute(L, _0);
-            }
-        };
-
-        static char const* name()
-        {
-            return Derived::name();
-        }
-    };
-
-    template<typename... Policies>
-    void operator_result(lua_State* L, operator_void_return, const detail::policy_cons<Policies...>)
-    {
-    }
-
-    template<typename T, typename... Policies>
-    void operator_result(lua_State* L, T const& x, const detail::policy_cons<Policies...>)
-    {
-        using cv_policy = typename find_conversion_policy<0, Policies...>::type;
-        typename cv_policy::template generate_converter<T, Direction::cpp_to_lua>::type cv;
-        cv.apply(L, x);
-    }
-
-}} // namespace detail::luabind
+		template<class T>
+		T const& operator,(T const& x, operator_void_return)
+		{
+			return x;
+		}
+	}
+} // namespace luabind
 
 namespace luabind {
+	namespace operators {
+		template<typename Self, typename... Args>
+		struct call_operator : detail::operator_<call_operator<Self, Args...>>
+		{
+			call_operator(int) {}
 
+			template<typename T, typename... Policies>
+			struct apply
+			{
+				static void execute(lua_State* L,
+					typename detail::unwrap_parameter_type<T, Self>::type self,
+					typename detail::unwrap_parameter_type<T, Args>::type... args)
+				{
+					detail::operator_result(L, (self(args...), detail::operator_void_return()), detail::policy_cons<Policies...>());
+				}
+			};
+
+			static constexpr char const* name() noexcept { return "__call"; }
+		};
+	}
+} // namespace luabind::operators
+
+namespace luabind {
+	namespace detail {
+		template<class Derived>
+		struct self_base
+		{
+			template<typename... Args>
+			operators::call_operator<Derived, Args...> operator()(Args const&...) const { return 0; }
+		};
+
+		struct self_type : self_base<self_type>
+		{
+		};
+
+		struct const_self_type : self_base<const_self_type>
+		{
+		};
+
+		template<typename W, typename T>
+		struct unwrap_parameter_type
+		{
+			using type = std::conditional_t<
+				std::is_same_v<T, self_type>,
+				imdex::identity_t<W&>,
+				std::conditional_t<
+				std::is_same_v<T, const_self_type>,
+				imdex::identity_t<W const&>,
+				typename unwrap_other<T>::type
+				>
+			>;
+		};
+
+		template<typename Derived, typename A, typename B>
+		struct binary_operator
+			: operator_<binary_operator<Derived, A, B> >
+		{
+			binary_operator(int) {}
+
+			template<typename T, typename... Policies>
+			struct apply
+			{
+				typedef typename unwrap_parameter_type<T, A>::type arg0;
+				typedef typename unwrap_parameter_type<T, B>::type arg1;
+
+				static void execute(lua_State* L, arg0 _0, arg1 _1)
+				{
+					Derived::template apply<arg0, arg1, Policies...>::execute(L, _0, _1);
+				}
+			};
+
+			static constexpr char const* name() noexcept
+			{
+				return Derived::name();
+			}
+		};
+
+		template<typename Derived, typename A>
+		struct unary_operator
+			: operator_<unary_operator<Derived, A> >
+		{
+			unary_operator(int) {}
+
+			template<typename T, typename... Policies>
+			struct apply
+			{
+				typedef typename unwrap_parameter_type<T, A>::type arg0;
+
+				static void execute(lua_State* L, arg0 _0)
+				{
+					Derived::template apply<arg0, Policies...>::execute(L, _0);
+				}
+			};
+
+			static char const* name()
+			{
+				return Derived::name();
+			}
+		};
+
+		template<typename... Policies>
+		void operator_result(lua_State* L, operator_void_return, const detail::policy_cons<Policies...>)
+		{
+		}
+
+		template<typename T, typename... Policies>
+		void operator_result(lua_State* L, T const& x, const detail::policy_cons<Policies...>)
+		{
+			using cv_policy = typename find_conversion_policy<0, Policies...>::type;
+			typename cv_policy::template generate_converter<T, Direction::cpp_to_lua>::type cv;
+			cv.apply(L, x);
+		}
+	}
+} // namespace detail::luabind
+
+namespace luabind {
 #define LUABIND_BINARY_OPERATOR(name_, op) \
     namespace operators { \
 \
@@ -245,16 +244,16 @@ namespace luabind {
         return 0; \
     }
 
-    LUABIND_BINARY_OPERATOR(add, +)
-    LUABIND_BINARY_OPERATOR(sub, -)
-    LUABIND_BINARY_OPERATOR(mul, *)
-    LUABIND_BINARY_OPERATOR(div, /)
-    LUABIND_BINARY_OPERATOR(pow, ^)
-    LUABIND_BINARY_OPERATOR(lt,  <)
-    LUABIND_BINARY_OPERATOR(le,  <=)
-	LUABIND_BINARY_OPERATOR(gt,  >)
-	LUABIND_BINARY_OPERATOR(ge,  >=)
-    LUABIND_BINARY_OPERATOR(eq,  ==)
+	LUABIND_BINARY_OPERATOR(add, +)
+		LUABIND_BINARY_OPERATOR(sub, -)
+		LUABIND_BINARY_OPERATOR(mul, *)
+		LUABIND_BINARY_OPERATOR(div, / )
+		LUABIND_BINARY_OPERATOR(pow, ^)
+		LUABIND_BINARY_OPERATOR(lt, < )
+		LUABIND_BINARY_OPERATOR(le, <= )
+		LUABIND_BINARY_OPERATOR(gt, > )
+		LUABIND_BINARY_OPERATOR(ge, >= )
+		LUABIND_BINARY_OPERATOR(eq, == )
 
 #undef LUABIND_UNARY_OPERATOR
 
@@ -290,22 +289,19 @@ namespace luabind {
         return 0; \
     }
 
-    template<class T>
-    T const& tostring_operator(T const& x)
-    {
-        return x;
-    };
-    
-    LUABIND_UNARY_OPERATOR(tostring, tostring_operator, tostring)
-    LUABIND_UNARY_OPERATOR(unm, -, operator-)
+		template<class T>
+	T const& tostring_operator(T const& x)
+	{
+		return x;
+	};
+
+	LUABIND_UNARY_OPERATOR(tostring, tostring_operator, tostring)
+		LUABIND_UNARY_OPERATOR(unm, -, operator-)
 
 #undef LUABIND_BINARY_OPERATOR
 
-    namespace {
-
-        detail::self_type self;
-        detail::const_self_type const_self;
-
-    } // namespace unnamed
-    
+		namespace {
+		detail::self_type self;
+		detail::const_self_type const_self;
+	} // namespace unnamed
 } // namespace luabind

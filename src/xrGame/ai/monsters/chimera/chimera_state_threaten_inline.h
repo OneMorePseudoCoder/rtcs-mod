@@ -4,7 +4,6 @@
 #include "chimera_state_threaten_walk.h"
 #include "chimera_state_threaten_roar.h"
 
-
 #define TEMPLATE_SPECIALIZATION template <\
 	typename _Object\
 >
@@ -12,11 +11,11 @@
 #define CStateChimeraThreatenAbstract CStateChimeraThreaten<_Object>
 
 TEMPLATE_SPECIALIZATION
-CStateChimeraThreatenAbstract::CStateChimeraThreaten(_Object *obj) : inherited(obj)
+CStateChimeraThreatenAbstract::CStateChimeraThreaten(_Object* obj) : inherited(obj)
 {
-	add_state(eStateWalk,		xr_new<CStateChimeraThreatenWalk<_Object> >	(obj));
-	add_state(eStateThreaten,	xr_new<CStateChimeraThreatenRoar<_Object> >	(obj));
-	add_state(eStateSteal,		xr_new<CStateChimeraThreatenSteal<_Object> >(obj));
+	add_state(eStateWalk, xr_new<CStateChimeraThreatenWalk<_Object> >(obj));
+	add_state(eStateThreaten, xr_new<CStateChimeraThreatenRoar<_Object> >(obj));
+	add_state(eStateSteal, xr_new<CStateChimeraThreatenSteal<_Object> >(obj));
 }
 
 TEMPLATE_SPECIALIZATION
@@ -27,11 +26,10 @@ CStateChimeraThreatenAbstract::~CStateChimeraThreaten()
 TEMPLATE_SPECIALIZATION
 void CStateChimeraThreatenAbstract::reinit()
 {
-	inherited::reinit	();
+	inherited::reinit();
 
 	m_last_time_threaten = 0;
 }
-
 
 #define MIN_DIST_TO_ENEMY	3.f
 #define MORALE_THRESHOLD	0.8f
@@ -62,7 +60,7 @@ bool CStateChimeraThreatenAbstract::check_completion()
 TEMPLATE_SPECIALIZATION
 void CStateChimeraThreatenAbstract::initialize()
 {
-	inherited::initialize	();
+	inherited::initialize();
 }
 
 TEMPLATE_SPECIALIZATION
@@ -82,7 +80,8 @@ void CStateChimeraThreatenAbstract::reselect_state()
 		if (get_state(eStateSteal)->check_start_conditions()) {
 			select_state(eStateSteal);
 			return;
-		} else if (get_state(eStateWalk)->check_start_conditions()) {
+		}
+		else if (get_state(eStateWalk)->check_start_conditions()) {
 			select_state(eStateWalk);
 			return;
 		}
@@ -94,17 +93,16 @@ void CStateChimeraThreatenAbstract::reselect_state()
 TEMPLATE_SPECIALIZATION
 void CStateChimeraThreatenAbstract::finalize()
 {
-	inherited::finalize		();
-	m_last_time_threaten	 = Device.dwTimeGlobal;
+	inherited::finalize();
+	m_last_time_threaten = Device.dwTimeGlobal;
 }
 
 TEMPLATE_SPECIALIZATION
 void CStateChimeraThreatenAbstract::critical_finalize()
 {
 	inherited::critical_finalize();
-	m_last_time_threaten	 = Device.dwTimeGlobal;
+	m_last_time_threaten = Device.dwTimeGlobal;
 }
-
 
 #undef TEMPLATE_SPECIALIZATION
 #undef CStateChimeraThreatenAbstract

@@ -1,6 +1,6 @@
 ///////////////////////////////////////////////////////////////
 // BlackGraviArtifact.cpp
-// BlackGraviArtefact - гравитационный артефакт, 
+// BlackGraviArtefact - гравитационный артефакт,
 // такой же как и обычный, но при получении хита
 ///////////////////////////////////////////////////////////////
 
@@ -16,7 +16,7 @@
 #include "../xrphysics/IPHWorld.h"
 #include "CharacterPhysicsSupport.h"
 
-CBlackGraviArtefact::CBlackGraviArtefact(void) 
+CBlackGraviArtefact::CBlackGraviArtefact(void)
 {
 	m_fImpulseThreshold = 10.f;
 	m_fRadius = 10.f;
@@ -25,19 +25,19 @@ CBlackGraviArtefact::CBlackGraviArtefact(void)
 	m_bStrike = false;
 }
 
-CBlackGraviArtefact::~CBlackGraviArtefact(void) 
+CBlackGraviArtefact::~CBlackGraviArtefact(void)
 {
 	m_GameObjectList.clear();
 }
 
-void CBlackGraviArtefact::Load(LPCSTR section) 
+void CBlackGraviArtefact::Load(LPCSTR section)
 {
 	inherited::Load(section);
 
-	m_fImpulseThreshold = pSettings->r_float(section,"impulse_threshold");
-	m_fRadius = pSettings->r_float(section,"radius");
-	m_fStrikeImpulse = pSettings->r_float(section,"strike_impulse");
-	m_sParticleName = pSettings->r_string(section,"particle");
+	m_fImpulseThreshold = pSettings->r_float(section, "impulse_threshold");
+	m_fRadius = pSettings->r_float(section, "radius");
+	m_fStrikeImpulse = pSettings->r_float(section, "strike_impulse");
+	m_sParticleName = pSettings->r_string(section, "particle");
 }
 
 BOOL CBlackGraviArtefact::net_Spawn(CSE_Abstract* DC)
@@ -46,14 +46,14 @@ BOOL CBlackGraviArtefact::net_Spawn(CSE_Abstract* DC)
 		return FALSE;
 
 	CParticlesObject* pStaticPG;
-	pStaticPG = CParticlesObject::Create("anomaly\\galantine",FALSE);
+	pStaticPG = CParticlesObject::Create("anomaly\\galantine", FALSE);
 	Fmatrix pos;
-	pos.scale(0.7f,0.7f,0.7f);
+	pos.scale(0.7f, 0.7f, 0.7f);
 	pos.translate_over(XFORM().c);
-	
+
 	Fvector vel;
-	vel.set(0,0,0);
-	pStaticPG->UpdateParent(pos, vel); 
+	vel.set(0, 0, 0);
+	pStaticPG->UpdateParent(pos, vel);
 	pStaticPG->Play(false);
 
 	return TRUE;
@@ -67,63 +67,62 @@ void CBlackGraviArtefact::net_Relcase(CObject* O)
 	m_GameObjectList.erase(I, m_GameObjectList.end());
 }
 
-void CBlackGraviArtefact::UpdateCLChild() 
+void CBlackGraviArtefact::UpdateCLChild()
 {
 	VERIFY(!physics_world()->Processing());
 	inherited::UpdateCLChild();
 
-	if (getVisible() && m_pPhysicsShell) 
+	if (getVisible() && m_pPhysicsShell)
 	{
-		if (m_bStrike) 
+		if (m_bStrike)
 		{
-			Fvector	P; 
+			Fvector	P;
 			P.set(Position());
-			feel_touch_update(P,m_fRadius);
+			feel_touch_update(P, m_fRadius);
 
 			GraviStrike();
 
 			CParticlesObject* pStaticPG;
-			pStaticPG = CParticlesObject::Create(*m_sParticleName,TRUE);
-			Fmatrix pos; 
-			pos.set(XFORM()); 
-			Fvector vel; 
-			vel.set(0,0,0);
-			pStaticPG->UpdateParent(pos, vel); 
+			pStaticPG = CParticlesObject::Create(*m_sParticleName, TRUE);
+			Fmatrix pos;
+			pos.set(XFORM());
+			Fvector vel;
+			vel.set(0, 0, 0);
+			pStaticPG->UpdateParent(pos, vel);
 			pStaticPG->Play(false);
 
 			m_bStrike = false;
 		}
 	}
-	else if(H_Parent())
+	else if (H_Parent())
 		XFORM().set(H_Parent()->XFORM());
 }
-
 
 void CBlackGraviArtefact::Hit(SHit* pHDS)
 {
 	SHit HDS = *pHDS;
-	if(HDS.impulse>m_fImpulseThreshold)
+	if (HDS.impulse > m_fImpulseThreshold)
 	{
 		m_bStrike = true;
 		//чтоб выстрел не повлиял на траекторию полета артефакта
 		HDS.impulse = 0;
 	}
-	
+
 	inherited::Hit(&HDS);
 }
 
-void CBlackGraviArtefact::feel_touch_new(CObject* O) 
+void CBlackGraviArtefact::feel_touch_new(CObject* O)
 {
 	CPhysicsShellHolder* pGameObject = smart_cast<CPhysicsShellHolder*>(O);
 	CArtefact* pArtefact = smart_cast<CArtefact*>(O);
 
-	if(pGameObject && !pArtefact) 
+	if (pGameObject && !pArtefact)
 	{
 		m_GameObjectList.push_back(pGameObject);
 	}
 }
 
-void CBlackGraviArtefact::feel_touch_delete(CObject* O) 
+void CBlackGraviArtefact::feel_touch_delete(CObject* O)
 {
 	CGameObject* pGameObject = static_cast<CGameObject*>(O);
 	CArtefact* pArtefact = smart_cast<CArtefact*>(O);
@@ -134,11 +133,11 @@ void CBlackGraviArtefact::feel_touch_delete(CObject* O)
 	}
 }
 
-bool CBlackGraviArtefact::feel_touch_contact(CObject* O) 
+bool CBlackGraviArtefact::feel_touch_contact(CObject* O)
 {
 	CGameObject* pGameObject = static_cast<CGameObject*>(O);
 
-	if(pGameObject)
+	if (pGameObject)
 		return true;
 	else
 		return false;
@@ -149,7 +148,7 @@ void CBlackGraviArtefact::GraviStrike()
 	xr_list<s16> elements_list;
 	xr_list<Fvector> bone_position_list;
 
-	Fvector object_pos; 
+	Fvector object_pos;
 	Fvector strike_dir;
 
 	rq_storage.r_clear();
@@ -158,17 +157,17 @@ void CBlackGraviArtefact::GraviStrike()
 	{
 		CPhysicsShellHolder* pGameObject = *it;
 
-		if (pGameObject->Visual()) 
-			pGameObject->Center(object_pos); 
-		else 
+		if (pGameObject->Visual())
+			pGameObject->Center(object_pos);
+		else
 			object_pos.set(pGameObject->Position());
 
-		strike_dir.sub(object_pos, Position()); 
-		float distance = strike_dir.magnitude(); 
+		strike_dir.sub(object_pos, Position());
+		float distance = strike_dir.magnitude();
 
 		float impulse = 100.f * m_fStrikeImpulse * (1.f - (distance / m_fRadius) * (distance / m_fRadius));
 
-		if (impulse > .001f) 
+		if (impulse > .001f)
 		{
 			impulse *= CExplosive::ExplosionEffect(rq_storage, NULL, pGameObject, Position(), m_fRadius);
 		}
@@ -182,17 +181,17 @@ void CBlackGraviArtefact::GraviStrike()
 		else
 			hit_power = impulse;
 
-		if (impulse > .001f) 
+		if (impulse > .001f)
 		{
-			while (!elements_list.empty()) 
+			while (!elements_list.empty())
 			{
 				s16 element = elements_list.front();
 				Fvector bone_pos = bone_position_list.front();
-				
+
 				NET_Packet		P;
 				SHit	HS;
-				HS.GenHeader(GE_HIT, pGameObject->ID());	//				u_EventGen		(P,GE_HIT, pGameObject->ID());				
-				HS.whoID  =ID();							//				P.w_u16			(ID());
+				HS.GenHeader(GE_HIT, pGameObject->ID());	//				u_EventGen		(P,GE_HIT, pGameObject->ID());
+				HS.whoID = ID();							//				P.w_u16			(ID());
 				HS.weaponID = ID();							//				P.w_u16			(ID());
 				HS.dir = strike_dir;						//				P.w_dir			(strike_dir);
 				HS.power = hit_power;						//				P.w_float		(hit_power);
@@ -202,7 +201,7 @@ void CBlackGraviArtefact::GraviStrike()
 				HS.hit_type = (ALife::eHitTypeWound);		//				P.w_u16			(u16(ALife::eHitTypeWound));
 				HS.Write_Packet(P);
 
-				u_EventSend		(P);
+				u_EventSend(P);
 				elements_list.pop_front();
 				bone_position_list.pop_front();
 			}

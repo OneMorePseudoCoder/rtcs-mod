@@ -20,7 +20,6 @@
 #define NVCORE_CLASS
 #endif // NVCORE_SHARED
 
-
 // Platform definitions
 #include "poshlib/posh.h"
 
@@ -56,7 +55,6 @@
 #	error "Unsupported OS"
 #endif
 
-
 // CPUs:
 // NV_CPU_X86
 // NV_CPU_X86_64
@@ -73,7 +71,6 @@
 #else
 #	error "Unsupported CPU"
 #endif
-
 
 // Compiler:
 // NV_CC_GNUC
@@ -92,30 +89,26 @@
 #	error "Unsupported compiler"
 #endif
 
-
 // Endiannes:
 #define NV_LITTLE_ENDIAN 	POSH_LITTLE_ENDIAN
 #define NV_BIG_ENDIAN		POSH_BIG_ENDIAN
 #define NV_ENDIAN_STRING	POSH_ENDIAN_STRING
-
 
 // Version string:
 #define NV_VERSION_STRING \
 	NV_OS_STRING "/" NV_CC_STRING "/" NV_CPU_STRING"/" \
 	NV_ENDIAN_STRING"-endian - " __DATE__ "-" __TIME__
 
-
-/// Disable copy constructor and assignment operator. 
+/// Disable copy constructor and assignment operator.
 /// @hideinitializer
 #define NV_FORBID_COPY(C) \
     private: \
     C( const C & ); \
     C &operator=( const C & );
 
-
-/// Disable dynamic allocation on the heap. 
+/// Disable dynamic allocation on the heap.
 /// See Prohibiting Heap-Based Objects in More Effective C++.
-/// @hideinitializer 
+/// @hideinitializer
 #define NV_FORBID_HEAPALLOC() \
 	private: \
 	static void *operator new(size_t size); \
@@ -137,7 +130,7 @@
 	};
 
 /// Indicate the compiler that the parameter is not used to suppress compier warnings.
-/// @hideinitializer 
+/// @hideinitializer
 #define NV_UNUSED(a) ((a)=(a))
 
 /// Null index. @@ Move this somewhere else... This could have collisions with other definitions!

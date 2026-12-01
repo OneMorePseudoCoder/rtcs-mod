@@ -9,30 +9,28 @@
 
 namespace nv
 {
+	/// Text reader.
+	class NVCORE_CLASS TextReader {
+	public:
 
-/// Text reader.
-class NVCORE_CLASS TextReader {
-public:
-	
-	/// Ctor.
-	TextReader(Stream * stream) : m_stream(stream), m_text(512) {
-		nvCheck(stream != NULL);
-		nvCheck(stream->isLoading());
-	}
-	
-	char peek();
-	char read();
-	
-	const char *readToEnd();
+		/// Ctor.
+		TextReader(Stream* stream) : m_stream(stream), m_text(512) {
+			nvCheck(stream != NULL);
+			nvCheck(stream->isLoading());
+		}
 
-	// Returns a temporary string.
-	const char * readLine(); 
+		char peek();
+		char read();
 
-private:
-	Stream * m_stream;
-	Array<char> m_text;
-};
+		const char* readToEnd();
 
+		// Returns a temporary string.
+		const char* readLine();
+
+	private:
+		Stream* m_stream;
+		Array<char> m_text;
+	};
 } // nv namespace
 
 #endif // NVCORE_TEXTREADER_H

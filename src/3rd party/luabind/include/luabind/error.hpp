@@ -33,7 +33,6 @@ struct lua_State;
 
 namespace luabind
 {
-
 #ifndef LUABIND_NO_EXCEPTIONS
 
 	// this exception usually means that the lua function you called
@@ -47,7 +46,7 @@ namespace luabind
 	class error : public std::exception
 	{
 	public:
-		error(lua_State* L): m_L(L) {}
+		error(lua_State* L) : m_L(L) {}
 		lua_State* state() const throw() { return m_L; }
 		virtual const char* what() const throw()
 		{
@@ -63,7 +62,7 @@ namespace luabind
 	class cast_failed : public std::exception
 	{
 	public:
-		cast_failed(lua_State* L, LUABIND_TYPE_INFO i): m_L(L), m_info(i) {}
+		cast_failed(lua_State* L, LUABIND_TYPE_INFO i) : m_L(L), m_info(i) {}
 		lua_State* state() const throw() { return m_L; }
 		LUABIND_TYPE_INFO info() const throw() { return m_info; }
 		virtual const char* what() const throw() { return "unable to make cast"; }
@@ -88,7 +87,7 @@ namespace luabind
 	LUABIND_API void set_pcall_callback(pcall_callback_fun e);
 	LUABIND_API pcall_callback_fun get_pcall_callback();
 
-	typedef void(*pregister_callback_fun)(lua_State*,bool);
+	typedef void(*pregister_callback_fun)(lua_State*, bool);
 	LUABIND_API void set_pregister_callback(pregister_callback_fun e);
 	LUABIND_API pregister_callback_fun get_pregister_callback();
 }

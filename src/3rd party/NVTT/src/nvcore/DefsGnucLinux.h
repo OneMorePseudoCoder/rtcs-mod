@@ -17,14 +17,13 @@
 #	define NV_CDECL     __attribute__((cdecl))
 #	define NV_STDCALL   __attribute__((stdcall))
 #else
-#	define NV_CDECL 
+#	define NV_CDECL
 #	define NV_STDCALL
 #endif
 
 #define NV_FASTCALL     __attribute__((fastcall))
 #define NV_FORCEINLINE  __attribute__((always_inline))
 #define NV_DEPRECATED   __attribute__((deprecated))
-
 
 #if __GNUC__ > 2
 #define NV_PURE     __attribute__((pure))
@@ -46,7 +45,6 @@
 #endif
 
 #define restrict    __restrict__
-
 
 // Type definitions
 typedef unsigned char       uint8;

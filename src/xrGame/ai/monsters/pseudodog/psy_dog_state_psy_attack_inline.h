@@ -9,16 +9,15 @@
 #define CStatePsyDogPsyAttackAbstract CStatePsyDogPsyAttack<_Object>
 
 TEMPLATE_SPECIALIZATION
-CStatePsyDogPsyAttackAbstract::CStatePsyDogPsyAttack(_Object *obj) : inherited(obj)
+CStatePsyDogPsyAttackAbstract::CStatePsyDogPsyAttack(_Object* obj) : inherited(obj)
 {
-	add_state	(eStateAttack_HideInCover,	xr_new<CStatePsyDogHide<_Object> >	(obj));
+	add_state(eStateAttack_HideInCover, xr_new<CStatePsyDogHide<_Object> >(obj));
 }
 TEMPLATE_SPECIALIZATION
 void CStatePsyDogPsyAttackAbstract::reselect_state()
 {
 	select_state(eStateAttack_HideInCover);
 }
-
 
 #undef TEMPLATE_SPECIALIZATION
 #undef CStatePsyDogPsyAttackAbstract

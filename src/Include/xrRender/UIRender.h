@@ -11,7 +11,7 @@ public:
 	{
 		ptNone = -1,
 		ptTriList,
-//		ptTriFan,
+		//		ptTriFan,
 		ptTriStrip,
 		ptLineStrip,
 		ptLineList
@@ -37,24 +37,24 @@ public:
 	virtual void CreateUIGeom() = 0;
 	virtual void DestroyUIGeom() = 0;
 
-	virtual void SetShader(IUIShader &shader) = 0;
+	virtual void SetShader(IUIShader& shader) = 0;
 	virtual void SetAlphaRef(int aref) = 0;
-//.	virtual void StartTriList(u32 iMaxVerts) = 0;
-//.	virtual void FlushTriList() = 0;
-//.	virtual void StartTriFan(u32 iMaxVerts) = 0;
-//.	virtual void FlushTriFan() = 0;
-	
-	//virtual void StartTriStrip(u32 iMaxVerts) = 0;
-	//virtual void FlushTriStrip() = 0;
-//.	virtual void StartLineStrip(u32 iMaxVerts) = 0;
-//.	virtual void FlushLineStrip() = 0;
-//.	virtual void StartLineList(u32 iMaxVerts) = 0;
-//.	virtual void FlushLineList() = 0;
-	virtual void SetScissor(Irect* rect=NULL) = 0;
-	virtual void GetActiveTextureResolution(Fvector2 &res) = 0;
+	//.	virtual void StartTriList(u32 iMaxVerts) = 0;
+	//.	virtual void FlushTriList() = 0;
+	//.	virtual void StartTriFan(u32 iMaxVerts) = 0;
+	//.	virtual void FlushTriFan() = 0;
 
-//.	virtual void PushPoint(float x, float y, u32 c, float u, float v) = 0;
-//.	virtual void PushPoint(int x, int y, u32 c, float u, float v) = 0;
+		//virtual void StartTriStrip(u32 iMaxVerts) = 0;
+		//virtual void FlushTriStrip() = 0;
+	//.	virtual void StartLineStrip(u32 iMaxVerts) = 0;
+	//.	virtual void FlushLineStrip() = 0;
+	//.	virtual void StartLineList(u32 iMaxVerts) = 0;
+	//.	virtual void FlushLineList() = 0;
+	virtual void SetScissor(Irect* rect = NULL) = 0;
+	virtual void GetActiveTextureResolution(Fvector2& res) = 0;
+
+	//.	virtual void PushPoint(float x, float y, u32 c, float u, float v) = 0;
+	//.	virtual void PushPoint(int x, int y, u32 c, float u, float v) = 0;
 	virtual void PushPoint(float x, float y, float z, u32 C, float u, float v) = 0;
 
 	virtual void StartPrimitive(u32 iMaxVerts, ePrimitiveType primType, ePointType pointType) = 0;
@@ -62,8 +62,8 @@ public:
 
 	virtual LPCSTR	UpdateShaderName(LPCSTR tex_name, LPCSTR sh_name) = 0;
 
-	virtual void	CacheSetXformWorld	(const Fmatrix& M) = 0;
-	virtual void	CacheSetCullMode	(CullMode) = 0;
+	virtual void	CacheSetXformWorld(const Fmatrix& M) = 0;
+	virtual void	CacheSetCullMode(CullMode) = 0;
 };
 
 #endif	//	UIRender_included

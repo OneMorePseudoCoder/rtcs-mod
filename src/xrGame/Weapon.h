@@ -73,7 +73,6 @@ public:
 	bool					bNVsecondVPavaible;
 	bool					bNVsecondVPstatus;
 
-
 	virtual	bool			bInZoomRightNow() const { return m_zoom_params.m_fZoomRotationFactor > 0.05; }
 	IC		bool			bIsSecondVPZoomPresent() const { return GetSecondVPZoomFactor() > 0.000f; }
 	bool					bLoadAltScopesParams(LPCSTR section);
@@ -95,7 +94,6 @@ public:
 	void					ZoomDynamicMod(bool bIncrement, bool bForceLimit);
 	void					UpdateAltScope();
 
-
 	// Up
 	// Magazine system & etc
 	xr_vector<shared_str> bullets_bones;
@@ -104,7 +102,6 @@ public:
 	bool bHasBulletsToHide;
 
 	xr_vector<Bas_Addon*> m_BAS_addons;
-
 
 	virtual void HUD_VisualBulletUpdate(bool force = false, int force_idx = -1);
 
@@ -116,7 +113,6 @@ public:
 
 	shared_str			GetNameWithAttachmentScope();
 	shared_str			GetNameWithAttachmentSilencer();
-
 
 	float			m_fScopeInertionFactor;
 	float           m_fZoomStepCount;
@@ -135,7 +131,7 @@ public:
 	float			m_fUD_InertiaFactor; // Фактор вертикальной инерции худа при движении камеры [-1; +1]
 	Fvector			m_strafe_offset[4][2]; //pos,rot,data1,data2/ normal,aim-GL --#SM+#--
 
-//Adjusting world position
+	//Adjusting world position
 
 	virtual Fvector get_angle_offset()
 	{
@@ -232,7 +228,6 @@ public:
 	virtual CWeapon* cast_weapon() { return this; }
 	virtual CWeaponMagazined* cast_weapon_magazined() { return 0; }
 
-
 	//serialization
 	virtual void			save(NET_Packet& output_packet);
 	virtual void			load(IReader& input_packet);
@@ -305,10 +300,8 @@ public:
 	// Does weapon need's update?
 	BOOL					IsUpdating();
 
-
 	BOOL					IsMisfire() const;
 	BOOL					CheckForMisfire();
-
 
 	BOOL					AutoSpawnAmmo() const { return m_bAutoSpawnAmmo; };
 	bool					IsTriStateReload() const { return m_bTriStateReload; }
@@ -405,7 +398,6 @@ protected:
 		shared_str		m_sUseBinocularVision;
 		CBinocularsVision* m_pVision;
 		CNightVisionEffector* m_pNight_vision;
-
 	} m_zoom_params;
 
 	float			m_fRTZoomFactor;		//run-time zoom factor
@@ -420,7 +412,6 @@ public:
 	virtual void			OnZoomOut();
 	IC		bool			IsZoomed()	const { return m_zoom_params.m_bIsZoomModeNow; };
 	CUIWindow* ZoomTexture();
-
 
 	bool			ZoomHideCrosshair();
 
@@ -502,7 +493,6 @@ protected:
 	virtual void			Reload();
 	void			StopShooting();
 
-
 	// обработка визуализации выстрела
 	virtual void			OnShot() {};
 	virtual void			AddShotEffector();
@@ -527,7 +517,7 @@ public:
 	CameraRecoil			zoom_cam_recoil;	// using zoom =(ironsight or scope)
 
 protected:
-	//фактор увеличения дисперсии при максимальной изношености 
+	//фактор увеличения дисперсии при максимальной изношености
 	//(на сколько процентов увеличится дисперсия)
 	float					fireDispersionConditionFactor;
 	//вероятность осечки при максимальной изношености
@@ -563,7 +553,7 @@ protected:
 	//для отдачи оружия
 	Fvector					m_vRecoilDeltaAngle;
 
-	//для сталкеров, чтоб они знали эффективные границы использования 
+	//для сталкеров, чтоб они знали эффективные границы использования
 	//оружия
 	float					m_fMinRadius;
 	float					m_fMaxRadius;
@@ -679,4 +669,3 @@ public:
 	bool			GetRememberActorNVisnStatus() { return m_bRememberActorNVisnStatus; };
 	virtual void			EnableActorNVisnAfterZoom();
 };
-

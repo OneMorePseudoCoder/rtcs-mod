@@ -13,50 +13,44 @@
 
 namespace inventory
 {
-namespace upgrade
-{
+	namespace upgrade
+	{
+		class Property : private boost::noncopyable
+		{
+		public:
+			typedef xr_vector<shared_str>		FunctorParams_type;
 
+		private:
+			typedef detail::functor2<LPCSTR>		StrFunctor;
 
-class Property : private boost::noncopyable
-{
-public:
-	typedef xr_vector<shared_str>		FunctorParams_type;
+		public:
+			Property();
+			virtual			~Property();
 
-private:
-	typedef detail::functor2<LPCSTR>		StrFunctor;
+			void	construct(const shared_str& property_id, Manager& manager_r);
+			IC shared_str const& id() const;
+			IC LPCSTR		id_str() const;
+			IC LPCSTR		icon_name() const;
+			IC LPCSTR		name() const;
 
-public:
-					Property();
-	virtual			~Property();
+			IC FunctorParams_type const& functor_params() const;
 
-			void	construct( const shared_str& property_id, Manager& manager_r );
-	IC shared_str const& id() const;
-	IC LPCSTR		id_str() const;
-	IC LPCSTR		icon_name() const;
-	IC LPCSTR		name() const;
+			bool		run_functor(LPCSTR parameter, string256& result);
 
-	IC FunctorParams_type const&	functor_params() const;
+		public:
 
-		bool		run_functor( LPCSTR parameter, string256& result );
+		protected:
+			shared_str		m_id;
 
-public:
-	
-protected:
-	shared_str		m_id;
+			shared_str		m_name;
+			shared_str		m_icon;
 
-	shared_str		m_name;
-	shared_str		m_icon;
-
-	StrFunctor			m_desc;
-	FunctorParams_type	m_functor_params;
-
-}; // class Property
-
-
-} // namespace upgrade
+			StrFunctor			m_desc;
+			FunctorParams_type	m_functor_params;
+		}; // class Property
+	} // namespace upgrade
 } // namespace inventory
 
 #include "inventory_upgrade_property_inline.h"
 
 #endif // INVENTORY_UPGRADE_PROPERTY_H_INCLUDED
-

@@ -24,7 +24,6 @@ void CStatTimer::FrameEnd()
 
 XRCORE_API pauseMngr g_pauseMngr;
 
-
 pauseMngr::pauseMngr() : m_paused(FALSE)
 {
 	m_timers.reserve(3);

@@ -37,23 +37,21 @@ namespace luabind
 {
 	namespace detail
 	{
-
 		namespace free_functions
 		{
-
-			struct overload_rep: public overload_rep_base
+			struct overload_rep : public overload_rep_base
 			{
-                template<typename R, typename... Args, typename... Policies>
-                overload_rep(R(*f)(Args...), const policy_cons<Policies...>)
-                    : fun(reinterpret_cast<void(*)()>(f))
-                {
-                    m_params_.reserve(sizeof...(Args));
+				template<typename R, typename... Args, typename... Policies>
+				overload_rep(R(*f)(Args...), const policy_cons<Policies...>)
+					: fun(reinterpret_cast<void(*)()>(f))
+				{
+					m_params_.reserve(sizeof...(Args));
 
-                    const int expander [] = { 0, (m_params_.push_back(&typeid(Args)), 0)... };
-                    (void) expander;
+					const int expander[] = { 0, (m_params_.push_back(&typeid(Args)), 0)... };
+					(void)expander;
 
-                    m_arity = calcHasArg<0, 1, sizeof...(Args), Policies...>();
-                }
+					m_arity = calcHasArg<0, 1, sizeof...(Args), Policies...>();
+				}
 
 				bool operator==(const overload_rep& o) const
 				{
@@ -77,12 +75,12 @@ namespace luabind
 				// the types of the parameter it takes
 				vector_class<LUABIND_TYPE_INFO> m_params_;
 
-                char end;
+				char end;
 			};
 
-    		struct LUABIND_API function_rep
+			struct LUABIND_API function_rep
 			{
-				function_rep(const char* name): m_name(name) {}
+				function_rep(const char* name) : m_name(name) {}
 				void add_overload(const free_functions::overload_rep& o);
 
 				const vector_class<overload_rep>& overloads() const throw() { return m_overloads; }
@@ -120,106 +118,105 @@ namespace luabind
 				}
 			};
 
-		
 			template<typename T>
 			struct returns
 			{
 			private:
 
-                template <typename U, size_t Index, typename... Policies>
-                static auto genConverter()
-                {
-                    using converter_policy = typename find_conversion_policy<Index + 1, Policies...>::type;
-                    return typename converter_policy::template generate_converter<U, Direction::lua_to_cpp>::type();
-                }
+				template <typename U, size_t Index, typename... Policies>
+				static auto genConverter()
+				{
+					using converter_policy = typename find_conversion_policy<Index + 1, Policies...>::type;
+					return typename converter_policy::template generate_converter<U, Direction::lua_to_cpp>::type();
+				}
 
-                template <typename... Ts, size_t... Indices, typename... Policies>
-                static auto generateConverters(const std::index_sequence<Indices...>, const policy_cons<Policies...>)
-                {
-                    return std::make_tuple(
-                        genConverter<Ts, Indices, Policies...>()...
-                    );
-                }
+				template <typename... Ts, size_t... Indices, typename... Policies>
+				static auto generateConverters(const std::index_sequence<Indices...>, const policy_cons<Policies...>)
+				{
+					return std::make_tuple(
+						genConverter<Ts, Indices, Policies...>()...
+					);
+				}
 
-                template <typename U, size_t Index, typename Conv, typename... Policies>
-                static decltype(auto) apply(lua_State* L, Conv& conv, const policy_cons<Policies...>)
-                {
-                    return conv.apply(L, decorated_type<U>::get(), calcHasArg<1, 1, Index, Policies...>());
-                }
+				template <typename U, size_t Index, typename Conv, typename... Policies>
+				static decltype(auto) apply(lua_State* L, Conv& conv, const policy_cons<Policies...>)
+				{
+					return conv.apply(L, decorated_type<U>::get(), calcHasArg<1, 1, Index, Policies...>());
+				}
 
-                template <typename U, size_t Index, typename Conv, typename... Policies>
-                static void postcall(lua_State* L, Conv& conv, const policy_cons<Policies...>)
-                {
-                    conv.converter_postcall(L, decorated_type<U>::get(), calcHasArg<1, 1, Index, Policies...>());
-                }
+				template <typename U, size_t Index, typename Conv, typename... Policies>
+				static void postcall(lua_State* L, Conv& conv, const policy_cons<Policies...>)
+				{
+					conv.converter_postcall(L, decorated_type<U>::get(), calcHasArg<1, 1, Index, Policies...>());
+				}
 
-                template <typename... Args, typename... Converters, size_t... Indices, typename... Policies>
-                static void callApply(T(*f)(Args...), lua_State* L, std::tuple<Converters...>& converters, const std::index_sequence<Indices...>,
-                                      const policy_cons<Policies...> policies, std::false_type /*is_void<T>*/)
-                {
-                    using converter_policy_ret = typename find_conversion_policy<0, Policies...>::type;
-                    typename converter_policy_ret::template generate_converter<T, Direction::cpp_to_lua>::type converter_ret;
+				template <typename... Args, typename... Converters, size_t... Indices, typename... Policies>
+				static void callApply(T(*f)(Args...), lua_State* L, std::tuple<Converters...>& converters, const std::index_sequence<Indices...>,
+					const policy_cons<Policies...> policies, std::false_type /*is_void<T>*/)
+				{
+					using converter_policy_ret = typename find_conversion_policy<0, Policies...>::type;
+					typename converter_policy_ret::template generate_converter<T, Direction::cpp_to_lua>::type converter_ret;
 
-                    converter_ret.apply(L, f(apply<Args, Indices>(L, std::get<Indices>(converters), policies)...));
-                }
+					converter_ret.apply(L, f(apply<Args, Indices>(L, std::get<Indices>(converters), policies)...));
+				}
 
-                template <typename... Args, typename... Converters, size_t... Indices, typename... Policies>
-                static void callApply(T(*f)(Args...), lua_State* L, std::tuple<Converters...>& converters, const std::index_sequence<Indices...>,
-                                      const policy_cons<Policies...> policies, std::true_type /*is_void<T>*/)
-                {
-                    f(apply<Args, Indices>(L, std::get<Indices>(converters), policies)...);
-                }
+				template <typename... Args, typename... Converters, size_t... Indices, typename... Policies>
+				static void callApply(T(*f)(Args...), lua_State* L, std::tuple<Converters...>& converters, const std::index_sequence<Indices...>,
+					const policy_cons<Policies...> policies, std::true_type /*is_void<T>*/)
+				{
+					f(apply<Args, Indices>(L, std::get<Indices>(converters), policies)...);
+				}
 
-                template <typename... Args, typename... Converters, size_t... Indices, typename... Policies>
-                static void callPostcall(lua_State* L, std::tuple<Converters...>& converters, const std::index_sequence<Indices...>, const policy_cons<Policies...> policies)
-                {
-                    const int expander [] = { 0, (postcall<Args, Indices>(L, std::get<Indices>(converters), policies), 0)... };
-                    (void) expander;
-                }
+				template <typename... Args, typename... Converters, size_t... Indices, typename... Policies>
+				static void callPostcall(lua_State* L, std::tuple<Converters...>& converters, const std::index_sequence<Indices...>, const policy_cons<Policies...> policies)
+				{
+					const int expander[] = { 0, (postcall<Args, Indices>(L, std::get<Indices>(converters), policies), 0)... };
+					(void)expander;
+				}
 
-                template <typename... Policies, size_t... Indices>
-                static void callPolicyListPostcall(lua_State* L, const int second, const std::index_sequence<Indices...>)
-                {
-                    const int indices [] =
-                    {
-                        -1,
-                        /*nargs + nret*/second,
-                        calcHasArg<1, 1, Indices, Policies...>()...
-                    };
+				template <typename... Policies, size_t... Indices>
+				static void callPolicyListPostcall(lua_State* L, const int second, const std::index_sequence<Indices...>)
+				{
+					const int indices[] =
+					{
+						-1,
+						/*nargs + nret*/second,
+						calcHasArg<1, 1, Indices, Policies...>()...
+					};
 
-                    policy_list_postcall<Policies...>::apply(L, indices);
-                }
+					policy_list_postcall<Policies...>::apply(L, indices);
+				}
 
 			public:
 
-                template<typename... Args, typename... Policies>
-                static int call(T(*f)(Args...), lua_State* L, const policy_cons<Policies...> policies)
-                {
-                    const int nargs = lua_gettop(L);
-                    const auto indices = std::make_index_sequence<sizeof...(Args)>();
-                    auto converters = generateConverters<Args...>(indices, policies);
+				template<typename... Args, typename... Policies>
+				static int call(T(*f)(Args...), lua_State* L, const policy_cons<Policies...> policies)
+				{
+					const int nargs = lua_gettop(L);
+					const auto indices = std::make_index_sequence<sizeof...(Args)>();
+					auto converters = generateConverters<Args...>(indices, policies);
 
-                    callApply(f, L, converters, indices, policies, std::is_void<T>());
-                    callPostcall<Args...>(L, converters, indices, policies);
+					callApply(f, L, converters, indices, policies, std::is_void<T>());
+					callPostcall<Args...>(L, converters, indices, policies);
 
-                    const int nret = lua_gettop(L) - nargs;
-                    callPolicyListPostcall<Policies...>(L, nargs + nret, indices);
+					const int nret = lua_gettop(L) - nargs;
+					callPolicyListPostcall<Policies...>(L, nargs + nret, indices);
 
-                    return maybe_yield<Policies...>::apply(L, nret);
-                }
+					return maybe_yield<Policies...>::apply(L, nret);
+				}
 			};
 
-            template<typename R, typename... Args, typename... Policies>
-            int call(R(*f)(Args...), lua_State* L, const policy_cons<Policies...> policies)
-            {
-                return free_functions::returns<R>::call(f, L, policies);
-            }
+			template<typename R, typename... Args, typename... Policies>
+			int call(R(*f)(Args...), lua_State* L, const policy_cons<Policies...> policies)
+			{
+				return free_functions::returns<R>::call(f, L, policies);
+			}
 
-            template<typename R, typename... Args, typename... Policies>
-            static int match(R(*)(Args...), lua_State* L, const policy_cons<Policies...> policies)
-            {
-                return match_params<Args...>(L, 1, policies);
-            }
+			template<typename R, typename... Args, typename... Policies>
+			static int match(R(*)(Args...), lua_State* L, const policy_cons<Policies...> policies)
+			{
+				return match_params<Args...>(L, 1, policies);
+			}
 
 			template<typename F, typename... Policies>
 			struct function_callback_s
@@ -254,7 +251,7 @@ namespace luabind
 	template<typename F, typename... Policies>
 	void function(lua_State* L, const char* name, F f, const detail::policy_cons<Policies...> p)
 	{
-		module(L) [ def(name, f, p) ];
+		module(L)[def(name, f, p)];
 	}
 
 	// deprecated
@@ -273,7 +270,8 @@ namespace luabind
 				: m_name(n)
 				, fun(f)
 				, policies(p)
-			{}
+			{
+			}
 
 			virtual void register_(lua_State* L) const
 			{
@@ -315,9 +313,9 @@ namespace luabind
 					rep = static_cast<detail::free_functions::function_rep*>(lua_newuserdata(L, sizeof(detail::free_functions::function_rep)));
 					new(rep) detail::free_functions::function_rep(m_name);
 
-                    // STORE IN REGISTRY
-                    lua_pushvalue(L, -1);
-                    detail::ref(L);
+					// STORE IN REGISTRY
+					lua_pushvalue(L, -1);
+					detail::ref(L);
 
 					detail::class_registry* r = detail::class_registry::get_registry(L);
 					assert(r && "you must call luabind::open() prior to any function registrations");
@@ -338,7 +336,7 @@ namespace luabind
 
 			char const* m_name;
 			F fun;
-            policy_cons<Policies...> policies;
+			policy_cons<Policies...> policies;
 		};
 	}
 
@@ -353,5 +351,4 @@ namespace luabind
 	{
 		return scope(luabind_new<detail::function_commiter<F>>(name, f, detail::policy_cons<>()));
 	}
-
 } // namespace luabind

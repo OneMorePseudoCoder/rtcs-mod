@@ -12,18 +12,18 @@ class	CBloodsuckerStateAttack : public CStateMonsterAttack<_Object> {
 	bool            m_start_with_encircle;
 
 public:
-					CBloodsuckerStateAttack		(_Object *obj);
-	virtual			~CBloodsuckerStateAttack	();
+	CBloodsuckerStateAttack(_Object* obj);
+	virtual			~CBloodsuckerStateAttack();
 
-	virtual	void	initialize					();
-	virtual	void	execute						();
-	virtual	void	finalize					();
-	virtual	void	critical_finalize			();
-	
-	virtual void	setup_substates				();
+	virtual	void	initialize();
+	virtual	void	execute();
+	virtual	void	finalize();
+	virtual	void	critical_finalize();
+
+	virtual void	setup_substates();
 private:
-			bool	check_hiding				();
-			bool	check_vampire				();
+	bool	check_hiding();
+	bool	check_vampire();
 };
 
 template<typename _Object>
@@ -44,13 +44,13 @@ protected:
 	TTime                   m_next_change_behaviour_tick;
 
 public:
-	CStateMonsterBackstubEnemy	(_Object *obj) : inherited(obj, &data) {}
-	virtual				~CStateMonsterBackstubEnemy	() {}
-	virtual void		initialize					();
-	virtual	void		execute						();
-	virtual bool 		check_start_conditions	    ();
-	virtual bool		check_completion			();
-	virtual void		remove_links				(CObject* object) { inherited::remove_links(object);}
+	CStateMonsterBackstubEnemy(_Object* obj) : inherited(obj, &data) {}
+	virtual				~CStateMonsterBackstubEnemy() {}
+	virtual void		initialize();
+	virtual	void		execute();
+	virtual bool 		check_start_conditions();
+	virtual bool		check_completion();
+	virtual void		remove_links(CObject* object) { inherited::remove_links(object); }
 };
 
 #include "bloodsucker_attack_state_inline.h"

@@ -22,4 +22,3 @@
 #	pragma comment(lib,	"dsound.lib" 		)
 #	pragma comment(lib,	"xrapi.lib" 		)
 #endif
-

@@ -1,6 +1,6 @@
 //////////////////////////////////////////////////////////////////////
-// ShootingObject.h: интерфейс дл€ семейства стрел€ющих объектов 
-//					 (оружие и осколочные гранаты) 	
+// ShootingObject.h: интерфейс дл€ семейства стрел€ющих объектов
+//					 (оружие и осколочные гранаты)
 //					 обеспечивает набор хитов, звуков рикошетп
 //////////////////////////////////////////////////////////////////////
 
@@ -20,12 +20,12 @@ extern const Fvector zero_vel;
 class CShootingObject
 {
 protected:
-			CShootingObject			();
-	virtual ~CShootingObject		();
+	CShootingObject();
+	virtual ~CShootingObject();
 
-	void	reinit	();
-	void	reload	(LPCSTR section) {};
-	void	Load	(LPCSTR section);
+	void	reinit();
+	void	reload(LPCSTR section) {};
+	void	Load(LPCSTR section);
 
 	Fvector		m_vCurrentShootDir;
 	Fvector		m_vCurrentShootPos;
@@ -37,29 +37,28 @@ protected:
 	//ID персонажа который иницировал действие
 	u16			m_iCurrentParentID;
 
-
-//////////////////////////////////////////////////////////////////////////
-// Fire Params
-//////////////////////////////////////////////////////////////////////////
+	//////////////////////////////////////////////////////////////////////////
+	// Fire Params
+	//////////////////////////////////////////////////////////////////////////
 protected:
-	virtual void			LoadFireParams		(LPCSTR section); 		//сила выстрела
-	virtual bool			SendHitAllowed		(CObject* pUser);
-	virtual void			FireBullet			(const Fvector& pos, 
-        										const Fvector& dir, 
-												float fire_disp,
-												const CCartridge& cartridge,
-												u16 parent_id,
-												u16 weapon_id,
-												bool send_hit);
-	void					SetBulletSpeed(float new_speed) {m_fStartBulletSpeed = new_speed;}
-	float					GetBulletSpeed()				{return m_fStartBulletSpeed;}
+	virtual void			LoadFireParams(LPCSTR section); 		//сила выстрела
+	virtual bool			SendHitAllowed(CObject* pUser);
+	virtual void			FireBullet(const Fvector& pos,
+		const Fvector& dir,
+		float fire_disp,
+		const CCartridge& cartridge,
+		u16 parent_id,
+		u16 weapon_id,
+		bool send_hit);
+	void					SetBulletSpeed(float new_speed) { m_fStartBulletSpeed = new_speed; }
+	float					GetBulletSpeed() { return m_fStartBulletSpeed; }
 
-	virtual void			FireStart			();
-	virtual void			FireEnd				();
+	virtual void			FireStart();
+	virtual void			FireEnd();
 public:
-	IC BOOL					IsWorking			()	const	{return bWorking;}
-	virtual BOOL			ParentMayHaveAimBullet()		{return FALSE;}
-	virtual BOOL			ParentIsActor()					{return FALSE;}
+	IC BOOL					IsWorking()	const { return bWorking; }
+	virtual BOOL			ParentMayHaveAimBullet() { return FALSE; }
+	virtual BOOL			ParentIsActor() { return FALSE; }
 
 protected:
 	// Weapon fires now
@@ -93,12 +92,12 @@ protected:
 		SilencerKoeffs() { Reset(); }
 		IC void Reset()
 		{
-			hit_power       = 1.0f;
-			hit_impulse     = 1.0f;
-			bullet_speed    = 1.0f;
+			hit_power = 1.0f;
+			hit_impulse = 1.0f;
+			bullet_speed = 1.0f;
 			fire_dispersion = 1.0f;
-			cam_dispersion  = 1.0f;
-			cam_disper_inc  = 1.0f;
+			cam_dispersion = 1.0f;
+			cam_disper_inc = 1.0f;
 		}
 	};// SilencerKoeffs
 	SilencerKoeffs		m_silencer_koef;
@@ -107,7 +106,7 @@ public:
 	SilencerKoeffs		cur_silencer_koef;
 
 protected:
-	//дл€ сталкеров, чтоб они знали эффективные границы использовани€ 
+	//дл€ сталкеров, чтоб они знали эффективные границы использовани€
 	//оружи€
 	float					m_fMinRadius;
 	float					m_fMaxRadius;
@@ -126,50 +125,50 @@ protected:
 	//включение подсветки во врем€ выстрела
 	bool					m_bLightShotEnabled;
 protected:
-	void					Light_Create		();
-	void					Light_Destroy		();
+	void					Light_Create();
+	void					Light_Destroy();
 
-	void					Light_Start			();
-	void					Light_Render		(const Fvector& P);
+	void					Light_Start();
+	void					Light_Render(const Fvector& P);
 
-	virtual	void			LoadLights			(LPCSTR section, LPCSTR prefix);
-	virtual void			RenderLight			();
-	virtual void			UpdateLight			();
-	virtual void			StopLight			();
-	virtual bool			IsHudModeNow		()=0;
-//////////////////////////////////////////////////////////////////////////
-// партиклова€ система
-//////////////////////////////////////////////////////////////////////////
+	virtual	void			LoadLights(LPCSTR section, LPCSTR prefix);
+	virtual void			RenderLight();
+	virtual void			UpdateLight();
+	virtual void			StopLight();
+	virtual bool			IsHudModeNow() = 0;
+	//////////////////////////////////////////////////////////////////////////
+	// партиклова€ система
+	//////////////////////////////////////////////////////////////////////////
 protected:
 	//функции родительского объекта
-	virtual const Fvector&	get_CurrentFirePoint()		= 0;
-	virtual const Fmatrix&	get_ParticlesXFORM()		= 0;
-	virtual void			ForceUpdateFireParticles	(){};
-	
+	virtual const Fvector& get_CurrentFirePoint() = 0;
+	virtual const Fmatrix& get_ParticlesXFORM() = 0;
+	virtual void			ForceUpdateFireParticles() {};
+
 	////////////////////////////////////////////////
 	//общие функции дл€ работы с партиклами оружи€
-			void			StartParticles		(CParticlesObject*& pParticles, LPCSTR particles_name, const Fvector& pos, const Fvector& vel = zero_vel, bool auto_remove_flag = false);
-			void			StopParticles		(CParticlesObject*& pParticles);
-			void			UpdateParticles		(CParticlesObject*& pParticles, const Fvector& pos, const  Fvector& vel = zero_vel);
+	void			StartParticles(CParticlesObject*& pParticles, LPCSTR particles_name, const Fvector& pos, const Fvector& vel = zero_vel, bool auto_remove_flag = false);
+	void			StopParticles(CParticlesObject*& pParticles);
+	void			UpdateParticles(CParticlesObject*& pParticles, const Fvector& pos, const  Fvector& vel = zero_vel);
 
-			void			LoadShellParticles	(LPCSTR section, LPCSTR prefix);
-			void			LoadFlameParticles	(LPCSTR section, LPCSTR prefix);
-	
+	void			LoadShellParticles(LPCSTR section, LPCSTR prefix);
+	void			LoadFlameParticles(LPCSTR section, LPCSTR prefix);
+
 	////////////////////////////////////////////////
 	//спецефические функции дл€ партиклов
 	//партиклы огн€
-			void			StartFlameParticles	();
-			void			StopFlameParticles	();
-			void			UpdateFlameParticles();
+	void			StartFlameParticles();
+	void			StopFlameParticles();
+	void			UpdateFlameParticles();
 
 	//партиклы дыма
-			void			StartSmokeParticles	(const Fvector& play_pos, const Fvector& parent_vel);
+	void			StartSmokeParticles(const Fvector& play_pos, const Fvector& parent_vel);
 
 	//партиклы полосы от пули
-			void			StartShotParticles	();
+	void			StartShotParticles();
 
 	//партиклы гильз
-			void			OnShellDrop			(const Fvector& play_pos, const Fvector& parent_vel);
+	void			OnShellDrop(const Fvector& play_pos, const Fvector& parent_vel);
 protected:
 	//им€ пратиклов дл€ гильз
 	shared_str				m_sShellParticles;
@@ -184,12 +183,12 @@ protected:
 	//дл€ выстрела 1м и 2м видом стрельбы
 	shared_str				m_sFlameParticles;
 	//объект партиклов огн€
-	CParticlesObject*		m_pFlameParticles;
+	CParticlesObject* m_pFlameParticles;
 
 	//им€ пратиклов дл€ дыма
 	shared_str				m_sSmokeParticlesCurrent;
 	shared_str				m_sSmokeParticles;
-	
+
 	//им€ партиклов следа от пули
 	shared_str				m_sShotParticles;
 };

@@ -1,9 +1,9 @@
 #if !defined(__ximaCFG_h)
 #define __ximaCFG_h
 
-extern "C" void*	cxalloc(size_t size);
+extern "C" void* cxalloc(size_t size);
 extern "C" void		cxfree(void* ptr);
-extern "C" void*	cxrealloc(void* ptr, size_t size);
+extern "C" void* cxrealloc(void* ptr, size_t size);
 
 #ifdef CXIMAGE_AS_SHARED_LIBRARY //must be defined in Release_Shared configuration
 

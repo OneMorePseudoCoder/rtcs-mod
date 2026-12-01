@@ -11,7 +11,7 @@ public:
 	virtual ~dxFontRender();
 
 	virtual void Initialize(LPCSTR cShader, LPCSTR cTexture);
-	virtual void OnRender(CGameFont &owner);
+	virtual void OnRender(CGameFont& owner);
 
 private:
 	ref_shader				pShader;

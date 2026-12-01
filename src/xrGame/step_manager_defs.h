@@ -3,12 +3,12 @@
 #include "associative_vector.h"
 
 #define MIN_LEGS_COUNT	1
-#define MAX_LEGS_COUNT	4 
+#define MAX_LEGS_COUNT	4
 
 #include "../include/xrRender/animation_motion.h"
 
 struct SStepParam {
-	struct{
+	struct {
 		float	time;
 		float	power;
 	} step[MAX_LEGS_COUNT];
@@ -31,7 +31,7 @@ struct SStepInfo {
 
 	u8				cur_cycle;
 
-	SStepInfo()		{disable = true;}
+	SStepInfo() { disable = true; }
 };
 
 enum ELegType {
@@ -40,4 +40,3 @@ enum ELegType {
 	eBackRight,
 	eBackLeft
 };
-

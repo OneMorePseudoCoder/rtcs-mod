@@ -20,7 +20,7 @@ bool CAI_Rat::feel_vision_isRelevant(CObject* O)
 	return true;
 }
 
-void CAI_Rat::feel_sound_new(CObject* who, int eType, CSound_UserDataPtr user_data, const Fvector &Position, float power)
+void CAI_Rat::feel_sound_new(CObject* who, int eType, CSound_UserDataPtr user_data, const Fvector& Position, float power)
 {
 	if (!g_Alive())
 		return;
@@ -30,11 +30,11 @@ void CAI_Rat::feel_sound_new(CObject* who, int eType, CSound_UserDataPtr user_da
 
 	if (power >= m_fSoundThreshold) {
 		if ((this != who) && ((m_tLastSound.dwTime <= m_dwLastUpdateTime) || (m_tLastSound.fPower <= power))) {
-			m_tLastSound.eSoundType		= ESoundTypes(eType);
-			m_tLastSound.dwTime			= Device.dwTimeGlobal;
-			m_tLastSound.fPower			= power;
+			m_tLastSound.eSoundType = ESoundTypes(eType);
+			m_tLastSound.dwTime = Device.dwTimeGlobal;
+			m_tLastSound.fPower = power;
 			m_tLastSound.tSavedPosition = Position;
-			m_tLastSound.tpEntity		= smart_cast<CEntityAlive*>(who);
+			m_tLastSound.tpEntity = smart_cast<CEntityAlive*>(who);
 			if ((eType & SOUND_TYPE_MONSTER_DYING) == SOUND_TYPE_MONSTER_DYING)
 				m_fMorale += m_fMoraleDeathQuant;
 			else
@@ -46,10 +46,10 @@ void CAI_Rat::feel_sound_new(CObject* who, int eType, CSound_UserDataPtr user_da
 		}
 	}
 
-	inherited::feel_sound_new	(who,eType,user_data,Position,power);
+	inherited::feel_sound_new(who, eType, user_data, Position, power);
 }
 
-bool CAI_Rat::feel_touch_on_contact	(CObject *O)
+bool CAI_Rat::feel_touch_on_contact(CObject* O)
 {
 	return		(inherited::feel_touch_on_contact(O));
 }

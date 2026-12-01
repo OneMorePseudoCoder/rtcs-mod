@@ -24,14 +24,15 @@
 
 #include <luabind/detail/overload_rep.hpp>
 
-namespace luabind { namespace detail
-{
-	inline int overload_rep::call(lua_State* L, bool force_static_call) const 
-	{ 
-		if (force_static_call)
-			return call_fun_static(L);
-		else
-			return call_fun(L);
+namespace luabind {
+	namespace detail
+	{
+		inline int overload_rep::call(lua_State* L, bool force_static_call) const
+		{
+			if (force_static_call)
+				return call_fun_static(L);
+			else
+				return call_fun(L);
+		}
 	}
-
-}} // namespace luabind::detail
+} // namespace luabind::detail

@@ -21,39 +21,39 @@
 
 #include "../xrphysics/physicscommon.h"
 
-const int max_objects_size			= 2*1024;
-const int max_objects_size_in_save	= 8*1024;
+const int max_objects_size = 2 * 1024;
+const int max_objects_size_in_save = 8 * 1024;
 
 extern bool	g_b_ClearGameCaptions;
 
-void CLevel::remove_objects	()
+void CLevel::remove_objects()
 {
 	BOOL						b_stored = psDeviceFlags.test(rsDisableObjectsAsCrows);
 
 	int loop = 5;
-	while(loop)
+	while (loop)
 	{
-		R_ASSERT				(Server);
-		Server->SLS_Clear		();
+		R_ASSERT(Server);
+		Server->SLS_Clear();
 
-		for (int i=0; i<20; ++i) 
+		for (int i = 0; i < 20; ++i)
 		{
-			snd_Events.clear		();
-			psNET_Flags.set			(NETFLAG_MINIMIZEUPDATES,FALSE);
+			snd_Events.clear();
+			psNET_Flags.set(NETFLAG_MINIMIZEUPDATES, FALSE);
 			// ugly hack for checks that update is twice on frame
 			// we need it since we do updates for checking network messages
 			++(Device.dwFrame);
-			psDeviceFlags.set		(rsDisableObjectsAsCrows,TRUE);
-			ClientReceive			();
-			ProcessGameEvents		();
-			Objects.Update			(false);
-			#ifdef DEBUG
-			Msg						("Update objects list...");
-			#endif // #ifdef DEBUG
+			psDeviceFlags.set(rsDisableObjectsAsCrows, TRUE);
+			ClientReceive();
+			ProcessGameEvents();
+			Objects.Update(false);
+#ifdef DEBUG
+			Msg("Update objects list...");
+#endif // #ifdef DEBUG
 			Objects.dump_all_objects();
 		}
 
-		if (Objects.o_count()==0)
+		if (Objects.o_count() == 0)
 			break;
 		else
 		{
@@ -62,139 +62,139 @@ void CLevel::remove_objects	()
 		}
 	}
 
-	BulletManager().Clear		();
-	ph_commander().clear		();
+	BulletManager().Clear();
+	ph_commander().clear();
 	ph_commander_scripts().clear();
 
-	space_restriction_manager().clear	();
+	space_restriction_manager().clear();
 
-	psDeviceFlags.set			(rsDisableObjectsAsCrows, b_stored);
-	g_b_ClearGameCaptions		= true;
+	psDeviceFlags.set(rsDisableObjectsAsCrows, b_stored);
+	g_b_ClearGameCaptions = true;
 
-	ai().script_engine().collect_all_garbage	();
+	ai().script_engine().collect_all_garbage();
 
-	stalker_animation_data_storage().clear		();
-	
-	VERIFY										(Render);
-	Render->models_Clear						(FALSE);
-	
-	Render->clear_static_wallmarks				();
+	stalker_animation_data_storage().clear();
+
+	VERIFY(Render);
+	Render->models_Clear(FALSE);
+
+	Render->clear_static_wallmarks();
 
 #ifdef DEBUG
 	if (!client_spawn_manager().registry().empty())
-		client_spawn_manager().dump				();
+		client_spawn_manager().dump();
 #endif // DEBUG
 
-	VERIFY										(client_spawn_manager().registry().empty());
-	client_spawn_manager().clear			();
+	VERIFY(client_spawn_manager().registry().empty());
+	client_spawn_manager().clear();
 
-
-	g_pGamePersistent->destroy_particles		(false);
+	g_pGamePersistent->destroy_particles(false);
 }
 
 #ifdef DEBUG
-	extern void	show_animation_stats	();
+extern void	show_animation_stats();
 #endif // DEBUG
 
-extern CUISequencer * g_tutorial;
-extern CUISequencer * g_tutorial2;
+extern CUISequencer* g_tutorial;
+extern CUISequencer* g_tutorial2;
 
-void CLevel::net_Stop		()
+void CLevel::net_Stop()
 {
-	Msg							("- Disconnect");
+	Msg("- Disconnect");
 
-	if(CurrentGameUI())
+	if (CurrentGameUI())
 	{
 		CurrentGameUI()->HideShownDialogs();
 		CurrentGameUI()->GetPdaMenu().Reset();
 	}
 
-	if(g_tutorial && !g_tutorial->Persistent())
+	if (g_tutorial && !g_tutorial->Persistent())
 		g_tutorial->Stop();
 
-	if(g_tutorial2 && !g_tutorial->Persistent())
+	if (g_tutorial2 && !g_tutorial->Persistent())
 		g_tutorial2->Stop();
 
-	bReady						= false;
-	m_bGameConfigStarted		= FALSE;
+	bReady = false;
+	m_bGameConfigStarted = FALSE;
 
-	remove_objects				();
-	
+	remove_objects();
+
 	//WARNING ! remove_objects() uses this flag, so position of this line must e here ..
-	game_configured				= FALSE;
-	
-	IGame_Level::net_Stop		();
-	IPureClient::Disconnect		();
+	game_configured = FALSE;
 
-	if (Server) 
+	IGame_Level::net_Stop();
+	IPureClient::Disconnect();
+
+	if (Server)
 	{
-		Server->Disconnect		();
-		xr_delete				(Server);
+		Server->Disconnect();
+		xr_delete(Server);
 	}
 
-	ai().script_engine().collect_all_garbage	();
+	ai().script_engine().collect_all_garbage();
 
 #ifdef DEBUG
-	show_animation_stats		();
+	show_animation_stats();
 #endif // DEBUG
 }
 
 void CLevel::ClientSend()
 {
 	NET_Packet				P;
-	u32						start	= 0;
+	u32						start = 0;
 
-	if (CurrentControlEntity()) 
+	if (CurrentControlEntity())
 	{
 		CObject* pObj = CurrentControlEntity();
 		if (!pObj->getDestroy() && pObj->net_Relevant())
-		{				
-			P.w_begin		(M_CL_UPDATE);
-			
-			P.w_u16			(u16(pObj->ID()));
-			P.w_u32			(0);	//reserved place for client's ping
+		{
+			P.w_begin(M_CL_UPDATE);
 
-			pObj->net_Export			(P);				
-		}			
-	}		
+			P.w_u16(u16(pObj->ID()));
+			P.w_u32(0);	//reserved place for client's ping
+
+			pObj->net_Export(P);
+		}
+	}
 
 	while (1)
 	{
-		P.w_begin						(M_UPDATE);
-		start	= Objects.net_Export	(&P, start, max_objects_size);
+		P.w_begin(M_UPDATE);
+		start = Objects.net_Export(&P, start, max_objects_size);
 
-		if (P.B.count>2)
+		if (P.B.count > 2)
 		{
 			Device.Statistic->TEST3.Begin();
-				Send	(P, net_flags(FALSE));
+			Send(P, net_flags(FALSE));
 			Device.Statistic->TEST3.End();
-		}else
+		}
+		else
 			break;
 	}
 }
 
-u32	CLevel::Objects_net_Save	(NET_Packet* _Packet, u32 start, u32 max_object_size)
+u32	CLevel::Objects_net_Save(NET_Packet* _Packet, u32 start, u32 max_object_size)
 {
-	NET_Packet& Packet	= *_Packet;
+	NET_Packet& Packet = *_Packet;
 	u32			position;
-	for (; start<Objects.o_count(); start++)	
+	for (; start < Objects.o_count(); start++)
 	{
-		CObject		*_P = Objects.o_get_by_iterator(start);
-		CGameObject *P = smart_cast<CGameObject*>(_P);
-		if (P && !P->getDestroy() && P->net_SaveRelevant())	
+		CObject* _P = Objects.o_get_by_iterator(start);
+		CGameObject* P = smart_cast<CGameObject*>(_P);
+		if (P && !P->getDestroy() && P->net_SaveRelevant())
 		{
-			Packet.w_u16			(u16(P->ID())	);
-			Packet.w_chunk_open16	(position);
-			P->net_Save				(Packet);
+			Packet.w_u16(u16(P->ID()));
+			Packet.w_chunk_open16(position);
+			P->net_Save(Packet);
 #ifdef DEBUG
-			u32 size				= u32		(Packet.w_tell()-position)-sizeof(u16);
-			if				(size>=65536)			
+			u32 size = u32(Packet.w_tell() - position) - sizeof(u16);
+			if (size >= 65536)
 			{
-				Debug.fatal	(DEBUG_INFO,"Object [%s][%d] exceed network-data limit\n size=%d, Pend=%d, Pstart=%d",
+				Debug.fatal(DEBUG_INFO, "Object [%s][%d] exceed network-data limit\n size=%d, Pend=%d, Pstart=%d",
 					*P->cName(), P->ID(), size, Packet.w_tell(), position);
 			}
 #endif
-			Packet.w_chunk_close16	(position);
+			Packet.w_chunk_close16(position);
 			if (max_object_size >= (NET_PacketSizeLimit - Packet.w_tell()))
 				break;
 		}
@@ -202,19 +202,19 @@ u32	CLevel::Objects_net_Save	(NET_Packet* _Packet, u32 start, u32 max_object_siz
 	return	++start;
 }
 
-void CLevel::ClientSave	()
+void CLevel::ClientSave()
 {
 	NET_Packet		P;
-	u32				start	= 0;
+	u32				start = 0;
 
-	for (;;) 
+	for (;;)
 	{
-		P.w_begin	(M_SAVE_PACKET);
-		
-		start		= Objects_net_Save(&P, start, max_objects_size_in_save);
+		P.w_begin(M_SAVE_PACKET);
 
-		if (P.B.count>2)
-			Send	(P, net_flags(FALSE));
+		start = Objects_net_Save(&P, start, max_objects_size_in_save);
+
+		if (P.B.count > 2)
+			Send(P, net_flags(FALSE));
 		else
 			break;
 	}
@@ -226,72 +226,73 @@ void CLevel::Send(NET_Packet& P, u32 dwFlags, u32 dwTimeout)
 	if (psNET_direct_connect)
 	{
 		ClientID	_clid;
-		_clid.set	(1);
-		Server->OnMessage		(P,	_clid );
+		_clid.set(1);
+		Server->OnMessage(P, _clid);
 	}
 	else if (Server && game_configured)
 	{
 #ifdef DEBUG
 		VERIFY2(Server->IsPlayersMonitorLockedByMe() == false, "potential deadlock detected");
 #endif
-		Server->OnMessageSync	(P,Game().local_svdpnid	);
-	}else											
-		IPureClient::Send	(P,dwFlags,dwTimeout);
+		Server->OnMessageSync(P, Game().local_svdpnid);
+	}
+	else
+		IPureClient::Send(P, dwFlags, dwTimeout);
 }
 
-void CLevel::net_Update	()
+void CLevel::net_Update()
 {
 	if (game_configured)
 	{
 		// If we have enought bandwidth - replicate client data on to server
-		Device.Statistic->netClient2.Begin	();
-		ClientSend					();
-		Device.Statistic->netClient2.End		();
+		Device.Statistic->netClient2.Begin();
+		ClientSend();
+		Device.Statistic->netClient2.End();
 	}
 	// If server - perform server-update
-	if (Server)	
+	if (Server)
 	{
 		Device.Statistic->netServer.Begin();
-		Server->Update					();
-		Device.Statistic->netServer.End	();
+		Server->Update();
+		Device.Statistic->netServer.End();
 	}
 }
 
-struct _NetworkProcessor	: public pureFrame
+struct _NetworkProcessor : public pureFrame
 {
-	virtual void	_BCL OnFrame	( )
+	virtual void	_BCL OnFrame()
 	{
-		if (g_pGameLevel && !Device.Paused() )	g_pGameLevel->net_Update();
+		if (g_pGameLevel && !Device.Paused())	g_pGameLevel->net_Update();
 	}
 }	NET_processor;
 
-pureFrame*	g_pNetProcessor	= &NET_processor;
+pureFrame* g_pNetProcessor = &NET_processor;
 
 const int ConnectionTimeOut = 60000; //1 min
 
-bool			CLevel::Connect2Server				(const char* options)
+bool			CLevel::Connect2Server(const char* options)
 {
 	NET_Packet					P;
-	m_bConnectResultReceived	= false	;
-	m_bConnectResult			= true	;
+	m_bConnectResultReceived = false;
+	m_bConnectResult = true;
 
-	if(!psNET_direct_connect)
+	if (!psNET_direct_connect)
 	{
 		xr_auth_strings_t	tmp_ignore;
 		xr_auth_strings_t	tmp_check;
-		fill_auth_check_params	(tmp_ignore, tmp_check);
-		FS.auth_generate		(tmp_ignore, tmp_check);
+		fill_auth_check_params(tmp_ignore, tmp_check);
+		FS.auth_generate(tmp_ignore, tmp_check);
 	}
 
 	if (!Connect(options))		return	FALSE;
 	//---------------------------------------------------------------------------
-	if(psNET_direct_connect) m_bConnectResultReceived = true;
+	if (psNET_direct_connect) m_bConnectResultReceived = true;
 	u32 EndTime = GetTickCount() + ConnectionTimeOut;
-	while	(!m_bConnectResultReceived)		{ 
-		ClientReceive	();
-		Sleep			(5); 
-		if(Server)
-			Server->Update()	;
+	while (!m_bConnectResultReceived) {
+		ClientReceive();
+		Sleep(5);
+		if (Server)
+			Server->Update();
 		//-----------------------------------------
 		u32 CurTime = GetTickCount();
 		if (CurTime > EndTime)
@@ -308,37 +309,37 @@ bool			CLevel::Connect2Server				(const char* options)
 		}
 		if (net_isFails_Connect())
 		{
-			OnConnectRejected	();	
-			Disconnect		()	;
+			OnConnectRejected();
+			Disconnect();
 			return	FALSE;
 		}
 		//-----------------------------------------
 	}
-	Msg							("%c client : connection %s - <%s>", m_bConnectResult ?'*':'!', m_bConnectResult ? "accepted" : "rejected", m_sConnectResult.c_str());
-	if		(!m_bConnectResult) 
+	Msg("%c client : connection %s - <%s>", m_bConnectResult ? '*' : '!', m_bConnectResult ? "accepted" : "rejected", m_sConnectResult.c_str());
+	if (!m_bConnectResult)
 	{
-		if(Server)
+		if (Server)
 		{
-			Server->Disconnect		();
-			xr_delete				(Server);
+			Server->Disconnect();
+			xr_delete(Server);
 		}
-		OnConnectRejected			();	
-		Disconnect					();
-		return FALSE		;
+		OnConnectRejected();
+		Disconnect();
+		return FALSE;
 	};
 
-	if(psNET_direct_connect)
+	if (psNET_direct_connect)
 		net_Syncronised = TRUE;
 	else
-		net_Syncronize	();
+		net_Syncronize();
 
-	while (!net_IsSyncronised()) 
+	while (!net_IsSyncronised())
 	{
 		Sleep(1);
 		if (net_Disconnected)
 		{
-			OnConnectRejected	();	
-			Disconnect			();
+			OnConnectRejected();
+			Disconnect();
 			return FALSE;
 		}
 	};
@@ -346,15 +347,15 @@ bool			CLevel::Connect2Server				(const char* options)
 	return TRUE;
 };
 
-void			CLevel::OnBuildVersionChallenge		()
+void			CLevel::OnBuildVersionChallenge()
 {
 	NET_Packet P;
-	P.w_begin				(M_CL_AUTH);
+	P.w_begin(M_CL_AUTH);
 
 	u64 auth = FS.auth_get();
 
-	P.w_u64					(auth);
-	SecureSend				(P, net_flags(TRUE, TRUE, TRUE, TRUE));
+	P.w_u64(auth);
+	SecureSend(P, net_flags(TRUE, TRUE, TRUE, TRUE));
 };
 
 void CLevel::OnConnectResult(NET_Packet* P)
@@ -382,34 +383,34 @@ void CLevel::OnConnectResult(NET_Packet* P)
 	}
 };
 
-void			CLevel::ClearAllObjects				()
+void			CLevel::ClearAllObjects()
 {
 	u32 CLObjNum = Level().Objects.o_count();
 
 	bool ParentFound = true;
-	
+
 	while (ParentFound)
-	{	
+	{
 		ParentFound = false;
-		for (u32 i=0; i<CLObjNum; i++)
+		for (u32 i = 0; i < CLObjNum; i++)
 		{
 			CObject* pObj = Level().Objects.o_get_by_iterator(i);
 			if (!pObj->H_Parent()) continue;
 			//-----------------------------------------------------------
 			NET_Packet			GEN;
-			GEN.w_begin			(M_EVENT);
-			//---------------------------------------------		
-			GEN.w_u32			(Level().timeServer());
-			GEN.w_u16			(GE_OWNERSHIP_REJECT);
-			GEN.w_u16			(pObj->H_Parent()->ID());
-			GEN.w_u16			(u16(pObj->ID()));
-			game_events->insert	(GEN);
+			GEN.w_begin(M_EVENT);
+			//---------------------------------------------
+			GEN.w_u32(Level().timeServer());
+			GEN.w_u16(GE_OWNERSHIP_REJECT);
+			GEN.w_u16(pObj->H_Parent()->ID());
+			GEN.w_u16(u16(pObj->ID()));
+			game_events->insert(GEN);
 			if (g_bDebugEvents)	ProcessGameEvents();
 			//-------------------------------------------------------------
 			ParentFound = true;
 			//-------------------------------------------------------------
 #ifdef DEBUG
-			Msg ("Rejection of %s[%d] from %s[%d]", *(pObj->cNameSect()), pObj->ID(), *(pObj->H_Parent()->cNameSect()), pObj->H_Parent()->ID());
+			Msg("Rejection of %s[%d] from %s[%d]", *(pObj->cNameSect()), pObj->ID(), *(pObj->H_Parent()->cNameSect()), pObj->H_Parent()->ID());
 #endif
 		};
 		ProcessGameEvents();
@@ -417,61 +418,61 @@ void			CLevel::ClearAllObjects				()
 
 	CLObjNum = Level().Objects.o_count();
 
-	for (u32 i=0; i<CLObjNum; i++)
+	for (u32 i = 0; i < CLObjNum; i++)
 	{
 		CObject* pObj = Level().Objects.o_get_by_iterator(i);
 		if (pObj->H_Parent() != NULL)
 		{
 			FATAL("pObj->H_Parent()==NULL");
 		}
-		
+
 		//-----------------------------------------------------------
 		NET_Packet			GEN;
-		GEN.w_begin			(M_EVENT);
-		//---------------------------------------------		
-		GEN.w_u32			(Level().timeServer());
-		GEN.w_u16			(GE_DESTROY);
-		GEN.w_u16			(u16(pObj->ID()));
-		game_events->insert	(GEN);
+		GEN.w_begin(M_EVENT);
+		//---------------------------------------------
+		GEN.w_u32(Level().timeServer());
+		GEN.w_u16(GE_DESTROY);
+		GEN.w_u16(u16(pObj->ID()));
+		game_events->insert(GEN);
 		if (g_bDebugEvents)	ProcessGameEvents();
 		//-------------------------------------------------------------
 		ParentFound = true;
 		//-------------------------------------------------------------
 #ifdef DEBUG
-		Msg ("Destruction of %s[%d]", *(pObj->cNameSect()), pObj->ID());
+		Msg("Destruction of %s[%d]", *(pObj->cNameSect()), pObj->ID());
 #endif
 	};
 	ProcessGameEvents();
 };
 
-void				CLevel::OnInvalidHost			()
+void				CLevel::OnInvalidHost()
 {
 	IPureClient::OnInvalidHost();
 };
 
-void				CLevel::OnInvalidPassword		()
+void				CLevel::OnInvalidPassword()
 {
 	IPureClient::OnInvalidPassword();
 };
 
-void				CLevel::OnSessionFull			()
+void				CLevel::OnSessionFull()
 {
 	IPureClient::OnSessionFull();
 }
 
-void				CLevel::OnConnectRejected		()
+void				CLevel::OnConnectRejected()
 {
 	IPureClient::OnConnectRejected();
 
-//	if (MainMenu()->GetErrorDialogType() != CMainMenu::ErrNoError)
-//		MainMenu()->SetErrorDialog(CMainMenu::ErrServerReject);
+	//	if (MainMenu()->GetErrorDialogType() != CMainMenu::ErrNoError)
+	//		MainMenu()->SetErrorDialog(CMainMenu::ErrServerReject);
 };
 
-void				CLevel::net_OnChangeSelfName			(NET_Packet* P)
+void				CLevel::net_OnChangeSelfName(NET_Packet* P)
 {
 	if (!P) return;
-	string64 NewName			;
-	P->r_stringZ(NewName)		;
+	string64 NewName;
+	P->r_stringZ(NewName);
 	if (!strstr(*m_caClientOptions, "/name="))
 	{
 		string1024 tmpstr;
@@ -484,7 +485,7 @@ void				CLevel::net_OnChangeSelfName			(NET_Packet* P)
 	{
 		string1024 tmpstr;
 		xr_strcpy(tmpstr, *m_caClientOptions);
-		*(strstr(tmpstr, "name=")+5) = 0;
+		*(strstr(tmpstr, "name=") + 5) = 0;
 		xr_strcat(tmpstr, NewName);
 		const char* ptmp = strstr(strstr(*m_caClientOptions, "name="), "/");
 		if (ptmp)

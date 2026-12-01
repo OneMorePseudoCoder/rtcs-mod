@@ -66,7 +66,7 @@ void CRender::Calculate()
 #endif
 
 	// Detect camera-sector
-	if (!vLastCameraPos.similar(Device.vCameraPosition, EPS_S)) 
+	if (!vLastCameraPos.similar(Device.vCameraPosition, EPS_S))
 	{
 		CSector* pSector = (CSector*)detectSector(Device.vCameraPosition);
 		if (pSector && (pSector != pLastSector))
@@ -79,14 +79,14 @@ void CRender::Calculate()
 	}
 
 	// Check if camera is too near to some portal - if so force DualRender
-	if (rmPortals) 
+	if (rmPortals)
 	{
 		float eps = VIEWPORT_NEAR + EPS_L;
 		Fvector box_radius;
 		box_radius.set(eps, eps, eps);
 		Sectors_xrc.box_options(CDB::OPT_FULL_TEST);
 		Sectors_xrc.box_query(rmPortals, Device.vCameraPosition, box_radius);
-		for (int K = 0; K < Sectors_xrc.r_count(); K++)	
+		for (int K = 0; K < Sectors_xrc.r_count(); K++)
 		{
 			CPortal* pPortal = (CPortal*)Portals[rmPortals->get_tris()[Sectors_xrc.r_begin()[K].id].dummy];
 			pPortal->bDualRender = TRUE;
@@ -99,7 +99,7 @@ void CRender::Calculate()
 	// Check if we touch some light even trough portal
 	lstRenderables.clear();
 	g_SpatialSpace->q_sphere(lstRenderables, 0, STYPE_LIGHTSOURCE, Device.vCameraPosition, EPS_L);
-	for (u32 _it = 0; _it < lstRenderables.size(); _it++)	
+	for (u32 _it = 0; _it < lstRenderables.size(); _it++)
 	{
 		ISpatial* spatial = lstRenderables[_it];
 		spatial->spatial_updatesector();
@@ -128,7 +128,7 @@ void CRender::Calculate()
 		PortalTraverser.traverse(pLastSector, ViewBase, Device.vCameraPosition, Device.mFullTransform, CPortalTraverser::VQ_HOM + CPortalTraverser::VQ_SSA + CPortalTraverser::VQ_FADE);
 
 		// Determine visibility for static geometry hierrarhy
-		if (psDeviceFlags.test(rsDrawStatic)) 
+		if (psDeviceFlags.test(rsDrawStatic))
 		{
 			for (u32 s_it = 0; s_it < PortalTraverser.r_sectors.size(); s_it++)
 			{
@@ -143,7 +143,7 @@ void CRender::Calculate()
 		}
 
 		// Traverse object database
-		if (psDeviceFlags.test(rsDrawDynamic)) 
+		if (psDeviceFlags.test(rsDrawDynamic))
 		{
 			g_SpatialSpace->q_frustum(lstRenderables, ISpatial_DB::O_ORDERED, STYPE_RENDERABLE + STYPE_LIGHTSOURCE, ViewBase);
 
@@ -155,7 +155,7 @@ void CRender::Calculate()
 			g_hud->Render_First();	// R1 shadows
 			g_hud->Render_Last();
 			u32 uID_LTRACK = 0xffffffff;
-			if (phase == PHASE_NORMAL) 
+			if (phase == PHASE_NORMAL)
 			{
 				uLastLTRACK++;
 				if (lstRenderables.size())
@@ -163,7 +163,7 @@ void CRender::Calculate()
 
 				// update light-vis for current entity / actor
 				CObject* O = g_pGameLevel->CurrentViewEntity();
-				if (O) 
+				if (O)
 				{
 					CROS_impl* R = (CROS_impl*)O->ROS();
 					if (R)
@@ -193,14 +193,14 @@ void CRender::Calculate()
 
 						// renderable
 						IRenderable* renderable = spatial->dcast_Renderable();
-						if (0 == renderable) 
+						if (0 == renderable)
 						{
 							// It may be an glow
 							CGlow* glow = dynamic_cast<CGlow*>(spatial);
 							VERIFY(glow);
 							L_Glows->add(glow);
 						}
-						else 
+						else
 						{
 							// Occlusiond
 							vis_data& v_orig = renderable->renderable.visual->getVisData();
@@ -215,7 +215,7 @@ void CRender::Calculate()
 								break;	// exit loop on frustums
 
 							// rendering
-							if (o_it == uID_LTRACK && renderable->renderable_ROS()) 
+							if (o_it == uID_LTRACK && renderable->renderable_ROS())
 							{
 								// track lighting environment
 								CROS_impl* T = (CROS_impl*)renderable->renderable_ROS();
@@ -236,7 +236,7 @@ void CRender::Calculate()
 						// lightsource
 						light* L = (light*)spatial->dcast_Light();
 						VERIFY(L);
-						if (L->spatial.sector) 
+						if (L->spatial.sector)
 						{
 							vis_data& vis = L->get_homdata();
 

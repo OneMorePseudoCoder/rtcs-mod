@@ -4,6 +4,5 @@
 #define XRPHYSICS_API __declspec(dllexport)
 #else
 #define XRPHYSICS_API __declspec(dllimport)
-	#pragma comment( lib, "xrPhysics.lib"	)
+#pragma comment( lib, "xrPhysics.lib"	)
 #endif
-

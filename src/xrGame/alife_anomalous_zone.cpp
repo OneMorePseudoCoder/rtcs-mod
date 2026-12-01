@@ -19,16 +19,16 @@
 #include <malloc.h>
 #pragma warning(pop)
 
-CSE_ALifeItemWeapon	*CSE_ALifeAnomalousZone::tpfGetBestWeapon(ALife::EHitType &tHitType, float &fHitPower)
+CSE_ALifeItemWeapon* CSE_ALifeAnomalousZone::tpfGetBestWeapon(ALife::EHitType& tHitType, float& fHitPower)
 {
-	m_tpCurrentBestWeapon		= 0;
-	m_tTimeID					= ai().alife().time_manager().game_time();
-	fHitPower					= 1.0f;//m_maxPower;
-	tHitType					= m_tHitType;
+	m_tpCurrentBestWeapon = 0;
+	m_tTimeID = ai().alife().time_manager().game_time();
+	fHitPower = 1.0f;//m_maxPower;
+	tHitType = m_tHitType;
 	return						(m_tpCurrentBestWeapon);
 }
 
-ALife::EMeetActionType CSE_ALifeAnomalousZone::tfGetActionType(CSE_ALifeSchedulable *tpALifeSchedulable, int iGroupIndex, bool bMutualDetection)
+ALife::EMeetActionType CSE_ALifeAnomalousZone::tfGetActionType(CSE_ALifeSchedulable* tpALifeSchedulable, int iGroupIndex, bool bMutualDetection)
 {
 	return						(ALife::eMeetActionTypeAttack);
 }
@@ -38,9 +38,9 @@ bool CSE_ALifeAnomalousZone::bfActive()
 	return						(false/*fis_zero(m_maxPower,EPS_L)*/ || !interactive());
 }
 
-CSE_ALifeDynamicObject *CSE_ALifeAnomalousZone::tpfGetBestDetector()
+CSE_ALifeDynamicObject* CSE_ALifeAnomalousZone::tpfGetBestDetector()
 {
-	VERIFY2						(false,"This function shouldn't be called");
+	VERIFY2(false, "This function shouldn't be called");
 	NODEFAULT;
 #ifdef DEBUG
 	return						(0);
@@ -55,7 +55,7 @@ void CSE_ALifeAnomalousZone::spawn_artefacts				()
 	float					m_max_start_power	= pSettings->r_float(name(),"max_start_power");
 	u32						m_min_artefact_count= pSettings->r_u32	(name(),"min_artefact_count");;
 	u32						m_max_artefact_count= pSettings->r_u32	(name(),"max_artefact_count");;
-    u32						m_artefact_count;
+	u32						m_artefact_count;
 
 	if (m_min_artefact_count == m_max_artefact_count)
 		m_artefact_count	= m_min_artefact_count;
@@ -71,7 +71,7 @@ void CSE_ALifeAnomalousZone::spawn_artefacts				()
 	u32						n = _GetItemCount(artefacts);
 	VERIFY2					(!(n % 2),"Invalid parameters count in line artefacts for anomalous zone");
 	n						>>= 1;
-	
+
 	typedef std::pair<shared_str,float>	Weight;
 	typedef buffer_vector<Weight>		Weights;
 	Weights weights			(
@@ -125,14 +125,13 @@ void CSE_ALifeAnomalousZone::spawn_artefacts				()
 	}
 }*/
 
-void CSE_ALifeAnomalousZone::on_spawn						()
+void CSE_ALifeAnomalousZone::on_spawn()
 {
-	inherited::on_spawn		();
-//	spawn_artefacts			();
+	inherited::on_spawn();
+	//	spawn_artefacts			();
 }
 
 bool CSE_ALifeAnomalousZone::keep_saved_data_anyway() const
 {
 	return (true);
 }
-

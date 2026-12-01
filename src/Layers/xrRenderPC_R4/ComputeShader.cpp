@@ -8,12 +8,12 @@
 #include "ComputeShader.h"
 
 void ComputeShader::Construct(
-	ID3D11ComputeShader*	cs,
+	ID3D11ComputeShader* cs,
 	ref_ctable				ctable,
-	xr_vector<ID3D11SamplerState*>&			Samplers,
-	xr_vector<ID3D11ShaderResourceView*>&	Textures,
-	xr_vector<ID3D11UnorderedAccessView*>&	Outputs
-	)
+	xr_vector<ID3D11SamplerState*>& Samplers,
+	xr_vector<ID3D11ShaderResourceView*>& Textures,
+	xr_vector<ID3D11UnorderedAccessView*>& Outputs
+)
 {
 	m_cs = cs;
 	m_ctable = ctable;
@@ -24,21 +24,20 @@ void ComputeShader::Construct(
 
 ComputeShader::~ComputeShader()
 {
-	for (size_t i=0; i<m_Textures.size(); ++i)
+	for (size_t i = 0; i < m_Textures.size(); ++i)
 		m_Textures[i]->Release();
 
-	for (size_t i=0; i<m_Outputs.size(); ++i)
+	for (size_t i = 0; i < m_Outputs.size(); ++i)
 		m_Outputs[i]->Release();
 
-	for (size_t i=0; i<m_Samplers.size(); ++i)
+	for (size_t i = 0; i < m_Samplers.size(); ++i)
 		m_Samplers[i]->Release();
 }
 
 u32 GetCB(ref_constant C)
 {
-	return (C->destination&RC_dest_pixel_cb_index_mask)>>RC_dest_pixel_cb_index_shift;
+	return (C->destination & RC_dest_pixel_cb_index_mask) >> RC_dest_pixel_cb_index_shift;
 }
-
 
 ComputeShader& ComputeShader::set_c(shared_str name, const Fvector4& value)
 {
@@ -50,7 +49,7 @@ ComputeShader& ComputeShader::set_c(shared_str name, const Fvector4& value)
 ComputeShader& ComputeShader::set_c(shared_str name, float x, float y, float z, float w)
 {
 	Fvector4 vec;
-	vec.set(x,y,z,w);
+	vec.set(x, y, z, w);
 	return set_c(name, vec);
 }
 
@@ -58,24 +57,24 @@ void ComputeShader::Dispatch(u32 dimx, u32 dimy, u32 dimz)
 {
 	u32 count = m_ctable->m_CBTable.size();
 
-	for (u32 i=0; i<count; ++i)
+	for (u32 i = 0; i < count; ++i)
 	{
 		m_ctable->m_CBTable[i].second->Flush();
 	}
 
-	ID3DBuffer*	tempBuffer[CBackend::MaxCBuffers];
+	ID3DBuffer* tempBuffer[CBackend::MaxCBuffers];
 
-	for (u32 i=0; i<count; ++i)
+	for (u32 i = 0; i < count; ++i)
 	{
 		tempBuffer[i] = m_ctable->m_CBTable[i].second->GetBuffer();
 	}
 
 	// process constant-loaders
-	R_constant_table::c_table::iterator	it	= m_ctable->table.begin();
-	R_constant_table::c_table::iterator	end	= m_ctable->table.end	();
-	for (; it!=end; it++)	
+	R_constant_table::c_table::iterator	it = m_ctable->table.begin();
+	R_constant_table::c_table::iterator	end = m_ctable->table.end();
+	for (; it != end; it++)
 	{
-		R_constant*		Cs	= &**it;
+		R_constant* Cs = &**it;
 		if (Cs->handler)	Cs->handler->setup(Cs);
 	}
 
@@ -95,4 +94,3 @@ void ComputeShader::Dispatch(u32 dimx, u32 dimy, u32 dimz)
 
 	HW.pContext->Dispatch(dimx, dimy, dimz);
 }
-

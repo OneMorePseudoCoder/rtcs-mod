@@ -1,5 +1,5 @@
 // Copyright NVIDIA Corporation 2007 -- Ignacio Castano <icastano@nvidia.com>
-// 
+//
 // Permission is hereby granted, free of charge, to any person
 // obtaining a copy of this software and associated documentation
 // files (the "Software"), to deal in the Software without
@@ -8,10 +8,10 @@
 // copies of the Software, and to permit persons to whom the
 // Software is furnished to do so, subject to the following
 // conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
 // OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -27,20 +27,17 @@
 using namespace nv;
 using namespace nvtt;
 
-
 /// Constructor. Sets compression options to the default values.
 CompressionOptions::CompressionOptions() : m(*new CompressionOptions::Private())
 {
 	reset();
 }
 
-
 /// Destructor.
 CompressionOptions::~CompressionOptions()
 {
-	delete &m;
+	delete& m;
 }
-
 
 /// Set default compression options.
 void CompressionOptions::reset()
@@ -61,13 +58,11 @@ void CompressionOptions::reset()
 	m.alphaThreshold = 127;
 }
 
-
 /// Set desired compression format.
 void CompressionOptions::setFormat(Format format)
 {
 	m.format = format;
 }
-
 
 /// Set compression quality settings.
 void CompressionOptions::setQuality(Quality quality)
@@ -75,21 +70,19 @@ void CompressionOptions::setQuality(Quality quality)
 	m.quality = quality;
 }
 
-
-/// Set the weights of each color channel. 
-/// The choice for these values is subjective. In many case uniform color weights 
-/// (1.0, 1.0, 1.0) work very well. A popular choice is to use the NTSC luma encoding 
-/// weights (0.2126, 0.7152, 0.0722), but I think that blue contributes to our 
+/// Set the weights of each color channel.
+/// The choice for these values is subjective. In many case uniform color weights
+/// (1.0, 1.0, 1.0) work very well. A popular choice is to use the NTSC luma encoding
+/// weights (0.2126, 0.7152, 0.0722), but I think that blue contributes to our
 /// perception more than a 7%. A better choice in my opinion is (3, 4, 2).
 void CompressionOptions::setColorWeights(float red, float green, float blue, float alpha/*=1.0f*/)
 {
-//	float total = red + green + blue;
-//	float x = red / total;
-//	float y = green / total;
-//	m.colorWeight.set(x, y, 1.0f - x - y);
+	//	float total = red + green + blue;
+	//	float x = red / total;
+	//	float y = green / total;
+	//	m.colorWeight.set(x, y, 1.0f - x - y);
 	m.colorWeight.set(red, green, blue, alpha);
 }
-
 
 /// Set color mask to describe the RGB/RGBA format.
 void CompressionOptions::setPixelFormat(uint bitcount, uint rmask, uint gmask, uint bmask, uint amask)
@@ -120,14 +113,14 @@ void CompressionOptions::setPixelFormat(uint bitcount, uint rmask, uint gmask, u
 }
 
 /// Use external compressor.
-void CompressionOptions::setExternalCompressor(const char * name)
+void CompressionOptions::setExternalCompressor(const char* name)
 {
 	m.externalCompressor = name;
 }
 
 /// Set quantization options.
-/// @warning Do not enable dithering unless you know what you are doing. Quantization 
-/// introduces errors. It's better to let the compressor quantize the result to 
+/// @warning Do not enable dithering unless you know what you are doing. Quantization
+/// introduces errors. It's better to let the compressor quantize the result to
 /// minimize the error, instead of quantizing the data before handling it to
 /// the compressor.
 void CompressionOptions::setQuantization(bool colorDithering, bool alphaDithering, bool binaryAlpha, int alphaThreshold/*= 127*/)
@@ -138,6 +131,3 @@ void CompressionOptions::setQuantization(bool colorDithering, bool alphaDitherin
 	m.binaryAlpha = binaryAlpha;
 	m.alphaThreshold = alphaThreshold;
 }
-
-
-

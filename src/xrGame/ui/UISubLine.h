@@ -10,15 +10,15 @@
 
 // Attention! Destructor is not virtual.
 // if you want to inherite this class then make _coresponding_ changes
-class CUISubLine{
+class CUISubLine {
 public:
 	CUISubLine();
 	CUISubLine(const CUISubLine& other);
 	~CUISubLine();
 
-CUISubLine& operator=(const CUISubLine& other);
-	
-const CUISubLine*	Cut2Pos(int i);
+	CUISubLine& operator=(const CUISubLine& other);
+
+	const CUISubLine* Cut2Pos(int i);
 	void			Draw(CGameFont* pFont, float x, float y)	const;
 
 	xr_string	m_text;

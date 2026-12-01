@@ -5,21 +5,21 @@
  * This package is an SSL implementation written
  * by Eric Young (eay@cryptsoft.com).
  * The implementation was written so as to conform with Netscapes SSL.
- * 
+ *
  * This library is free for commercial and non-commercial use as long as
  * the following conditions are aheared to.  The following conditions
  * apply to all code found in this distribution, be it the RC4, RSA,
  * lhash, DES, etc., code; not just the SSL code.  The SSL documentation
  * included with this distribution is covered by the same copyright terms
  * except that the holder is Tim Hudson (tjh@cryptsoft.com).
- * 
+ *
  * Copyright remains Eric Young's, and as such any Copyright notices in
  * the code are not to be removed.
  * If this package is used in a product, Eric Young should be given attribution
  * as the author of the parts of the library used.
  * This can be in the form of a textual message at program startup or
  * in documentation (online or textual) provided with the package.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -34,10 +34,10 @@
  *     Eric Young (eay@cryptsoft.com)"
  *    The word 'cryptographic' can be left out if the rouines from the library
  *    being used are not cryptographic related :-).
- * 4. If you include any Windows specific code (or a derivative thereof) from 
+ * 4. If you include any Windows specific code (or a derivative thereof) from
  *    the apps directory (application code) you must include an acknowledgement:
  *    "This product includes software written by Tim Hudson (tjh@cryptsoft.com)"
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY ERIC YOUNG ``AS IS'' AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
  * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
@@ -49,7 +49,7 @@
  * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
  * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
  * SUCH DAMAGE.
- * 
+ *
  * The licence and distribution terms for any publically available version or
  * derivative of this code cannot be changed.  i.e. this code cannot simply be
  * copied and put under another distribution licence
@@ -72,7 +72,7 @@
 extern "C" {
 #endif
 
-/* These are the 'types' of BIOs */
+	/* These are the 'types' of BIOs */
 #define BIO_TYPE_NONE		0
 #define BIO_TYPE_MEM		(1|0x0400)
 #define BIO_TYPE_FILE		(2|0x0400)
@@ -106,8 +106,8 @@ extern "C" {
 #define BIO_NOCLOSE		0x00
 #define BIO_CLOSE		0x01
 
-/* These are used in the following macros and are passed to
- * BIO_ctrl() */
+ /* These are used in the following macros and are passed to
+  * BIO_ctrl() */
 #define BIO_CTRL_RESET		1  /* opt - rewind/zero etc */
 #define BIO_CTRL_EOF		2  /* opt - are we at the eof */
 #define BIO_CTRL_INFO		3  /* opt - extra tit-bits */
@@ -121,7 +121,7 @@ extern "C" {
 #define BIO_CTRL_FLUSH		11  /* opt - 'flush' buffered output */
 #define BIO_CTRL_DUP		12  /* man - extra stuff for 'duped' BIO */
 #define BIO_CTRL_WPENDING	13  /* opt - number of bytes still to write */
-/* callback is int cb(BIO *bio,state,ret); */
+  /* callback is int cb(BIO *bio,state,ret); */
 #define BIO_CTRL_SET_CALLBACK	14  /* opt - set callback function */
 #define BIO_CTRL_GET_CALLBACK	15  /* opt - set callback function */
 
@@ -131,7 +131,7 @@ extern "C" {
 #define BIO_CTRL_DGRAM_CONNECT       31  /* BIO dgram special */
 #define BIO_CTRL_DGRAM_SET_CONNECTED 32  /* allow for an externally
 					  * connected socket to be
-					  * passed in */ 
+					  * passed in */
 #define BIO_CTRL_DGRAM_SET_RECV_TIMEOUT 33 /* setsockopt, essentially */
 #define BIO_CTRL_DGRAM_GET_RECV_TIMEOUT 34 /* getsockopt, essentially */
 #define BIO_CTRL_DGRAM_SET_SEND_TIMEOUT 35 /* setsockopt, essentially */
@@ -139,27 +139,26 @@ extern "C" {
 
 #define BIO_CTRL_DGRAM_GET_RECV_TIMER_EXP 37 /* flag whether the last */
 #define BIO_CTRL_DGRAM_GET_SEND_TIMER_EXP 38 /* I/O operation tiemd out */
-					
-/* #ifdef IP_MTU_DISCOVER */
+
+					  /* #ifdef IP_MTU_DISCOVER */
 #define BIO_CTRL_DGRAM_MTU_DISCOVER       39 /* set DF bit on egress packets */
 /* #endif */
 
 #define BIO_CTRL_DGRAM_QUERY_MTU          40 /* as kernel for current MTU */
 #define BIO_CTRL_DGRAM_GET_MTU            41 /* get cached value for MTU */
 #define BIO_CTRL_DGRAM_SET_MTU            42 /* set cached value for
-					      * MTU. want to use this
-					      * if asking the kernel
-					      * fails */
+						  * MTU. want to use this
+						  * if asking the kernel
+						  * fails */
 
 #define BIO_CTRL_DGRAM_MTU_EXCEEDED       43 /* check whether the MTU
-					      * was exceed in the
-					      * previous write
-					      * operation */
+						  * was exceed in the
+						  * previous write
+						  * operation */
 
 #define BIO_CTRL_DGRAM_SET_PEER           44 /* Destination for the data */
 
-
-/* modifiers */
+						  /* modifiers */
 #define BIO_FP_READ		0x02
 #define BIO_FP_WRITE		0x04
 #define BIO_FP_APPEND		0x08
@@ -176,7 +175,7 @@ extern "C" {
 #define	BIO_FLAGS_UPLINK	0
 #endif
 
-/* Used in BIO_gethostbyname() */
+   /* Used in BIO_gethostbyname() */
 #define BIO_GHBN_CTRL_HITS		1
 #define BIO_GHBN_CTRL_MISSES		2
 #define BIO_GHBN_CTRL_CACHE_SIZE	3
@@ -192,16 +191,16 @@ extern "C" {
 
 #define BIO_FLAGS_BASE64_NO_NL	0x100
 
-/* This is used with memory BIOs: it means we shouldn't free up or change the
- * data in any way.
- */
+ /* This is used with memory BIOs: it means we shouldn't free up or change the
+  * data in any way.
+  */
 #define BIO_FLAGS_MEM_RDONLY	0x200
 
-typedef struct bio_st BIO;
+	typedef struct bio_st BIO;
 
-void BIO_set_flags(BIO *b, int flags);
-int  BIO_test_flags(const BIO *b, int flags);
-void BIO_clear_flags(BIO *b, int flags);
+	void BIO_set_flags(BIO* b, int flags);
+	int  BIO_test_flags(const BIO* b, int flags);
+	void BIO_clear_flags(BIO* b, int flags);
 
 #define BIO_get_flags(b) BIO_test_flags(b, ~(0x0))
 #define BIO_set_retry_special(b) \
@@ -211,7 +210,7 @@ void BIO_clear_flags(BIO *b, int flags);
 #define BIO_set_retry_write(b) \
 		BIO_set_flags(b, (BIO_FLAGS_WRITE|BIO_FLAGS_SHOULD_RETRY))
 
-/* These are normally used internally in BIOs */
+	/* These are normally used internally in BIOs */
 #define BIO_clear_retry_flags(b) \
 		BIO_clear_flags(b, (BIO_FLAGS_RWS|BIO_FLAGS_SHOULD_RETRY))
 #define BIO_get_retry_flags(b) \
@@ -226,10 +225,10 @@ void BIO_clear_flags(BIO *b, int flags);
 
 /* The next three are used in conjunction with the
  * BIO_should_io_special() condition.  After this returns true,
- * BIO *BIO_get_retry_BIO(BIO *bio, int *reason); will walk the BIO 
+ * BIO *BIO_get_retry_BIO(BIO *bio, int *reason); will walk the BIO
  * stack and return the 'reason' for the special and the offending BIO.
  * Given a BIO, BIO_get_retry_reason(bio) will return the code. */
-/* Returned from the SSL bio when the certificate retrieval code had an error */
+ /* Returned from the SSL bio when the certificate retrieval code had an error */
 #define BIO_RR_SSL_X509_LOOKUP		0x01
 /* Returned from the connect BIO when a connect would have blocked */
 #define BIO_RR_CONNECT			0x02
@@ -251,87 +250,87 @@ void BIO_clear_flags(BIO *b, int flags);
 #define BIO_cb_pre(a)	(!((a)&BIO_CB_RETURN))
 #define BIO_cb_post(a)	((a)&BIO_CB_RETURN)
 
-long (*BIO_get_callback(const BIO *b)) (struct bio_st *,int,const char *,int, long,long);
-void BIO_set_callback(BIO *b, 
-	long (*callback)(struct bio_st *,int,const char *,int, long,long));
-char *BIO_get_callback_arg(const BIO *b);
-void BIO_set_callback_arg(BIO *b, char *arg);
+	long (*BIO_get_callback(const BIO* b)) (struct bio_st*, int, const char*, int, long, long);
+	void BIO_set_callback(BIO* b,
+		long (*callback)(struct bio_st*, int, const char*, int, long, long));
+	char* BIO_get_callback_arg(const BIO* b);
+	void BIO_set_callback_arg(BIO* b, char* arg);
 
-const char * BIO_method_name(const BIO *b);
-int BIO_method_type(const BIO *b);
+	const char* BIO_method_name(const BIO* b);
+	int BIO_method_type(const BIO* b);
 
-typedef void bio_info_cb(struct bio_st *, int, const char *, int, long, long);
+	typedef void bio_info_cb(struct bio_st*, int, const char*, int, long, long);
 
 #ifndef OPENSSL_SYS_WIN16
-typedef struct bio_method_st
+	typedef struct bio_method_st
 	{
-	int type;
-	const char *name;
-	int (*bwrite)(BIO *, const char *, int);
-	int (*bread)(BIO *, char *, int);
-	int (*bputs)(BIO *, const char *);
-	int (*bgets)(BIO *, char *, int);
-	long (*ctrl)(BIO *, int, long, void *);
-	int (*create)(BIO *);
-	int (*destroy)(BIO *);
-        long (*callback_ctrl)(BIO *, int, bio_info_cb *);
+		int type;
+		const char* name;
+		int (*bwrite)(BIO*, const char*, int);
+		int (*bread)(BIO*, char*, int);
+		int (*bputs)(BIO*, const char*);
+		int (*bgets)(BIO*, char*, int);
+		long (*ctrl)(BIO*, int, long, void*);
+		int (*create)(BIO*);
+		int (*destroy)(BIO*);
+		long (*callback_ctrl)(BIO*, int, bio_info_cb*);
 	} BIO_METHOD;
 #else
-typedef struct bio_method_st
+	typedef struct bio_method_st
 	{
-	int type;
-	const char *name;
-	int (_far *bwrite)();
-	int (_far *bread)();
-	int (_far *bputs)();
-	int (_far *bgets)();
-	long (_far *ctrl)();
-	int (_far *create)();
-	int (_far *destroy)();
-	long (_far *callback_ctrl)();
+		int type;
+		const char* name;
+		int (_far* bwrite)();
+		int (_far* bread)();
+		int (_far* bputs)();
+		int (_far* bgets)();
+		long (_far* ctrl)();
+		int (_far* create)();
+		int (_far* destroy)();
+		long (_far* callback_ctrl)();
 	} BIO_METHOD;
 #endif
 
-struct bio_st
+	struct bio_st
 	{
-	BIO_METHOD *method;
-	/* bio, mode, argp, argi, argl, ret */
-	long (*callback)(struct bio_st *,int,const char *,int, long,long);
-	char *cb_arg; /* first argument for the callback */
+		BIO_METHOD* method;
+		/* bio, mode, argp, argi, argl, ret */
+		long (*callback)(struct bio_st*, int, const char*, int, long, long);
+		char* cb_arg; /* first argument for the callback */
 
-	int init;
-	int shutdown;
-	int flags;	/* extra storage */
-	int retry_reason;
-	int num;
-	void *ptr;
-	struct bio_st *next_bio;	/* used by filter BIOs */
-	struct bio_st *prev_bio;	/* used by filter BIOs */
-	int references;
-	unsigned long num_read;
-	unsigned long num_write;
+		int init;
+		int shutdown;
+		int flags;	/* extra storage */
+		int retry_reason;
+		int num;
+		void* ptr;
+		struct bio_st* next_bio;	/* used by filter BIOs */
+		struct bio_st* prev_bio;	/* used by filter BIOs */
+		int references;
+		unsigned long num_read;
+		unsigned long num_write;
 
-	CRYPTO_EX_DATA ex_data;
+		CRYPTO_EX_DATA ex_data;
 	};
 
-DECLARE_STACK_OF(BIO)
+	DECLARE_STACK_OF(BIO)
 
-typedef struct bio_f_buffer_ctx_struct
+	typedef struct bio_f_buffer_ctx_struct
 	{
-	/* BIO *bio; */ /* this is now in the BIO struct */
-	int ibuf_size;	/* how big is the input buffer */
-	int obuf_size;	/* how big is the output buffer */
+		/* BIO *bio; */ /* this is now in the BIO struct */
+		int ibuf_size;	/* how big is the input buffer */
+		int obuf_size;	/* how big is the output buffer */
 
-	char *ibuf;		/* the char array */
-	int ibuf_len;		/* how many bytes are in it */
-	int ibuf_off;		/* write/read offset */
+		char* ibuf;		/* the char array */
+		int ibuf_len;		/* how many bytes are in it */
+		int ibuf_off;		/* write/read offset */
 
-	char *obuf;		/* the char array */
-	int obuf_len;		/* how many bytes are in it */
-	int obuf_off;		/* write/read offset */
+		char* obuf;		/* the char array */
+		int obuf_len;		/* how many bytes are in it */
+		int obuf_off;		/* write/read offset */
 	} BIO_F_BUFFER_CTX;
 
-/* connect BIO stuff */
+	/* connect BIO stuff */
 #define BIO_CONN_S_BEFORE		1
 #define BIO_CONN_S_GET_IP		2
 #define BIO_CONN_S_GET_PORT		3
@@ -393,7 +392,6 @@ typedef struct bio_f_buffer_ctx_struct
 #define BIO_C_RESET_READ_REQUEST		147
 #define BIO_C_SET_MD_CTX			148
 
-
 #define BIO_set_app_data(s,arg)		BIO_set_ex_data(s,0,arg)
 #define BIO_get_app_data(s)		BIO_get_ex_data(s,0)
 
@@ -406,7 +404,6 @@ typedef struct bio_f_buffer_ctx_struct
 #define BIO_get_conn_port(b)      BIO_ptr_ctrl(b,BIO_C_GET_CONNECT,1)
 #define BIO_get_conn_ip(b) 		 BIO_ptr_ctrl(b,BIO_C_GET_CONNECT,2)
 #define BIO_get_conn_int_port(b) BIO_int_ctrl(b,BIO_C_GET_CONNECT,3)
-
 
 #define BIO_set_nbio(b,n)	BIO_ctrl(b,BIO_C_SET_NBIO,(n),NULL)
 
@@ -454,10 +451,10 @@ typedef struct bio_f_buffer_ctx_struct
 /* name is cast to lose const, but might be better to route through a function
    so we can do it safely */
 #ifdef CONST_STRICT
-/* If you are wondering why this isn't defined, its because CONST_STRICT is
- * purely a compile-time kludge to allow const to be checked.
- */
-int BIO_read_filename(BIO *b,const char *name);
+   /* If you are wondering why this isn't defined, its because CONST_STRICT is
+	* purely a compile-time kludge to allow const to be checked.
+	*/
+	int BIO_read_filename(BIO* b, const char* name);
 #else
 #define BIO_read_filename(b,name) BIO_ctrl(b,BIO_C_SET_FILENAME, \
 		BIO_CLOSE|BIO_FP_READ,(char *)name)
@@ -469,10 +466,10 @@ int BIO_read_filename(BIO *b,const char *name);
 #define BIO_rw_filename(b,name) BIO_ctrl(b,BIO_C_SET_FILENAME, \
 		BIO_CLOSE|BIO_FP_READ|BIO_FP_WRITE,name)
 
-/* WARNING WARNING, this ups the reference count on the read bio of the
- * SSL structure.  This is because the ssl read BIO is now pointed to by
- * the next_bio field in the bio.  So when you free the BIO, make sure
- * you are doing a BIO_free_all() to catch the underlying BIO. */
+   /* WARNING WARNING, this ups the reference count on the read bio of the
+	* SSL structure.  This is because the ssl read BIO is now pointed to by
+	* the next_bio field in the bio.  So when you free the BIO, make sure
+	* you are doing a BIO_free_all() to catch the underlying BIO. */
 #define BIO_set_ssl(b,ssl,c)	BIO_ctrl(b,BIO_C_SET_SSL,c,(char *)ssl)
 #define BIO_get_ssl(b,sslp)	BIO_ctrl(b,BIO_C_GET_SSL,0,(char *)sslp)
 #define BIO_set_ssl_mode(b,client)	BIO_ctrl(b,BIO_C_SSL_MODE,client,NULL)
@@ -483,8 +480,8 @@ int BIO_read_filename(BIO *b,const char *name);
 #define BIO_set_ssl_renegotiate_timeout(b,seconds) \
 	BIO_ctrl(b,BIO_C_SET_SSL_RENEGOTIATE_TIMEOUT,seconds,NULL);
 
-/* defined in evp.h */
-/* #define BIO_set_md(b,md)	BIO_ctrl(b,BIO_C_SET_MD,1,(char *)md) */
+	/* defined in evp.h */
+	/* #define BIO_set_md(b,md)	BIO_ctrl(b,BIO_C_SET_MD,1,(char *)md) */
 
 #define BIO_get_mem_data(b,pp)	BIO_ctrl(b,BIO_CTRL_INFO,0,(char *)pp)
 #define BIO_set_mem_buf(b,bm,c)	BIO_ctrl(b,BIO_C_SET_BUF_MEM,c,(char *)bm)
@@ -509,14 +506,14 @@ int BIO_read_filename(BIO *b,const char *name);
 #define BIO_pending(b)		(int)BIO_ctrl(b,BIO_CTRL_PENDING,0,NULL)
 #define BIO_wpending(b)		(int)BIO_ctrl(b,BIO_CTRL_WPENDING,0,NULL)
 /* ...pending macros have inappropriate return type */
-size_t BIO_ctrl_pending(BIO *b);
-size_t BIO_ctrl_wpending(BIO *b);
+	size_t BIO_ctrl_pending(BIO* b);
+	size_t BIO_ctrl_wpending(BIO* b);
 #define BIO_flush(b)		(int)BIO_ctrl(b,BIO_CTRL_FLUSH,0,NULL)
 #define BIO_get_info_callback(b,cbp) (int)BIO_ctrl(b,BIO_CTRL_GET_CALLBACK,0, \
 						   cbp)
 #define BIO_set_info_callback(b,cb) (int)BIO_callback_ctrl(b,BIO_CTRL_SET_CALLBACK,cb)
 
-/* For the BIO_f_buffer() type */
+	/* For the BIO_f_buffer() type */
 #define BIO_buffer_get_num_lines(b) BIO_ctrl(b,BIO_CTRL_GET,0,NULL)
 
 /* For BIO_s_bio() */
@@ -528,11 +525,11 @@ size_t BIO_ctrl_wpending(BIO *b);
 /* macros with inappropriate type -- but ...pending macros use int too: */
 #define BIO_get_write_guarantee(b) (int)BIO_ctrl(b,BIO_C_GET_WRITE_GUARANTEE,0,NULL)
 #define BIO_get_read_request(b)    (int)BIO_ctrl(b,BIO_C_GET_READ_REQUEST,0,NULL)
-size_t BIO_ctrl_get_write_guarantee(BIO *b);
-size_t BIO_ctrl_get_read_request(BIO *b);
-int BIO_ctrl_reset_read_request(BIO *b);
+	size_t BIO_ctrl_get_write_guarantee(BIO* b);
+	size_t BIO_ctrl_get_read_request(BIO* b);
+	int BIO_ctrl_reset_read_request(BIO* b);
 
-/* ctrl macros for dgram */
+	/* ctrl macros for dgram */
 #define BIO_ctrl_dgram_connect(b,peer)  \
                      (int)BIO_ctrl(b,BIO_CTRL_DGRAM_CONNECT,0, (char *)peer)
 #define BIO_ctrl_set_connected(b, state, peer) \
@@ -547,165 +544,165 @@ int BIO_ctrl_reset_read_request(BIO *b);
 /* These two aren't currently implemented */
 /* int BIO_get_ex_num(BIO *bio); */
 /* void BIO_set_ex_free_func(BIO *bio,int idx,void (*cb)()); */
-int BIO_set_ex_data(BIO *bio,int idx,void *data);
-void *BIO_get_ex_data(BIO *bio,int idx);
-int BIO_get_ex_new_index(long argl, void *argp, CRYPTO_EX_new *new_func,
-	CRYPTO_EX_dup *dup_func, CRYPTO_EX_free *free_func);
-unsigned long BIO_number_read(BIO *bio);
-unsigned long BIO_number_written(BIO *bio);
+	int BIO_set_ex_data(BIO* bio, int idx, void* data);
+	void* BIO_get_ex_data(BIO* bio, int idx);
+	int BIO_get_ex_new_index(long argl, void* argp, CRYPTO_EX_new* new_func,
+		CRYPTO_EX_dup* dup_func, CRYPTO_EX_free* free_func);
+	unsigned long BIO_number_read(BIO* bio);
+	unsigned long BIO_number_written(BIO* bio);
 
 # ifndef OPENSSL_NO_FP_API
 #  if defined(OPENSSL_SYS_WIN16) && defined(_WINDLL)
-BIO_METHOD *BIO_s_file_internal(void);
-BIO *BIO_new_file_internal(char *filename, char *mode);
-BIO *BIO_new_fp_internal(FILE *stream, int close_flag);
+	BIO_METHOD* BIO_s_file_internal(void);
+	BIO* BIO_new_file_internal(char* filename, char* mode);
+	BIO* BIO_new_fp_internal(FILE* stream, int close_flag);
 #    define BIO_s_file	BIO_s_file_internal
 #    define BIO_new_file	BIO_new_file_internal
 #    define BIO_new_fp	BIO_new_fp_internal
 #  else /* FP_API */
-BIO_METHOD *BIO_s_file(void );
-BIO *BIO_new_file(const char *filename, const char *mode);
-BIO *BIO_new_fp(FILE *stream, int close_flag);
+	BIO_METHOD* BIO_s_file(void);
+	BIO* BIO_new_file(const char* filename, const char* mode);
+	BIO* BIO_new_fp(FILE* stream, int close_flag);
 #    define BIO_s_file_internal		BIO_s_file
 #    define BIO_new_file_internal	BIO_new_file
 #    define BIO_new_fp_internal		BIO_s_file
 #  endif /* FP_API */
 # endif
-BIO *	BIO_new(BIO_METHOD *type);
-int	BIO_set(BIO *a,BIO_METHOD *type);
-int	BIO_free(BIO *a);
-void	BIO_vfree(BIO *a);
-int	BIO_read(BIO *b, void *data, int len);
-int	BIO_gets(BIO *bp,char *buf, int size);
-int	BIO_write(BIO *b, const void *data, int len);
-int	BIO_puts(BIO *bp,const char *buf);
-int	BIO_indent(BIO *b,int indent,int max);
-long	BIO_ctrl(BIO *bp,int cmd,long larg,void *parg);
-long BIO_callback_ctrl(BIO *b, int cmd, void (*fp)(struct bio_st *, int, const char *, int, long, long));
-char *	BIO_ptr_ctrl(BIO *bp,int cmd,long larg);
-long	BIO_int_ctrl(BIO *bp,int cmd,long larg,int iarg);
-BIO *	BIO_push(BIO *b,BIO *append);
-BIO *	BIO_pop(BIO *b);
-void	BIO_free_all(BIO *a);
-BIO *	BIO_find_type(BIO *b,int bio_type);
-BIO *	BIO_next(BIO *b);
-BIO *	BIO_get_retry_BIO(BIO *bio, int *reason);
-int	BIO_get_retry_reason(BIO *bio);
-BIO *	BIO_dup_chain(BIO *in);
+	BIO* BIO_new(BIO_METHOD* type);
+	int	BIO_set(BIO* a, BIO_METHOD* type);
+	int	BIO_free(BIO* a);
+	void	BIO_vfree(BIO* a);
+	int	BIO_read(BIO* b, void* data, int len);
+	int	BIO_gets(BIO* bp, char* buf, int size);
+	int	BIO_write(BIO* b, const void* data, int len);
+	int	BIO_puts(BIO* bp, const char* buf);
+	int	BIO_indent(BIO* b, int indent, int max);
+	long	BIO_ctrl(BIO* bp, int cmd, long larg, void* parg);
+	long BIO_callback_ctrl(BIO* b, int cmd, void (*fp)(struct bio_st*, int, const char*, int, long, long));
+	char* BIO_ptr_ctrl(BIO* bp, int cmd, long larg);
+	long	BIO_int_ctrl(BIO* bp, int cmd, long larg, int iarg);
+	BIO* BIO_push(BIO* b, BIO* append);
+	BIO* BIO_pop(BIO* b);
+	void	BIO_free_all(BIO* a);
+	BIO* BIO_find_type(BIO* b, int bio_type);
+	BIO* BIO_next(BIO* b);
+	BIO* BIO_get_retry_BIO(BIO* bio, int* reason);
+	int	BIO_get_retry_reason(BIO* bio);
+	BIO* BIO_dup_chain(BIO* in);
 
-int BIO_nread0(BIO *bio, char **buf);
-int BIO_nread(BIO *bio, char **buf, int num);
-int BIO_nwrite0(BIO *bio, char **buf);
-int BIO_nwrite(BIO *bio, char **buf, int num);
+	int BIO_nread0(BIO* bio, char** buf);
+	int BIO_nread(BIO* bio, char** buf, int num);
+	int BIO_nwrite0(BIO* bio, char** buf);
+	int BIO_nwrite(BIO* bio, char** buf, int num);
 
 #ifndef OPENSSL_SYS_WIN16
-long BIO_debug_callback(BIO *bio,int cmd,const char *argp,int argi,
-	long argl,long ret);
+	long BIO_debug_callback(BIO* bio, int cmd, const char* argp, int argi,
+		long argl, long ret);
 #else
-long _far _loadds BIO_debug_callback(BIO *bio,int cmd,const char *argp,int argi,
-	long argl,long ret);
+	long _far _loadds BIO_debug_callback(BIO* bio, int cmd, const char* argp, int argi,
+		long argl, long ret);
 #endif
 
-BIO_METHOD *BIO_s_mem(void);
-BIO *BIO_new_mem_buf(void *buf, int len);
-BIO_METHOD *BIO_s_socket(void);
-BIO_METHOD *BIO_s_connect(void);
-BIO_METHOD *BIO_s_accept(void);
-BIO_METHOD *BIO_s_fd(void);
+	BIO_METHOD* BIO_s_mem(void);
+	BIO* BIO_new_mem_buf(void* buf, int len);
+	BIO_METHOD* BIO_s_socket(void);
+	BIO_METHOD* BIO_s_connect(void);
+	BIO_METHOD* BIO_s_accept(void);
+	BIO_METHOD* BIO_s_fd(void);
 #ifndef OPENSSL_SYS_OS2
-BIO_METHOD *BIO_s_log(void);
+	BIO_METHOD* BIO_s_log(void);
 #endif
-BIO_METHOD *BIO_s_bio(void);
-BIO_METHOD *BIO_s_null(void);
-BIO_METHOD *BIO_f_null(void);
-BIO_METHOD *BIO_f_buffer(void);
+	BIO_METHOD* BIO_s_bio(void);
+	BIO_METHOD* BIO_s_null(void);
+	BIO_METHOD* BIO_f_null(void);
+	BIO_METHOD* BIO_f_buffer(void);
 #ifdef OPENSSL_SYS_VMS
-BIO_METHOD *BIO_f_linebuffer(void);
+	BIO_METHOD* BIO_f_linebuffer(void);
 #endif
-BIO_METHOD *BIO_f_nbio_test(void);
+	BIO_METHOD* BIO_f_nbio_test(void);
 #ifndef OPENSSL_NO_DGRAM
-BIO_METHOD *BIO_s_datagram(void);
+	BIO_METHOD* BIO_s_datagram(void);
 #endif
 
-/* BIO_METHOD *BIO_f_ber(void); */
+	/* BIO_METHOD *BIO_f_ber(void); */
 
-int BIO_sock_should_retry(int i);
-int BIO_sock_non_fatal_error(int error);
-int BIO_dgram_non_fatal_error(int error);
+	int BIO_sock_should_retry(int i);
+	int BIO_sock_non_fatal_error(int error);
+	int BIO_dgram_non_fatal_error(int error);
 
-int BIO_fd_should_retry(int i);
-int BIO_fd_non_fatal_error(int error);
-int BIO_dump_cb(int (*cb)(const void *data, size_t len, void *u),
-		void *u, const char *s, int len);
-int BIO_dump_indent_cb(int (*cb)(const void *data, size_t len, void *u),
-		       void *u, const char *s, int len, int indent);
-int BIO_dump(BIO *b,const char *bytes,int len);
-int BIO_dump_indent(BIO *b,const char *bytes,int len,int indent);
+	int BIO_fd_should_retry(int i);
+	int BIO_fd_non_fatal_error(int error);
+	int BIO_dump_cb(int (*cb)(const void* data, size_t len, void* u),
+		void* u, const char* s, int len);
+	int BIO_dump_indent_cb(int (*cb)(const void* data, size_t len, void* u),
+		void* u, const char* s, int len, int indent);
+	int BIO_dump(BIO* b, const char* bytes, int len);
+	int BIO_dump_indent(BIO* b, const char* bytes, int len, int indent);
 #ifndef OPENSSL_NO_FP_API
-int BIO_dump_fp(FILE *fp, const char *s, int len);
-int BIO_dump_indent_fp(FILE *fp, const char *s, int len, int indent);
+	int BIO_dump_fp(FILE* fp, const char* s, int len);
+	int BIO_dump_indent_fp(FILE* fp, const char* s, int len, int indent);
 #endif
-struct hostent *BIO_gethostbyname(const char *name);
-/* We might want a thread-safe interface too:
- * struct hostent *BIO_gethostbyname_r(const char *name,
- *     struct hostent *result, void *buffer, size_t buflen);
- * or something similar (caller allocates a struct hostent,
- * pointed to by "result", and additional buffer space for the various
- * substructures; if the buffer does not suffice, NULL is returned
- * and an appropriate error code is set).
- */
-int BIO_sock_error(int sock);
-int BIO_socket_ioctl(int fd, long type, void *arg);
-int BIO_socket_nbio(int fd,int mode);
-int BIO_get_port(const char *str, unsigned short *port_ptr);
-int BIO_get_host_ip(const char *str, unsigned char *ip);
-int BIO_get_accept_socket(char *host_port,int mode);
-int BIO_accept(int sock,char **ip_port);
-int BIO_sock_init(void );
-void BIO_sock_cleanup(void);
-int BIO_set_tcp_ndelay(int sock,int turn_on);
+	struct hostent* BIO_gethostbyname(const char* name);
+	/* We might want a thread-safe interface too:
+	 * struct hostent *BIO_gethostbyname_r(const char *name,
+	 *     struct hostent *result, void *buffer, size_t buflen);
+	 * or something similar (caller allocates a struct hostent,
+	 * pointed to by "result", and additional buffer space for the various
+	 * substructures; if the buffer does not suffice, NULL is returned
+	 * and an appropriate error code is set).
+	 */
+	int BIO_sock_error(int sock);
+	int BIO_socket_ioctl(int fd, long type, void* arg);
+	int BIO_socket_nbio(int fd, int mode);
+	int BIO_get_port(const char* str, unsigned short* port_ptr);
+	int BIO_get_host_ip(const char* str, unsigned char* ip);
+	int BIO_get_accept_socket(char* host_port, int mode);
+	int BIO_accept(int sock, char** ip_port);
+	int BIO_sock_init(void);
+	void BIO_sock_cleanup(void);
+	int BIO_set_tcp_ndelay(int sock, int turn_on);
 
-BIO *BIO_new_socket(int sock, int close_flag);
-BIO *BIO_new_dgram(int fd, int close_flag);
-BIO *BIO_new_fd(int fd, int close_flag);
-BIO *BIO_new_connect(char *host_port);
-BIO *BIO_new_accept(char *host_port);
+	BIO* BIO_new_socket(int sock, int close_flag);
+	BIO* BIO_new_dgram(int fd, int close_flag);
+	BIO* BIO_new_fd(int fd, int close_flag);
+	BIO* BIO_new_connect(char* host_port);
+	BIO* BIO_new_accept(char* host_port);
 
-int BIO_new_bio_pair(BIO **bio1, size_t writebuf1,
-	BIO **bio2, size_t writebuf2);
-/* If successful, returns 1 and in *bio1, *bio2 two BIO pair endpoints.
- * Otherwise returns 0 and sets *bio1 and *bio2 to NULL.
- * Size 0 uses default value.
- */
+	int BIO_new_bio_pair(BIO** bio1, size_t writebuf1,
+		BIO** bio2, size_t writebuf2);
+	/* If successful, returns 1 and in *bio1, *bio2 two BIO pair endpoints.
+	 * Otherwise returns 0 and sets *bio1 and *bio2 to NULL.
+	 * Size 0 uses default value.
+	 */
 
-void BIO_copy_next_retry(BIO *b);
+	void BIO_copy_next_retry(BIO* b);
 
-/*long BIO_ghbn_ctrl(int cmd,int iarg,char *parg);*/
+	/*long BIO_ghbn_ctrl(int cmd,int iarg,char *parg);*/
 
 #ifdef __GNUC__
 #  define __bio_h__attr__ __attribute__
 #else
 #  define __bio_h__attr__(x)
 #endif
-int BIO_printf(BIO *bio, const char *format, ...)
-	__bio_h__attr__((__format__(__printf__,2,3)));
-int BIO_vprintf(BIO *bio, const char *format, va_list args)
-	__bio_h__attr__((__format__(__printf__,2,0)));
-int BIO_snprintf(char *buf, size_t n, const char *format, ...)
-	__bio_h__attr__((__format__(__printf__,3,4)));
-int BIO_vsnprintf(char *buf, size_t n, const char *format, va_list args)
-	__bio_h__attr__((__format__(__printf__,3,0)));
+	int BIO_printf(BIO* bio, const char* format, ...)
+		__bio_h__attr__((__format__(__printf__, 2, 3)));
+	int BIO_vprintf(BIO* bio, const char* format, va_list args)
+		__bio_h__attr__((__format__(__printf__, 2, 0)));
+	int BIO_snprintf(char* buf, size_t n, const char* format, ...)
+		__bio_h__attr__((__format__(__printf__, 3, 4)));
+	int BIO_vsnprintf(char* buf, size_t n, const char* format, va_list args)
+		__bio_h__attr__((__format__(__printf__, 3, 0)));
 #undef __bio_h__attr__
 
-/* BEGIN ERROR CODES */
-/* The following lines are auto generated by the script mkerr.pl. Any changes
- * made after this point may be overwritten when the script is next run.
- */
-void ERR_load_BIO_strings(void);
+	/* BEGIN ERROR CODES */
+	/* The following lines are auto generated by the script mkerr.pl. Any changes
+	 * made after this point may be overwritten when the script is next run.
+	 */
+	void ERR_load_BIO_strings(void);
 
-/* Error codes for the BIO functions. */
+	/* Error codes for the BIO functions. */
 
-/* Function codes. */
+	/* Function codes. */
 #define BIO_F_ACPT_STATE				 100
 #define BIO_F_BIO_ACCEPT				 101
 #define BIO_F_BIO_BER_GET_HEADER			 102

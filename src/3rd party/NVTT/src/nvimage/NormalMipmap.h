@@ -5,13 +5,11 @@
 
 #include <nvimage/nvimage.h>
 
-
 namespace nv
 {
 	class FloatImage;
 
-	FloatImage * createNormalMipmapMap(const FloatImage * img);
-
+	FloatImage* createNormalMipmapMap(const FloatImage* img);
 } // nv namespace
 
 #endif // NV_IMAGE_NORMALMIPMAP_H

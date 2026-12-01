@@ -23,31 +23,27 @@
 #ifndef _ODE_GEOM_INTERNAL_H_
 #define _ODE_GEOM_INTERNAL_H_
 
-
-// mask for the number-of-contacts field in the dCollide() flags parameter
+ // mask for the number-of-contacts field in the dCollide() flags parameter
 #define NUMC_MASK (0xffff)
-
 
 // internal info for geometry class
 
 struct dxGeomClass {
-  dGetColliderFnFn *collider;
-  dGetAABBFn *aabb;
-  dAABBTestFn *aabb_test;
-  dGeomDtorFn *dtor;
-  int num;		// class number
-  int size;		// total size of object, including extra data area
+	dGetColliderFnFn* collider;
+	dGetAABBFn* aabb;
+	dAABBTestFn* aabb_test;
+	dGeomDtorFn* dtor;
+	int num;		// class number
+	int size;		// total size of object, including extra data area
 };
-
 
 // position vector and rotation matrix for geometry objects that are not
 // connected to bodies.
 
 struct dxPosR {
-  dVector3 pos;
-  dMatrix3 R;
+	dVector3 pos;
+	dMatrix3 R;
 };
-
 
 // common data for all geometry objects. the class-specific data area follows
 // this structure. pos and R will either point to a separately allocated
@@ -55,17 +51,16 @@ struct dxPosR {
 // R of the body (if body nonzero).
 
 struct dxGeom {		// a dGeomID is a pointer to this
-  dxGeomClass *_class;	// class of this object
-  void *data;		// user data pointer
-  dBodyID body;		// dynamics body associated with this object (if any)
-  dReal *pos;		// pointer to object's position vector
-  dReal *R;		// pointer to object's rotation matrix
-  dSpaceID spaceid;	// the space this object is in
-  dGeomSpaceData space;	// reserved for use by space this object is in
-  dReal *space_aabb;	// ptr to aabb array held by dSpaceCollide() fn
-  // class-specific data follows here, with proper alignment.
+	dxGeomClass* _class;	// class of this object
+	void* data;		// user data pointer
+	dBodyID body;		// dynamics body associated with this object (if any)
+	dReal* pos;		// pointer to object's position vector
+	dReal* R;		// pointer to object's rotation matrix
+	dSpaceID spaceid;	// the space this object is in
+	dGeomSpaceData space;	// reserved for use by space this object is in
+	dReal* space_aabb;	// ptr to aabb array held by dSpaceCollide() fn
+	// class-specific data follows here, with proper alignment.
 };
-
 
 // this is the size of the dxGeom structure rounded up to a multiple of 16
 // bytes. any class specific data that comes after this will have the correct
@@ -73,12 +68,9 @@ struct dxGeom {		// a dGeomID is a pointer to this
 
 #define SIZEOF_DXGEOM dEFFICIENT_SIZE(sizeof(dxGeom))
 
-
 // given a pointer to a dxGeom, return a pointer to the class data that
 // follows it.
 
 #define CLASSDATA(geomptr) (((char*)geomptr) + SIZEOF_DXGEOM)
-
-
 
 #endif

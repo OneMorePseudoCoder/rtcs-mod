@@ -4,7 +4,7 @@
 //#include "dx10RSManager.h"
 #include "dx10StateCache.h"
 
-dx10State::dx10State() : 
+dx10State::dx10State() :
 	m_pRasterizerState(0),
 	m_pDepthStencilState(0),
 	m_pBlendState(0),
@@ -22,7 +22,7 @@ dx10State::~dx10State()
 
 dx10State* dx10State::Create(SimulatorStates& state_code)
 {
-	dx10State	*pState = xr_new<dx10State>();
+	dx10State* pState = xr_new<dx10State>();
 
 	state_code.UpdateState(*pState);
 
@@ -33,16 +33,15 @@ dx10State* dx10State::Create(SimulatorStates& state_code)
 
 	//	Create samplers here
 	{
-		InitSamplers( pState->m_VSSamplers, state_code, CTexture::rstVertex);
-		InitSamplers( pState->m_PSSamplers, state_code, CTexture::rstPixel);
-		InitSamplers( pState->m_GSSamplers, state_code, CTexture::rstGeometry);
+		InitSamplers(pState->m_VSSamplers, state_code, CTexture::rstVertex);
+		InitSamplers(pState->m_PSSamplers, state_code, CTexture::rstPixel);
+		InitSamplers(pState->m_GSSamplers, state_code, CTexture::rstGeometry);
 #ifdef USE_DX11
-		InitSamplers( pState->m_HSSamplers, state_code, CTexture::rstHull);
-		InitSamplers( pState->m_DSSamplers, state_code, CTexture::rstDomain);
-		InitSamplers( pState->m_CSSamplers, state_code, CTexture::rstCompute);
+		InitSamplers(pState->m_HSSamplers, state_code, CTexture::rstHull);
+		InitSamplers(pState->m_DSSamplers, state_code, CTexture::rstDomain);
+		InitSamplers(pState->m_CSSamplers, state_code, CTexture::rstCompute);
 #endif
 	}
-
 
 	return pState;
 }
@@ -53,7 +52,7 @@ HRESULT dx10State::Apply()
 	StateManager.SetRasterizerState(m_pRasterizerState);
 	VERIFY(m_pDepthStencilState);
 	StateManager.SetDepthStencilState(m_pDepthStencilState);
-	if( m_uiStencilRef != -1 )
+	if (m_uiStencilRef != -1)
 		StateManager.SetStencilRef(m_uiStencilRef);
 	VERIFY(m_pBlendState);
 	StateManager.SetBlendState(m_pBlendState);
@@ -68,31 +67,31 @@ HRESULT dx10State::Apply()
 	SSManager.CSApplySamplers(m_CSSamplers);
 #endif
 
-//	static const FLOAT BlendFactor[4] = {0.000f, 0.000f, 0.000f, 0.000f};
-//	static const UINT SampleMask = 0xffffffff;
+	//	static const FLOAT BlendFactor[4] = {0.000f, 0.000f, 0.000f, 0.000f};
+	//	static const UINT SampleMask = 0xffffffff;
 
-//	VERIFY(m_pRasterizerState);
-//	HW.pDevice->RSSetState(m_pRasterizerState);
-//	VERIFY(m_pDepthStencilState);
-//	HW.pDevice->OMSetDepthStencilState(m_pDepthStencilState, m_uiStencilRef);
-//	VERIFY(m_pBlendState);
-//	HW.pDevice->OMSetBlendState(m_pBlendState, BlendFactor, SampleMask);
+	//	VERIFY(m_pRasterizerState);
+	//	HW.pDevice->RSSetState(m_pRasterizerState);
+	//	VERIFY(m_pDepthStencilState);
+	//	HW.pDevice->OMSetDepthStencilState(m_pDepthStencilState, m_uiStencilRef);
+	//	VERIFY(m_pBlendState);
+	//	HW.pDevice->OMSetBlendState(m_pBlendState, BlendFactor, SampleMask);
 
 	return S_OK;
 }
 
 void dx10State::Release()
 {
-	dx10State	*pState = this;
-	xr_delete<dx10State> (pState);
+	dx10State* pState = this;
+	xr_delete<dx10State>(pState);
 }
 
-void dx10State::InitSamplers( tSamplerHArray& SamplerArray, SimulatorStates& state_code, int iBaseSamplerIndex)
+void dx10State::InitSamplers(tSamplerHArray& SamplerArray, SimulatorStates& state_code, int iBaseSamplerIndex)
 {
 	D3D_SAMPLER_DESC descArray[D3D_COMMONSHADER_SAMPLER_SLOT_COUNT];
 	bool SamplerUsed[D3D_COMMONSHADER_SAMPLER_SLOT_COUNT];
 
-	for (int i=0; i<D3D_COMMONSHADER_SAMPLER_SLOT_COUNT; ++i)
+	for (int i = 0; i < D3D_COMMONSHADER_SAMPLER_SLOT_COUNT; ++i)
 	{
 		SamplerUsed[i] = false;
 		dx10StateUtils::ResetDescription(descArray[i]);
@@ -101,16 +100,16 @@ void dx10State::InitSamplers( tSamplerHArray& SamplerArray, SimulatorStates& sta
 	state_code.UpdateDesc(descArray, SamplerUsed, iBaseSamplerIndex);
 
 	int iMaxSampler = D3D_COMMONSHADER_SAMPLER_SLOT_COUNT - 1;
-	for ( ;iMaxSampler>-1; --iMaxSampler)
+	for (; iMaxSampler > -1; --iMaxSampler)
 	{
 		if (SamplerUsed[iMaxSampler])
 			break;
 	}
 
-	if (iMaxSampler>-1)
+	if (iMaxSampler > -1)
 	{
-		SamplerArray.reserve(iMaxSampler+1);
-		for ( int i=0; i<=iMaxSampler; ++i )
+		SamplerArray.reserve(iMaxSampler + 1);
+		for (int i = 0; i <= iMaxSampler; ++i)
 		{
 			if (SamplerUsed[i])
 				SamplerArray.push_back(SSManager.GetState(descArray[i]));

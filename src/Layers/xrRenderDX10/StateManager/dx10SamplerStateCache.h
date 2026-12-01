@@ -41,22 +41,22 @@ private:
 	typedef	ID3DSamplerState	IDeviceState;
 	typedef	D3D_SAMPLER_DESC	StateDecs;
 
-	struct StateRecord 
+	struct StateRecord
 	{
 		u32					m_crc;
-		IDeviceState*		m_pState;
+		IDeviceState* m_pState;
 	};
 
 private:
-	void	CreateState( StateDecs desc, IDeviceState** ppIState );
-	SHandle	FindState( const StateDecs& desc, u32 StateCRC );
+	void	CreateState(StateDecs desc, IDeviceState** ppIState);
+	SHandle	FindState(const StateDecs& desc, u32 StateCRC);
 
 	void	PrepareSamplerStates(
-		HArray &samplers, 
-		ID3DSamplerState	*pSS[D3D_COMMONSHADER_SAMPLER_SLOT_COUNT],
+		HArray& samplers,
+		ID3DSamplerState* pSS[D3D_COMMONSHADER_SAMPLER_SLOT_COUNT],
 		SHandle pCurrentState[D3D_COMMONSHADER_SAMPLER_SLOT_COUNT],
-		u32	&uiMin,
-		u32	&uiMax
+		u32& uiMin,
+		u32& uiMax
 	) const;
 
 	//	Private data

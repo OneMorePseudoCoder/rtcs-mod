@@ -31,7 +31,7 @@
 #else // NV_NO_ASSERT
 
 #   if NV_CC_MSVC
-        // @@ Does this work in msvc-6 and earlier?
+		// @@ Does this work in msvc-6 and earlier?
 #       define nvDebugBreak()       __debugbreak()
 //#       define nvDebugBreak()        __asm { int 3 }
 #   elif NV_OS_ORBIS
@@ -56,7 +56,7 @@
 #		define nvDebugBreak()		__asm__ ( "int %0" : :"I"(3) )
 #	else
 #		include <signal.h>
-#		define nvDebugBreak()		raise(SIGTRAP); 
+#		define nvDebugBreak()		raise(SIGTRAP);
 		// define nvDebugBreak() 		*((int *)(0)) = 0
 #	endif
 */
@@ -94,10 +94,8 @@
 #	define nvAssume(exp)	nvCheck(exp)
 #endif
 
-
 #define nvError(x)		nvAbort(x, __FILE__, __LINE__, __FUNC__)
 #define nvWarning(x)	nvDebug("*** Warning %s/%d: %s\n", __FILE__, __LINE__, (x))
-
 
 #if PI_CC_MSVC
 // @@ I'm not sure it's a good idea to use the default static assert.
@@ -107,39 +105,37 @@
 // 	define nvStaticCheck(x) switch(0) { case 0: case x:; }
 #endif
 
-NVCORE_API int nvAbort(const char *exp, const char *file, int line, const char * func = 0);
-NVCORE_API void NV_CDECL nvDebug( const char *msg, ... ) __attribute__((format (printf, 1, 2)));
+NVCORE_API int nvAbort(const char* exp, const char* file, int line, const char* func = 0);
+NVCORE_API void NV_CDECL nvDebug(const char* msg, ...) __attribute__((format(printf, 1, 2)));
 
 namespace nv
 {
 	/** Message handler interface. */
 	struct MessageHandler {
-		virtual void log(const char * str, va_list arg) = 0;
-		virtual ~MessageHandler() {}	
-	};
-	
-	/** Assert handler interface. */
-	struct AssertHandler {
-		virtual int assert(const char *exp, const char *file, int line, const char *func = 0) = 0;
-		virtual ~AssertHandler() {}	
+		virtual void log(const char* str, va_list arg) = 0;
+		virtual ~MessageHandler() {}
 	};
 
+	/** Assert handler interface. */
+	struct AssertHandler {
+		virtual int assert(const char* exp, const char* file, int line, const char* func = 0) = 0;
+		virtual ~AssertHandler() {}
+	};
 
 	namespace debug
 	{
 		NVCORE_API void dumpInfo();
-	
+
 		// These functions are not thread safe.
-		NVCORE_API void setMessageHandler( MessageHandler * messageHandler );
+		NVCORE_API void setMessageHandler(MessageHandler* messageHandler);
 		NVCORE_API void resetMessageHandler();
-	
-		NVCORE_API void setAssertHandler( AssertHandler * assertHanlder );
+
+		NVCORE_API void setAssertHandler(AssertHandler* assertHanlder);
 		NVCORE_API void resetAssertHandler();
-	
+
 		NVCORE_API void enableSigHandler();
 		NVCORE_API void disableSigHandler();
 	}
-
 } // nv namespace
 
 #endif	// NV_CORE_DEBUG_H

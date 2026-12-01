@@ -25,13 +25,11 @@
 #include <type_traits>
 
 namespace luabind {
-
-// returns true for:
-//    T = U*  is_const<U>
-//    T = U&  is_const<U>
-//    T = U   is_const<U>
-template <typename T>
-struct is_indirect_const : public std::is_const<std::remove_pointer_t<std::remove_reference_t<T>>> {
-};
-
+	// returns true for:
+	//    T = U*  is_const<U>
+	//    T = U&  is_const<U>
+	//    T = U   is_const<U>
+	template <typename T>
+	struct is_indirect_const : public std::is_const<std::remove_pointer_t<std::remove_reference_t<T>>> {
+	};
 } // namespace luabind

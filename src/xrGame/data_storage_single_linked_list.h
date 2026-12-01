@@ -10,14 +10,13 @@
 
 template <bool sorted = false>
 struct CDataStorageSingleLinkedList {
-
 	template <template <typename _T> class T1>
 	struct SingleLinkedList {
 		template<typename T2>
 		struct _vertex : public T1<T2> {
-			T2	*_next;
+			T2* _next;
 
-			IC	T2	*&next()
+			IC	T2*& next()
 			{
 				return	(_next);
 			}
@@ -28,9 +27,9 @@ struct CDataStorageSingleLinkedList {
 		typename _data_storage,
 		template <typename _T> class _vertex = CEmptyClassTemplate
 	>
-    class CDataStorage : public _data_storage::template CDataStorage<SingleLinkedList<_vertex>::_vertex> {
+	class CDataStorage : public _data_storage::template CDataStorage<SingleLinkedList<_vertex>::_vertex> {
 	public:
-        typedef typename _data_storage::template CDataStorage<
+		typedef typename _data_storage::template CDataStorage<
 			SingleLinkedList<_vertex>::_vertex
 		>											inherited;
 		typedef typename inherited::CGraphVertex	CGraphVertex;
@@ -40,19 +39,19 @@ struct CDataStorageSingleLinkedList {
 	protected:
 		_dist_type			m_max_distance;
 		CGraphVertex		m_list_data[2];
-		CGraphVertex		*m_list_head;
-		CGraphVertex		*m_list_tail;
+		CGraphVertex* m_list_head;
+		CGraphVertex* m_list_tail;
 
 	public:
-		IC						CDataStorage		(const u32 vertex_count, const _dist_type _max_distance = _dist_type(u32(-1)));
-		virtual					~CDataStorage		();
-		IC		void			init				();
-		IC		bool			is_opened_empty		() const;
-		IC		void			add_opened			(CGraphVertex &vertex);
-		IC		void			decrease_opened		(CGraphVertex &vertex, const _dist_type value);
-		IC		void			remove_best_opened	();
-		IC		void			add_best_closed		();
-		IC		CGraphVertex	&get_best			() const;
+		IC						CDataStorage(const u32 vertex_count, const _dist_type _max_distance = _dist_type(u32(-1)));
+		virtual					~CDataStorage();
+		IC		void			init();
+		IC		bool			is_opened_empty() const;
+		IC		void			add_opened(CGraphVertex& vertex);
+		IC		void			decrease_opened(CGraphVertex& vertex, const _dist_type value);
+		IC		void			remove_best_opened();
+		IC		void			add_best_closed();
+		IC		CGraphVertex& get_best() const;
 	};
 };
 

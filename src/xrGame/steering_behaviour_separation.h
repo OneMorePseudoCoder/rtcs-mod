@@ -15,20 +15,18 @@
 class CAI_Rat;
 
 namespace steering_behaviour {
+	class separation :
+		public base,
+		private debug::make_final<separation>,
+		private boost::noncopyable
+	{
+	public:
+		separation(CAI_Rat const* object);
+		virtual	Fvector		direction();
 
-class separation :
-	public base,
-	private debug::make_final<separation>,
-	private boost::noncopyable 
-{
-public:
-						separation	(CAI_Rat const *object);
-	virtual	Fvector		direction	();
-
-private:
-	typedef base		inherited;
-};
-
+	private:
+		typedef base		inherited;
+	};
 } // namespace steering_behaviour
 
 #endif // STEERING_BEHAVIOUR_SEPARATION_H_INCLUDED

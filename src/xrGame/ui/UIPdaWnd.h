@@ -20,62 +20,60 @@ class CUILogsWnd;
 class CUIAnimatedStatic;
 class UIHint;
 
-
-class CUIPdaWnd: public CUIDialogWnd
+class CUIPdaWnd : public CUIDialogWnd
 {
 	typedef CUIDialogWnd	inherited;
 protected:
-	CUITabControl*			UITabControl;
-	CUI3tButton*			m_btn_close;
+	CUITabControl* UITabControl;
+	CUI3tButton* m_btn_close;
 
-	CUIStatic*				UIMainPdaFrame;
-	CUIStatic*				UINoice;
-	
-	CUITextWnd*				m_caption;
+	CUIStatic* UIMainPdaFrame;
+	CUIStatic* UINoice;
+
+	CUITextWnd* m_caption;
 	shared_str				m_caption_const;
-//	CUIAnimatedStatic*		m_anim_static;
-	CUITextWnd*				m_clock;
+	//	CUIAnimatedStatic*		m_anim_static;
+	CUITextWnd* m_clock;
 
 	// Текущий активный диалог
-	CUIWindow*				m_pActiveDialog;
+	CUIWindow* m_pActiveDialog;
 	shared_str				m_sActiveSection;
 
-	UIHint*					m_hint_wnd;
+	UIHint* m_hint_wnd;
 
 public:
-	CUITaskWnd*				pUITaskWnd;
-//-	CUIFactionWarWnd*		pUIFactionWarWnd;
-	CUIRankingWnd*			pUIRankingWnd;
-	CUILogsWnd*				pUILogsWnd;
+	CUITaskWnd* pUITaskWnd;
+	//-	CUIFactionWarWnd*		pUIFactionWarWnd;
+	CUIRankingWnd* pUIRankingWnd;
+	CUILogsWnd* pUILogsWnd;
 
-	virtual void			Reset				();
+	virtual void			Reset();
 
 public:
-							CUIPdaWnd			();
-	virtual					~CUIPdaWnd			();
+	CUIPdaWnd();
+	virtual					~CUIPdaWnd();
 
-	virtual void 			Init				();
+	virtual void 			Init();
 
-	virtual void 			SendMessage			(CUIWindow* pWnd, s16 msg, void* pData = NULL);
+	virtual void 			SendMessage(CUIWindow* pWnd, s16 msg, void* pData = NULL);
 
-	virtual void 			Draw				();
-	virtual void 			Update				();
-	virtual void 			Show				(bool status);
-	virtual bool			OnMouseAction				(float x, float y, EUIMessages mouse_action) {CUIDialogWnd::OnMouseAction(x,y,mouse_action);return true;} //always true because StopAnyMove() == false
-	virtual bool			OnKeyboardAction			(int dik, EUIMessages keyboard_action);
-		
-			UIHint*			get_hint_wnd		() const { return m_hint_wnd; }
-			void			DrawHint			();
+	virtual void 			Draw();
+	virtual void 			Update();
+	virtual void 			Show(bool status);
+	virtual bool			OnMouseAction(float x, float y, EUIMessages mouse_action) { CUIDialogWnd::OnMouseAction(x, y, mouse_action); return true; } //always true because StopAnyMove() == false
+	virtual bool			OnKeyboardAction(int dik, EUIMessages keyboard_action);
 
-			void			SetActiveCaption	();
-			void			SetCaption			(LPCSTR text);
-			void			Show_SecondTaskWnd	(bool status);
-			void			Show_MapLegendWnd	(bool status);
+	UIHint* get_hint_wnd() const { return m_hint_wnd; }
+	void			DrawHint();
 
-			void			SetActiveSubdialog	(const shared_str& section);
-	virtual bool			StopAnyMove			(){return false;}
+	void			SetActiveCaption();
+	void			SetCaption(LPCSTR text);
+	void			Show_SecondTaskWnd(bool status);
+	void			Show_MapLegendWnd(bool status);
 
-			void			UpdatePda			();
-			void			UpdateRankingWnd	();
+	void			SetActiveSubdialog(const shared_str& section);
+	virtual bool			StopAnyMove() { return false; }
 
+	void			UpdatePda();
+	void			UpdateRankingWnd();
 };

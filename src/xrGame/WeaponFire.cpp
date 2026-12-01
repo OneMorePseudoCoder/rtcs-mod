@@ -15,33 +15,32 @@
 
 #define FLAME_TIME 0.05f
 
-
 float _nrand(float sigma)
 {
 #define ONE_OVER_SIGMA_EXP (1.0f / 0.7975f)
 
-	if(sigma == 0) return 0;
+	if (sigma == 0) return 0;
 
 	float y;
-	do{
+	do {
 		y = -logf(Random.randF());
-	}while(Random.randF() > expf(-_sqr(y - 1.0f)*0.5f));
-	if(rand() & 0x1)	return y * sigma * ONE_OVER_SIGMA_EXP;
+	} while (Random.randF() > expf(-_sqr(y - 1.0f) * 0.5f));
+	if (rand() & 0x1)	return y * sigma * ONE_OVER_SIGMA_EXP;
 	else				return -y * sigma * ONE_OVER_SIGMA_EXP;
 }
 
 void random_dir(Fvector& tgt_dir, const Fvector& src_dir, float dispersion)
 {
-	float sigma			= dispersion/3.f;
-	float alpha			= clampr		(_nrand(sigma),-dispersion,dispersion);
-	float theta			= Random.randF	(0,PI);
-	float r 			= tan			(alpha);
-	Fvector 			U,V,T;
-	Fvector::generate_orthonormal_basis	(src_dir,U,V);
-	U.mul				(r*_sin(theta));
-	V.mul				(r*_cos(theta));
-	T.add				(U,V);
-	tgt_dir.add			(src_dir,T).normalize();
+	float sigma = dispersion / 3.f;
+	float alpha = clampr(_nrand(sigma), -dispersion, dispersion);
+	float theta = Random.randF(0, PI);
+	float r = tan(alpha);
+	Fvector 			U, V, T;
+	Fvector::generate_orthonormal_basis(src_dir, U, V);
+	U.mul(r * _sin(theta));
+	V.mul(r * _cos(theta));
+	T.add(U, V);
+	tgt_dir.add(src_dir, T).normalize();
 }
 
 float CWeapon::GetWeaponDeterioration()
@@ -73,23 +72,23 @@ void CWeapon::FireTrace(const Fvector& P, const Fvector& D)
 		if (H_Parent() && (H_Parent() == tmp_actor))
 		{
 			fire_disp = tmp_actor->GetFireDispertion();
-		} 
+		}
 		else
 		{
 			fire_disp = GetFireDispersion(true);
 		}
 	}
-	
+
 	bool SendHit = SendHitAllowed(H_Parent());
 	//выстерлить пулю (с учетом возможной стрельбы дробью)
-	for(int i = 0; i < l_cartridge.param_s.buckShot; ++i) 
+	for (int i = 0; i < l_cartridge.param_s.buckShot; ++i)
 	{
 		FireBullet(P, D, fire_disp, l_cartridge, H_Parent()->ID(), ID(), SendHit);
 	}
 
 	StartShotParticles();
-	
-	if (m_bLightShotEnabled) 
+
+	if (m_bLightShotEnabled)
 		Light_Start();
 
 	// Ammo
@@ -103,14 +102,14 @@ void CWeapon::StopShooting()
 {
 	//принудительно останавливать зацикленные партиклы
 	if (m_pFlameParticles && m_pFlameParticles->IsLooped())
-		StopFlameParticles();	
+		StopFlameParticles();
 
 	SwitchState(eIdle);
 
 	bWorking = false;
 }
 
-void CWeapon::FireEnd() 
+void CWeapon::FireEnd()
 {
 	CShootingObject::FireEnd();
 	StopShotEffector();

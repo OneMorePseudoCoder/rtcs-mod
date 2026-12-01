@@ -11,18 +11,20 @@ class ColorMapManager
 public:
 	ColorMapManager();
 
-	void	SetTextures(const shared_str &tex0, const shared_str &tex1);
+	void	SetTextures(const shared_str& tex0, const shared_str& tex1);
 
 private:
 
-	void	UpdateTexture(const shared_str &strTexName, int iTex);
+	void	UpdateTexture(const shared_str& strTexName, int iTex);
 
 private:
 
 	struct str_pred
 	{
-		IC bool operator()(const shared_str &x, const shared_str &y) const
-		{	return x<y;	}
+		IC bool operator()(const shared_str& x, const shared_str& y) const
+		{
+			return x < y;
+		}
 	};
 
 	using map_Tex = xr_map<shared_str, ref_texture, str_pred>;

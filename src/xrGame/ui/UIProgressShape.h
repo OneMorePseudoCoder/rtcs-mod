@@ -5,15 +5,15 @@
 class CUIStatic;
 
 class CUIProgressShape : public CUIStatic {
-friend class CUIXmlInit;
+	friend class CUIXmlInit;
 public:
-						CUIProgressShape		();
-	virtual				~CUIProgressShape		();
-	void				SetPos					(int pos, int max);
-	void				SetPos					(float pos);
-	void				SetTextVisible			(bool b);
+	CUIProgressShape();
+	virtual				~CUIProgressShape();
+	void				SetPos(int pos, int max);
+	void				SetPos(float pos);
+	void				SetTextVisible(bool b);
 
-	virtual void		Draw					();
+	virtual void		Draw();
 
 protected:
 	bool				m_bClockwise;

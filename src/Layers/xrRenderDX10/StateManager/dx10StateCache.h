@@ -12,25 +12,25 @@ public:
 
 	void			ClearStateArray();
 
-	IDeviceState*	GetState( SimulatorStates& state_code );
-	IDeviceState*	GetState( StateDecs& desc );
+	IDeviceState* GetState(SimulatorStates& state_code);
+	IDeviceState* GetState(StateDecs& desc);
 	//	Can be called on device destruction only!
-	//	dx10State holds weak links on manager's states and 
+	//	dx10State holds weak links on manager's states and
 	//	won't understand that state was destroyed
 	//void	FlushStates();
 	//	Private functionality
 
 	//	Private declarations
 private:
-	struct StateRecord 
+	struct StateRecord
 	{
 		u32						m_crc;
-		IDeviceState*			m_pState;
+		IDeviceState* m_pState;
 	};
 
 private:
-	void			CreateState( StateDecs desc, IDeviceState** ppIState );
-	IDeviceState*	FindState( const StateDecs& desc, u32 StateCRC );
+	void			CreateState(StateDecs desc, IDeviceState** ppIState);
+	IDeviceState* FindState(const StateDecs& desc, u32 StateCRC);
 
 	//	Private data
 private:

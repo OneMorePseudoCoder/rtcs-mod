@@ -34,7 +34,7 @@ public:
 
 		union
 		{
-			struct 
+			struct
 			{
 				float	m_fPeriod;
 				float	m_fPhase;
@@ -48,26 +48,26 @@ public:
 
 public:
 
-	dx103DFluidEmitters(int gridWidth, int gridHeight, int gridDepth, dx103DFluidGrid *pGrid);
+	dx103DFluidEmitters(int gridWidth, int gridHeight, int gridDepth, dx103DFluidGrid* pGrid);
 	~dx103DFluidEmitters();
 
-	void	RenderDensity(const dx103DFluidData &FluidData);
-	void	RenderVelocity(const dx103DFluidData &FluidData);
-	
+	void	RenderDensity(const dx103DFluidData& FluidData);
+	void	RenderVelocity(const dx103DFluidData& FluidData);
+
 private:
 
 	void	InitShaders();
 	void	DestroyShaders();
 
-	void	ApplyDensity( const CEmitter &Emitter);
-	void	ApplyVelocity( const CEmitter &Emitter);
+	void	ApplyDensity(const CEmitter& Emitter);
+	void	ApplyVelocity(const CEmitter& Emitter);
 
 private:
 	Fvector3	m_vGridDim;
 
-	ref_selement		m_EmitterTechnique[ ET_EmittersTypeNum ];
+	ref_selement		m_EmitterTechnique[ET_EmittersTypeNum];
 
-	dx103DFluidGrid*	m_pGrid;
+	dx103DFluidGrid* m_pGrid;
 };
 
 #endif	//	dx103DFluidEmitters_included

@@ -13,19 +13,19 @@
 class CUIGameLog;
 struct GAME_NEWS_DATA;
 
-class CUIMessagesWindow : public CUIWindow 
+class CUIMessagesWindow : public CUIWindow
 {
 public:
-						CUIMessagesWindow				();
-	virtual				~CUIMessagesWindow				();
+	CUIMessagesWindow();
+	virtual				~CUIMessagesWindow();
 
-	void				AddIconedPdaMessage				(GAME_NEWS_DATA* news);
+	void				AddIconedPdaMessage(GAME_NEWS_DATA* news);
 
-	void				AddLogMessage					(const shared_str& msg);
-	virtual void		Show							(bool show);
+	void				AddLogMessage(const shared_str& msg);
+	virtual void		Show(bool show);
 
 protected:
 	virtual void		Init(float x, float y, float width, float height);
 
-	CUIGameLog*			m_pGameLog;
+	CUIGameLog* m_pGameLog;
 };

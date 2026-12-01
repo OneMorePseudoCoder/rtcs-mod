@@ -20,4 +20,3 @@ namespace ScriptEntity {
 		eActionTypeRemoved
 	};
 };
-

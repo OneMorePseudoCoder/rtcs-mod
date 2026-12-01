@@ -2,15 +2,15 @@
 
 #include "WeaponMagazined.h"
 
-class CWeaponCustomPistol: public CWeaponMagazined
+class CWeaponCustomPistol : public CWeaponMagazined
 {
 private:
 	typedef CWeaponMagazined inherited;
 public:
-					CWeaponCustomPistol	();
+	CWeaponCustomPistol();
 	virtual			~CWeaponCustomPistol();
 protected:
-	virtual void	FireEnd				();
-	virtual void	switch2_Fire		();
+	virtual void	FireEnd();
+	virtual void	switch2_Fire();
 	virtual	int		GetCurrentFireMode();
 };

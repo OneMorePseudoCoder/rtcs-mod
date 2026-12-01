@@ -14,9 +14,9 @@
 
 #include "../xrRenderDX10/dx10ConstantBuffer.h"
 
-IC bool	p_sort		(ref_constant C1, ref_constant C2)
+IC bool	p_sort(ref_constant C1, ref_constant C2)
 {
-	return xr_strcmp(C1->name,C2->name)<0;
+	return xr_strcmp(C1->name, C2->name) < 0;
 }
 
 BOOL R_constant_table::parseConstants(ID3DShaderReflectionConstantBuffer* pTable, u32 destination)
@@ -35,7 +35,7 @@ BOOL R_constant_table::parseConstants(ID3DShaderReflectionConstantBuffer* pTable
 	{
 		ID3DShaderReflectionVariable* pVar;
 		D3D_SHADER_VARIABLE_DESC		VarDesc;
-		ID3DShaderReflectionType*		pType;
+		ID3DShaderReflectionType* pType;
 		D3D_SHADER_TYPE_DESC			TypeDesc;
 
 		pVar = pTable->GetVariableByIndex(i);
@@ -47,36 +47,36 @@ BOOL R_constant_table::parseConstants(ID3DShaderReflectionConstantBuffer* pTable
 
 		// Name
 		//LPCSTR	name		=	LPCSTR(ptr+it->Name);
-		LPCSTR	name		=	VarDesc.Name;
+		LPCSTR	name = VarDesc.Name;
 
 		// Type
 		//u16		type		=	RC_float;
 		u16		type = u16(-1);
-		switch(TypeDesc.Type)
+		switch (TypeDesc.Type)
 		{
 		case D3D10_SVT_FLOAT:
 			type = RC_float;
 			break;
 		case D3D10_SVT_BOOL:
-			type	= RC_bool;
+			type = RC_bool;
 			break;
 		case D3D10_SVT_INT:
-			type	= RC_int;
+			type = RC_int;
 			break;
 		default:
-			fatal ("R_constant_table::parse: unexpected shader variable type.");
+			fatal("R_constant_table::parse: unexpected shader variable type.");
 		}
 
 		// Rindex,Rcount
 		//u16		r_index		=	it->RegisterIndex;
 		//	Used as byte offset in constant buffer
-		VERIFY(VarDesc.StartOffset<0x10000);
-		u16		r_index		=	u16(VarDesc.StartOffset);
-		u16		r_type		=	u16(-1);
+		VERIFY(VarDesc.StartOffset < 0x10000);
+		u16		r_index = u16(VarDesc.StartOffset);
+		u16		r_type = u16(-1);
 
 		// TypeInfo + class
 		//D3DXSHADER_TYPEINFO*	T	= (D3DXSHADER_TYPEINFO*)(ptr+it->TypeInfo);
-		BOOL bSkip					= FALSE;
+		BOOL bSkip = FALSE;
 		//switch (T->Class)
 		switch (TypeDesc.Class)
 		{
@@ -84,140 +84,141 @@ BOOL R_constant_table::parseConstants(ID3DShaderReflectionConstantBuffer* pTable
 			r_type = RC_1x1;
 			break;
 		case D3D10_SVC_VECTOR:
+		{
+			switch (TypeDesc.Columns)
 			{
-				switch(TypeDesc.Columns)
+			case 4:
+				r_type = RC_1x4;
+				break;
+			case 3:
+				r_type = RC_1x3;
+				break;
+			case 2:
+				r_type = RC_1x2;
+				break;
+			default:
+				fatal("Vector: 1 components is scalar - there is special case for this!!!!!");
+				break;
+			}
+		}
+		break;
+		case D3D10_SVC_MATRIX_ROWS:
+		{
+			switch (TypeDesc.Columns)
+			{
+			case 4:
+				switch (TypeDesc.Rows)
 				{
-				case 4:
-					r_type = RC_1x4;
+				case 2:
+					r_type = RC_2x4;
 					break;
 				case 3:
-					r_type = RC_1x3;
-				    break;
-				case 2:
-					r_type = RC_1x2;
+					r_type = RC_3x4;
 					break;
-				default:
-					fatal("Vector: 1 components is scalar - there is special case for this!!!!!");
-				    break;
-				}
-			}
-			break;
-		case D3D10_SVC_MATRIX_ROWS:
-			{
-				switch (TypeDesc.Columns)
-				{
-				case 4:
-					switch (TypeDesc.Rows)
+					/*
+					switch (it->RegisterCount)
 					{
-					case 2:
-						r_type = RC_2x4;
-						break;
-					case 3:
-						r_type = RC_3x4;
-						break;
-						/*
-						switch (it->RegisterCount)
-						{
-						case 2:	r_type	=	RC_2x4;	break;
-						case 3: r_type	=	RC_3x4;	break;
-						default:	
-						fatal		("MATRIX_ROWS: unsupported number of RegisterCount");
-						break;
-						}
-						break;
-						*/
-					case 4: 
-						r_type = RC_4x4;
-						//VERIFY(4 == it->RegisterCount); 
-						break;
+					case 2:	r_type	=	RC_2x4;	break;
+					case 3: r_type	=	RC_3x4;	break;
 					default:
-						fatal		("MATRIX_ROWS: unsupported number of Rows");
-						break;
+					fatal		("MATRIX_ROWS: unsupported number of RegisterCount");
+					break;
 					}
 					break;
+					*/
+				case 4:
+					r_type = RC_4x4;
+					//VERIFY(4 == it->RegisterCount);
+					break;
 				default:
-					fatal		("MATRIX_ROWS: unsupported number of Columns");
+					fatal("MATRIX_ROWS: unsupported number of Rows");
 					break;
 				}
+				break;
+			default:
+				fatal("MATRIX_ROWS: unsupported number of Columns");
+				break;
 			}
-			break;
+		}
+		break;
 		case D3D10_SVC_MATRIX_COLUMNS:
-			fatal		("Pclass MATRIX_COLUMNS unsupported");
+			fatal("Pclass MATRIX_COLUMNS unsupported");
 			break;
 		case D3D10_SVC_STRUCT:
-			fatal		("Pclass D3DXPC_STRUCT unsupported");
+			fatal("Pclass D3DXPC_STRUCT unsupported");
 			break;
 		case D3D10_SVC_OBJECT:
+		{
+			//	TODO: DX10:
+			VERIFY(!"Implement shader object parsing.");
+			/*
+			switch (T->Type)
 			{
-				//	TODO: DX10: 
-				VERIFY(!"Implement shader object parsing.");
-				/*
-				switch (T->Type)
-				{
-				case D3DXPT_SAMPLER:
-				case D3DXPT_SAMPLER1D:
-				case D3DXPT_SAMPLER2D:
-				case D3DXPT_SAMPLER3D:
-				case D3DXPT_SAMPLERCUBE:
-				{
-				// ***Register sampler***
-				// We have determined all valuable info, search if constant already created
-				ref_constant	C		=	get	(name);
-				if (!C)	{
-				C					=	xr_new<R_constant>();//.g_constant_allocator.create();
-				C->name				=	name;
-				C->destination		=	RC_dest_sampler;
-				C->type				=	RC_sampler;
-				R_constant_load& L	=	C->samp;
-				L.index				=	u16(r_index	+ ( (destination&1)? 0 : D3DVERTEXTEXTURESAMPLER0 ));
-				L.cls				=	RC_sampler	;
-				table.push_back		(C);
-				} else {
-				R_ASSERT			(C->destination	==	RC_dest_sampler);
-				R_ASSERT			(C->type		==	RC_sampler);
-				R_constant_load& L	=	C->samp;
-				R_ASSERT			(L.index		==	r_index);
-				R_ASSERT			(L.cls			==	RC_sampler);
-				}
-				}
-				break;
-				default:
-				fatal		("Pclass D3DXPC_OBJECT - object isn't of 'sampler' type");
-				break;
-				}
-				*/
+			case D3DXPT_SAMPLER:
+			case D3DXPT_SAMPLER1D:
+			case D3DXPT_SAMPLER2D:
+			case D3DXPT_SAMPLER3D:
+			case D3DXPT_SAMPLERCUBE:
+			{
+			// ***Register sampler***
+			// We have determined all valuable info, search if constant already created
+			ref_constant	C		=	get	(name);
+			if (!C)	{
+			C					=	xr_new<R_constant>();//.g_constant_allocator.create();
+			C->name				=	name;
+			C->destination		=	RC_dest_sampler;
+			C->type				=	RC_sampler;
+			R_constant_load& L	=	C->samp;
+			L.index				=	u16(r_index	+ ( (destination&1)? 0 : D3DVERTEXTEXTURESAMPLER0 ));
+			L.cls				=	RC_sampler	;
+			table.push_back		(C);
+			} else {
+			R_ASSERT			(C->destination	==	RC_dest_sampler);
+			R_ASSERT			(C->type		==	RC_sampler);
+			R_constant_load& L	=	C->samp;
+			R_ASSERT			(L.index		==	r_index);
+			R_ASSERT			(L.cls			==	RC_sampler);
 			}
-			bSkip		= TRUE;
+			}
 			break;
+			default:
+			fatal		("Pclass D3DXPC_OBJECT - object isn't of 'sampler' type");
+			break;
+			}
+			*/
+		}
+		bSkip = TRUE;
+		break;
 		default:
-			bSkip		= TRUE;
+			bSkip = TRUE;
 			break;
 		}
 		if (bSkip)			continue;
 
 		// We have determined all valuable info, search if constant already created
-		ref_constant	C		=	get	(name);
-		if (!C)	{
-			C					=	xr_new<R_constant>();//.g_constant_allocator.create();
-			C->name				=	name;
-			C->destination		=	destination;
-			C->type				=	type;
+		ref_constant	C = get(name);
+		if (!C) {
+			C = xr_new<R_constant>();//.g_constant_allocator.create();
+			C->name = name;
+			C->destination = destination;
+			C->type = type;
 			//R_constant_load& L	=	(destination&1)?C->ps:C->vs;
-			R_constant_load& L	=	C->get_load(destination);/*((destination&RC_dest_pixel)
+			R_constant_load& L = C->get_load(destination);/*((destination&RC_dest_pixel)
 									? C->ps : (destination&RC_dest_vertex)
 									? C->vs : C->gs);*/
-			L.index				=	r_index;
-			L.cls				=	r_type;
-			table.push_back		(C);
-		} else {
-			C->destination		|=	destination;
-			VERIFY	(C->type	==	type);
+			L.index = r_index;
+			L.cls = r_type;
+			table.push_back(C);
+		}
+		else {
+			C->destination |= destination;
+			VERIFY(C->type == type);
 			//R_constant_load& L	=	(destination&1)?C->ps:C->vs;
-			R_constant_load& L	=	C->get_load(destination);/*((destination&RC_dest_pixel)
+			R_constant_load& L = C->get_load(destination);/*((destination&RC_dest_pixel)
 									? C->ps : (destination&RC_dest_vertex)
 									? C->vs : C->gs);*/
-			L.index				=	r_index;
-			L.cls				=	r_type;
+			L.index = r_index;
+			L.cls = r_type;
 		}
 	}
 	return TRUE;
@@ -225,14 +226,14 @@ BOOL R_constant_table::parseConstants(ID3DShaderReflectionConstantBuffer* pTable
 
 BOOL R_constant_table::parseResources(ID3DShaderReflection* pReflection, int ResNum, u32 destination)
 {
-	for (int i=0; i<ResNum; ++i)
+	for (int i = 0; i < ResNum; ++i)
 	{
 		D3D_SHADER_INPUT_BIND_DESC	ResDesc;
 		pReflection->GetResourceBindingDesc(i, &ResDesc);
 
 		u16	type = 0;
 
-		switch(ResDesc.Type)
+		switch (ResDesc.Type)
 		{
 		case D3D10_SIT_TEXTURE:
 			type = RC_dx10texture;
@@ -247,69 +248,68 @@ BOOL R_constant_table::parseResources(ID3DShaderReflection* pReflection, int Res
 			continue;
 		}
 
-		VERIFY(ResDesc.BindCount==1);
+		VERIFY(ResDesc.BindCount == 1);
 
 		//u16	r_index = u16( ResDesc.BindPoint + ((destination&1)? 0 : CTexture::rstVertex) );
 
 		u16	r_index = u16(-1);
 
-		if (destination&RC_dest_pixel)
+		if (destination & RC_dest_pixel)
 		{
-			r_index = u16( ResDesc.BindPoint + CTexture::rstPixel );
+			r_index = u16(ResDesc.BindPoint + CTexture::rstPixel);
 		}
-		else if (destination&RC_dest_vertex)
+		else if (destination & RC_dest_vertex)
 		{
-			r_index = u16( ResDesc.BindPoint + CTexture::rstVertex );
+			r_index = u16(ResDesc.BindPoint + CTexture::rstVertex);
 		}
-		else if (destination&RC_dest_geometry)
+		else if (destination & RC_dest_geometry)
 		{
-			r_index = u16( ResDesc.BindPoint + CTexture::rstGeometry );
+			r_index = u16(ResDesc.BindPoint + CTexture::rstGeometry);
 		}
-		else if (destination&RC_dest_hull)
+		else if (destination & RC_dest_hull)
 		{
-			r_index = u16( ResDesc.BindPoint + CTexture::rstHull );
+			r_index = u16(ResDesc.BindPoint + CTexture::rstHull);
 		}
-		else if (destination&RC_dest_domain)
+		else if (destination & RC_dest_domain)
 		{
-			r_index = u16( ResDesc.BindPoint + CTexture::rstDomain );
+			r_index = u16(ResDesc.BindPoint + CTexture::rstDomain);
 		}
-		else if (destination&RC_dest_compute)
+		else if (destination & RC_dest_compute)
 		{
-			r_index = u16( ResDesc.BindPoint + CTexture::rstCompute );
+			r_index = u16(ResDesc.BindPoint + CTexture::rstCompute);
 		}
 		else
 		{
 			VERIFY(0);
 		}
 
-		ref_constant	C		=	get	(ResDesc.Name);
-		if (!C)	
+		ref_constant	C = get(ResDesc.Name);
+		if (!C)
 		{
-			C					=	xr_new<R_constant>();//.g_constant_allocator.create();
-			C->name				=	ResDesc.Name;
-			C->destination		=	RC_dest_sampler;
-			C->type				=	type;
-			R_constant_load& L	=	C->samp;
-			L.index				=	r_index;
-			L.cls				=	type;
-			table.push_back		(C);
-		} 
-		else 
-		{
-			R_ASSERT			(C->destination	==	RC_dest_sampler);
-			R_ASSERT			(C->type		==	type);
-			R_constant_load& L	=	C->samp;
-			R_ASSERT			(L.index		==	r_index);
-			R_ASSERT			(L.cls			==	type);
+			C = xr_new<R_constant>();//.g_constant_allocator.create();
+			C->name = ResDesc.Name;
+			C->destination = RC_dest_sampler;
+			C->type = type;
+			R_constant_load& L = C->samp;
+			L.index = r_index;
+			L.cls = type;
+			table.push_back(C);
 		}
-		
+		else
+		{
+			R_ASSERT(C->destination == RC_dest_sampler);
+			R_ASSERT(C->type == type);
+			R_constant_load& L = C->samp;
+			R_ASSERT(L.index == r_index);
+			R_ASSERT(L.cls == type);
+		}
 	}
 	return TRUE;
 }
 
 IC u32 dest_to_shift_value(u32 destination)
 {
-	switch (destination&0xFF)
+	switch (destination & 0xFF)
 	{
 	case RC_dest_vertex:
 		return RC_dest_vertex_cb_index_shift;
@@ -335,7 +335,7 @@ IC u32 dest_to_shift_value(u32 destination)
 
 IC u32 dest_to_cbuf_type(u32 destination)
 {
-	switch (destination&0xFF)
+	switch (destination & 0xFF)
 	{
 	case RC_dest_vertex:
 		return CB_BufferVertexShader;
@@ -359,9 +359,9 @@ IC u32 dest_to_cbuf_type(u32 destination)
 	return 0;
 }
 
-BOOL	R_constant_table::parse	(void* _desc, u32 destination)
+BOOL	R_constant_table::parse(void* _desc, u32 destination)
 {
-	ID3DShaderReflection *pReflection = (ID3DShaderReflection *)_desc;
+	ID3DShaderReflection* pReflection = (ID3DShaderReflection*)_desc;
 
 	D3D_SHADER_DESC	ShaderDesc;
 	pReflection->GetDesc(&ShaderDesc);
@@ -370,9 +370,9 @@ BOOL	R_constant_table::parse	(void* _desc, u32 destination)
 	{
 		m_CBTable.reserve(ShaderDesc.ConstantBuffers);
 		//	Parse single constant table
-		ID3DShaderReflectionConstantBuffer *pTable=0;
+		ID3DShaderReflectionConstantBuffer* pTable = 0;
 
-		for (u16 iBuf = 0; iBuf<ShaderDesc.ConstantBuffers; ++iBuf)
+		for (u16 iBuf = 0; iBuf < ShaderDesc.ConstantBuffers; ++iBuf)
 		{
 			pTable = pReflection->GetConstantBufferByIndex(iBuf);
 			if (pTable)
@@ -383,13 +383,13 @@ BOOL	R_constant_table::parse	(void* _desc, u32 destination)
 					? RC_dest_pixel_cb_index_shift : (destination&RC_dest_vertex)
 					? RC_dest_vertex_cb_index_shift : RC_dest_geometry_cb_index_shift);*/
 
-				//	Encode bind dest (pixel/vertex buffer) and bind point index
+					//	Encode bind dest (pixel/vertex buffer) and bind point index
 				u32	uiBufferIndex = iBuf;
-				uiBufferIndex |= dest_to_cbuf_type(destination);/*(destination&RC_dest_pixel) 
+				uiBufferIndex |= dest_to_cbuf_type(destination);/*(destination&RC_dest_pixel)
 					? CB_BufferPixelShader : (destination&RC_dest_vertex)
 					? CB_BufferVertexShader : CB_BufferGeometryShader;*/
 
-				parseConstants(pTable,updatedDest);
+				parseConstants(pTable, updatedDest);
 				ref_cbuffer	tempBuffer = dxRenderDeviceRender::Instance().Resources->_CreateConstantBuffer(pTable);
 				m_CBTable.push_back(cb_table_record(uiBufferIndex, tempBuffer));
 			}
@@ -401,6 +401,6 @@ BOOL	R_constant_table::parse	(void* _desc, u32 destination)
 		parseResources(pReflection, ShaderDesc.BoundResources, destination);
 	}
 
-	std::sort	(table.begin(),table.end(),p_sort);
+	std::sort(table.begin(), table.end(), p_sort);
 	return		TRUE;
 }

@@ -21,14 +21,14 @@ using namespace luabind;
 
 void _attach_child(CUIWindow* _child, CUIWindow* _parent)
 {
-	if(!_parent)					return;
+	if (!_parent)					return;
 
-	_child->SetAutoDelete			(true);
-	CUIScrollView* _parent_scroll	= smart_cast<CUIScrollView*>(_parent);
-	if(_parent_scroll)
-		_parent_scroll->AddWindow	(_child, true);
+	_child->SetAutoDelete(true);
+	CUIScrollView* _parent_scroll = smart_cast<CUIScrollView*>(_parent);
+	if (_parent_scroll)
+		_parent_scroll->AddWindow(_child, true);
 	else
-		_parent->AttachChild		(_child);
+		_parent->AttachChild(_child);
 }
 
 void CScriptXmlInit::ParseFile(LPCSTR xml_file)
@@ -41,15 +41,13 @@ void CScriptXmlInit::InitWindow(LPCSTR path, int index, CUIWindow* pWnd)
 	CUIXmlInit::InitWindow(m_xml, path, index, pWnd);
 }
 
-
-CUIFrameWindow*	CScriptXmlInit::InitFrame(LPCSTR path, CUIWindow* parent)
+CUIFrameWindow* CScriptXmlInit::InitFrame(LPCSTR path, CUIWindow* parent)
 {
 	CUIFrameWindow* pWnd = xr_new<CUIFrameWindow>();
 	CUIXmlInit::InitFrameWindow(m_xml, path, 0, pWnd);
 	_attach_child(pWnd, parent);
 	return pWnd;
 }
-
 
 CUIFrameLineWnd* CScriptXmlInit::InitFrameLine(LPCSTR path, CUIWindow* parent)
 {
@@ -58,7 +56,6 @@ CUIFrameLineWnd* CScriptXmlInit::InitFrameLine(LPCSTR path, CUIWindow* parent)
 	_attach_child(pWnd, parent);
 	return pWnd;
 }
-
 
 CUIEditBox* CScriptXmlInit::InitEditBox(LPCSTR path, CUIWindow* parent)
 {
@@ -108,7 +105,7 @@ CUIScrollView* CScriptXmlInit::InitScrollView(LPCSTR path, CUIWindow* parent)
 	return pWnd;
 }
 
-CUIListBox*	CScriptXmlInit::InitListBox(LPCSTR path, CUIWindow* parent)
+CUIListBox* CScriptXmlInit::InitListBox(LPCSTR path, CUIWindow* parent)
 {
 	CUIListBox* pWnd = xr_new<CUIListBox>();
 	CUIXmlInit::InitListBox(m_xml, path, 0, pWnd);
@@ -161,7 +158,7 @@ CUI3tButton* CScriptXmlInit::Init3tButton(LPCSTR path, CUIWindow* parent)
 	CUI3tButton* pWnd = xr_new<CUI3tButton>();
 	CUIXmlInit::Init3tButton(m_xml, path, 0, pWnd);
 	_attach_child(pWnd, parent);
-	return pWnd;	
+	return pWnd;
 }
 
 CUITabControl* CScriptXmlInit::InitTab(LPCSTR path, CUIWindow* parent)
@@ -169,67 +166,66 @@ CUITabControl* CScriptXmlInit::InitTab(LPCSTR path, CUIWindow* parent)
 	CUITabControl* pWnd = xr_new<CUITabControl>();
 	CUIXmlInit::InitTabControl(m_xml, path, 0, pWnd);
 	_attach_child(pWnd, parent);
-	return pWnd;	
+	return pWnd;
 }
 
 CUIMMShniaga* CScriptXmlInit::InitMMShniaga(LPCSTR path, CUIWindow* parent)
 {
-	CUIMMShniaga* pWnd	= xr_new<CUIMMShniaga>();
-	pWnd->InitShniaga	(m_xml, path);
-	_attach_child		(pWnd, parent);
+	CUIMMShniaga* pWnd = xr_new<CUIMMShniaga>();
+	pWnd->InitShniaga(m_xml, path);
+	_attach_child(pWnd, parent);
 	return pWnd;
 }
 
-CUIWindow* CScriptXmlInit::InitKeyBinding(LPCSTR path, CUIWindow* parent){
-	CUIKeyBinding* pWnd				= xr_new<CUIKeyBinding>();
-	pWnd->InitFromXml				(m_xml, path);	
-	_attach_child					(pWnd, parent);
+CUIWindow* CScriptXmlInit::InitKeyBinding(LPCSTR path, CUIWindow* parent) {
+	CUIKeyBinding* pWnd = xr_new<CUIKeyBinding>();
+	pWnd->InitFromXml(m_xml, path);
+	_attach_child(pWnd, parent);
 	return							pWnd;
 }
 
-CUITrackBar* CScriptXmlInit::InitTrackBar(LPCSTR path, CUIWindow* parent){
-	CUITrackBar* pWnd				= xr_new<CUITrackBar>();
-	CUIXmlInit::InitTrackBar		(m_xml, path, 0, pWnd);
-	_attach_child					(pWnd, parent);
-	return							pWnd;	
+CUITrackBar* CScriptXmlInit::InitTrackBar(LPCSTR path, CUIWindow* parent) {
+	CUITrackBar* pWnd = xr_new<CUITrackBar>();
+	CUIXmlInit::InitTrackBar(m_xml, path, 0, pWnd);
+	_attach_child(pWnd, parent);
+	return							pWnd;
 }
 
 CUIProgressBar* CScriptXmlInit::InitProgressBar(LPCSTR path, CUIWindow* parent)
 {
-	CUIProgressBar* pWnd			= xr_new<CUIProgressBar>();
-	CUIXmlInit::InitProgressBar		(m_xml, path, 0, pWnd);
-	_attach_child					(pWnd, parent);
-	return							pWnd;	
+	CUIProgressBar* pWnd = xr_new<CUIProgressBar>();
+	CUIXmlInit::InitProgressBar(m_xml, path, 0, pWnd);
+	_attach_child(pWnd, parent);
+	return							pWnd;
 }
 
 #pragma optimize("s",on)
-void CScriptXmlInit::script_register(lua_State *L){
+void CScriptXmlInit::script_register(lua_State* L) {
 	module(L)
-	[
-		class_<CScriptXmlInit>			("CScriptXmlInit")
-		.def(							constructor<>())
-		.def("ParseFile",				&CScriptXmlInit::ParseFile)
-		.def("InitWindow",				&CScriptXmlInit::InitWindow)
-		.def("InitFrame",				&CScriptXmlInit::InitFrame)
-		.def("InitFrameLine",			&CScriptXmlInit::InitFrameLine)
-		.def("InitEditBox",				&CScriptXmlInit::InitEditBox)		
-		.def("InitStatic",				&CScriptXmlInit::InitStatic)
-		.def("InitTextWnd",				&CScriptXmlInit::InitTextWnd)
-		.def("InitAnimStatic",			&CScriptXmlInit::InitAnimStatic)		
-		.def("InitSleepStatic",			&CScriptXmlInit::InitSleepStatic)		
-		.def("Init3tButton",			&CScriptXmlInit::Init3tButton)
-		.def("InitCheck",				&CScriptXmlInit::InitCheck)
-		.def("InitSpinNum",				&CScriptXmlInit::InitSpinNum)
-		.def("InitSpinFlt",				&CScriptXmlInit::InitSpinFlt)
-		.def("InitSpinText",			&CScriptXmlInit::InitSpinText)
-		.def("InitComboBox",			&CScriptXmlInit::InitComboBox)		
-		.def("InitTab",					&CScriptXmlInit::InitTab)
-		.def("InitTrackBar",			&CScriptXmlInit::InitTrackBar)
-		.def("InitKeyBinding",			&CScriptXmlInit::InitKeyBinding)
-		.def("InitMMShniaga",			&CScriptXmlInit::InitMMShniaga)
-		.def("InitScrollView",			&CScriptXmlInit::InitScrollView)
-		.def("InitListBox",				&CScriptXmlInit::InitListBox)
-		.def("InitProgressBar",			&CScriptXmlInit::InitProgressBar)
-	];
-
+		[
+			class_<CScriptXmlInit>("CScriptXmlInit")
+				.def(constructor<>())
+				.def("ParseFile", &CScriptXmlInit::ParseFile)
+				.def("InitWindow", &CScriptXmlInit::InitWindow)
+				.def("InitFrame", &CScriptXmlInit::InitFrame)
+				.def("InitFrameLine", &CScriptXmlInit::InitFrameLine)
+				.def("InitEditBox", &CScriptXmlInit::InitEditBox)
+				.def("InitStatic", &CScriptXmlInit::InitStatic)
+				.def("InitTextWnd", &CScriptXmlInit::InitTextWnd)
+				.def("InitAnimStatic", &CScriptXmlInit::InitAnimStatic)
+				.def("InitSleepStatic", &CScriptXmlInit::InitSleepStatic)
+				.def("Init3tButton", &CScriptXmlInit::Init3tButton)
+				.def("InitCheck", &CScriptXmlInit::InitCheck)
+				.def("InitSpinNum", &CScriptXmlInit::InitSpinNum)
+				.def("InitSpinFlt", &CScriptXmlInit::InitSpinFlt)
+				.def("InitSpinText", &CScriptXmlInit::InitSpinText)
+				.def("InitComboBox", &CScriptXmlInit::InitComboBox)
+				.def("InitTab", &CScriptXmlInit::InitTab)
+				.def("InitTrackBar", &CScriptXmlInit::InitTrackBar)
+				.def("InitKeyBinding", &CScriptXmlInit::InitKeyBinding)
+				.def("InitMMShniaga", &CScriptXmlInit::InitMMShniaga)
+				.def("InitScrollView", &CScriptXmlInit::InitScrollView)
+				.def("InitListBox", &CScriptXmlInit::InitListBox)
+				.def("InitProgressBar", &CScriptXmlInit::InitProgressBar)
+		];
 }

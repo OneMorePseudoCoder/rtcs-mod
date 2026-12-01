@@ -24,57 +24,58 @@
 
 #include <luabind/config.hpp>
 
-namespace luabind { namespace detail
-{
-	template<class T>
-	struct identity
+namespace luabind {
+	namespace detail
 	{
-		typedef T type;
-	};
+		template<class T>
+		struct identity
+		{
+			typedef T type;
+		};
 
-	template<class T>
-	struct type {};
+		template<class T>
+		struct type {};
 
-	struct null_type {};
+		struct null_type {};
 
-    enum class Direction : size_t
-    {
-        lua_to_cpp,
-        cpp_to_lua
-    };
+		enum class Direction : size_t
+		{
+			lua_to_cpp,
+			cpp_to_lua
+		};
 
-	template<class T> struct by_value {};
-	template<class T> struct by_reference {};
-	template<class T> struct by_const_reference {};
-	template<class T> struct by_pointer {};
-	template<class T> struct by_const_pointer {};
+		template<class T> struct by_value {};
+		template<class T> struct by_reference {};
+		template<class T> struct by_const_reference {};
+		template<class T> struct by_pointer {};
+		template<class T> struct by_const_pointer {};
 
-	struct converter_policy_tag {};
+		struct converter_policy_tag {};
 
-	struct ltstr
-	{
+		struct ltstr
+		{
 #pragma warning(push)
 #pragma warning(disable:4995)
-		bool operator()(const char* s1, const char* s2) const { return std::strcmp(s1, s2) < 0; }
+			bool operator()(const char* s1, const char* s2) const { return std::strcmp(s1, s2) < 0; }
 #pragma warning(pop)
-	};
+		};
 
-	template<int N>
-	struct aligned 
-	{
-		char storage[N];
-	};
+		template<int N>
+		struct aligned
+		{
+			char storage[N];
+		};
 
-	// returns the offset added to a Derived* when cast to a Base*
-	// TODO: return ptrdiff
-	template<class Derived, class Base>
-	int ptr_offset(type<Derived>, type<Base>)
-	{
-		aligned<sizeof(Derived)> obj;
-		Derived* ptr = reinterpret_cast<Derived*>(&obj);
+		// returns the offset added to a Derived* when cast to a Base*
+		// TODO: return ptrdiff
+		template<class Derived, class Base>
+		int ptr_offset(type<Derived>, type<Base>)
+		{
+			aligned<sizeof(Derived)> obj;
+			Derived* ptr = reinterpret_cast<Derived*>(&obj);
 
-		return int(static_cast<char*>(static_cast<void*>(static_cast<Base*>(ptr)))
-		- static_cast<char*>(static_cast<void*>(ptr)));
+			return int(static_cast<char*>(static_cast<void*>(static_cast<Base*>(ptr)))
+				- static_cast<char*>(static_cast<void*>(ptr)));
+		}
 	}
-
-}}
+}

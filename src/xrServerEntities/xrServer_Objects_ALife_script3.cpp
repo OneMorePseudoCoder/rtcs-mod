@@ -18,14 +18,12 @@ using namespace luabind;
 
 #pragma optimize("s",on)
 
-
-void set_yaw (CSE_ALifeObjectPhysic *obj, const float yaw)
+void set_yaw(CSE_ALifeObjectPhysic* obj, const float yaw)
 {
 	obj->o_Angle.y = yaw;
 }
 
-
-void CSE_ALifeObjectHangingLamp::script_register(lua_State *L)
+void CSE_ALifeObjectHangingLamp::script_register(lua_State* L)
 {
 	module(L)[
 		luabind_class_dynamic_alife2(
@@ -36,7 +34,7 @@ void CSE_ALifeObjectHangingLamp::script_register(lua_State *L)
 		)
 	];
 }
-void CSE_ALifeObjectPhysic::script_register(lua_State *L)
+void CSE_ALifeObjectPhysic::script_register(lua_State* L)
 {
 	module(L)[
 		luabind_class_dynamic_alife2(
@@ -45,11 +43,11 @@ void CSE_ALifeObjectPhysic::script_register(lua_State *L)
 			CSE_ALifeDynamicObjectVisual,
 			CSE_PHSkeleton
 		)
-		.def("set_yaw",				&set_yaw)
+			.def("set_yaw", &set_yaw)
 	];
 }
 
-void CSE_ALifeSmartZone::script_register(lua_State *L)
+void CSE_ALifeSmartZone::script_register(lua_State* L)
 {
 	module(L)[
 		luabind_class_zone2(
@@ -60,4 +58,3 @@ void CSE_ALifeSmartZone::script_register(lua_State *L)
 		)
 	];
 }
-

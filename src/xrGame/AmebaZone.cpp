@@ -14,8 +14,9 @@ CAmebaZone::CAmebaZone()
 	m_fVelocityLimit = 1.f;
 }
 
-CAmebaZone::~CAmebaZone() 
-{}
+CAmebaZone::~CAmebaZone()
+{
+}
 
 void CAmebaZone::Load(LPCSTR section)
 {
@@ -47,7 +48,6 @@ void  CAmebaZone::Affect(SZoneObjectInfo* O)
 		::Random.randF(.0f, 1.f),
 		::Random.randF(-.5f, .5f));
 	hit_dir.normalize();
-
 
 	Fvector position_in_bone_space;
 

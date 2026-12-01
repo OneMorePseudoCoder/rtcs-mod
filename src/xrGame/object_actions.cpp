@@ -23,54 +23,54 @@
 // CObjectActionCommand
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionCommand::CObjectActionCommand(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, u32 command, LPCSTR action_name) :
-	inherited			(item,owner,storage,action_name),
-	m_command			(command)
+CObjectActionCommand::CObjectActionCommand(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, u32 command, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name),
+	m_command(command)
 {
 }
 
-void CObjectActionCommand::initialize	()
+void CObjectActionCommand::initialize()
 {
 	inherited::initialize();
-	object().inventory().Action((u16)m_command,CMD_START);
+	object().inventory().Action((u16)m_command, CMD_START);
 }
 
 //////////////////////////////////////////////////////////////////////////
 // CObjectActionShow
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionShow::CObjectActionShow	(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, LPCSTR action_name) :
-	inherited		(item,owner,storage,action_name)
+CObjectActionShow::CObjectActionShow(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name)
 {
-	m_weapon						= smart_cast<CWeapon*>(item);
+	m_weapon = smart_cast<CWeapon*>(item);
 }
 
-void CObjectActionShow::initialize		()
+void CObjectActionShow::initialize()
 {
-	inherited::initialize			();
-	
-	VERIFY							(m_item);
+	inherited::initialize();
 
-	CInventoryItem					*slot_item = object().inventory().ItemFromSlot(m_item->BaseSlot());
+	VERIFY(m_item);
+
+	CInventoryItem* slot_item = object().inventory().ItemFromSlot(m_item->BaseSlot());
 	if (slot_item == m_item)
 		return;
 
 	if (slot_item)
-		object().inventory().Ruck	(slot_item);
+		object().inventory().Ruck(slot_item);
 
-	object().inventory().Slot		(m_item->BaseSlot(), m_item);
+	object().inventory().Slot(m_item->BaseSlot(), m_item);
 }
 
-void CObjectActionShow::execute		()
+void CObjectActionShow::execute()
 {
-	inherited::execute				();
-	VERIFY							(m_item);
+	inherited::execute();
+	VERIFY(m_item);
 	if (object().inventory().ActiveItem() && (object().inventory().ActiveItem() == m_item))
 		return;
 
-	CHudItem						*hud_item = smart_cast<CHudItem*>(object().inventory().ActiveItem());
-	if (!hud_item){
-		object().inventory().Slot	(m_item->BaseSlot(), m_item);
+	CHudItem* hud_item = smart_cast<CHudItem*>(object().inventory().ActiveItem());
+	if (!hud_item) {
+		object().inventory().Slot(m_item->BaseSlot(), m_item);
 		object().inventory().Activate(m_item->BaseSlot());
 		return;
 	}
@@ -78,79 +78,79 @@ void CObjectActionShow::execute		()
 	if (hud_item->IsPending())
 		return;
 
-	CInventoryItem					*slot_item = object().inventory().ItemFromSlot(m_item->BaseSlot());
+	CInventoryItem* slot_item = object().inventory().ItemFromSlot(m_item->BaseSlot());
 	if (slot_item == m_item)
 		return;
 
 	if (slot_item)
-		object().inventory().Ruck	(slot_item);
+		object().inventory().Ruck(slot_item);
 
-	object().inventory().Slot		(m_item->BaseSlot(), m_item);
+	object().inventory().Slot(m_item->BaseSlot(), m_item);
 }
 
 //////////////////////////////////////////////////////////////////////////
 // CObjectActionHide
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionHide::CObjectActionHide	(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, LPCSTR action_name) :
-	inherited		(item,owner,storage,action_name)
+CObjectActionHide::CObjectActionHide(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name)
 {
 }
 
-void CObjectActionHide::execute		()
+void CObjectActionHide::execute()
 {
-	inherited::execute				();
-	VERIFY							(m_item);
-	object().inventory().Activate	(NO_ACTIVE_SLOT);
-	set_property					(ObjectHandlerSpace::eWorldPropertyUseEnough,false);
+	inherited::execute();
+	VERIFY(m_item);
+	object().inventory().Activate(NO_ACTIVE_SLOT);
+	set_property(ObjectHandlerSpace::eWorldPropertyUseEnough, false);
 }
 
-void CObjectActionHide::finalize	()
+void CObjectActionHide::finalize()
 {
-	inherited::finalize				();
+	inherited::finalize();
 
-	if ( !object().inventory().ActiveItem() )
+	if (!object().inventory().ActiveItem())
 		return;
 
-	CHudItem* const hud_item		= smart_cast<CHudItem*>( object().inventory().ActiveItem() );
-	VERIFY							( hud_item );
-	if ( hud_item->IsHidden() )
+	CHudItem* const hud_item = smart_cast<CHudItem*>(object().inventory().ActiveItem());
+	VERIFY(hud_item);
+	if (hud_item->IsHidden())
 		return;
 
-	hud_item->StopCurrentAnimWithoutCallback( );
-	hud_item->SetState				( CHUDState::eIdle);
-	hud_item->SetNextState			( CHUDState::eIdle);
+	hud_item->StopCurrentAnimWithoutCallback();
+	hud_item->SetState(CHUDState::eIdle);
+	hud_item->SetNextState(CHUDState::eIdle);
 }
 
 // to prevent several recharges
-static bool try_advance_ammo		(CWeapon const& weapon)
+static bool try_advance_ammo(CWeapon const& weapon)
 {
-	VERIFY				(weapon.m_pInventory);
-	CInventory&			inventory = *weapon.m_pInventory;
-	for(u8 i = 0; i < u8(weapon.m_ammoTypes.size()); ++i) 
+	VERIFY(weapon.m_pInventory);
+	CInventory& inventory = *weapon.m_pInventory;
+	for (u8 i = 0; i < u8(weapon.m_ammoTypes.size()); ++i)
 	{
 		LPCSTR l_ammoType = weapon.m_ammoTypes[i].c_str();
 
-		for(TIItemContainer::iterator l_it = inventory.m_belt.begin(); inventory.m_belt.end() != l_it; ++l_it) 
+		for (TIItemContainer::iterator l_it = inventory.m_belt.begin(); inventory.m_belt.end() != l_it; ++l_it)
 		{
-			CWeaponAmmo *l_pAmmo = smart_cast<CWeaponAmmo*>(*l_it);
-			
-			if(l_pAmmo && !xr_strcmp(l_pAmmo->cNameSect(), l_ammoType)) 
+			CWeaponAmmo* l_pAmmo = smart_cast<CWeaponAmmo*>(*l_it);
+
+			if (l_pAmmo && !xr_strcmp(l_pAmmo->cNameSect(), l_ammoType))
 			{
 				if (l_pAmmo->m_boxCurr < l_pAmmo->m_boxSize) {
-					l_pAmmo->m_boxCurr	= l_pAmmo->m_boxSize;
+					l_pAmmo->m_boxCurr = l_pAmmo->m_boxSize;
 					return				(true);
 				}
 			}
 		}
 
-		for(TIItemContainer::iterator l_it = inventory.m_ruck.begin(); inventory.m_ruck.end() != l_it; ++l_it) 
+		for (TIItemContainer::iterator l_it = inventory.m_ruck.begin(); inventory.m_ruck.end() != l_it; ++l_it)
 		{
-			CWeaponAmmo *l_pAmmo = smart_cast<CWeaponAmmo*>(*l_it);
-			if(l_pAmmo && !xr_strcmp(l_pAmmo->cNameSect(), l_ammoType)) 
+			CWeaponAmmo* l_pAmmo = smart_cast<CWeaponAmmo*>(*l_it);
+			if (l_pAmmo && !xr_strcmp(l_pAmmo->cNameSect(), l_ammoType))
 			{
 				if (l_pAmmo->m_boxCurr < l_pAmmo->m_boxSize) {
-					l_pAmmo->m_boxCurr	= l_pAmmo->m_boxSize;
+					l_pAmmo->m_boxCurr = l_pAmmo->m_boxSize;
 					return				(true);
 				}
 			}
@@ -164,181 +164,181 @@ static bool try_advance_ammo		(CWeapon const& weapon)
 // CObjectActionReload
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionReload::CObjectActionReload	(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, _condition_type type, LPCSTR action_name) :
-	inherited		(item,owner,storage,action_name),
-	m_type			(type)
+CObjectActionReload::CObjectActionReload(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, _condition_type type, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name),
+	m_type(type)
 {
 }
 
-void CObjectActionReload::initialize		()
+void CObjectActionReload::initialize()
 {
-	inherited::initialize		();
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	inherited::initialize();
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 	if (object().infinite_ammo()) {
-		CWeapon*				weapon = smart_cast<CWeapon*>(&m_item->object());
-		VERIFY					(weapon);
-		try_advance_ammo		(*weapon);
+		CWeapon* weapon = smart_cast<CWeapon*>(&m_item->object());
+		VERIFY(weapon);
+		try_advance_ammo(*weapon);
 	}
 
-	object().inventory().Action	(kWPN_RELOAD,	CMD_START);
+	object().inventory().Action(kWPN_RELOAD, CMD_START);
 }
 
-void CObjectActionReload::execute			()
+void CObjectActionReload::execute()
 {
-	inherited::execute			();
-	
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
-	
-	CWeapon						*weapon = smart_cast<CWeapon*>(object().inventory().ActiveItem());
-	VERIFY						(weapon);
+	inherited::execute();
+
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+
+	CWeapon* weapon = smart_cast<CWeapon*>(object().inventory().ActiveItem());
+	VERIFY(weapon);
 	if (weapon->IsPending())
 		return;
-	
+
 	if (weapon->GetAmmoElapsed()) {
-		VERIFY					(weapon->GetSuitableAmmoTotal() >= weapon->GetAmmoElapsed());
+		VERIFY(weapon->GetSuitableAmmoTotal() >= weapon->GetAmmoElapsed());
 		if (weapon->GetSuitableAmmoTotal() == weapon->GetAmmoElapsed())
 			return;
 
-		VERIFY					(weapon->GetAmmoMagSize() >= weapon->GetAmmoElapsed());
+		VERIFY(weapon->GetAmmoMagSize() >= weapon->GetAmmoElapsed());
 		if (weapon->GetAmmoMagSize() == weapon->GetAmmoElapsed())
 			return;
 	}
 
-	object().inventory().Action	(kWPN_RELOAD,CMD_START);
+	object().inventory().Action(kWPN_RELOAD, CMD_START);
 }
 
 //////////////////////////////////////////////////////////////////////////
 // CObjectActionFire
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionFire::CObjectActionFire	(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, _condition_type type, LPCSTR action_name) :
-	inherited		(item,owner,storage,action_name),
-	m_type			(type)
+CObjectActionFire::CObjectActionFire(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, _condition_type type, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name),
+	m_type(type)
 {
 }
 
-void CObjectActionFire::initialize		()
+void CObjectActionFire::initialize()
 {
-	inherited::inherited::initialize	();
+	inherited::inherited::initialize();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
 	if (!m_object->can_kill_member())
-		object().inventory().Action	(kWPN_FIRE,	CMD_START);
+		object().inventory().Action(kWPN_FIRE, CMD_START);
 	else
-		object().inventory().Action	(kWPN_FIRE,	CMD_STOP);
+		object().inventory().Action(kWPN_FIRE, CMD_STOP);
 }
 
-void CObjectActionFire::execute			()
+void CObjectActionFire::execute()
 {
-	inherited::execute					();
+	inherited::execute();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
 	if (!m_object->can_kill_member()) {
-		CWeapon					*weapon = smart_cast<CWeapon*>(object().inventory().ActiveItem());
+		CWeapon* weapon = smart_cast<CWeapon*>(object().inventory().ActiveItem());
 		if (!weapon || (weapon->GetState() != CWeapon::eFire))
-			object().inventory().Action	(kWPN_FIRE,	CMD_START);
+			object().inventory().Action(kWPN_FIRE, CMD_START);
 	}
 	else
-		object().inventory().Action	(kWPN_FIRE,	CMD_STOP);
+		object().inventory().Action(kWPN_FIRE, CMD_STOP);
 }
 
-void CObjectActionFire::finalize		()
+void CObjectActionFire::finalize()
 {
-	inherited::finalize					();
-	object().inventory().Action		(kWPN_FIRE,	CMD_STOP);
+	inherited::finalize();
+	object().inventory().Action(kWPN_FIRE, CMD_STOP);
 }
 
 //////////////////////////////////////////////////////////////////////////
 // CObjectActionFireNoReload
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionFireNoReload::CObjectActionFireNoReload	(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, _condition_type type, LPCSTR action_name) :
-	inherited		(item,owner,storage,action_name),
-	m_type			(type),
-	m_fired			(false)
+CObjectActionFireNoReload::CObjectActionFireNoReload(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, _condition_type type, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name),
+	m_type(type),
+	m_fired(false)
 {
 }
 
-void CObjectActionFireNoReload::initialize		()
+void CObjectActionFireNoReload::initialize()
 {
-	inherited::inherited::initialize	();
+	inherited::inherited::initialize();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
 	if (!m_object->can_kill_member())
-		object().inventory().Action	(kWPN_FIRE,	CMD_START);
+		object().inventory().Action(kWPN_FIRE, CMD_START);
 	else
-		object().inventory().Action	(kWPN_FIRE,	CMD_STOP);
+		object().inventory().Action(kWPN_FIRE, CMD_STOP);
 
-	CWeapon						*weapon = smart_cast<CWeapon*>(object().inventory().ActiveItem());
+	CWeapon* weapon = smart_cast<CWeapon*>(object().inventory().ActiveItem());
 	if (weapon && (weapon->GetState() == CWeapon::eFire))
-		m_fired					= true;
+		m_fired = true;
 	else
-		m_fired					= false;
+		m_fired = false;
 }
 
-void CObjectActionFireNoReload::execute	()
+void CObjectActionFireNoReload::execute()
 {
-	inherited::execute					();
+	inherited::execute();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
 	if (m_fired) {
 		if (!m_object->can_kill_member())
 			return;
 
-		object().inventory().Action	(kWPN_FIRE,	CMD_STOP);
-//		m_fired					= false;
+		object().inventory().Action(kWPN_FIRE, CMD_STOP);
+		//		m_fired					= false;
 		return;
 	}
 
 	if (m_object->can_kill_member())
 		return;
 
-	CWeapon						*weapon = smart_cast<CWeapon*>(object().inventory().ActiveItem());
+	CWeapon* weapon = smart_cast<CWeapon*>(object().inventory().ActiveItem());
 	if (!weapon || (weapon->GetState() != CWeapon::eFire))
-		object().inventory().Action	(kWPN_FIRE,	CMD_START);
+		object().inventory().Action(kWPN_FIRE, CMD_START);
 
 	if (weapon && (weapon->GetState() == CWeapon::eFire))
-		m_fired					= true;
+		m_fired = true;
 }
 
 void CObjectActionFireNoReload::finalize()
 {
-	inherited::finalize					();
+	inherited::finalize();
 
-	object().inventory().Action	(kWPN_FIRE,	CMD_STOP);
-	m_storage->set_property		(m_type, false);
+	object().inventory().Action(kWPN_FIRE, CMD_STOP);
+	m_storage->set_property(m_type, false);
 }
 
 //////////////////////////////////////////////////////////////////////////
 // CObjectActionStrapping
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionStrapping::CObjectActionStrapping	(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, LPCSTR action_name) :
-	inherited		(item,owner,storage,action_name)
+CObjectActionStrapping::CObjectActionStrapping(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name)
 {
-	m_callback_removed			= true;
+	m_callback_removed = true;
 }
 
-CObjectActionStrapping::~CObjectActionStrapping	()
+CObjectActionStrapping::~CObjectActionStrapping()
 {
 	if (m_callback_removed) {
-		VERIFY					(
+		VERIFY(
 			!object().animation().torso().callback(
 				CStalkerAnimationPair::CALLBACK_ID(
 					this,
@@ -357,11 +357,11 @@ CObjectActionStrapping::~CObjectActionStrapping	()
 	);
 }
 
-void CObjectActionStrapping::on_animation_end	()
+void CObjectActionStrapping::on_animation_end()
 {
-	VERIFY						(!m_callback_removed);
+	VERIFY(!m_callback_removed);
 
-	m_storage->set_property		(ObjectHandlerSpace::eWorldPropertyStrapped,true);
+	m_storage->set_property(ObjectHandlerSpace::eWorldPropertyStrapped, true);
 
 	object().animation().torso().remove_callback(
 		CStalkerAnimationPair::CALLBACK_ID(
@@ -370,25 +370,25 @@ void CObjectActionStrapping::on_animation_end	()
 		)
 	);
 
-	m_callback_removed			= true;
+	m_callback_removed = true;
 }
 
-void CObjectActionStrapping::initialize			()
+void CObjectActionStrapping::initialize()
 {
-	inherited::initialize				();
+	inherited::initialize();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
-	m_callback_removed			= false;
+	m_callback_removed = false;
 
-	if ( object().inventory().ActiveItem() )
-		stop_hiding_operation_if_any	( );
+	if (object().inventory().ActiveItem())
+		stop_hiding_operation_if_any();
 
-	m_storage->set_property		(ObjectHandlerSpace::eWorldPropertyStrapped2Idle,true);
-	
-	object().animation().torso().add_callback	(
+	m_storage->set_property(ObjectHandlerSpace::eWorldPropertyStrapped2Idle, true);
+
+	object().animation().torso().add_callback(
 		CStalkerAnimationPair::CALLBACK_ID(
 			this,
 			&CObjectActionStrapping::on_animation_end
@@ -396,33 +396,33 @@ void CObjectActionStrapping::initialize			()
 	);
 }
 
-void CObjectActionStrapping::execute			()
+void CObjectActionStrapping::execute()
 {
 	inherited::execute();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
-	prevent_weapon_state_switch_ugly	( );
+	prevent_weapon_state_switch_ugly();
 }
 
-void CObjectActionStrapping::finalize		()
+void CObjectActionStrapping::finalize()
 {
-	inherited::finalize					();
+	inherited::finalize();
 
 	if (!m_callback_removed) {
-		object().animation().torso().remove_callback	(
+		object().animation().torso().remove_callback(
 			CStalkerAnimationPair::CALLBACK_ID(
 				this,
 				&CObjectActionStrapping::on_animation_end
 			)
 		);
 
-		m_callback_removed		= true;
+		m_callback_removed = true;
 	}
 	else {
-		VERIFY					(
+		VERIFY(
 			!object().animation().torso().callback(
 				CStalkerAnimationPair::CALLBACK_ID(
 					this,
@@ -437,16 +437,16 @@ void CObjectActionStrapping::finalize		()
 // CObjectActionStrappingToIdle
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionStrappingToIdle::CObjectActionStrappingToIdle	(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, LPCSTR action_name) :
-	inherited		(item,owner,storage,action_name)
+CObjectActionStrappingToIdle::CObjectActionStrappingToIdle(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name)
 {
-	m_callback_removed			= true;
+	m_callback_removed = true;
 }
 
-CObjectActionStrappingToIdle::~CObjectActionStrappingToIdle	()
+CObjectActionStrappingToIdle::~CObjectActionStrappingToIdle()
 {
 	if (m_callback_removed) {
-		VERIFY					(
+		VERIFY(
 			!object().animation().torso().callback(
 				CStalkerAnimationPair::CALLBACK_ID(
 					this,
@@ -465,11 +465,11 @@ CObjectActionStrappingToIdle::~CObjectActionStrappingToIdle	()
 	);
 }
 
-void CObjectActionStrappingToIdle::on_animation_end	()
+void CObjectActionStrappingToIdle::on_animation_end()
 {
-	VERIFY						(!m_callback_removed);
+	VERIFY(!m_callback_removed);
 
-	m_storage->set_property		(ObjectHandlerSpace::eWorldPropertyStrapped2Idle,false);
+	m_storage->set_property(ObjectHandlerSpace::eWorldPropertyStrapped2Idle, false);
 
 	object().animation().torso().remove_callback(
 		CStalkerAnimationPair::CALLBACK_ID(
@@ -478,23 +478,23 @@ void CObjectActionStrappingToIdle::on_animation_end	()
 		)
 	);
 
-	m_callback_removed			= true;
+	m_callback_removed = true;
 }
 
-void CObjectActionStrappingToIdle::initialize		()
+void CObjectActionStrappingToIdle::initialize()
 {
-	inherited::initialize				();
+	inherited::initialize();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
-	if ( object().inventory().ActiveItem() )
-		stop_hiding_operation_if_any	( );
+	if (object().inventory().ActiveItem())
+		stop_hiding_operation_if_any();
 
-	m_callback_removed			= false;
+	m_callback_removed = false;
 
-	object().animation().torso().add_callback	(
+	object().animation().torso().add_callback(
 		CStalkerAnimationPair::CALLBACK_ID(
 			this,
 			&CObjectActionStrappingToIdle::on_animation_end
@@ -502,33 +502,33 @@ void CObjectActionStrappingToIdle::initialize		()
 	);
 }
 
-void CObjectActionStrappingToIdle::execute			()
+void CObjectActionStrappingToIdle::execute()
 {
 	inherited::execute();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
-	prevent_weapon_state_switch_ugly	( );
+	prevent_weapon_state_switch_ugly();
 }
 
-void CObjectActionStrappingToIdle::finalize		()
+void CObjectActionStrappingToIdle::finalize()
 {
-	inherited::finalize					();
+	inherited::finalize();
 
 	if (!m_callback_removed) {
-		object().animation().torso().remove_callback	(
+		object().animation().torso().remove_callback(
 			CStalkerAnimationPair::CALLBACK_ID(
 				this,
 				&CObjectActionStrappingToIdle::on_animation_end
 			)
 		);
 
-		m_callback_removed		= true;
+		m_callback_removed = true;
 	}
 	else {
-		VERIFY					(
+		VERIFY(
 			!object().animation().torso().callback(
 				CStalkerAnimationPair::CALLBACK_ID(
 					this,
@@ -543,16 +543,16 @@ void CObjectActionStrappingToIdle::finalize		()
 // CObjectActionUnstrapping
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionUnstrapping::CObjectActionUnstrapping	(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, LPCSTR action_name) :
-	inherited		(item,owner,storage,action_name)
+CObjectActionUnstrapping::CObjectActionUnstrapping(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name)
 {
-	m_callback_removed			= true;
+	m_callback_removed = true;
 }
 
-CObjectActionUnstrapping::~CObjectActionUnstrapping	()
+CObjectActionUnstrapping::~CObjectActionUnstrapping()
 {
 	if (m_callback_removed) {
-		VERIFY					(
+		VERIFY(
 			!object().animation().torso().callback(
 				CStalkerAnimationPair::CALLBACK_ID(
 					this,
@@ -571,11 +571,11 @@ CObjectActionUnstrapping::~CObjectActionUnstrapping	()
 	);
 }
 
-void CObjectActionUnstrapping::on_animation_end	()
+void CObjectActionUnstrapping::on_animation_end()
 {
-	VERIFY						(!m_callback_removed);
+	VERIFY(!m_callback_removed);
 
-	m_storage->set_property		(ObjectHandlerSpace::eWorldPropertyStrapped,false);
+	m_storage->set_property(ObjectHandlerSpace::eWorldPropertyStrapped, false);
 
 	object().animation().torso().remove_callback(
 		CStalkerAnimationPair::CALLBACK_ID(
@@ -584,25 +584,25 @@ void CObjectActionUnstrapping::on_animation_end	()
 		)
 	);
 
-	m_callback_removed			= true;
+	m_callback_removed = true;
 }
 
-void CObjectActionUnstrapping::initialize		()
+void CObjectActionUnstrapping::initialize()
 {
 	inherited::initialize();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
-	if ( object().inventory().ActiveItem() )
-		stop_hiding_operation_if_any	( );
+	if (object().inventory().ActiveItem())
+		stop_hiding_operation_if_any();
 
-	m_callback_removed			= false;
+	m_callback_removed = false;
 
-	m_storage->set_property(ObjectHandlerSpace::eWorldPropertyStrapped2Idle,true);
+	m_storage->set_property(ObjectHandlerSpace::eWorldPropertyStrapped2Idle, true);
 
-	object().animation().torso().add_callback	(
+	object().animation().torso().add_callback(
 		CStalkerAnimationPair::CALLBACK_ID(
 			this,
 			&CObjectActionUnstrapping::on_animation_end
@@ -610,33 +610,33 @@ void CObjectActionUnstrapping::initialize		()
 	);
 }
 
-void CObjectActionUnstrapping::execute			()
+void CObjectActionUnstrapping::execute()
 {
 	inherited::execute();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
-	prevent_weapon_state_switch_ugly	( );
+	prevent_weapon_state_switch_ugly();
 }
 
-void CObjectActionUnstrapping::finalize		()
+void CObjectActionUnstrapping::finalize()
 {
-	inherited::finalize					();
+	inherited::finalize();
 
 	if (!m_callback_removed) {
-		object().animation().torso().remove_callback	(
+		object().animation().torso().remove_callback(
 			CStalkerAnimationPair::CALLBACK_ID(
 				this,
 				&CObjectActionUnstrapping::on_animation_end
 			)
 		);
 
-		m_callback_removed		= true;
+		m_callback_removed = true;
 	}
 	else {
-		VERIFY					(
+		VERIFY(
 			!object().animation().torso().callback(
 				CStalkerAnimationPair::CALLBACK_ID(
 					this,
@@ -651,16 +651,16 @@ void CObjectActionUnstrapping::finalize		()
 // CObjectActionUnstrappingToIdle
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionUnstrappingToIdle::CObjectActionUnstrappingToIdle	(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, LPCSTR action_name) :
-	inherited		(item,owner,storage,action_name)
+CObjectActionUnstrappingToIdle::CObjectActionUnstrappingToIdle(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name)
 {
-	m_callback_removed			= true;
+	m_callback_removed = true;
 }
 
-CObjectActionUnstrappingToIdle::~CObjectActionUnstrappingToIdle	()
+CObjectActionUnstrappingToIdle::~CObjectActionUnstrappingToIdle()
 {
 	if (m_callback_removed) {
-		VERIFY					(
+		VERIFY(
 			!object().animation().torso().callback(
 				CStalkerAnimationPair::CALLBACK_ID(
 					this,
@@ -679,11 +679,11 @@ CObjectActionUnstrappingToIdle::~CObjectActionUnstrappingToIdle	()
 	);
 }
 
-void CObjectActionUnstrappingToIdle::on_animation_end	()
+void CObjectActionUnstrappingToIdle::on_animation_end()
 {
-	VERIFY						(!m_callback_removed);
+	VERIFY(!m_callback_removed);
 
-	m_storage->set_property		(ObjectHandlerSpace::eWorldPropertyStrapped2Idle,false);
+	m_storage->set_property(ObjectHandlerSpace::eWorldPropertyStrapped2Idle, false);
 
 	object().animation().torso().remove_callback(
 		CStalkerAnimationPair::CALLBACK_ID(
@@ -692,23 +692,23 @@ void CObjectActionUnstrappingToIdle::on_animation_end	()
 		)
 	);
 
-	m_callback_removed			= true;
+	m_callback_removed = true;
 }
 
-void CObjectActionUnstrappingToIdle::initialize		()
+void CObjectActionUnstrappingToIdle::initialize()
 {
-	inherited::initialize				();
+	inherited::initialize();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
-	if ( object().inventory().ActiveItem() )
-		stop_hiding_operation_if_any	( );
+	if (object().inventory().ActiveItem())
+		stop_hiding_operation_if_any();
 
-	m_callback_removed			= false;
+	m_callback_removed = false;
 
-	object().animation().torso().add_callback	(
+	object().animation().torso().add_callback(
 		CStalkerAnimationPair::CALLBACK_ID(
 			this,
 			&CObjectActionUnstrappingToIdle::on_animation_end
@@ -716,33 +716,33 @@ void CObjectActionUnstrappingToIdle::initialize		()
 	);
 }
 
-void CObjectActionUnstrappingToIdle::execute			()
+void CObjectActionUnstrappingToIdle::execute()
 {
 	inherited::execute();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
-	prevent_weapon_state_switch_ugly	( );
+	prevent_weapon_state_switch_ugly();
 }
 
-void CObjectActionUnstrappingToIdle::finalize		()
+void CObjectActionUnstrappingToIdle::finalize()
 {
-	inherited::finalize					();
+	inherited::finalize();
 
 	if (!m_callback_removed) {
-		object().animation().torso().remove_callback	(
+		object().animation().torso().remove_callback(
 			CStalkerAnimationPair::CALLBACK_ID(
 				this,
 				&CObjectActionUnstrappingToIdle::on_animation_end
 			)
 		);
 
-		m_callback_removed		= true;
+		m_callback_removed = true;
 	}
 	else {
-		VERIFY					(
+		VERIFY(
 			!object().animation().torso().callback(
 				CStalkerAnimationPair::CALLBACK_ID(
 					this,
@@ -757,43 +757,43 @@ void CObjectActionUnstrappingToIdle::finalize		()
 // CObjectActionQueueWait
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionQueueWait::CObjectActionQueueWait	(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, _condition_type type, LPCSTR action_name) :
-	inherited				(item,owner,storage,action_name),
-	m_type					(type)
+CObjectActionQueueWait::CObjectActionQueueWait(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, _condition_type type, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name),
+	m_type(type)
 {
-	m_magazined		= smart_cast<CWeaponMagazined*>(item);
+	m_magazined = smart_cast<CWeaponMagazined*>(item);
 }
 
-void CObjectActionQueueWait::initialize		()
+void CObjectActionQueueWait::initialize()
 {
-	inherited::inherited::initialize	();
+	inherited::inherited::initialize();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 }
 
-void CObjectActionQueueWait::execute			()
+void CObjectActionQueueWait::execute()
 {
-	inherited::execute		();
+	inherited::execute();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
 	if (completed())
 		m_magazined->StopedAfterQueueFired(false);
 }
 
-void CObjectActionQueueWait::finalize		()
+void CObjectActionQueueWait::finalize()
 {
-	inherited::finalize		();
-	
+	inherited::finalize();
+
 	//VERIFY						(m_item);
 	//VERIFY						(object().inventory().ActiveItem());
 	//VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
-	if ( (object().inventory().ActiveItem() == m_magazined) && !completed())
+	if ((object().inventory().ActiveItem() == m_magazined) && !completed())
 		m_magazined->StopedAfterQueueFired(false);
 }
 
@@ -801,83 +801,83 @@ void CObjectActionQueueWait::finalize		()
 // CObjectActionSwitch
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionSwitch::CObjectActionSwitch	(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, _condition_type type, LPCSTR action_name) :
-	inherited		(item,owner,storage,action_name),
-	m_type			(type)
+CObjectActionSwitch::CObjectActionSwitch(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, _condition_type type, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name),
+	m_type(type)
 {
 }
 
-void CObjectActionSwitch::initialize		()
+void CObjectActionSwitch::initialize()
 {
-	inherited::initialize	();
+	inherited::initialize();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 }
 
-void CObjectActionSwitch::execute			()
+void CObjectActionSwitch::execute()
 {
-	inherited::execute		();
+	inherited::execute();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 }
 
-void CObjectActionSwitch::finalize		()
+void CObjectActionSwitch::finalize()
 {
-	inherited::finalize		();
+	inherited::finalize();
 }
 
 //////////////////////////////////////////////////////////////////////////
 // CObjectActionDrop
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionDrop::CObjectActionDrop	(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, LPCSTR action_name) :
-	inherited		(item,owner,storage,action_name)
+CObjectActionDrop::CObjectActionDrop(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name)
 {
 }
 
-void CObjectActionDrop::initialize		()
+void CObjectActionDrop::initialize()
 {
-	inherited::initialize	();
+	inherited::initialize();
 	if (!m_item || !m_item->object().H_Parent() || (m_object->ID() != m_item->object().H_Parent()->ID()))
 		return;
 
 	NET_Packet				P;
-	m_object->u_EventGen	(P,GE_OWNERSHIP_REJECT,m_object->ID());
-	P.w_u16					(u16(m_item->object().ID()));
-	m_object->u_EventSend	(P);
+	m_object->u_EventGen(P, GE_OWNERSHIP_REJECT, m_object->ID());
+	P.w_u16(u16(m_item->object().ID()));
+	m_object->u_EventSend(P);
 }
 
 //////////////////////////////////////////////////////////////////////////
 // CObjectActionAim
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionAim::CObjectActionAim			(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, _condition_type condition_id, _value_type value, LPCSTR action_name) :
-	inherited							(item,owner,storage,condition_id,value,action_name)
+CObjectActionAim::CObjectActionAim(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, _condition_type condition_id, _value_type value, LPCSTR action_name) :
+	inherited(item, owner, storage, condition_id, value, action_name)
 {
-	m_weapon					= smart_cast<CWeaponMagazined*>(m_item);
-//	VERIFY						(m_weapon);
+	m_weapon = smart_cast<CWeaponMagazined*>(m_item);
+	//	VERIFY						(m_weapon);
 }
 
-void CObjectActionAim::initialize			()
+void CObjectActionAim::initialize()
 {
-	inherited::inherited::initialize	();
+	inherited::inherited::initialize();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 }
 
-void CObjectActionAim::execute				()
+void CObjectActionAim::execute()
 {
-	inherited::execute					();
+	inherited::execute();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
 	if (m_weapon && completed())
 		m_weapon->StopedAfterQueueFired(false);
@@ -887,51 +887,51 @@ void CObjectActionAim::execute				()
 // CObjectActionIdle
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionIdle::CObjectActionIdle(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, LPCSTR action_name) :
-	inherited			(item,owner,storage,action_name)
+CObjectActionIdle::CObjectActionIdle(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name)
 {
 }
 
-void CObjectActionIdle::initialize	()
+void CObjectActionIdle::initialize()
 {
 	inherited::initialize();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
 	if (m_storage->property(ObjectHandlerSpace::eWorldPropertyUseEnough))
-		object().CObjectHandler::set_goal(MonsterSpace::eObjectActionActivate,object().inventory().ActiveItem());
-	m_storage->set_property	(ObjectHandlerSpace::eWorldPropertyUseEnough,false);
+		object().CObjectHandler::set_goal(MonsterSpace::eObjectActionActivate, object().inventory().ActiveItem());
+	m_storage->set_property(ObjectHandlerSpace::eWorldPropertyUseEnough, false);
 }
 
 //////////////////////////////////////////////////////////////////////////
 // CObjectActionIdleMissile
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionIdleMissile::CObjectActionIdleMissile(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, LPCSTR action_name) :
-	inherited			(item,owner,storage,action_name)
+CObjectActionIdleMissile::CObjectActionIdleMissile(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name)
 {
 }
 
-void CObjectActionIdleMissile::initialize	()
+void CObjectActionIdleMissile::initialize()
 {
 	inherited::initialize();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
-	m_storage->set_property		(
-		object().planner().uid(m_item->object().ID(),ObjectHandlerSpace::eWorldPropertyThrowStarted),
+	m_storage->set_property(
+		object().planner().uid(m_item->object().ID(), ObjectHandlerSpace::eWorldPropertyThrowStarted),
 		false
 	);
-	m_storage->set_property		(
-		object().planner().uid(m_item->object().ID(),ObjectHandlerSpace::eWorldPropertyThrowIdle),
+	m_storage->set_property(
+		object().planner().uid(m_item->object().ID(), ObjectHandlerSpace::eWorldPropertyThrowIdle),
 		false
 	);
-	m_storage->set_property		(
-		object().planner().uid(m_item->object().ID(),ObjectHandlerSpace::eWorldPropertyFiring1),
+	m_storage->set_property(
+		object().planner().uid(m_item->object().ID(), ObjectHandlerSpace::eWorldPropertyFiring1),
 		false
 	);
 }
@@ -940,43 +940,43 @@ void CObjectActionIdleMissile::initialize	()
 // CObjectActionThrowMissile
 //////////////////////////////////////////////////////////////////////////
 
-CObjectActionThrowMissile::CObjectActionThrowMissile	(CInventoryItem *item, CAI_Stalker *owner, CPropertyStorage *storage, LPCSTR action_name) :
-	inherited			(item,owner,storage,action_name)
+CObjectActionThrowMissile::CObjectActionThrowMissile(CInventoryItem* item, CAI_Stalker* owner, CPropertyStorage* storage, LPCSTR action_name) :
+	inherited(item, owner, storage, action_name)
 {
 }
 
-void CObjectActionThrowMissile::initialize	()
+void CObjectActionThrowMissile::initialize()
 {
 	inherited::initialize();
 
-	VERIFY						(m_item);
-	VERIFY						(object().inventory().ActiveItem());
-	VERIFY						(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
+	VERIFY(m_item);
+	VERIFY(object().inventory().ActiveItem());
+	VERIFY(object().inventory().ActiveItem()->object().ID() == m_item->object().ID());
 
-	object().inventory().Action	(kWPN_ZOOM,	CMD_START);
+	object().inventory().Action(kWPN_ZOOM, CMD_START);
 
 	float						distance = object().throw_target().distance_to(object().Position());
 	if (distance > 45) {
-		set_inertia_time		(2500);
+		set_inertia_time(2500);
 		return;
 	}
 
 	if (distance > 30) {
-		set_inertia_time		(2000);
+		set_inertia_time(2000);
 		return;
 	}
 
 	if (distance > 15) {
-		set_inertia_time		(1500);
+		set_inertia_time(1500);
 		return;
 	}
 
-	set_inertia_time			(1000);
+	set_inertia_time(1000);
 }
 
-void CObjectActionThrowMissile::execute		()
+void CObjectActionThrowMissile::execute()
 {
-	inherited::execute		();
+	inherited::execute();
 	if (completed())
-		object().inventory().Action	(kWPN_ZOOM,CMD_STOP);
+		object().inventory().Action(kWPN_ZOOM, CMD_STOP);
 }

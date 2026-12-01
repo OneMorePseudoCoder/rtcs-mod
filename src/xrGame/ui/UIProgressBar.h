@@ -9,7 +9,7 @@ class CUIProgressBar : public CUIWindow
 	friend class		CUIXmlInit;
 	typedef CUIWindow	inherited;
 protected:
-//	bool				m_bIsHorizontal;
+	//	bool				m_bIsHorizontal;
 	enum EOrientMode
 	{
 		om_horz = 0,
@@ -24,12 +24,12 @@ protected:
 	float				m_MaxPos;
 
 	float				m_CurrentLength;
-	
+
 	bool				m_bBackgroundPresent;
 	Fvector2			m_BackgroundOffset;
 	u32					m_last_render_frame;
 	void				UpdateProgressBar();
-	
+
 public:
 	bool				m_bUseColor;
 	Fcolor				m_minColor;
@@ -40,25 +40,23 @@ public:
 	CUIStatic			m_UIProgressItem;
 	CUIStatic			m_UIBackgroundItem;
 
+	CUIProgressBar();
+	virtual				~CUIProgressBar();
 
-						CUIProgressBar				();
-	virtual				~CUIProgressBar				();
+	void		InitProgressBar(Fvector2 pos, Fvector2 size, EOrientMode mode);
 
+	void				SetRange(float _Min, float _Max) { m_MinPos = _Min;  m_MaxPos = _Max; UpdateProgressBar(); }
+	float				GetRange_min() { return  m_MinPos; }
+	float				GetRange_max() { return  m_MaxPos; }
 
-			void		InitProgressBar				(Fvector2 pos, Fvector2 size, EOrientMode mode);
+	void				SetProgressPos(float _Pos);
+	float				GetProgressPos() { return m_ProgressPos.y; }
 
-	void				SetRange					(float _Min, float _Max)	{ m_MinPos = _Min;  m_MaxPos = _Max; UpdateProgressBar();}
-	float				GetRange_min				() 							{ return  m_MinPos; }
-	float				GetRange_max				() 							{ return  m_MaxPos; }
+	void				ShowBackground(bool status) { m_bBackgroundPresent = status; }
+	bool				IsShownBackground() { return m_bBackgroundPresent; }
 
-	void				SetProgressPos				(float _Pos);
-	float				GetProgressPos				()							{ return m_ProgressPos.y; }
-
-	void				ShowBackground				(bool status)				{ m_bBackgroundPresent = status; }
-	bool				IsShownBackground			()							{ return m_bBackgroundPresent; }
-
-	virtual void		Draw						();
-	virtual void		Update						();
+	virtual void		Draw();
+	virtual void		Update();
 
 	DECLARE_SCRIPT_REGISTER_FUNCTION
 };

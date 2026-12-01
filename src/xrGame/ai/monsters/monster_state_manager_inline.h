@@ -14,22 +14,22 @@ void CMonsterStateManagerAbstract::reinit()
 
 namespace detail
 { // helper function implemented in file alife_simulator.cpp
-	bool object_exists_in_alife_registry (u32 id);
+	bool object_exists_in_alife_registry(u32 id);
 } // namespace detail
 
 TEMPLATE_SPECIALIZATION
 void CMonsterStateManagerAbstract::update()
 {
 	// Lain: added
-	if ( !detail::object_exists_in_alife_registry (object->ID()) )
+	if (!detail::object_exists_in_alife_registry(object->ID()))
 	{
 		return;
 	}
 
-	if ( !object->g_Alive() )
+	if (!object->g_Alive())
 	{
-		return;		
-	}	
+		return;
+	}
 
 	execute();
 }
@@ -57,11 +57,12 @@ bool CMonsterStateManagerAbstract::can_eat()
 }
 
 TEMPLATE_SPECIALIZATION
-bool CMonsterStateManagerAbstract::check_state(u32 state_id) 
+bool CMonsterStateManagerAbstract::check_state(u32 state_id)
 {
 	if (prev_substate == state_id) {
 		if (!get_state_current()->check_completion())		return true;
-	} else {
+	}
+	else {
 		if (get_state(state_id)->check_start_conditions())	return true;
 	}
 
@@ -75,7 +76,7 @@ void CMonsterStateManagerAbstract::critical_finalize()
 }
 
 TEMPLATE_SPECIALIZATION
-EMonsterState CMonsterStateManagerAbstract::get_state_type() 
+EMonsterState CMonsterStateManagerAbstract::get_state_type()
 {
 	return inherited::get_state_type();
 }
@@ -83,12 +84,12 @@ EMonsterState CMonsterStateManagerAbstract::get_state_type()
 #ifdef DEBUG
 
 TEMPLATE_SPECIALIZATION
-void   CMonsterStateManagerAbstract::add_debug_info (debug::text_tree& root_s) 
-{ 
-	CState<_Object>::add_debug_info(root_s); 
+void   CMonsterStateManagerAbstract::add_debug_info(debug::text_tree& root_s)
+{
+	CState<_Object>::add_debug_info(root_s);
 }
 
 #endif
 
-#undef CMonsterStateManagerAbstract 
+#undef CMonsterStateManagerAbstract
 #undef TEMPLATE_SPECIALIZATION

@@ -1,5 +1,5 @@
 // HUDCrosshair.h:  крестик прицела, отображающий текущую дисперсию
-// 
+//
 //////////////////////////////////////////////////////////////////////
 
 #pragma once
@@ -8,8 +8,7 @@
 
 #include "ui_defs.h"
 
-
-class CHUDCrosshair	
+class CHUDCrosshair
 {
 private:
 	float			cross_length_perc;
@@ -27,15 +26,15 @@ private:
 public:
 	u32				cross_color;
 
-					CHUDCrosshair	();
-					~CHUDCrosshair	();
+	CHUDCrosshair();
+	~CHUDCrosshair();
 
-			void	OnRender		(const float& x, const float& y);
-			void	SetDispersion	(float disp);
+	void	OnRender(const float& x, const float& y);
+	void	SetDispersion(float disp);
 #ifdef DEBUG
-			void	SetFirstBulletDispertion(float fbdisp);
-			void	OnRenderFirstBulletDispertion();
+	void	SetFirstBulletDispertion(float fbdisp);
+	void	OnRenderFirstBulletDispertion();
 #endif
 
-			void	Load			();
+	void	Load();
 };

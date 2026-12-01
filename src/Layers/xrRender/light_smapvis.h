@@ -3,7 +3,7 @@
 class smapvis : public R_feedback
 {
 public:
-	enum			
+	enum
 	{
 		state_counting = 0,
 		state_working = 1,
@@ -34,5 +34,5 @@ public:
 
 	IC bool sleep() { return Device.dwFrame > frame_sleep; }
 
-	virtual void rfeedback_static(dxRender_Visual*	V);
+	virtual void rfeedback_static(dxRender_Visual* V);
 };

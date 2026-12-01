@@ -35,4 +35,3 @@
 #include "../xrcore/xr_resource.h"
 
 #endif
-

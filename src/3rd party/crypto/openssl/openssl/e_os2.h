@@ -7,7 +7,7 @@
  * are met:
  *
  * 1. Redistributions of source code must retain the above copyright
- *    notice, this list of conditions and the following disclaimer. 
+ *    notice, this list of conditions and the following disclaimer.
  *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in
@@ -62,15 +62,15 @@
 extern "C" {
 #endif
 
-/******************************************************************************
- * Detect operating systems.  This probably needs completing.
- * The result is that at least one OPENSSL_SYS_os macro should be defined.
- * However, if none is defined, Unix is assumed.
- **/
+	/******************************************************************************
+	 * Detect operating systems.  This probably needs completing.
+	 * The result is that at least one OPENSSL_SYS_os macro should be defined.
+	 * However, if none is defined, Unix is assumed.
+	 **/
 
 #define OPENSSL_SYS_UNIX
 
-/* ----------------------- Macintosh, before MacOS X ----------------------- */
+	 /* ----------------------- Macintosh, before MacOS X ----------------------- */
 #if defined(__MWERKS__) && defined(macintosh) || defined(OPENSSL_SYSNAME_MAC)
 # undef OPENSSL_SYS_UNIX
 # define OPENSSL_SYS_MACINTOSH_CLASSIC
@@ -91,8 +91,8 @@ extern "C" {
 # define OPENSSL_SYS_MSDOS
 #endif
 
-/* For 32 bit environment, there seems to be the CygWin environment and then
-   all the others that try to do the same thing Microsoft does... */
+   /* For 32 bit environment, there seems to be the CygWin environment and then
+	  all the others that try to do the same thing Microsoft does... */
 #if defined(OPENSSL_SYSNAME_UWIN)
 # undef OPENSSL_SYS_UNIX
 # define OPENSSL_SYS_WIN32_UWIN
@@ -116,7 +116,7 @@ extern "C" {
 # endif
 #endif
 
-/* Anything that tries to look like Microsoft is "Windows" */
+	  /* Anything that tries to look like Microsoft is "Windows" */
 #if defined(OPENSSL_SYS_WIN32) || defined(OPENSSL_SYS_WINNT) || defined(OPENSSL_SYS_WINCE)
 # undef OPENSSL_SYS_UNIX
 # define OPENSSL_SYS_WINDOWS
@@ -131,13 +131,13 @@ extern "C" {
 #ifdef OPENSSL_SYS_WINDOWS
 # ifndef OPENSSL_OPT_WINDLL
 #  if defined(_WINDLL) /* This is used when building OpenSSL to indicate that
-                          DLL linkage should be used */
+						  DLL linkage should be used */
 #   define OPENSSL_OPT_WINDLL
 #  endif
 # endif
 #endif
 
-/* -------------------------------- OpenVMS -------------------------------- */
+						  /* -------------------------------- OpenVMS -------------------------------- */
 #if defined(__VMS) || defined(VMS) || defined(OPENSSL_SYSNAME_VMS)
 # undef OPENSSL_SYS_UNIX
 # define OPENSSL_SYS_VMS
@@ -206,8 +206,7 @@ extern "C" {
  * That's it for OS-specific stuff
  *****************************************************************************/
 
-
-/* Specials for I/O an exit */
+ /* Specials for I/O an exit */
 #ifdef OPENSSL_SYS_MSDOS
 # define OPENSSL_UNISTD_IO <io.h>
 # define OPENSSL_DECLARE_EXIT extern void exit(int);

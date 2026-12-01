@@ -93,12 +93,12 @@ namespace ALife {
 		eHitTypeStrike,
 		eHitTypeExplosion,
 		eHitTypeWound_2,		//knife's alternative fire
-//		eHitTypePhysicStrike,
+		//		eHitTypePhysicStrike,
 		eHitTypeLightBurn,
 		eHitTypeMax,
 	};
 
-	enum EInfluenceType	{
+	enum EInfluenceType {
 		infl_rad = u32(0),
 		infl_fire,
 		infl_acid,
@@ -139,45 +139,45 @@ namespace ALife {
 	};
 
 	//возможность подключения аддонов
-	enum EWeaponAddonStatus{
-		eAddonDisabled				= 0,	//нельзя присоеденить
-		eAddonPermanent				= 1,	//постоянно подключено по умолчанию
-		eAddonAttachable			= 2		//можно присоединять
+	enum EWeaponAddonStatus {
+		eAddonDisabled = 0,	//нельзя присоеденить
+		eAddonPermanent = 1,	//постоянно подключено по умолчанию
+		eAddonAttachable = 2		//можно присоединять
 	};
 
 	IC EHitType	g_tfString2HitType(LPCSTR caHitType)
 	{
-		if (!stricmp(caHitType,"burn"))
+		if (!stricmp(caHitType, "burn"))
 			return(eHitTypeBurn);
-		else if (!stricmp(caHitType,"light_burn"))
+		else if (!stricmp(caHitType, "light_burn"))
 			return(eHitTypeLightBurn);
-		else if (!stricmp(caHitType,"shock"))
-				return(eHitTypeShock);
-		else if (!stricmp(caHitType,"strike"))
-            	return(eHitTypeStrike);
-		else if (!stricmp(caHitType,"wound"))
-				return(eHitTypeWound);
-		else if (!stricmp(caHitType,"radiation"))
-				return(eHitTypeRadiation);
-		else if (!stricmp(caHitType,"telepatic"))
-				return(eHitTypeTelepatic);
-		else if (!stricmp(caHitType,"fire_wound"))
-				return(eHitTypeFireWound);
-		else if (!stricmp(caHitType,"chemical_burn"))
-				return(eHitTypeChemicalBurn);
-		else if (!stricmp(caHitType,"explosion"))
-				return(eHitTypeExplosion);
-		else if (!stricmp(caHitType,"wound_2"))
-				return(eHitTypeWound_2);
+		else if (!stricmp(caHitType, "shock"))
+			return(eHitTypeShock);
+		else if (!stricmp(caHitType, "strike"))
+			return(eHitTypeStrike);
+		else if (!stricmp(caHitType, "wound"))
+			return(eHitTypeWound);
+		else if (!stricmp(caHitType, "radiation"))
+			return(eHitTypeRadiation);
+		else if (!stricmp(caHitType, "telepatic"))
+			return(eHitTypeTelepatic);
+		else if (!stricmp(caHitType, "fire_wound"))
+			return(eHitTypeFireWound);
+		else if (!stricmp(caHitType, "chemical_burn"))
+			return(eHitTypeChemicalBurn);
+		else if (!stricmp(caHitType, "explosion"))
+			return(eHitTypeExplosion);
+		else if (!stricmp(caHitType, "wound_2"))
+			return(eHitTypeWound_2);
 		else
-				FATAL	("Unsupported hit type!");
+			FATAL("Unsupported hit type!");
 		NODEFAULT;
 #ifdef DEBUG
 		return(eHitTypeMax);
 #endif
 	}
 
-xr_token							hit_types_token							[ ];
+	xr_token							hit_types_token[];
 
 	IC LPCSTR g_cafHitType2String(EHitType tHitType)
 	{

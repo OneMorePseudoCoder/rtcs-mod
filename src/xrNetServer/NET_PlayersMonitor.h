@@ -22,10 +22,10 @@ private:
 public:
 	PlayersMonitor()
 	{
-	  now_iterating_in_net_players			= false;
-	  now_iterating_in_net_players_disconn	= false;
+		now_iterating_in_net_players = false;
+		now_iterating_in_net_players_disconn = false;
 #ifdef DEBUG
-	  iterator_thread_id					= 0;
+		iterator_thread_id = 0;
 #endif
 	}
 #ifdef DEBUG
@@ -42,13 +42,13 @@ public:
 	}
 #endif
 	template<typename ActionFunctor>
-	void ForEachClientDo					(ActionFunctor & functor)
+	void ForEachClientDo(ActionFunctor& functor)
 	{
 		//Msg("-S- Entering to csPlayers [%d]", GetCurrentThreadId());
 		csPlayers.Enter();
 		//LogStackTrace(
 		//	make_string("-S- Entered to csPlayers [%d]", GetCurrentThreadId()).c_str());
-		now_iterating_in_net_players	=	true;
+		now_iterating_in_net_players = true;
 #ifdef DEBUG
 		iterator_thread_id = GetCurrentThreadId();
 #endif
@@ -58,17 +58,17 @@ public:
 			VERIFY2(*i != NULL, "IClient ptr is NULL");
 			functor(*i);
 		}
-		now_iterating_in_net_players	=	false;
+		now_iterating_in_net_players = false;
 		//Msg("-S- Leaving from csPlayers [%d]", GetCurrentThreadId());
 		csPlayers.Leave();
 	}
-	void ForEachClientDo				(fastdelegate::FastDelegate1<IClient*, void> & fast_delegate)
+	void ForEachClientDo(fastdelegate::FastDelegate1<IClient*, void>& fast_delegate)
 	{
 		//Msg("-S- Entering to csPlayers [%d]", GetCurrentThreadId());
 		csPlayers.Enter();
 		//LogStackTrace(
 		//	make_string("-S- Entered to csPlayers [%d]", GetCurrentThreadId()).c_str());
-		now_iterating_in_net_players	=	true;
+		now_iterating_in_net_players = true;
 #ifdef DEBUG
 		iterator_thread_id = GetCurrentThreadId();
 #endif
@@ -78,19 +78,19 @@ public:
 			VERIFY2(*i != NULL, "IClient ptr is NULL");
 			fast_delegate(*i);
 		}
-		now_iterating_in_net_players	=	false;
+		now_iterating_in_net_players = false;
 		//Msg("-S- Leaving from csPlayers [%d]", GetCurrentThreadId());
 		csPlayers.Leave();
 	}
 	template<typename SearchPredicate, typename ActionFunctor>
-	u32	ForFoundClientsDo				(SearchPredicate const & predicate,	ActionFunctor & functor)
+	u32	ForFoundClientsDo(SearchPredicate const& predicate, ActionFunctor& functor)
 	{
 		u32 ret_count = 0;
 		//Msg("-S- Entering to csPlayers [%d]", GetCurrentThreadId());
 		csPlayers.Enter();
 		//LogStackTrace(
 		//	make_string("-S- Entered to csPlayers [%d]", GetCurrentThreadId()).c_str());
-		now_iterating_in_net_players	=	true;
+		now_iterating_in_net_players = true;
 #ifdef DEBUG
 		iterator_thread_id = GetCurrentThreadId();
 #endif
@@ -99,28 +99,28 @@ public:
 			net_Players.begin(),
 			players_endi,
 			predicate);
-		
+
 		while (temp_iter != players_endi)
 		{
 			VERIFY2(*temp_iter != NULL, "IClient ptr is NULL");
 			functor(*temp_iter);
 			temp_iter = std::find_if(++temp_iter, players_endi, predicate);
 		}
-		now_iterating_in_net_players	=	false;
+		now_iterating_in_net_players = false;
 		//Msg("-S- Leaving from csPlayers [%d]", GetCurrentThreadId());
 		csPlayers.Leave();
 		return ret_count;
 	}
-	
+
 	template<typename SearchPredicate>
-	IClient*	FindAndEraseClient				(SearchPredicate const & predicate)
+	IClient* FindAndEraseClient(SearchPredicate const& predicate)
 	{
 		//Msg("-S- Entering to csPlayers [%d]", GetCurrentThreadId());
 		csPlayers.Enter();
 		//LogStackTrace(
 		//	make_string("-S- Entered to csPlayers [%d]", GetCurrentThreadId()).c_str());
 		VERIFY(!now_iterating_in_net_players);
-		now_iterating_in_net_players	=	true;
+		now_iterating_in_net_players = true;
 #ifdef DEBUG
 		iterator_thread_id = GetCurrentThreadId();
 #endif
@@ -134,13 +134,13 @@ public:
 			ret_client = *client_iter;
 			net_Players.erase(client_iter);
 		}
-		now_iterating_in_net_players	=	false;
+		now_iterating_in_net_players = false;
 		//Msg("-S- Leaving from csPlayers [%d]", GetCurrentThreadId());
 		csPlayers.Leave();
 		return ret_client;
 	}
 	template<typename SearchPredicate>
-	IClient*	GetFoundClient					(SearchPredicate const & predicate)
+	IClient* GetFoundClient(SearchPredicate const& predicate)
 	{
 		//Msg("-S- Entering to csPlayers [%d]", GetCurrentThreadId());
 		csPlayers.Enter();
@@ -159,7 +159,7 @@ public:
 		csPlayers.Leave();
 		return ret_client;
 	}
-	void		AddNewClient					(IClient* new_client)
+	void		AddNewClient(IClient* new_client)
 	{
 		//Msg("-S- Entering to csPlayers [%d]", GetCurrentThreadId());
 		csPlayers.Enter();
@@ -249,7 +249,7 @@ public:
 		csPlayers.Leave();
 	}*/
 
-	u32			ClientsCount					()
+	u32			ClientsCount()
 	{
 		//Msg("-S- Entering to csPlayers [%d]", GetCurrentThreadId());
 		csPlayers.Enter();

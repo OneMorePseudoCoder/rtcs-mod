@@ -64,7 +64,7 @@ IC	void CStalkerAnimationManager::play_script_impl()
 	torso().reset();
 	legs().reset();
 
-	const CStalkerAnimationScript	&selected = assign_script_animation();
+	const CStalkerAnimationScript& selected = assign_script_animation();
 	script().animation(selected.animation());
 	if (selected.use_movement_controller())
 	{
@@ -98,7 +98,7 @@ IC	void CStalkerAnimationManager::play_script_impl()
 	torso().reset();
 	legs().reset();
 
-	const CStalkerAnimationScript	&selected = assign_script_animation();
+	const CStalkerAnimationScript& selected = assign_script_animation();
 	script().animation(selected.animation());
 	script().play(
 		m_skeleton_animated,
@@ -126,7 +126,7 @@ bool CStalkerAnimationManager::play_script()
 }
 
 #ifdef USE_HEAD_BONE_PART_FAKE
-IC	void CStalkerAnimationManager::play_global_impl(const MotionID &animation, bool const &animation_movement_controller)
+IC	void CStalkerAnimationManager::play_global_impl(const MotionID& animation, bool const& animation_movement_controller)
 {
 	torso().reset();
 	legs().reset();
@@ -149,7 +149,7 @@ IC	void CStalkerAnimationManager::play_global_impl(const MotionID &animation, bo
 	head().play(m_skeleton_animated, head_play_callback, false, false);
 }
 #else // USE_HEAD_BONE_PART_FAKE
-IC	void CStalkerAnimationManager::play_global_impl(const MotionID &animation, bool const &animation_movement_controller)
+IC	void CStalkerAnimationManager::play_global_impl(const MotionID& animation, bool const& animation_movement_controller)
 {
 	head().reset();
 	torso().reset();
@@ -163,7 +163,7 @@ IC	void CStalkerAnimationManager::play_global_impl(const MotionID &animation, bo
 bool CStalkerAnimationManager::play_global()
 {
 	bool					animation_movement_controller = false;
-	const MotionID			&global_animation = assign_global_animation(animation_movement_controller);
+	const MotionID& global_animation = assign_global_animation(animation_movement_controller);
 	if (!global_animation)
 	{
 		clear_unsafe_callbacks();
@@ -197,7 +197,7 @@ void CStalkerAnimationManager::play_legs()
 	if (!first_time && !result && legs().blend())
 	{
 		float				amount = legs().blend()->blendAmount;
-		m_previous_speed = (m_target_speed - m_previous_speed)*amount + m_previous_speed;
+		m_previous_speed = (m_target_speed - m_previous_speed) * amount + m_previous_speed;
 	}
 
 	legs().play(m_skeleton_animated, legs_play_callback, false, false, !fis_zero(m_target_speed));
@@ -205,7 +205,7 @@ void CStalkerAnimationManager::play_legs()
 	if (result && legs().blend())
 	{
 		float				amount = legs().blend()->blendAmount;
-		speed = (m_target_speed - m_previous_speed)*amount + m_previous_speed;
+		speed = (m_target_speed - m_previous_speed) * amount + m_previous_speed;
 	}
 
 	if (fis_zero(speed))

@@ -44,7 +44,7 @@ namespace GameObject {
 		eOnItemDrop,
 
 		eScriptAnimation,
-		
+
 		eTraderGlobalAnimationRequest,
 		eTraderHeadAnimationRequest,
 		eTraderSoundEnd,
@@ -55,4 +55,3 @@ namespace GameObject {
 		eDummy = u32(-1),
 	};
 };
-

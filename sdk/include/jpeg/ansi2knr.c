@@ -29,8 +29,8 @@ program under the GPL.
 ---------- Here is the GNU GPL file COPYLEFT, referred to above ----------
 ----- These terms do NOT apply to the JPEG software itself; see README ------
 
-		    GHOSTSCRIPT GENERAL PUBLIC LICENSE
-		    (Clarified 11 Feb 1988)
+			GHOSTSCRIPT GENERAL PUBLIC LICENSE
+			(Clarified 11 Feb 1988)
 
  Copyright (C) 1988 Richard M. Stallman
  Everyone is permitted to copy and distribute verbatim copies of this
@@ -65,7 +65,6 @@ introduced by others will not reflect on our reputation.
 Inc.) make the following terms which say what you must do to be allowed
 to distribute or change Ghostscript.
 
-
 			COPYING POLICIES
 
   1. You may copy and distribute verbatim copies of Ghostscript source
@@ -83,19 +82,19 @@ physical act of transferring a copy.
 it, and copy and distribute such modifications under the terms of
 Paragraph 1 above, provided that you also do the following:
 
-    a) cause the modified files to carry prominent notices stating
-    that you changed the files and the date of any change; and
+	a) cause the modified files to carry prominent notices stating
+	that you changed the files and the date of any change; and
 
-    b) cause the whole of any work that you distribute or publish,
-    that in whole or in part contains or is a derivative of Ghostscript
-    or any part thereof, to be licensed at no charge to all third
-    parties on terms identical to those contained in this License
-    Agreement (except that you may choose to grant more extensive
-    warranty protection to some or all third parties, at your option).
+	b) cause the whole of any work that you distribute or publish,
+	that in whole or in part contains or is a derivative of Ghostscript
+	or any part thereof, to be licensed at no charge to all third
+	parties on terms identical to those contained in this License
+	Agreement (except that you may choose to grant more extensive
+	warranty protection to some or all third parties, at your option).
 
-    c) You may charge a distribution fee for the physical act of
-    transferring a copy, and you may at your option offer warranty
-    protection in exchange for a fee.
+	c) You may charge a distribution fee for the physical act of
+	transferring a copy, and you may at your option offer warranty
+	protection in exchange for a fee.
 
 Mere aggregation of another unrelated program with this program (or its
 derivative) on a volume of a storage or distribution medium does not bring
@@ -106,20 +105,20 @@ of it, under Paragraph 2) in object code or executable form under the
 terms of Paragraphs 1 and 2 above provided that you also do one of the
 following:
 
-    a) accompany it with the complete corresponding machine-readable
-    source code, which must be distributed under the terms of
-    Paragraphs 1 and 2 above; or,
+	a) accompany it with the complete corresponding machine-readable
+	source code, which must be distributed under the terms of
+	Paragraphs 1 and 2 above; or,
 
-    b) accompany it with a written offer, valid for at least three
-    years, to give any third party free (except for a nominal
-    shipping charge) a complete machine-readable copy of the
-    corresponding source code, to be distributed under the terms of
-    Paragraphs 1 and 2 above; or,
+	b) accompany it with a written offer, valid for at least three
+	years, to give any third party free (except for a nominal
+	shipping charge) a complete machine-readable copy of the
+	corresponding source code, to be distributed under the terms of
+	Paragraphs 1 and 2 above; or,
 
-    c) accompany it with the information you received as to where the
-    corresponding source code may be obtained.  (This alternative is
-    allowed only for noncommercial distribution and only if you
-    received the program in object code or executable form alone.)
+	c) accompany it with the information you received as to where the
+	corresponding source code may be obtained.  (This alternative is
+	allowed only for noncommercial distribution and only if you
+	received the program in object code or executable form alone.)
 
 For an executable file, complete source code means all the source code for
 all modules it contains; but, as a special exception, it need not include
@@ -147,7 +146,7 @@ Your comments and suggestions about our licensing policies and our
 software are welcome!  Please contact the Free Software Foundation,
 Inc., 675 Mass Ave, Cambridge, MA 02139, or call (617) 876-3296.
 
-		       NO WARRANTY
+			   NO WARRANTY
 
   BECAUSE GHOSTSCRIPT IS LICENSED FREE OF CHARGE, WE PROVIDE ABSOLUTELY
 NO WARRANTY, TO THE EXTENT PERMITTED BY APPLICABLE STATE LAW.  EXCEPT
@@ -196,38 +195,38 @@ BY ANY OTHER PARTY.
  *	- Some macros that tinker with the syntax of the function header.
  */
 
-/*
- * The original and principal author of ansi2knr is L. Peter Deutsch
- * <ghost@aladdin.com>.  Other authors are noted in the change history
- * that follows (in reverse chronological order):
-	lpd 96-01-21 added code to cope with not HAVE_CONFIG_H and with
-		compilers that don't understand void, as suggested by
-		Tom Lane
-	lpd 96-01-15 changed to require that the first non-comment token
-		on the line following a function header be a left brace,
-		to reduce sensitivity to macros, as suggested by Tom Lane
-		<tgl@sss.pgh.pa.us>
-	lpd 95-06-22 removed #ifndefs whose sole purpose was to define
-		undefined preprocessor symbols as 0; changed all #ifdefs
-		for configuration symbols to #ifs
-	lpd 95-04-05 changed copyright notice to make it clear that
-		including ansi2knr in a program does not bring the entire
-		program under the GPL
-	lpd 94-12-18 added conditionals for systems where ctype macros
-		don't handle 8-bit characters properly, suggested by
-		Francois Pinard <pinard@iro.umontreal.ca>;
-		removed --varargs switch (this is now the default)
-	lpd 94-10-10 removed CONFIG_BROKETS conditional
-	lpd 94-07-16 added some conditionals to help GNU `configure',
-		suggested by Francois Pinard <pinard@iro.umontreal.ca>;
-		properly erase prototype args in function parameters,
-		contributed by Jim Avera <jima@netcom.com>;
-		correct error in writeblanks (it shouldn't erase EOLs)
-	lpd 89-xx-xx original version
- */
+ /*
+  * The original and principal author of ansi2knr is L. Peter Deutsch
+  * <ghost@aladdin.com>.  Other authors are noted in the change history
+  * that follows (in reverse chronological order):
+	 lpd 96-01-21 added code to cope with not HAVE_CONFIG_H and with
+		 compilers that don't understand void, as suggested by
+		 Tom Lane
+	 lpd 96-01-15 changed to require that the first non-comment token
+		 on the line following a function header be a left brace,
+		 to reduce sensitivity to macros, as suggested by Tom Lane
+		 <tgl@sss.pgh.pa.us>
+	 lpd 95-06-22 removed #ifndefs whose sole purpose was to define
+		 undefined preprocessor symbols as 0; changed all #ifdefs
+		 for configuration symbols to #ifs
+	 lpd 95-04-05 changed copyright notice to make it clear that
+		 including ansi2knr in a program does not bring the entire
+		 program under the GPL
+	 lpd 94-12-18 added conditionals for systems where ctype macros
+		 don't handle 8-bit characters properly, suggested by
+		 Francois Pinard <pinard@iro.umontreal.ca>;
+		 removed --varargs switch (this is now the default)
+	 lpd 94-10-10 removed CONFIG_BROKETS conditional
+	 lpd 94-07-16 added some conditionals to help GNU `configure',
+		 suggested by Francois Pinard <pinard@iro.umontreal.ca>;
+		 properly erase prototype args in function parameters,
+		 contributed by Jim Avera <jima@netcom.com>;
+		 correct error in writeblanks (it shouldn't erase EOLs)
+	 lpd 89-xx-xx original version
+  */
 
-/* Most of the conditionals here are to make ansi2knr work with */
-/* or without the GNU configure machinery. */
+  /* Most of the conditionals here are to make ansi2knr work with */
+  /* or without the GNU configure machinery. */
 
 #define _CRT_SECURE_NO_WARNINGS
 
@@ -259,7 +258,7 @@ BY ANY OTHER PARTY.
 #  include <strings.h>
 # else
 #  ifdef VMS
-    extern int strlen(), strncmp();
+extern int strlen(), strncmp();
 #  else
 #   include <string.h>
 #  endif
@@ -278,11 +277,11 @@ BY ANY OTHER PARTY.
 #  include <malloc.h>
 # else
 #  ifdef VMS
-     extern char *malloc();
-     extern void free();
+extern char* malloc();
+extern void free();
 #  else
-     extern char *malloc();
-     extern int free();
+extern char* malloc();
+extern int free();
 #  endif
 # endif
 
@@ -307,12 +306,12 @@ BY ANY OTHER PARTY.
 #define is_alpha(c) (is_ascii(c) && isalpha(c))
 #define is_alnum(c) (is_ascii(c) && isalnum(c))
 
-/* Scanning macros */
+ /* Scanning macros */
 #define isidchar(ch) (is_alnum(ch) || (ch) == '_')
 #define isidfirstchar(ch) (is_alpha(ch) || (ch) == '_')
 
 /* Forward references */
-char *skipspace();
+char* skipspace();
 int writeblanks();
 int test1();
 int convert1();
@@ -320,13 +319,14 @@ int convert1();
 /* The main program */
 int
 main(argc, argv)
-    int argc;
-    char *argv[];
-{	FILE *in, *out;
+int argc;
+char* argv[];
+{
+	FILE* in, * out;
 #define bufsize 5000			/* arbitrary size */
-	char *buf;
-	char *line;
-	char *more;
+	char* buf;
+	char* line;
+	char* more;
 	/*
 	 * In previous versions, ansi2knr recognized a --varargs switch.
 	 * If this switch was supplied, ansi2knr would attempt to convert
@@ -337,19 +337,22 @@ main(argc, argv)
 	 */
 	int convert_varargs = 1;
 
-	if ( argc > 1 && argv[1][0] == '-' )
-	  {	if ( !strcmp(argv[1], "--varargs") )
-		  {	convert_varargs = 1;
+	if (argc > 1 && argv[1][0] == '-')
+	{
+		if (!strcmp(argv[1], "--varargs"))
+		{
+			convert_varargs = 1;
 			argc--;
 			argv++;
-		  }
+		}
 		else
-		  {	fprintf(stderr, "Unrecognized switch: %s\n", argv[1]);
+		{
+			fprintf(stderr, "Unrecognized switch: %s\n", argv[1]);
 			exit(1);
-		  }
-	  }
-	switch ( argc )
-	   {
+		}
+	}
+	switch (argc)
+	{
 	default:
 		printf("Usage: ansi2knr input_file [output_file]\n");
 		exit(0);
@@ -358,67 +361,69 @@ main(argc, argv)
 		break;
 	case 3:
 		out = fopen(argv[2], "w");
-		if ( out == NULL )
-		   {	fprintf(stderr, "Cannot open output file %s\n", argv[2]);
+		if (out == NULL)
+		{
+			fprintf(stderr, "Cannot open output file %s\n", argv[2]);
 			exit(1);
-		   }
-	   }
+		}
+	}
 	in = fopen(argv[1], "r");
-	if ( in == NULL )
-	   {	fprintf(stderr, "Cannot open input file %s\n", argv[1]);
+	if (in == NULL)
+	{
+		fprintf(stderr, "Cannot open input file %s\n", argv[1]);
 		exit(1);
-	   }
+	}
 	fprintf(out, "#line 1 \"%s\"\n", argv[1]);
 	buf = malloc(bufsize);
 	line = buf;
-	while ( fgets(line, (unsigned)(buf + bufsize - line), in) != NULL )
-	   {
-test:		line += strlen(line);
-		switch ( test1(buf) )
-		   {
+	while (fgets(line, (unsigned)(buf + bufsize - line), in) != NULL)
+	{
+	test:		line += strlen(line);
+		switch (test1(buf))
+		{
 		case 2:			/* a function header */
 			convert1(buf, out, 1, convert_varargs);
 			break;
 		case 1:			/* a function */
 			/* Check for a { at the start of the next line. */
 			more = ++line;
-f:			if ( line >= buf + (bufsize - 1) ) /* overflow check */
-			  goto wl;
-			if ( fgets(line, (unsigned)(buf + bufsize - line), in) == NULL )
-			  goto wl;
-			switch ( *skipspace(more, 1) )
-			  {
-			  case '{':
-			    /* Definitely a function header. */
-			    convert1(buf, out, 0, convert_varargs);
-			    fputs(more, out);
-			    break;
-			  case 0:
-			    /* The next line was blank or a comment: */
-			    /* keep scanning for a non-comment. */
-			    line += strlen(line);
-			    goto f;
-			  default:
-			    /* buf isn't a function header, but */
-			    /* more might be. */
-			    fputs(buf, out);
-			    strcpy(buf, more);
-			    line = buf;
-			    goto test;
-			  }
+		f:			if (line >= buf + (bufsize - 1)) /* overflow check */
+			goto wl;
+		if (fgets(line, (unsigned)(buf + bufsize - line), in) == NULL)
+			goto wl;
+		switch (*skipspace(more, 1))
+		{
+		case '{':
+			/* Definitely a function header. */
+			convert1(buf, out, 0, convert_varargs);
+			fputs(more, out);
 			break;
+		case 0:
+			/* The next line was blank or a comment: */
+			/* keep scanning for a non-comment. */
+			line += strlen(line);
+			goto f;
+		default:
+			/* buf isn't a function header, but */
+			/* more might be. */
+			fputs(buf, out);
+			strcpy(buf, more);
+			line = buf;
+			goto test;
+		}
+		break;
 		case -1:		/* maybe the start of a function */
-			if ( line != buf + (bufsize - 1) ) /* overflow check */
-			  continue;
+			if (line != buf + (bufsize - 1)) /* overflow check */
+				continue;
 			/* falls through */
 		default:		/* not a function */
-wl:			fputs(buf, out);
+		wl:			fputs(buf, out);
 			break;
-		   }
+		}
 		line = buf;
-	   }
-	if ( line != buf )
-	  fputs(buf, out);
+	}
+	if (line != buf)
+		fputs(buf, out);
 	free(buf);
 	fclose(out);
 	fclose(in);
@@ -426,23 +431,26 @@ wl:			fputs(buf, out);
 }
 
 /* Skip over space and comments, in either direction. */
-char *
+char*
 skipspace(p, dir)
-    register char *p;
-    register int dir;			/* 1 for forward, -1 for backward */
-{	for ( ; ; )
-	   {	while ( is_space(*p) )
-		  p += dir;
-		if ( !(*p == '/' && p[dir] == '*') )
-		  break;
-		p += dir;  p += dir;
-		while ( !(*p == '*' && p[dir] == '/') )
-		   {	if ( *p == 0 )
-			  return p;	/* multi-line comment?? */
+register char* p;
+register int dir;			/* 1 for forward, -1 for backward */
+{
+	for (; ; )
+	{
+		while (is_space(*p))
 			p += dir;
-		   }
+		if (!(*p == '/' && p[dir] == '*'))
+			break;
 		p += dir;  p += dir;
-	   }
+		while (!(*p == '*' && p[dir] == '/'))
+		{
+			if (*p == 0)
+				return p;	/* multi-line comment?? */
+			p += dir;
+		}
+		p += dir;  p += dir;
+	}
 	return p;
 }
 
@@ -452,12 +460,13 @@ skipspace(p, dir)
  */
 int
 writeblanks(start, end)
-    char *start;
-    char *end;
-{	char *p;
-	for ( p = start; p < end; p++ )
-	  if ( *p != '\r' && *p != '\n' )
-	    *p = ' ';
+char* start;
+char* end;
+{
+	char* p;
+	for (p = start; p < end; p++)
+		if (*p != '\r' && *p != '\n')
+			*p = ' ';
 	return 0;
 }
 
@@ -476,220 +485,238 @@ writeblanks(start, end)
  */
 int
 test1(buf)
-    char *buf;
-{	register char *p = buf;
-	char *bend;
-	char *endfn;
+char* buf;
+{
+	register char* p = buf;
+	char* bend;
+	char* endfn;
 	int contin;
 
-	if ( !isidfirstchar(*p) )
-	  return 0;		/* no name at left margin */
+	if (!isidfirstchar(*p))
+		return 0;		/* no name at left margin */
 	bend = skipspace(buf + strlen(buf) - 1, -1);
-	switch ( *bend )
-	   {
-	   case ';': contin = 0 /*2*/; break;
-	   case ')': contin = 1; break;
-	   case '{': return 0;		/* not a function */
-	   case '}': return 0;		/* not a function */
-	   default: contin = -1;
-	   }
-	while ( isidchar(*p) )
-	  p++;
+	switch (*bend)
+	{
+	case ';': contin = 0 /*2*/; break;
+	case ')': contin = 1; break;
+	case '{': return 0;		/* not a function */
+	case '}': return 0;		/* not a function */
+	default: contin = -1;
+	}
+	while (isidchar(*p))
+		p++;
 	endfn = p;
 	p = skipspace(p, 1);
-	if ( *p++ != '(' )
-	  return 0;		/* not a function */
+	if (*p++ != '(')
+		return 0;		/* not a function */
 	p = skipspace(p, 1);
-	if ( *p == ')' )
-	  return 0;		/* no parameters */
+	if (*p == ')')
+		return 0;		/* no parameters */
 	/* Check that the apparent function name isn't a keyword. */
 	/* We only need to check for keywords that could be followed */
 	/* by a left parenthesis (which, unfortunately, is most of them). */
-	   {	static char *words[] =
-		   {	"asm", "auto", "case", "char", "const", "double",
-			"extern", "float", "for", "if", "int", "long",
-			"register", "return", "short", "signed", "sizeof",
-			"static", "switch", "typedef", "unsigned",
-			"void", "volatile", "while", 0
-		   };
-		char **key = words;
-		char *kp;
+	{
+		static char* words[] =
+		{ "asm", "auto", "case", "char", "const", "double",
+		 "extern", "float", "for", "if", "int", "long",
+		 "register", "return", "short", "signed", "sizeof",
+		 "static", "switch", "typedef", "unsigned",
+		 "void", "volatile", "while", 0
+		};
+		char** key = words;
+		char* kp;
 		int len = endfn - buf;
 
-		while ( (kp = *key) != 0 )
-		   {	if ( strlen(kp) == len && !strncmp(kp, buf, len) )
-			  return 0;	/* name is a keyword */
+		while ((kp = *key) != 0)
+		{
+			if (strlen(kp) == len && !strncmp(kp, buf, len))
+				return 0;	/* name is a keyword */
 			key++;
-		   }
-	   }
+		}
+	}
 	return contin;
 }
 
 /* Convert a recognized function definition or header to K&R syntax. */
 int
 convert1(buf, out, header, convert_varargs)
-    char *buf;
-    FILE *out;
-    int header;			/* Boolean */
-    int convert_varargs;	/* Boolean */
-{	char *endfn;
-	register char *p;
-	char **breaks;
+char* buf;
+FILE* out;
+int header;			/* Boolean */
+int convert_varargs;	/* Boolean */
+{
+	char* endfn;
+	register char* p;
+	char** breaks;
 	unsigned num_breaks = 2;	/* for testing */
-	char **btop;
-	char **bp;
-	char **ap;
-	char *vararg = 0;
+	char** btop;
+	char** bp;
+	char** ap;
+	char* vararg = 0;
 
 	/* Pre-ANSI implementations don't agree on whether strchr */
 	/* is called strchr or index, so we open-code it here. */
-	for ( endfn = buf; *(endfn++) != '('; )
-	  ;
+	for (endfn = buf; *(endfn++) != '('; )
+		;
 top:	p = endfn;
-	breaks = (char **)malloc(sizeof(char *) * num_breaks * 2);
-	if ( breaks == 0 )
-	   {	/* Couldn't allocate break table, give up */
+	breaks = (char**)malloc(sizeof(char*) * num_breaks * 2);
+	if (breaks == 0)
+	{	/* Couldn't allocate break table, give up */
 		fprintf(stderr, "Unable to allocate break table!\n");
 		fputs(buf, out);
 		return -1;
-	   }
+	}
 	btop = breaks + num_breaks * 2 - 2;
 	bp = breaks;
 	/* Parse the argument list */
 	do
-	   {	int level = 0;
-		char *lp = NULL;
-		char *rp = NULL;
-		char *end = NULL;
+	{
+		int level = 0;
+		char* lp = NULL;
+		char* rp = NULL;
+		char* end = NULL;
 
-		if ( bp >= btop )
-		   {	/* Filled up break table. */
-			/* Allocate a bigger one and start over. */
-			free((char *)breaks);
+		if (bp >= btop)
+		{	/* Filled up break table. */
+		 /* Allocate a bigger one and start over. */
+			free((char*)breaks);
 			num_breaks <<= 1;
 			goto top;
-		   }
+		}
 		*bp++ = p;
 		/* Find the end of the argument */
-		for ( ; end == NULL; p++ )
-		   {	switch(*p)
-			   {
-			   case ',':
-				if ( !level ) end = p;
+		for (; end == NULL; p++)
+		{
+			switch (*p)
+			{
+			case ',':
+				if (!level) end = p;
 				break;
-			   case '(':
-				if ( !level ) lp = p;
+			case '(':
+				if (!level) lp = p;
 				level++;
 				break;
-			   case ')':
-				if ( --level < 0 ) end = p;
+			case ')':
+				if (--level < 0) end = p;
 				else rp = p;
 				break;
-			   case '/':
+			case '/':
 				p = skipspace(p, 1) - 1;
 				break;
-			   default:
+			default:
 				;
-			   }
-		   }
+			}
+		}
 		/* Erase any embedded prototype parameters. */
-		if ( lp )
-		  writeblanks(lp + 1, rp);
+		if (lp)
+			writeblanks(lp + 1, rp);
 		p--;			/* back up over terminator */
 		/* Find the name being declared. */
 		/* This is complicated because of procedure and */
 		/* array modifiers. */
-		for ( ; ; )
-		   {	p = skipspace(p - 1, -1);
-			switch ( *p )
-			   {
-			   case ']':	/* skip array dimension(s) */
-			   case ')':	/* skip procedure args OR name */
-			   {	int level = 1;
-				while ( level )
-				 switch ( *--p )
-				   {
-				   case ']': case ')': level++; break;
-				   case '[': case '(': level--; break;
-				   case '/': p = skipspace(p, -1) + 1; break;
-				   default: ;
-				   }
-			   }
-				if ( *p == '(' && *skipspace(p + 1, 1) == '*' )
-				   {	/* We found the name being declared */
-					while ( !isidfirstchar(*p) )
-					  p = skipspace(p, 1) + 1;
-					goto found;
-				   }
-				break;
-			   default:
+		for (; ; )
+		{
+			p = skipspace(p - 1, -1);
+			switch (*p)
+			{
+			case ']':	/* skip array dimension(s) */
+			case ')':	/* skip procedure args OR name */
+			{
+				int level = 1;
+				while (level)
+					switch (*--p)
+					{
+					case ']': case ')': level++; break;
+					case '[': case '(': level--; break;
+					case '/': p = skipspace(p, -1) + 1; break;
+					default:;
+					}
+			}
+			if (*p == '(' && *skipspace(p + 1, 1) == '*')
+			{	/* We found the name being declared */
+				while (!isidfirstchar(*p))
+					p = skipspace(p, 1) + 1;
 				goto found;
-			   }
-		   }
-found:		if ( *p == '.' && p[-1] == '.' && p[-2] == '.' )
-		  {	if ( convert_varargs )
-			  {	*bp++ = "va_alist";
-				vararg = p-2;
-			  }
-			else
-			  {	p++;
-				if ( bp == breaks + 1 )	/* sole argument */
-				  writeblanks(breaks[0], p);
-				else
-				  writeblanks(bp[-1] - 1, p);
-				bp--;
-			  }
-		   }
+			}
+			break;
+			default:
+				goto found;
+			}
+		}
+	found:		if (*p == '.' && p[-1] == '.' && p[-2] == '.')
+	{
+		if (convert_varargs)
+		{
+			*bp++ = "va_alist";
+			vararg = p - 2;
+		}
 		else
-		   {	while ( isidchar(*p) ) p--;
-			*bp++ = p+1;
-		   }
-		p = end;
-	   }
-	while ( *p++ == ',' );
+		{
+			p++;
+			if (bp == breaks + 1)	/* sole argument */
+				writeblanks(breaks[0], p);
+			else
+				writeblanks(bp[-1] - 1, p);
+			bp--;
+		}
+	}
+	else
+	{
+		while (isidchar(*p)) p--;
+		*bp++ = p + 1;
+	}
+	p = end;
+	} while (*p++ == ',');
 	*bp = p;
 	/* Make a special check for 'void' arglist */
-	if ( bp == breaks+2 )
-	   {	p = skipspace(breaks[0], 1);
-		if ( !strncmp(p, "void", 4) )
-		   {	p = skipspace(p+4, 1);
-			if ( p == breaks[2] - 1 )
-			   {	bp = breaks;	/* yup, pretend arglist is empty */
+	if (bp == breaks + 2)
+	{
+		p = skipspace(breaks[0], 1);
+		if (!strncmp(p, "void", 4))
+		{
+			p = skipspace(p + 4, 1);
+			if (p == breaks[2] - 1)
+			{
+				bp = breaks;	/* yup, pretend arglist is empty */
 				writeblanks(breaks[0], p + 1);
-			   }
-		   }
-	   }
+			}
+		}
+	}
 	/* Put out the function name and left parenthesis. */
 	p = buf;
-	while ( p != endfn ) putc(*p, out), p++;
+	while (p != endfn) putc(*p, out), p++;
 	/* Put out the declaration. */
-	if ( header )
-	  {	fputs(");", out);
-		for ( p = breaks[0]; *p; p++ )
-		  if ( *p == '\r' || *p == '\n' )
-		    putc(*p, out);
-	  }
+	if (header)
+	{
+		fputs(");", out);
+		for (p = breaks[0]; *p; p++)
+			if (*p == '\r' || *p == '\n')
+				putc(*p, out);
+	}
 	else
-	  {	for ( ap = breaks+1; ap < bp; ap += 2 )
-		  {	p = *ap;
-			while ( isidchar(*p) )
-			  putc(*p, out), p++;
-			if ( ap < bp - 1 )
-			  fputs(", ", out);
-		  }
+	{
+		for (ap = breaks + 1; ap < bp; ap += 2)
+		{
+			p = *ap;
+			while (isidchar(*p))
+				putc(*p, out), p++;
+			if (ap < bp - 1)
+				fputs(", ", out);
+		}
 		fputs(")  ", out);
 		/* Put out the argument declarations */
-		for ( ap = breaks+2; ap <= bp; ap += 2 )
-		  (*ap)[-1] = ';';
-		if ( vararg != 0 )
-		  {	*vararg = 0;
+		for (ap = breaks + 2; ap <= bp; ap += 2)
+			(*ap)[-1] = ';';
+		if (vararg != 0)
+		{
+			*vararg = 0;
 			fputs(breaks[0], out);		/* any prior args */
 			fputs("va_dcl", out);		/* the final arg */
 			fputs(bp[0], out);
-		  }
+		}
 		else
-		  fputs(breaks[0], out);
-	  }
-	free((char *)breaks);
+			fputs(breaks[0], out);
+	}
+	free((char*)breaks);
 	return 0;
 }

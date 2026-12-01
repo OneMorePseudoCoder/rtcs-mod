@@ -6,23 +6,23 @@
 #include "../../weighted_random.h"
 
 inline
-TTime   current_time () { return Device.dwTimeGlobal; }
+TTime   current_time() { return Device.dwTimeGlobal; }
 
 template<typename _Object>
 class CStateMonsterAttackOnRun : public CState<_Object> {
 	typedef CState<_Object> inherited;
 
 public:
-					CStateMonsterAttackOnRun		(_Object *obj);
+	CStateMonsterAttackOnRun(_Object* obj);
 
-	virtual	void	initialize						();
-	virtual	void	execute							();
-	virtual	void	finalize						();
-	virtual	void	critical_finalize				();
-	virtual void	remove_links					(CObject* object) { inherited::remove_links(object);}
+	virtual	void	initialize();
+	virtual	void	execute();
+	virtual	void	finalize();
+	virtual	void	critical_finalize();
+	virtual void	remove_links(CObject* object) { inherited::remove_links(object); }
 
-	virtual bool 	check_completion				();
-	virtual bool 	check_start_conditions			();
+	virtual bool 	check_completion();
+	virtual bool 	check_start_conditions();
 
 private:
 	enum			phaze { go_close, go_far, go_prepare };
@@ -39,10 +39,10 @@ private:
 	bool			m_can_do_rotation_jump;
 	bool			m_attacking;
 	TTime			m_attack_end_time;
-	
- 	bool			m_try_min_time;
- 	TTime			m_try_min_time_period;
- 	TTime			m_try_min_time_chosen_time;
+
+	bool			m_try_min_time;
+	TTime			m_try_min_time_period;
+	TTime			m_try_min_time_chosen_time;
 
 	Fvector			m_target;
 	u32				m_target_vertex;
@@ -59,22 +59,22 @@ private:
 	bool			m_is_jumping;
 	bool			m_reach_old_target;
 	TTime			m_reach_old_target_start_time;
-	CEntityAlive const*	m_enemy_to_attack;
+	CEntityAlive const* m_enemy_to_attack;
 
 private:
-	void			update_try_min_time				();
-	void			update_attack					();
-	void			update_movement_target			();
-	void			update_aim_side					();
-	void			calculate_predicted_enemy_pos	();
-	void			set_movement_phaze				(phaze new_phaze);
-	void			choose_next_atack_animation		();
-	void			select_prepare_fallback_target	();
-	virtual bool	check_control_start_conditions	(ControlCom::EControlType type);
+	void			update_try_min_time();
+	void			update_attack();
+	void			update_movement_target();
+	void			update_aim_side();
+	void			calculate_predicted_enemy_pos();
+	void			set_movement_phaze(phaze new_phaze);
+	void			choose_next_atack_animation();
+	void			select_prepare_fallback_target();
+	virtual bool	check_control_start_conditions(ControlCom::EControlType type);
 };
 
 inline
-bool				is_valid_point_to_move			(Fvector const & point);
+bool				is_valid_point_to_move(Fvector const& point);
 
 #include "monster_state_attack_on_run_inline.h"
 

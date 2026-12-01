@@ -34,25 +34,25 @@
 
 class CImageIterator
 {
-friend class CxImage;
+	friend class CxImage;
 protected:
 	int Itx, Ity;		// Counters
 	int Stepx, Stepy;
 	BYTE* IterImage;	//  Image pointer
-	CxImage *ima;
+	CxImage* ima;
 public:
 	// Constructors
-	CImageIterator ( void );
-	CImageIterator ( CxImage *image );
+	CImageIterator(void);
+	CImageIterator(CxImage* image);
 	operator CxImage* ();
 
 	// Iterators
-	BOOL ItOK ();
-	void Reset ();
-	void Upset ();
-	void SetRow(BYTE *buf, int n);
-	void GetRow(BYTE *buf, int n);
-	BYTE GetByte( ) { return IterImage[Itx]; }
+	BOOL ItOK();
+	void Reset();
+	void Upset();
+	void SetRow(BYTE* buf, int n);
+	void GetRow(BYTE* buf, int n);
+	BYTE GetByte() { return IterImage[Itx]; }
 	void SetByte(BYTE b) { IterImage[Itx] = b; }
 	BYTE* GetRow(void);
 	BYTE* GetRow(int n);
@@ -61,13 +61,13 @@ public:
 	BOOL NextByte();
 	BOOL PrevByte();
 
-	void SetSteps(int x, int y=0) {  Stepx = x; Stepy = y; }
-	void GetSteps(int *x, int *y) {  *x = Stepx; *y = Stepy; }
+	void SetSteps(int x, int y = 0) { Stepx = x; Stepy = y; }
+	void GetSteps(int* x, int* y) { *x = Stepx; *y = Stepy; }
 	BOOL NextStep();
 	BOOL PrevStep();
 
 	void SetY(int y);	/* AD - for interlace */
-	int  GetY() {return Ity;}
+	int  GetY() { return Ity; }
 	BOOL GetCol(BYTE* pCol, DWORD x);
 	BOOL SetCol(BYTE* pCol, DWORD x);
 };
@@ -83,7 +83,7 @@ CImageIterator::CImageIterator(void)
 }
 /////////////////////////////////////////////////////////////////////
 inline
-CImageIterator::CImageIterator(CxImage *imageImpl): ima(imageImpl)
+CImageIterator::CImageIterator(CxImage* imageImpl) : ima(imageImpl)
 {
 	if (ima) IterImage = ima->GetBits();
 	Itx = Ity = 0;
@@ -96,7 +96,7 @@ CImageIterator::operator CxImage* ()
 	return ima;
 }
 /////////////////////////////////////////////////////////////////////
-inline BOOL CImageIterator::ItOK ()
+inline BOOL CImageIterator::ItOK()
 {
 	if (ima) return ima->IsInside(Itx, Ity);
 	else	 return FALSE;
@@ -105,15 +105,15 @@ inline BOOL CImageIterator::ItOK ()
 inline void CImageIterator::Reset()
 {
 	if (ima) IterImage = ima->GetBits();
-	else	 IterImage=0;
+	else	 IterImage = 0;
 	Itx = Ity = 0;
 }
 /////////////////////////////////////////////////////////////////////
 inline void CImageIterator::Upset()
 {
 	Itx = 0;
-	Ity = ima->GetHeight()-1;
-	IterImage = ima->GetBits() + ima->GetEffWidth()*(ima->GetHeight()-1);
+	Ity = ima->GetHeight() - 1;
+	IterImage = ima->GetBits() + ima->GetEffWidth() * (ima->GetHeight() - 1);
 }
 /////////////////////////////////////////////////////////////////////
 inline BOOL CImageIterator::NextRow()
@@ -134,21 +134,21 @@ inline void CImageIterator::SetY(int y)
 {
 	if ((y < 0) || (y > (int)ima->GetHeight())) return;
 	Ity = y;
-	IterImage = ima->GetBits() + ima->GetEffWidth()*y;
+	IterImage = ima->GetBits() + ima->GetEffWidth() * y;
 }
 /////////////////////////////////////////////////////////////////////
-inline void CImageIterator::SetRow(BYTE *buf, int n)
+inline void CImageIterator::SetRow(BYTE* buf, int n)
 {
-	if (n<0) n = (int)ima->GetEffWidth();
-	else n = min(n,(int)ima->GetEffWidth());
+	if (n < 0) n = (int)ima->GetEffWidth();
+	else n = min(n, (int)ima->GetEffWidth());
 
-	if ((IterImage!=NULL)&&(buf!=NULL)&&(n>0)) memcpy(IterImage,buf,n);
+	if ((IterImage != NULL) && (buf != NULL) && (n > 0)) memcpy(IterImage, buf, n);
 }
 /////////////////////////////////////////////////////////////////////
-inline void CImageIterator::GetRow(BYTE *buf, int n)
+inline void CImageIterator::GetRow(BYTE* buf, int n)
 {
-	if ((IterImage!=NULL)&&(buf!=NULL)&&(n>0))
-		memcpy(buf,IterImage,min(n,(int)ima->GetEffWidth()));
+	if ((IterImage != NULL) && (buf != NULL) && (n > 0))
+		memcpy(buf, IterImage, min(n, (int)ima->GetEffWidth()));
 }
 /////////////////////////////////////////////////////////////////////
 inline BYTE* CImageIterator::GetRow()
@@ -166,24 +166,26 @@ inline BOOL CImageIterator::NextByte()
 {
 	if (++Itx < (int)ima->GetEffWidth()) return 1;
 	else
-		if (++Ity < (int)ima->GetHeight()){
+		if (++Ity < (int)ima->GetHeight()) {
 			IterImage += ima->GetEffWidth();
 			Itx = 0;
 			return 1;
-		} else
+		}
+		else
 			return 0;
 }
 /////////////////////////////////////////////////////////////////////
 inline BOOL CImageIterator::PrevByte()
 {
-  if (--Itx >= 0) return 1;
-  else
-	  if (--Ity >= 0){
-		  IterImage -= ima->GetEffWidth();
-		  Itx = 0;
-		  return 1;
-	  } else
-		  return 0;
+	if (--Itx >= 0) return 1;
+	else
+		if (--Ity >= 0) {
+			IterImage -= ima->GetEffWidth();
+			Itx = 0;
+			return 1;
+		}
+		else
+			return 0;
 }
 /////////////////////////////////////////////////////////////////////
 inline BOOL CImageIterator::NextStep()
@@ -192,11 +194,12 @@ inline BOOL CImageIterator::NextStep()
 	if (Itx < (int)ima->GetEffWidth()) return 1;
 	else {
 		Ity += Stepy;
-		if (Ity < (int)ima->GetHeight()){
+		if (Ity < (int)ima->GetHeight()) {
 			IterImage += ima->GetEffWidth();
 			Itx = 0;
 			return 1;
-		} else
+		}
+		else
 			return 0;
 	}
 }
@@ -205,29 +208,30 @@ inline BOOL CImageIterator::PrevStep()
 {
 	Itx -= Stepx;
 	if (Itx >= 0) return 1;
-	else {       
+	else {
 		Ity -= Stepy;
 		if (Ity >= 0 && Ity < (int)ima->GetHeight()) {
 			IterImage -= ima->GetEffWidth();
 			Itx = 0;
 			return 1;
-		} else
+		}
+		else
 			return 0;
 	}
 }
 /////////////////////////////////////////////////////////////////////
 inline BOOL CImageIterator::GetCol(BYTE* pCol, DWORD x)
 {
-	if ((pCol==0)||(ima->GetBpp()<8)||(x>=ima->GetWidth()))
+	if ((pCol == 0) || (ima->GetBpp() < 8) || (x >= ima->GetWidth()))
 		return 0;
 	DWORD h = ima->GetHeight();
 	//DWORD line = ima->GetEffWidth();
-	BYTE bytes = (BYTE)(ima->GetBpp()>>3);
+	BYTE bytes = (BYTE)(ima->GetBpp() >> 3);
 	BYTE* pSrc;
-	for (DWORD y=0;y<h;y++){
-		pSrc = ima->GetBits(y) + x*bytes;
-		for (BYTE w=0;w<bytes;w++){
-			*pCol++=*pSrc++;
+	for (DWORD y = 0; y < h; y++) {
+		pSrc = ima->GetBits(y) + x * bytes;
+		for (BYTE w = 0; w < bytes; w++) {
+			*pCol++ = *pSrc++;
 		}
 	}
 	return 1;
@@ -235,16 +239,16 @@ inline BOOL CImageIterator::GetCol(BYTE* pCol, DWORD x)
 /////////////////////////////////////////////////////////////////////
 inline BOOL CImageIterator::SetCol(BYTE* pCol, DWORD x)
 {
-	if ((pCol==0)||(ima->GetBpp()<8)||(x>=ima->GetWidth()))
+	if ((pCol == 0) || (ima->GetBpp() < 8) || (x >= ima->GetWidth()))
 		return 0;
 	DWORD h = ima->GetHeight();
 	//DWORD line = ima->GetEffWidth();
-	BYTE bytes = (BYTE)(ima->GetBpp()>>3);
+	BYTE bytes = (BYTE)(ima->GetBpp() >> 3);
 	BYTE* pSrc;
-	for (DWORD y=0;y<h;y++){
-		pSrc = ima->GetBits(y) + x*bytes;
-		for (BYTE w=0;w<bytes;w++){
-			*pSrc++=*pCol++;
+	for (DWORD y = 0; y < h; y++) {
+		pSrc = ima->GetBits(y) + x * bytes;
+		for (BYTE w = 0; w < bytes; w++) {
+			*pSrc++ = *pCol++;
 		}
 	}
 	return 1;

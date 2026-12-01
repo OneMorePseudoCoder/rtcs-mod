@@ -809,7 +809,7 @@ void CSE_ALifeItemWeaponMagazinedWGL::UPDATE_Read(NET_Packet& P)
 
 	inherited::UPDATE_Read(P);
 
-	if (!P.r_eof()) 
+	if (!P.r_eof())
 	{
 		ammo_type2 = P.r_u8();
 		a_elapsed2 = P.r_u16();
@@ -820,7 +820,7 @@ void CSE_ALifeItemWeaponMagazinedWGL::UPDATE_Write(NET_Packet& P)
 {
 	P.w_u8(m_bGrenadeMode ? 1 : 0);
 	inherited::UPDATE_Write(P);
-	
+
 	P.w_u8(ammo_type2);
 	P.w_u16(a_elapsed2);
 }

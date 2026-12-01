@@ -36,7 +36,6 @@
    http://www.oberhumer.com/opensource/lzo/
  */
 
-
 #include "rt_config1x.h"
 
 #undef LZO_TEST_OVERRUN

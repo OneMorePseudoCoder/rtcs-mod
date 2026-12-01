@@ -29,5 +29,4 @@ typedef	IDirect3DStateBlock9	ID3DState;
 
 #endif	//	USE_DX10
 
-
 #endif	//	xrD3DDefs_included

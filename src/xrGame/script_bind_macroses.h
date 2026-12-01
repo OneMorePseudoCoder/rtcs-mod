@@ -17,7 +17,6 @@
 #define DECLARE_FUNCTION11(A,D,F)		_DECLARE_FUNCTION11(A,D,F)		{
 #define DECLARE_FUNCTION12(A,D,F,G)		_DECLARE_FUNCTION12(A,D,F,G)	{
 #define DECLARE_FUNCTION13(A,D,F,G,H)	_DECLARE_FUNCTION13(A,D,F,G,H)	{
-
 #define CAST_OBJECT(Z,A,B)\
 		B				*l_tpEntity = smart_cast<B*>(Z);\
 		if (!l_tpEntity) {\
@@ -95,4 +94,3 @@
 	DECLARE_FUNCTION13	(A,void,F,G,H)\
 	CAST_OBJECT0		(Z,A,B)\
 	CALL_FUNCTION03		(C,I,J,K)
-

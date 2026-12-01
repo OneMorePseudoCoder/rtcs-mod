@@ -41,19 +41,21 @@ namespace luabind
 	};
 }
 
-namespace luabind { namespace detail
-{
-	template<typename T>
-	class unwrap_other
+namespace luabind {
+	namespace detail
 	{
-	public:
+		template<typename T>
+		class unwrap_other
+		{
+		public:
 			typedef T type;
-	};
+		};
 
-	template<typename T>
-	class unwrap_other<other<T> >
-	{
-	public:
+		template<typename T>
+		class unwrap_other<other<T> >
+		{
+		public:
 			typedef T type;
-	};
-}} // namespace luabind::detail
+		};
+	}
+} // namespace luabind::detail

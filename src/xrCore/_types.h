@@ -2,7 +2,6 @@
 
 #include <atomic>
 
-
 // Type defs
 typedef signed char s8;
 typedef unsigned char u8;
@@ -70,7 +69,6 @@ typedef char string2048[2048];
 typedef char string4096[4096];
 
 typedef char string_path[2 * _MAX_PATH];
-
 
 using xr_atomic_u8 = std::atomic<u8>;
 using xr_atomic_u16 = std::atomic<u16>;

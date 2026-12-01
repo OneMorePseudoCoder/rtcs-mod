@@ -19,12 +19,12 @@ namespace RatSpace {
 	};
 
 	enum ERatSoundMasks {
-		eRatSoundMaskAnySound	= u32(0),
-		eRatSoundMaskDie		= u32(-1),
-		eRatSoundMaskInjuring	= u32(-1),
-		eRatSoundMaskVoice		= u32(1 << 31) | 1,
-		eRatSoundMaskAttack		= u32(1 << 30) | 2,
-		eRatSoundMaskEat		= u32(1 << 30) | 4,
-		eRatSoundMaskDummy		= u32(-1),
+		eRatSoundMaskAnySound = u32(0),
+		eRatSoundMaskDie = u32(-1),
+		eRatSoundMaskInjuring = u32(-1),
+		eRatSoundMaskVoice = u32(1 << 31) | 1,
+		eRatSoundMaskAttack = u32(1 << 30) | 2,
+		eRatSoundMaskEat = u32(1 << 30) | 4,
+		eRatSoundMaskDummy = u32(-1),
 	};
 }

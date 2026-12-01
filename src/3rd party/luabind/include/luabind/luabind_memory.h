@@ -10,7 +10,7 @@
 
 #ifdef DEBUG
 #	ifdef NDEBUG
-        static_assert(false, "Do not define NDEBUG macros in DEBUG configuration since luabind classes are sensisitve to it")
+static_assert(false, "Do not define NDEBUG macros in DEBUG configuration since luabind classes are sensisitve to it")
 #	endif // #ifdef NDEBUG
 #endif // #ifdef DEBUG
 
@@ -20,7 +20,7 @@ namespace luabind {
 	extern LUABIND_API	memory_allocation_function_pointer		allocator;
 	extern LUABIND_API	memory_allocation_function_parameter	allocator_parameter;
 
-	inline void* call_allocator	(void const* buffer, size_t const size)
+	inline void* call_allocator(void const* buffer, size_t const size)
 	{
 		return			(allocator(allocator_parameter, buffer, size));
 	}

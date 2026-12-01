@@ -27,29 +27,27 @@
 struct lua_State;
 
 namespace luabind {
+	class LUABIND_API weak_ref
+	{
+	public:
+		weak_ref();
+		weak_ref(lua_State*, int);
+		weak_ref(weak_ref const&);
+		~weak_ref();
 
-    class LUABIND_API weak_ref
-    {
-    public:
-        weak_ref();
-        weak_ref(lua_State*, int);
-        weak_ref(weak_ref const&);
-        ~weak_ref();
+		weak_ref& operator=(weak_ref const&);
 
-        weak_ref& operator=(weak_ref const&);
-
-        void swap(weak_ref&);
+		void swap(weak_ref&);
 
 		// returns a unique id that no
 		// other weak ref will return
 		int id() const;
 
-        lua_State* state() const;
-        void get(lua_State* L) const;
+		lua_State* state() const;
+		void get(lua_State* L) const;
 
-    private:
-        struct impl;
-        impl* m_impl;
-    };
-
+	private:
+		struct impl;
+		impl* m_impl;
+	};
 } // namespace luabind

@@ -12,18 +12,18 @@
 
 class ENGINE_API CEngine
 {
-    HMODULE hPSGP;
+	HMODULE hPSGP;
 public:
-    // DLL api stuff
-    CEngineAPI External;
-    CEventAPI Event;
-    CSheduler Sheduler;
+	// DLL api stuff
+	CEngineAPI External;
+	CEventAPI Event;
+	CSheduler Sheduler;
 
-    void Initialize();
-    void Destroy();
+	void Initialize();
+	void Destroy();
 
-    CEngine();
-    ~CEngine();
+	CEngine();
+	~CEngine();
 };
 
 ENGINE_API extern CEngine Engine;

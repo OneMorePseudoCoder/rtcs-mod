@@ -5,21 +5,21 @@
  * This package is an SSL implementation written
  * by Eric Young (eay@cryptsoft.com).
  * The implementation was written so as to conform with Netscapes SSL.
- * 
+ *
  * This library is free for commercial and non-commercial use as long as
  * the following conditions are aheared to.  The following conditions
  * apply to all code found in this distribution, be it the RC4, RSA,
  * lhash, DES, etc., code; not just the SSL code.  The SSL documentation
  * included with this distribution is covered by the same copyright terms
  * except that the holder is Tim Hudson (tjh@cryptsoft.com).
- * 
+ *
  * Copyright remains Eric Young's, and as such any Copyright notices in
  * the code are not to be removed.
  * If this package is used in a product, Eric Young should be given attribution
  * as the author of the parts of the library used.
  * This can be in the form of a textual message at program startup or
  * in documentation (online or textual) provided with the package.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -34,10 +34,10 @@
  *     Eric Young (eay@cryptsoft.com)"
  *    The word 'cryptographic' can be left out if the rouines from the library
  *    being used are not cryptographic related :-).
- * 4. If you include any Windows specific code (or a derivative thereof) from 
+ * 4. If you include any Windows specific code (or a derivative thereof) from
  *    the apps directory (application code) you must include an acknowledgement:
  *    "This product includes software written by Tim Hudson (tjh@cryptsoft.com)"
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY ERIC YOUNG ``AS IS'' AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
  * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
@@ -49,7 +49,7 @@
  * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
  * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
  * SUCH DAMAGE.
- * 
+ *
  * The licence and distribution terms for any publically available version or
  * derivative of this code cannot be changed.  i.e. this code cannot simply be
  * copied and put under another distribution licence
@@ -144,9 +144,9 @@
 #define NID_localityName		15
 #define OBJ_localityName		OBJ_X509,7L
 
-/* Postal Address? PA */
+ /* Postal Address? PA */
 
-/* should be "ST" (rfc1327) but MS uses 'S' */
+ /* should be "ST" (rfc1327) but MS uses 'S' */
 #define SN_stateOrProvinceName		"ST"
 #define LN_stateOrProvinceName		"stateOrProvinceName"
 #define NID_stateOrProvinceName		16
@@ -387,7 +387,7 @@
 #define SN_pbeWithSHA1AndRC2_CBC	"PBE-SHA1-RC2-64"
 #define LN_pbeWithSHA1AndRC2_CBC	"pbeWithSHA1AndRC2-CBC"
 #define NID_pbeWithSHA1AndRC2_CBC	68
-#define OBJ_pbeWithSHA1AndRC2_CBC	OBJ_pkcs,5L,11L 
+#define OBJ_pbeWithSHA1AndRC2_CBC	OBJ_pkcs,5L,11L
 
 /* proposed by microsoft to RSA as pbeWithSHA1AndRC4: it is now
  * defined explicitly in PKCS#5 v2.0 as id-PBKDF2 which is something
@@ -395,12 +395,12 @@
  */
 #define LN_id_pbkdf2			"PBKDF2"
 #define NID_id_pbkdf2			69
-#define OBJ_id_pbkdf2			OBJ_pkcs,5L,12L 
+#define OBJ_id_pbkdf2			OBJ_pkcs,5L,12L
 
 #define SN_dsaWithSHA1_2		"DSA-SHA1-old"
 #define LN_dsaWithSHA1_2		"dsaWithSHA1-old"
 #define NID_dsaWithSHA1_2		70
-/* Got this one from 'sdn706r20.pdf' which is actually an NSA document :-) */
+ /* Got this one from 'sdn706r20.pdf' which is actually an NSA document :-) */
 #define OBJ_dsaWithSHA1_2		OBJ_algorithm,27L
 
 #define SN_netscape_cert_type		"nsCertType"
@@ -632,21 +632,21 @@
 #define NID_ripemd160			117
 #define OBJ_ripemd160			1L,3L,36L,3L,2L,1L
 
-/* The name should actually be rsaSignatureWithripemd160, but I'm going
- * to continue using the convention I'm using with the other ciphers */
+ /* The name should actually be rsaSignatureWithripemd160, but I'm going
+  * to continue using the convention I'm using with the other ciphers */
 #define SN_ripemd160WithRSA		"RSA-RIPEMD160"
 #define LN_ripemd160WithRSA		"ripemd160WithRSA"
 #define NID_ripemd160WithRSA		119
 #define OBJ_ripemd160WithRSA		1L,3L,36L,3L,3L,1L,2L
 
-/* Taken from rfc2040
- *  RC5_CBC_Parameters ::= SEQUENCE {
- *	version           INTEGER (v1_0(16)),
- *	rounds            INTEGER (8..127),
- *	blockSizeInBits   INTEGER (64, 128),
- *	iv                OCTET STRING OPTIONAL
- *	}
- */
+  /* Taken from rfc2040
+   *  RC5_CBC_Parameters ::= SEQUENCE {
+   *	version           INTEGER (v1_0(16)),
+   *	rounds            INTEGER (8..127),
+   *	blockSizeInBits   INTEGER (64, 128),
+   *	iv                OCTET STRING OPTIONAL
+   *	}
+   */
 #define SN_rc5_cbc			"RC5-CBC"
 #define LN_rc5_cbc			"rc5-cbc"
 #define NID_rc5_cbc			120
@@ -687,7 +687,7 @@
 #define NID_id_kp			128
 #define OBJ_id_kp			OBJ_id_pkix,3L
 
-/* PKIX extended key usage OIDs */
+   /* PKIX extended key usage OIDs */
 
 #define SN_server_auth			"serverAuth"
 #define LN_server_auth			"TLS Web Server Authentication"
@@ -971,66 +971,64 @@
 #define OBJ_BSEARCH_VALUE_ON_NOMATCH		0x01
 #define OBJ_BSEARCH_FIRST_VALUE_ON_MATCH	0x02
 
-
 #ifdef  __cplusplus
 extern "C" {
 #endif
 
-typedef struct obj_name_st
+	typedef struct obj_name_st
 	{
-	int type;
-	int alias;
-	const char *name;
-	const char *data;
+		int type;
+		int alias;
+		const char* name;
+		const char* data;
 	} OBJ_NAME;
 
 #define		OBJ_create_and_add_object(a,b,c) OBJ_create(a,b,c)
 
+	int OBJ_NAME_init(void);
+	int OBJ_NAME_new_index(unsigned long (*hash_func)(const char*),
+		int (*cmp_func)(const char*, const char*),
+		void (*free_func)(const char*, int, const char*));
+	const char* OBJ_NAME_get(const char* name, int type);
+	int OBJ_NAME_add(const char* name, int type, const char* data);
+	int OBJ_NAME_remove(const char* name, int type);
+	void OBJ_NAME_cleanup(int type); /* -1 for everything */
+	void OBJ_NAME_do_all(int type, void (*fn)(const OBJ_NAME*, void* arg),
+		void* arg);
+	void OBJ_NAME_do_all_sorted(int type, void (*fn)(const OBJ_NAME*, void* arg),
+		void* arg);
 
-int OBJ_NAME_init(void);
-int OBJ_NAME_new_index(unsigned long (*hash_func)(const char *),
-		       int (*cmp_func)(const char *, const char *),
-		       void (*free_func)(const char *, int, const char *));
-const char *OBJ_NAME_get(const char *name,int type);
-int OBJ_NAME_add(const char *name,int type,const char *data);
-int OBJ_NAME_remove(const char *name,int type);
-void OBJ_NAME_cleanup(int type); /* -1 for everything */
-void OBJ_NAME_do_all(int type,void (*fn)(const OBJ_NAME *,void *arg),
-		     void *arg);
-void OBJ_NAME_do_all_sorted(int type,void (*fn)(const OBJ_NAME *,void *arg),
-			    void *arg);
+	ASN1_OBJECT* OBJ_dup(const ASN1_OBJECT* o);
+	ASN1_OBJECT* OBJ_nid2obj(int n);
+	const char* OBJ_nid2ln(int n);
+	const char* OBJ_nid2sn(int n);
+	int		OBJ_obj2nid(const ASN1_OBJECT* o);
+	ASN1_OBJECT* OBJ_txt2obj(const char* s, int no_name);
+	int	OBJ_obj2txt(char* buf, int buf_len, const ASN1_OBJECT* a, int no_name);
+	int		OBJ_txt2nid(const char* s);
+	int		OBJ_ln2nid(const char* s);
+	int		OBJ_sn2nid(const char* s);
+	int		OBJ_cmp(const ASN1_OBJECT* a, const ASN1_OBJECT* b);
+	const char* OBJ_bsearch(const char* key, const char* base, int num, int size,
+		int (*cmp)(const void*, const void*));
+	const char* OBJ_bsearch_ex(const char* key, const char* base, int num,
+		int size, int (*cmp)(const void*, const void*), int flags);
 
-ASN1_OBJECT *	OBJ_dup(const ASN1_OBJECT *o);
-ASN1_OBJECT *	OBJ_nid2obj(int n);
-const char *	OBJ_nid2ln(int n);
-const char *	OBJ_nid2sn(int n);
-int		OBJ_obj2nid(const ASN1_OBJECT *o);
-ASN1_OBJECT *	OBJ_txt2obj(const char *s, int no_name);
-int	OBJ_obj2txt(char *buf, int buf_len, const ASN1_OBJECT *a, int no_name);
-int		OBJ_txt2nid(const char *s);
-int		OBJ_ln2nid(const char *s);
-int		OBJ_sn2nid(const char *s);
-int		OBJ_cmp(const ASN1_OBJECT *a,const ASN1_OBJECT *b);
-const char *	OBJ_bsearch(const char *key,const char *base,int num,int size,
-	int (*cmp)(const void *, const void *));
-const char *	OBJ_bsearch_ex(const char *key,const char *base,int num,
-	int size, int (*cmp)(const void *, const void *), int flags);
+	int		OBJ_new_nid(int num);
+	int		OBJ_add_object(const ASN1_OBJECT* obj);
+	int		OBJ_create(const char* oid, const char* sn, const char* ln);
+	void		OBJ_cleanup(void);
+	int		OBJ_create_objects(BIO* in);
 
-int		OBJ_new_nid(int num);
-int		OBJ_add_object(const ASN1_OBJECT *obj);
-int		OBJ_create(const char *oid,const char *sn,const char *ln);
-void		OBJ_cleanup(void );
-int		OBJ_create_objects(BIO *in);
+	/* BEGIN ERROR CODES */
+	/* The following lines are auto generated by the script mkerr.pl. Any changes
+	 * made after this point may be overwritten when the script is next run.
+	 */
+	void ERR_load_OBJ_strings(void);
 
-/* BEGIN ERROR CODES */
-/* The following lines are auto generated by the script mkerr.pl. Any changes
- * made after this point may be overwritten when the script is next run.
- */
-void ERR_load_OBJ_strings(void);
+	/* Error codes for the OBJ functions. */
 
-/* Error codes for the OBJ functions. */
-
-/* Function codes. */
+	/* Function codes. */
 #define OBJ_F_OBJ_ADD_OBJECT				 105
 #define OBJ_F_OBJ_CREATE				 100
 #define OBJ_F_OBJ_DUP					 101

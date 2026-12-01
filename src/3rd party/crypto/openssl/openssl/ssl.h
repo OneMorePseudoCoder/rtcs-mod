@@ -5,21 +5,21 @@
  * This package is an SSL implementation written
  * by Eric Young (eay@cryptsoft.com).
  * The implementation was written so as to conform with Netscapes SSL.
- * 
+ *
  * This library is free for commercial and non-commercial use as long as
  * the following conditions are aheared to.  The following conditions
  * apply to all code found in this distribution, be it the RC4, RSA,
  * lhash, DES, etc., code; not just the SSL code.  The SSL documentation
  * included with this distribution is covered by the same copyright terms
  * except that the holder is Tim Hudson (tjh@cryptsoft.com).
- * 
+ *
  * Copyright remains Eric Young's, and as such any Copyright notices in
  * the code are not to be removed.
  * If this package is used in a product, Eric Young should be given attribution
  * as the author of the parts of the library used.
  * This can be in the form of a textual message at program startup or
  * in documentation (online or textual) provided with the package.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -34,10 +34,10 @@
  *     Eric Young (eay@cryptsoft.com)"
  *    The word 'cryptographic' can be left out if the rouines from the library
  *    being used are not cryptographic related :-).
- * 4. If you include any Windows specific code (or a derivative thereof) from 
+ * 4. If you include any Windows specific code (or a derivative thereof) from
  *    the apps directory (application code) you must include an acknowledgement:
  *    "This product includes software written by Tim Hudson (tjh@cryptsoft.com)"
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY ERIC YOUNG ``AS IS'' AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
  * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
@@ -49,126 +49,126 @@
  * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
  * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
  * SUCH DAMAGE.
- * 
+ *
  * The licence and distribution terms for any publically available version or
  * derivative of this code cannot be changed.  i.e. this code cannot simply be
  * copied and put under another distribution licence
  * [including the GNU Public Licence.]
  */
-/* ====================================================================
- * Copyright (c) 1998-2001 The OpenSSL Project.  All rights reserved.
- *
- * Redistribution and use in source and binary forms, with or without
- * modification, are permitted provided that the following conditions
- * are met:
- *
- * 1. Redistributions of source code must retain the above copyright
- *    notice, this list of conditions and the following disclaimer. 
- *
- * 2. Redistributions in binary form must reproduce the above copyright
- *    notice, this list of conditions and the following disclaimer in
- *    the documentation and/or other materials provided with the
- *    distribution.
- *
- * 3. All advertising materials mentioning features or use of this
- *    software must display the following acknowledgment:
- *    "This product includes software developed by the OpenSSL Project
- *    for use in the OpenSSL Toolkit. (http://www.openssl.org/)"
- *
- * 4. The names "OpenSSL Toolkit" and "OpenSSL Project" must not be used to
- *    endorse or promote products derived from this software without
- *    prior written permission. For written permission, please contact
- *    openssl-core@openssl.org.
- *
- * 5. Products derived from this software may not be called "OpenSSL"
- *    nor may "OpenSSL" appear in their names without prior written
- *    permission of the OpenSSL Project.
- *
- * 6. Redistributions of any form whatsoever must retain the following
- *    acknowledgment:
- *    "This product includes software developed by the OpenSSL Project
- *    for use in the OpenSSL Toolkit (http://www.openssl.org/)"
- *
- * THIS SOFTWARE IS PROVIDED BY THE OpenSSL PROJECT ``AS IS'' AND ANY
- * EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
- * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
- * PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE OpenSSL PROJECT OR
- * ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
- * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
- * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
- * STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
- * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
- * OF THE POSSIBILITY OF SUCH DAMAGE.
- * ====================================================================
- *
- * This product includes cryptographic software written by Eric Young
- * (eay@cryptsoft.com).  This product includes software written by Tim
- * Hudson (tjh@cryptsoft.com).
- *
- */
-/* ====================================================================
- * Copyright (c) 1998-2006 The OpenSSL Project.  All rights reserved.
- *
- * Redistribution and use in source and binary forms, with or without
- * modification, are permitted provided that the following conditions
- * are met:
- *
- * 1. Redistributions of source code must retain the above copyright
- *    notice, this list of conditions and the following disclaimer. 
- *
- * 2. Redistributions in binary form must reproduce the above copyright
- *    notice, this list of conditions and the following disclaimer in
- *    the documentation and/or other materials provided with the
- *    distribution.
- *
- * 3. All advertising materials mentioning features or use of this
- *    software must display the following acknowledgment:
- *    "This product includes software developed by the OpenSSL Project
- *    for use in the OpenSSL Toolkit. (http://www.openssl.org/)"
- *
- * 4. The names "OpenSSL Toolkit" and "OpenSSL Project" must not be used to
- *    endorse or promote products derived from this software without
- *    prior written permission. For written permission, please contact
- *    openssl-core@openssl.org.
- *
- * 5. Products derived from this software may not be called "OpenSSL"
- *    nor may "OpenSSL" appear in their names without prior written
- *    permission of the OpenSSL Project.
- *
- * 6. Redistributions of any form whatsoever must retain the following
- *    acknowledgment:
- *    "This product includes software developed by the OpenSSL Project
- *    for use in the OpenSSL Toolkit (http://www.openssl.org/)"
- *
- * THIS SOFTWARE IS PROVIDED BY THE OpenSSL PROJECT ``AS IS'' AND ANY
- * EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
- * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
- * PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE OpenSSL PROJECT OR
- * ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
- * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
- * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
- * STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
- * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
- * OF THE POSSIBILITY OF SUCH DAMAGE.
- * ====================================================================
- *
- * This product includes cryptographic software written by Eric Young
- * (eay@cryptsoft.com).  This product includes software written by Tim
- * Hudson (tjh@cryptsoft.com).
- *
- */
-/* ====================================================================
- * Copyright 2002 Sun Microsystems, Inc. ALL RIGHTS RESERVED.
- * ECC cipher suite support in OpenSSL originally developed by 
- * SUN MICROSYSTEMS, INC., and contributed to the OpenSSL project.
- */
+ /* ====================================================================
+  * Copyright (c) 1998-2001 The OpenSSL Project.  All rights reserved.
+  *
+  * Redistribution and use in source and binary forms, with or without
+  * modification, are permitted provided that the following conditions
+  * are met:
+  *
+  * 1. Redistributions of source code must retain the above copyright
+  *    notice, this list of conditions and the following disclaimer.
+  *
+  * 2. Redistributions in binary form must reproduce the above copyright
+  *    notice, this list of conditions and the following disclaimer in
+  *    the documentation and/or other materials provided with the
+  *    distribution.
+  *
+  * 3. All advertising materials mentioning features or use of this
+  *    software must display the following acknowledgment:
+  *    "This product includes software developed by the OpenSSL Project
+  *    for use in the OpenSSL Toolkit. (http://www.openssl.org/)"
+  *
+  * 4. The names "OpenSSL Toolkit" and "OpenSSL Project" must not be used to
+  *    endorse or promote products derived from this software without
+  *    prior written permission. For written permission, please contact
+  *    openssl-core@openssl.org.
+  *
+  * 5. Products derived from this software may not be called "OpenSSL"
+  *    nor may "OpenSSL" appear in their names without prior written
+  *    permission of the OpenSSL Project.
+  *
+  * 6. Redistributions of any form whatsoever must retain the following
+  *    acknowledgment:
+  *    "This product includes software developed by the OpenSSL Project
+  *    for use in the OpenSSL Toolkit (http://www.openssl.org/)"
+  *
+  * THIS SOFTWARE IS PROVIDED BY THE OpenSSL PROJECT ``AS IS'' AND ANY
+  * EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE OpenSSL PROJECT OR
+  * ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+  * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+  * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+  * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
+  * STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+  * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+  * OF THE POSSIBILITY OF SUCH DAMAGE.
+  * ====================================================================
+  *
+  * This product includes cryptographic software written by Eric Young
+  * (eay@cryptsoft.com).  This product includes software written by Tim
+  * Hudson (tjh@cryptsoft.com).
+  *
+  */
+  /* ====================================================================
+   * Copyright (c) 1998-2006 The OpenSSL Project.  All rights reserved.
+   *
+   * Redistribution and use in source and binary forms, with or without
+   * modification, are permitted provided that the following conditions
+   * are met:
+   *
+   * 1. Redistributions of source code must retain the above copyright
+   *    notice, this list of conditions and the following disclaimer.
+   *
+   * 2. Redistributions in binary form must reproduce the above copyright
+   *    notice, this list of conditions and the following disclaimer in
+   *    the documentation and/or other materials provided with the
+   *    distribution.
+   *
+   * 3. All advertising materials mentioning features or use of this
+   *    software must display the following acknowledgment:
+   *    "This product includes software developed by the OpenSSL Project
+   *    for use in the OpenSSL Toolkit. (http://www.openssl.org/)"
+   *
+   * 4. The names "OpenSSL Toolkit" and "OpenSSL Project" must not be used to
+   *    endorse or promote products derived from this software without
+   *    prior written permission. For written permission, please contact
+   *    openssl-core@openssl.org.
+   *
+   * 5. Products derived from this software may not be called "OpenSSL"
+   *    nor may "OpenSSL" appear in their names without prior written
+   *    permission of the OpenSSL Project.
+   *
+   * 6. Redistributions of any form whatsoever must retain the following
+   *    acknowledgment:
+   *    "This product includes software developed by the OpenSSL Project
+   *    for use in the OpenSSL Toolkit (http://www.openssl.org/)"
+   *
+   * THIS SOFTWARE IS PROVIDED BY THE OpenSSL PROJECT ``AS IS'' AND ANY
+   * EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+   * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+   * PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE OpenSSL PROJECT OR
+   * ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+   * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+   * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+   * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+   * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
+   * STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+   * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+   * OF THE POSSIBILITY OF SUCH DAMAGE.
+   * ====================================================================
+   *
+   * This product includes cryptographic software written by Eric Young
+   * (eay@cryptsoft.com).  This product includes software written by Tim
+   * Hudson (tjh@cryptsoft.com).
+   *
+   */
+   /* ====================================================================
+	* Copyright 2002 Sun Microsystems, Inc. ALL RIGHTS RESERVED.
+	* ECC cipher suite support in OpenSSL originally developed by
+	* SUN MICROSYSTEMS, INC., and contributed to the OpenSSL project.
+	*/
 
-#ifndef HEADER_SSL_H 
-#define HEADER_SSL_H 
+#ifndef HEADER_SSL_H
+#define HEADER_SSL_H
 
 #include <openssl/e_os2.h>
 
@@ -197,23 +197,23 @@
 extern "C" {
 #endif
 
-/* SSLeay version number for ASN.1 encoding of the session information */
-/* Version 0 - initial version
- * Version 1 - added the optional peer certificate
- */
+	/* SSLeay version number for ASN.1 encoding of the session information */
+	/* Version 0 - initial version
+	 * Version 1 - added the optional peer certificate
+	 */
 #define SSL_SESSION_ASN1_VERSION 0x0001
 
-/* text strings for the ciphers */
-#define SSL_TXT_NULL_WITH_MD5		SSL2_TXT_NULL_WITH_MD5			
-#define SSL_TXT_RC4_128_WITH_MD5	SSL2_TXT_RC4_128_WITH_MD5		
-#define SSL_TXT_RC4_128_EXPORT40_WITH_MD5 SSL2_TXT_RC4_128_EXPORT40_WITH_MD5	
-#define SSL_TXT_RC2_128_CBC_WITH_MD5	SSL2_TXT_RC2_128_CBC_WITH_MD5		
-#define SSL_TXT_RC2_128_CBC_EXPORT40_WITH_MD5 SSL2_TXT_RC2_128_CBC_EXPORT40_WITH_MD5	
-#define SSL_TXT_IDEA_128_CBC_WITH_MD5	SSL2_TXT_IDEA_128_CBC_WITH_MD5		
-#define SSL_TXT_DES_64_CBC_WITH_MD5	SSL2_TXT_DES_64_CBC_WITH_MD5		
-#define SSL_TXT_DES_64_CBC_WITH_SHA	SSL2_TXT_DES_64_CBC_WITH_SHA		
-#define SSL_TXT_DES_192_EDE3_CBC_WITH_MD5 SSL2_TXT_DES_192_EDE3_CBC_WITH_MD5	
-#define SSL_TXT_DES_192_EDE3_CBC_WITH_SHA SSL2_TXT_DES_192_EDE3_CBC_WITH_SHA	
+	 /* text strings for the ciphers */
+#define SSL_TXT_NULL_WITH_MD5		SSL2_TXT_NULL_WITH_MD5
+#define SSL_TXT_RC4_128_WITH_MD5	SSL2_TXT_RC4_128_WITH_MD5
+#define SSL_TXT_RC4_128_EXPORT40_WITH_MD5 SSL2_TXT_RC4_128_EXPORT40_WITH_MD5
+#define SSL_TXT_RC2_128_CBC_WITH_MD5	SSL2_TXT_RC2_128_CBC_WITH_MD5
+#define SSL_TXT_RC2_128_CBC_EXPORT40_WITH_MD5 SSL2_TXT_RC2_128_CBC_EXPORT40_WITH_MD5
+#define SSL_TXT_IDEA_128_CBC_WITH_MD5	SSL2_TXT_IDEA_128_CBC_WITH_MD5
+#define SSL_TXT_DES_64_CBC_WITH_MD5	SSL2_TXT_DES_64_CBC_WITH_MD5
+#define SSL_TXT_DES_64_CBC_WITH_SHA	SSL2_TXT_DES_64_CBC_WITH_SHA
+#define SSL_TXT_DES_192_EDE3_CBC_WITH_MD5 SSL2_TXT_DES_192_EDE3_CBC_WITH_MD5
+#define SSL_TXT_DES_192_EDE3_CBC_WITH_SHA SSL2_TXT_DES_192_EDE3_CBC_WITH_SHA
 
 /*    VRS Additional Kerberos5 entries
  */
@@ -221,16 +221,16 @@ extern "C" {
 #define SSL_TXT_KRB5_DES_192_CBC3_SHA SSL3_TXT_KRB5_DES_192_CBC3_SHA
 #define SSL_TXT_KRB5_RC4_128_SHA      SSL3_TXT_KRB5_RC4_128_SHA
 #define SSL_TXT_KRB5_IDEA_128_CBC_SHA SSL3_TXT_KRB5_IDEA_128_CBC_SHA
-#define SSL_TXT_KRB5_DES_64_CBC_MD5   SSL3_TXT_KRB5_DES_64_CBC_MD5       
-#define SSL_TXT_KRB5_DES_192_CBC3_MD5 SSL3_TXT_KRB5_DES_192_CBC3_MD5       
+#define SSL_TXT_KRB5_DES_64_CBC_MD5   SSL3_TXT_KRB5_DES_64_CBC_MD5
+#define SSL_TXT_KRB5_DES_192_CBC3_MD5 SSL3_TXT_KRB5_DES_192_CBC3_MD5
 #define SSL_TXT_KRB5_RC4_128_MD5      SSL3_TXT_KRB5_RC4_128_MD5
-#define SSL_TXT_KRB5_IDEA_128_CBC_MD5 SSL3_TXT_KRB5_IDEA_128_CBC_MD5 
+#define SSL_TXT_KRB5_IDEA_128_CBC_MD5 SSL3_TXT_KRB5_IDEA_128_CBC_MD5
 
-#define SSL_TXT_KRB5_DES_40_CBC_SHA   SSL3_TXT_KRB5_DES_40_CBC_SHA 
-#define SSL_TXT_KRB5_RC2_40_CBC_SHA   SSL3_TXT_KRB5_RC2_40_CBC_SHA 
+#define SSL_TXT_KRB5_DES_40_CBC_SHA   SSL3_TXT_KRB5_DES_40_CBC_SHA
+#define SSL_TXT_KRB5_RC2_40_CBC_SHA   SSL3_TXT_KRB5_RC2_40_CBC_SHA
 #define SSL_TXT_KRB5_RC4_40_SHA	      SSL3_TXT_KRB5_RC4_40_SHA
-#define SSL_TXT_KRB5_DES_40_CBC_MD5   SSL3_TXT_KRB5_DES_40_CBC_MD5 
-#define SSL_TXT_KRB5_RC2_40_CBC_MD5   SSL3_TXT_KRB5_RC2_40_CBC_MD5 
+#define SSL_TXT_KRB5_DES_40_CBC_MD5   SSL3_TXT_KRB5_DES_40_CBC_MD5
+#define SSL_TXT_KRB5_RC2_40_CBC_MD5   SSL3_TXT_KRB5_RC2_40_CBC_MD5
 #define SSL_TXT_KRB5_RC4_40_MD5	      SSL3_TXT_KRB5_RC4_40_MD5
 
 #define SSL_TXT_KRB5_DES_40_CBC_SHA   SSL3_TXT_KRB5_DES_40_CBC_SHA
@@ -248,7 +248,7 @@ extern "C" {
 #define SSL_MAX_KEY_ARG_LENGTH			8
 #define SSL_MAX_MASTER_KEY_LENGTH		48
 
-/* These are used to specify which ciphers to use and not to use */
+ /* These are used to specify which ciphers to use and not to use */
 #define SSL_TXT_LOW		"LOW"
 #define SSL_TXT_MEDIUM		"MEDIUM"
 #define SSL_TXT_HIGH		"HIGH"
@@ -316,12 +316,12 @@ extern "C" {
 #define SSL_TXT_CMPALL		"COMPLEMENTOFALL"
 #define SSL_TXT_CMPDEF		"COMPLEMENTOFDEFAULT"
 
-/* The following cipher list is used by default.
- * It also is substituted when an application-defined cipher list string
- * starts with 'DEFAULT'. */
+ /* The following cipher list is used by default.
+  * It also is substituted when an application-defined cipher list string
+  * starts with 'DEFAULT'. */
 #define SSL_DEFAULT_CIPHER_LIST	"AES:ALL:!aNULL:!eNULL:+RC4:@STRENGTH" /* low priority for RC4 */
 
-/* Used in SSL_set_shutdown()/SSL_get_shutdown(); */
+  /* Used in SSL_set_shutdown()/SSL_get_shutdown(); */
 #define SSL_SENT_SHUTDOWN	1
 #define SSL_RECEIVED_SHUTDOWN	2
 
@@ -340,148 +340,147 @@ extern "C" {
 #define SSL_FILETYPE_ASN1	X509_FILETYPE_ASN1
 #define SSL_FILETYPE_PEM	X509_FILETYPE_PEM
 
-/* This is needed to stop compilers complaining about the
- * 'struct ssl_st *' function parameters used to prototype callbacks
- * in SSL_CTX. */
-typedef struct ssl_st *ssl_crock_st;
+	/* This is needed to stop compilers complaining about the
+	 * 'struct ssl_st *' function parameters used to prototype callbacks
+	 * in SSL_CTX. */
+	typedef struct ssl_st* ssl_crock_st;
 
-/* used to hold info on the particular ciphers used */
-typedef struct ssl_cipher_st
+	/* used to hold info on the particular ciphers used */
+	typedef struct ssl_cipher_st
 	{
-	int valid;
-	const char *name;		/* text name */
-	unsigned long id;		/* id, 4 bytes, first is version */
-	unsigned long algorithms;	/* what ciphers are used */
-	unsigned long algo_strength;	/* strength and export flags */
-	unsigned long algorithm2;	/* Extra flags */
-	int strength_bits;		/* Number of bits really used */
-	int alg_bits;			/* Number of bits for algorithm */
-	unsigned long mask;		/* used for matching */
-	unsigned long mask_strength;	/* also used for matching */
+		int valid;
+		const char* name;		/* text name */
+		unsigned long id;		/* id, 4 bytes, first is version */
+		unsigned long algorithms;	/* what ciphers are used */
+		unsigned long algo_strength;	/* strength and export flags */
+		unsigned long algorithm2;	/* Extra flags */
+		int strength_bits;		/* Number of bits really used */
+		int alg_bits;			/* Number of bits for algorithm */
+		unsigned long mask;		/* used for matching */
+		unsigned long mask_strength;	/* also used for matching */
 	} SSL_CIPHER;
 
-DECLARE_STACK_OF(SSL_CIPHER)
+	DECLARE_STACK_OF(SSL_CIPHER)
 
-/* Used to hold functions for SSLv2 or SSLv3/TLSv1 functions */
-typedef struct ssl_method_st
+	/* Used to hold functions for SSLv2 or SSLv3/TLSv1 functions */
+	typedef struct ssl_method_st
 	{
-	int version;
-	int (*ssl_new)(SSL *s);
-	void (*ssl_clear)(SSL *s);
-	void (*ssl_free)(SSL *s);
-	int (*ssl_accept)(SSL *s);
-	int (*ssl_connect)(SSL *s);
-	int (*ssl_read)(SSL *s,void *buf,int len);
-	int (*ssl_peek)(SSL *s,void *buf,int len);
-	int (*ssl_write)(SSL *s,const void *buf,int len);
-	int (*ssl_shutdown)(SSL *s);
-	int (*ssl_renegotiate)(SSL *s);
-	int (*ssl_renegotiate_check)(SSL *s);
-	long (*ssl_get_message)(SSL *s, int st1, int stn, int mt, long
-		max, int *ok);
-	int (*ssl_read_bytes)(SSL *s, int type, unsigned char *buf, int len, 
-		int peek);
-	int (*ssl_write_bytes)(SSL *s, int type, const void *buf_, int len);
-	int (*ssl_dispatch_alert)(SSL *s);
-	long (*ssl_ctrl)(SSL *s,int cmd,long larg,void *parg);
-	long (*ssl_ctx_ctrl)(SSL_CTX *ctx,int cmd,long larg,void *parg);
-	SSL_CIPHER *(*get_cipher_by_char)(const unsigned char *ptr);
-	int (*put_cipher_by_char)(const SSL_CIPHER *cipher,unsigned char *ptr);
-	int (*ssl_pending)(const SSL *s);
-	int (*num_ciphers)(void);
-	SSL_CIPHER *(*get_cipher)(unsigned ncipher);
-	struct ssl_method_st *(*get_ssl_method)(int version);
-	long (*get_timeout)(void);
-	struct ssl3_enc_method *ssl3_enc; /* Extra SSLv3/TLS stuff */
-	int (*ssl_version)(void);
-	long (*ssl_callback_ctrl)(SSL *s, int cb_id, void (*fp)(void));
-	long (*ssl_ctx_callback_ctrl)(SSL_CTX *s, int cb_id, void (*fp)(void));
+		int version;
+		int (*ssl_new)(SSL* s);
+		void (*ssl_clear)(SSL* s);
+		void (*ssl_free)(SSL* s);
+		int (*ssl_accept)(SSL* s);
+		int (*ssl_connect)(SSL* s);
+		int (*ssl_read)(SSL* s, void* buf, int len);
+		int (*ssl_peek)(SSL* s, void* buf, int len);
+		int (*ssl_write)(SSL* s, const void* buf, int len);
+		int (*ssl_shutdown)(SSL* s);
+		int (*ssl_renegotiate)(SSL* s);
+		int (*ssl_renegotiate_check)(SSL* s);
+		long (*ssl_get_message)(SSL* s, int st1, int stn, int mt, long
+			max, int* ok);
+		int (*ssl_read_bytes)(SSL* s, int type, unsigned char* buf, int len,
+			int peek);
+		int (*ssl_write_bytes)(SSL* s, int type, const void* buf_, int len);
+		int (*ssl_dispatch_alert)(SSL* s);
+		long (*ssl_ctrl)(SSL* s, int cmd, long larg, void* parg);
+		long (*ssl_ctx_ctrl)(SSL_CTX* ctx, int cmd, long larg, void* parg);
+		SSL_CIPHER* (*get_cipher_by_char)(const unsigned char* ptr);
+		int (*put_cipher_by_char)(const SSL_CIPHER* cipher, unsigned char* ptr);
+		int (*ssl_pending)(const SSL* s);
+		int (*num_ciphers)(void);
+		SSL_CIPHER* (*get_cipher)(unsigned ncipher);
+		struct ssl_method_st* (*get_ssl_method)(int version);
+		long (*get_timeout)(void);
+		struct ssl3_enc_method* ssl3_enc; /* Extra SSLv3/TLS stuff */
+		int (*ssl_version)(void);
+		long (*ssl_callback_ctrl)(SSL* s, int cb_id, void (*fp)(void));
+		long (*ssl_ctx_callback_ctrl)(SSL_CTX* s, int cb_id, void (*fp)(void));
 	} SSL_METHOD;
 
-/* Lets make this into an ASN.1 type structure as follows
- * SSL_SESSION_ID ::= SEQUENCE {
- *	version 		INTEGER,	-- structure version number
- *	SSLversion 		INTEGER,	-- SSL version number
- *	Cipher 			OCTET_STRING,	-- the 3 byte cipher ID
- *	Session_ID 		OCTET_STRING,	-- the Session ID
- *	Master_key 		OCTET_STRING,	-- the master key
- *	KRB5_principal		OCTET_STRING	-- optional Kerberos principal
- *	Key_Arg [ 0 ] IMPLICIT	OCTET_STRING,	-- the optional Key argument
- *	Time [ 1 ] EXPLICIT	INTEGER,	-- optional Start Time
- *	Timeout [ 2 ] EXPLICIT	INTEGER,	-- optional Timeout ins seconds
- *	Peer [ 3 ] EXPLICIT	X509,		-- optional Peer Certificate
- *	Session_ID_context [ 4 ] EXPLICIT OCTET_STRING,   -- the Session ID context
- *	Verify_result [ 5 ] EXPLICIT INTEGER    -- X509_V_... code for `Peer'
- *	Compression [6] IMPLICIT ASN1_OBJECT	-- compression OID XXXXX
- *	}
- * Look in ssl/ssl_asn1.c for more details
- * I'm using EXPLICIT tags so I can read the damn things using asn1parse :-).
- */
-typedef struct ssl_session_st
+	/* Lets make this into an ASN.1 type structure as follows
+	 * SSL_SESSION_ID ::= SEQUENCE {
+	 *	version 		INTEGER,	-- structure version number
+	 *	SSLversion 		INTEGER,	-- SSL version number
+	 *	Cipher 			OCTET_STRING,	-- the 3 byte cipher ID
+	 *	Session_ID 		OCTET_STRING,	-- the Session ID
+	 *	Master_key 		OCTET_STRING,	-- the master key
+	 *	KRB5_principal		OCTET_STRING	-- optional Kerberos principal
+	 *	Key_Arg [ 0 ] IMPLICIT	OCTET_STRING,	-- the optional Key argument
+	 *	Time [ 1 ] EXPLICIT	INTEGER,	-- optional Start Time
+	 *	Timeout [ 2 ] EXPLICIT	INTEGER,	-- optional Timeout ins seconds
+	 *	Peer [ 3 ] EXPLICIT	X509,		-- optional Peer Certificate
+	 *	Session_ID_context [ 4 ] EXPLICIT OCTET_STRING,   -- the Session ID context
+	 *	Verify_result [ 5 ] EXPLICIT INTEGER    -- X509_V_... code for `Peer'
+	 *	Compression [6] IMPLICIT ASN1_OBJECT	-- compression OID XXXXX
+	 *	}
+	 * Look in ssl/ssl_asn1.c for more details
+	 * I'm using EXPLICIT tags so I can read the damn things using asn1parse :-).
+	 */
+	typedef struct ssl_session_st
 	{
-	int ssl_version;	/* what ssl version session info is
-				 * being kept in here? */
+		int ssl_version;	/* what ssl version session info is
+					 * being kept in here? */
 
-	/* only really used in SSLv2 */
-	unsigned int key_arg_length;
-	unsigned char key_arg[SSL_MAX_KEY_ARG_LENGTH];
-	int master_key_length;
-	unsigned char master_key[SSL_MAX_MASTER_KEY_LENGTH];
-	/* session_id - valid? */
-	unsigned int session_id_length;
-	unsigned char session_id[SSL_MAX_SSL_SESSION_ID_LENGTH];
-	/* this is used to determine whether the session is being reused in
-	 * the appropriate context. It is up to the application to set this,
-	 * via SSL_new */
-	unsigned int sid_ctx_length;
-	unsigned char sid_ctx[SSL_MAX_SID_CTX_LENGTH];
+					 /* only really used in SSLv2 */
+		unsigned int key_arg_length;
+		unsigned char key_arg[SSL_MAX_KEY_ARG_LENGTH];
+		int master_key_length;
+		unsigned char master_key[SSL_MAX_MASTER_KEY_LENGTH];
+		/* session_id - valid? */
+		unsigned int session_id_length;
+		unsigned char session_id[SSL_MAX_SSL_SESSION_ID_LENGTH];
+		/* this is used to determine whether the session is being reused in
+		 * the appropriate context. It is up to the application to set this,
+		 * via SSL_new */
+		unsigned int sid_ctx_length;
+		unsigned char sid_ctx[SSL_MAX_SID_CTX_LENGTH];
 
 #ifndef OPENSSL_NO_KRB5
-        unsigned int krb5_client_princ_len;
-        unsigned char krb5_client_princ[SSL_MAX_KRB5_PRINCIPAL_LENGTH];
+		unsigned int krb5_client_princ_len;
+		unsigned char krb5_client_princ[SSL_MAX_KRB5_PRINCIPAL_LENGTH];
 #endif /* OPENSSL_NO_KRB5 */
 
-	int not_resumable;
+		int not_resumable;
 
-	/* The cert is the certificate used to establish this connection */
-	struct sess_cert_st /* SESS_CERT */ *sess_cert;
+		/* The cert is the certificate used to establish this connection */
+		struct sess_cert_st /* SESS_CERT */* sess_cert;
 
-	/* This is the cert for the other end.
-	 * On clients, it will be the same as sess_cert->peer_key->x509
-	 * (the latter is not enough as sess_cert is not retained
-	 * in the external representation of sessions, see ssl_asn1.c). */
-	X509 *peer;
-	/* when app_verify_callback accepts a session where the peer's certificate
-	 * is not ok, we must remember the error for session reuse: */
-	long verify_result; /* only for servers */
+		/* This is the cert for the other end.
+		 * On clients, it will be the same as sess_cert->peer_key->x509
+		 * (the latter is not enough as sess_cert is not retained
+		 * in the external representation of sessions, see ssl_asn1.c). */
+		X509* peer;
+		/* when app_verify_callback accepts a session where the peer's certificate
+		 * is not ok, we must remember the error for session reuse: */
+		long verify_result; /* only for servers */
 
-	int references;
-	long timeout;
-	long time;
+		int references;
+		long timeout;
+		long time;
 
-	int compress_meth;		/* Need to lookup the method */
+		int compress_meth;		/* Need to lookup the method */
 
-	SSL_CIPHER *cipher;
-	unsigned long cipher_id;	/* when ASN.1 loaded, this
-					 * needs to be used to load
-					 * the 'cipher' structure */
+		SSL_CIPHER* cipher;
+		unsigned long cipher_id;	/* when ASN.1 loaded, this
+						 * needs to be used to load
+						 * the 'cipher' structure */
 
-	STACK_OF(SSL_CIPHER) *ciphers; /* shared ciphers? */
+		STACK_OF(SSL_CIPHER)* ciphers; /* shared ciphers? */
 
-	CRYPTO_EX_DATA ex_data; /* application specific data */
+		CRYPTO_EX_DATA ex_data; /* application specific data */
 
-	/* These are used to make removal of session-ids more
-	 * efficient and to implement a maximum cache size. */
-	struct ssl_session_st *prev,*next;
+		/* These are used to make removal of session-ids more
+		 * efficient and to implement a maximum cache size. */
+		struct ssl_session_st* prev, * next;
 #ifndef OPENSSL_NO_TLSEXT
-	char *tlsext_hostname;
-	/* RFC4507 info */
-	unsigned char *tlsext_tick;	/* Session ticket */
-	size_t	tlsext_ticklen;		/* Session ticket length */	
-	long tlsext_tick_lifetime_hint;	/* Session lifetime hint in seconds */
+		char* tlsext_hostname;
+		/* RFC4507 info */
+		unsigned char* tlsext_tick;	/* Session ticket */
+		size_t	tlsext_ticklen;		/* Session ticket length */
+		long tlsext_tick_lifetime_hint;	/* Session lifetime hint in seconds */
 #endif
 	} SSL_SESSION;
-
 
 #define SSL_OP_MICROSOFT_SESS_ID_BUG			0x00000001L
 #define SSL_OP_NETSCAPE_CHALLENGE_BUG			0x00000002L
@@ -493,18 +492,18 @@ typedef struct ssl_session_st
 #define SSL_OP_TLS_D5_BUG				0x00000100L
 #define SSL_OP_TLS_BLOCK_PADDING_BUG			0x00000200L
 
-/* Disable SSL 3.0/TLS 1.0 CBC vulnerability workaround that was added
- * in OpenSSL 0.9.6d.  Usually (depending on the application protocol)
- * the workaround is not needed.  Unfortunately some broken SSL/TLS
- * implementations cannot handle it at all, which is why we include
- * it in SSL_OP_ALL. */
+	/* Disable SSL 3.0/TLS 1.0 CBC vulnerability workaround that was added
+	 * in OpenSSL 0.9.6d.  Usually (depending on the application protocol)
+	 * the workaround is not needed.  Unfortunately some broken SSL/TLS
+	 * implementations cannot handle it at all, which is why we include
+	 * it in SSL_OP_ALL. */
 #define SSL_OP_DONT_INSERT_EMPTY_FRAGMENTS              0x00000800L /* added in 0.9.6e */
 
-/* SSL_OP_ALL: various bug workarounds that should be rather harmless.
- *             This used to be 0x000FFFFFL before 0.9.7. */
+	 /* SSL_OP_ALL: various bug workarounds that should be rather harmless.
+	  *             This used to be 0x000FFFFFL before 0.9.7. */
 #define SSL_OP_ALL					0x00000FFFL
 
-/* DTLS options */
+	  /* DTLS options */
 #define SSL_OP_NO_QUERY_MTU                 0x00001000L
 /* Turn on Cookie Exchange (on relevant for servers) */
 #define SSL_OP_COOKIE_EXCHANGE              0x00002000L
@@ -520,41 +519,39 @@ typedef struct ssl_session_st
 /* Set to always use the tmp_rsa key when doing RSA operations,
  * even when this violates protocol specs */
 #define SSL_OP_EPHEMERAL_RSA				0x00200000L
-/* Set on servers to choose the cipher according to the server's
- * preferences */
+ /* Set on servers to choose the cipher according to the server's
+  * preferences */
 #define SSL_OP_CIPHER_SERVER_PREFERENCE			0x00400000L
-/* If set, a server will allow a client to issue a SSLv3.0 version number
- * as latest version supported in the premaster secret, even when TLSv1.0
- * (version 3.1) was announced in the client hello. Normally this is
- * forbidden to prevent version rollback attacks. */
+  /* If set, a server will allow a client to issue a SSLv3.0 version number
+   * as latest version supported in the premaster secret, even when TLSv1.0
+   * (version 3.1) was announced in the client hello. Normally this is
+   * forbidden to prevent version rollback attacks. */
 #define SSL_OP_TLS_ROLLBACK_BUG				0x00800000L
 
 #define SSL_OP_NO_SSLv2					0x01000000L
 #define SSL_OP_NO_SSLv3					0x02000000L
 #define SSL_OP_NO_TLSv1					0x04000000L
 
-/* The next flag deliberately changes the ciphertest, this is a check
- * for the PKCS#1 attack */
+   /* The next flag deliberately changes the ciphertest, this is a check
+	* for the PKCS#1 attack */
 #define SSL_OP_PKCS1_CHECK_1				0x08000000L
 #define SSL_OP_PKCS1_CHECK_2				0x10000000L
 #define SSL_OP_NETSCAPE_CA_DN_BUG			0x20000000L
 #define SSL_OP_NETSCAPE_DEMO_CIPHER_CHANGE_BUG		0x40000000L
 
-
-/* Allow SSL_write(..., n) to return r with 0 < r < n (i.e. report success
- * when just a single record has been written): */
+	/* Allow SSL_write(..., n) to return r with 0 < r < n (i.e. report success
+	 * when just a single record has been written): */
 #define SSL_MODE_ENABLE_PARTIAL_WRITE       0x00000001L
-/* Make it possible to retry SSL_write() with changed buffer location
- * (buffer contents must stay the same!); this is not the default to avoid
- * the misconception that non-blocking SSL_write() behaves like
- * non-blocking write(): */
+	 /* Make it possible to retry SSL_write() with changed buffer location
+	  * (buffer contents must stay the same!); this is not the default to avoid
+	  * the misconception that non-blocking SSL_write() behaves like
+	  * non-blocking write(): */
 #define SSL_MODE_ACCEPT_MOVING_WRITE_BUFFER 0x00000002L
-/* Never bother the application with retries if the transport
- * is blocking: */
+	  /* Never bother the application with retries if the transport
+	   * is blocking: */
 #define SSL_MODE_AUTO_RETRY 0x00000004L
-/* Don't attempt to automatically build certificate chain */
+	   /* Don't attempt to automatically build certificate chain */
 #define SSL_MODE_NO_AUTO_CHAIN 0x00000008L
-
 
 /* Note: SSL[_CTX]_set_{options,mode} use |= op on the previous value,
  * they cannot be used to clear bits. */
@@ -579,13 +576,10 @@ typedef struct ssl_session_st
 #define SSL_set_mtu(ssl, mtu) \
         SSL_ctrl((ssl),SSL_CTRL_SET_MTU,(mtu),NULL)
 
-
-void SSL_CTX_set_msg_callback(SSL_CTX *ctx, void (*cb)(int write_p, int version, int content_type, const void *buf, size_t len, SSL *ssl, void *arg));
-void SSL_set_msg_callback(SSL *ssl, void (*cb)(int write_p, int version, int content_type, const void *buf, size_t len, SSL *ssl, void *arg));
+	void SSL_CTX_set_msg_callback(SSL_CTX* ctx, void (*cb)(int write_p, int version, int content_type, const void* buf, size_t len, SSL* ssl, void* arg));
+	void SSL_set_msg_callback(SSL* ssl, void (*cb)(int write_p, int version, int content_type, const void* buf, size_t len, SSL* ssl, void* arg));
 #define SSL_CTX_set_msg_callback_arg(ctx, arg) SSL_CTX_ctrl((ctx), SSL_CTRL_SET_MSG_CALLBACK_ARG, 0, (arg))
 #define SSL_set_msg_callback_arg(ssl, arg) SSL_ctrl((ssl), SSL_CTRL_SET_MSG_CALLBACK_ARG, 0, (arg))
-
-
 
 #if defined(OPENSSL_SYS_MSDOS) && !defined(OPENSSL_SYS_WIN32)
 #define SSL_MAX_CERT_LIST_DEFAULT 1024*30 /* 30k max cert list :-) */
@@ -595,195 +589,192 @@ void SSL_set_msg_callback(SSL *ssl, void (*cb)(int write_p, int version, int con
 
 #define SSL_SESSION_CACHE_MAX_SIZE_DEFAULT	(1024*20)
 
-/* This callback type is used inside SSL_CTX, SSL, and in the functions that set
- * them. It is used to override the generation of SSL/TLS session IDs in a
- * server. Return value should be zero on an error, non-zero to proceed. Also,
- * callbacks should themselves check if the id they generate is unique otherwise
- * the SSL handshake will fail with an error - callbacks can do this using the
- * 'ssl' value they're passed by;
- *      SSL_has_matching_session_id(ssl, id, *id_len)
- * The length value passed in is set at the maximum size the session ID can be.
- * In SSLv2 this is 16 bytes, whereas SSLv3/TLSv1 it is 32 bytes. The callback
- * can alter this length to be less if desired, but under SSLv2 session IDs are
- * supposed to be fixed at 16 bytes so the id will be padded after the callback
- * returns in this case. It is also an error for the callback to set the size to
- * zero. */
-typedef int (*GEN_SESSION_CB)(const SSL *ssl, unsigned char *id,
-				unsigned int *id_len);
+	/* This callback type is used inside SSL_CTX, SSL, and in the functions that set
+	 * them. It is used to override the generation of SSL/TLS session IDs in a
+	 * server. Return value should be zero on an error, non-zero to proceed. Also,
+	 * callbacks should themselves check if the id they generate is unique otherwise
+	 * the SSL handshake will fail with an error - callbacks can do this using the
+	 * 'ssl' value they're passed by;
+	 *      SSL_has_matching_session_id(ssl, id, *id_len)
+	 * The length value passed in is set at the maximum size the session ID can be.
+	 * In SSLv2 this is 16 bytes, whereas SSLv3/TLSv1 it is 32 bytes. The callback
+	 * can alter this length to be less if desired, but under SSLv2 session IDs are
+	 * supposed to be fixed at 16 bytes so the id will be padded after the callback
+	 * returns in this case. It is also an error for the callback to set the size to
+	 * zero. */
+	typedef int (*GEN_SESSION_CB)(const SSL* ssl, unsigned char* id,
+		unsigned int* id_len);
 
-typedef struct ssl_comp_st
+	typedef struct ssl_comp_st
 	{
-	int id;
-	const char *name;
+		int id;
+		const char* name;
 #ifndef OPENSSL_NO_COMP
-	COMP_METHOD *method;
+		COMP_METHOD* method;
 #else
-	char *method;
+		char* method;
 #endif
 	} SSL_COMP;
 
-DECLARE_STACK_OF(SSL_COMP)
+	DECLARE_STACK_OF(SSL_COMP)
 
-struct ssl_ctx_st
+	struct ssl_ctx_st
 	{
-	SSL_METHOD *method;
+		SSL_METHOD* method;
 
-	STACK_OF(SSL_CIPHER) *cipher_list;
-	/* same as above but sorted for lookup */
-	STACK_OF(SSL_CIPHER) *cipher_list_by_id;
+		STACK_OF(SSL_CIPHER)* cipher_list;
+		/* same as above but sorted for lookup */
+		STACK_OF(SSL_CIPHER)* cipher_list_by_id;
 
-	struct x509_store_st /* X509_STORE */ *cert_store;
-	struct lhash_st /* LHASH */ *sessions;	/* a set of SSL_SESSIONs */
-	/* Most session-ids that will be cached, default is
-	 * SSL_SESSION_CACHE_MAX_SIZE_DEFAULT. 0 is unlimited. */
-	unsigned long session_cache_size;
-	struct ssl_session_st *session_cache_head;
-	struct ssl_session_st *session_cache_tail;
+		struct x509_store_st /* X509_STORE */* cert_store;
+		struct lhash_st /* LHASH */* sessions;	/* a set of SSL_SESSIONs */
+		/* Most session-ids that will be cached, default is
+		 * SSL_SESSION_CACHE_MAX_SIZE_DEFAULT. 0 is unlimited. */
+		unsigned long session_cache_size;
+		struct ssl_session_st* session_cache_head;
+		struct ssl_session_st* session_cache_tail;
 
-	/* This can have one of 2 values, ored together,
-	 * SSL_SESS_CACHE_CLIENT,
-	 * SSL_SESS_CACHE_SERVER,
-	 * Default is SSL_SESSION_CACHE_SERVER, which means only
-	 * SSL_accept which cache SSL_SESSIONS. */
-	int session_cache_mode;
+		/* This can have one of 2 values, ored together,
+		 * SSL_SESS_CACHE_CLIENT,
+		 * SSL_SESS_CACHE_SERVER,
+		 * Default is SSL_SESSION_CACHE_SERVER, which means only
+		 * SSL_accept which cache SSL_SESSIONS. */
+		int session_cache_mode;
 
-	/* If timeout is not 0, it is the default timeout value set
-	 * when SSL_new() is called.  This has been put in to make
-	 * life easier to set things up */
-	long session_timeout;
+		/* If timeout is not 0, it is the default timeout value set
+		 * when SSL_new() is called.  This has been put in to make
+		 * life easier to set things up */
+		long session_timeout;
 
-	/* If this callback is not null, it will be called each
-	 * time a session id is added to the cache.  If this function
-	 * returns 1, it means that the callback will do a
-	 * SSL_SESSION_free() when it has finished using it.  Otherwise,
-	 * on 0, it means the callback has finished with it.
-	 * If remove_session_cb is not null, it will be called when
-	 * a session-id is removed from the cache.  After the call,
-	 * OpenSSL will SSL_SESSION_free() it. */
-	int (*new_session_cb)(struct ssl_st *ssl,SSL_SESSION *sess);
-	void (*remove_session_cb)(struct ssl_ctx_st *ctx,SSL_SESSION *sess);
-	SSL_SESSION *(*get_session_cb)(struct ssl_st *ssl,
-		unsigned char *data,int len,int *copy);
+		/* If this callback is not null, it will be called each
+		 * time a session id is added to the cache.  If this function
+		 * returns 1, it means that the callback will do a
+		 * SSL_SESSION_free() when it has finished using it.  Otherwise,
+		 * on 0, it means the callback has finished with it.
+		 * If remove_session_cb is not null, it will be called when
+		 * a session-id is removed from the cache.  After the call,
+		 * OpenSSL will SSL_SESSION_free() it. */
+		int (*new_session_cb)(struct ssl_st* ssl, SSL_SESSION* sess);
+		void (*remove_session_cb)(struct ssl_ctx_st* ctx, SSL_SESSION* sess);
+		SSL_SESSION* (*get_session_cb)(struct ssl_st* ssl,
+			unsigned char* data, int len, int* copy);
 
-	struct
+		struct
 		{
-		int sess_connect;	/* SSL new conn - started */
-		int sess_connect_renegotiate;/* SSL reneg - requested */
-		int sess_connect_good;	/* SSL new conne/reneg - finished */
-		int sess_accept;	/* SSL new accept - started */
-		int sess_accept_renegotiate;/* SSL reneg - requested */
-		int sess_accept_good;	/* SSL accept/reneg - finished */
-		int sess_miss;		/* session lookup misses  */
-		int sess_timeout;	/* reuse attempt on timeouted session */
-		int sess_cache_full;	/* session removed due to full cache */
-		int sess_hit;		/* session reuse actually done */
-		int sess_cb_hit;	/* session-id that was not
-					 * in the cache was
-					 * passed back via the callback.  This
-					 * indicates that the application is
-					 * supplying session-id's from other
-					 * processes - spooky :-) */
+			int sess_connect;	/* SSL new conn - started */
+			int sess_connect_renegotiate;/* SSL reneg - requested */
+			int sess_connect_good;	/* SSL new conne/reneg - finished */
+			int sess_accept;	/* SSL new accept - started */
+			int sess_accept_renegotiate;/* SSL reneg - requested */
+			int sess_accept_good;	/* SSL accept/reneg - finished */
+			int sess_miss;		/* session lookup misses  */
+			int sess_timeout;	/* reuse attempt on timeouted session */
+			int sess_cache_full;	/* session removed due to full cache */
+			int sess_hit;		/* session reuse actually done */
+			int sess_cb_hit;	/* session-id that was not
+						 * in the cache was
+						 * passed back via the callback.  This
+						 * indicates that the application is
+						 * supplying session-id's from other
+						 * processes - spooky :-) */
 		} stats;
 
-	int references;
+		int references;
 
-	/* if defined, these override the X509_verify_cert() calls */
-	int (*app_verify_callback)(X509_STORE_CTX *, void *);
-	void *app_verify_arg;
-	/* before OpenSSL 0.9.7, 'app_verify_arg' was ignored
-	 * ('app_verify_callback' was called with just one argument) */
+		/* if defined, these override the X509_verify_cert() calls */
+		int (*app_verify_callback)(X509_STORE_CTX*, void*);
+		void* app_verify_arg;
+		/* before OpenSSL 0.9.7, 'app_verify_arg' was ignored
+		 * ('app_verify_callback' was called with just one argument) */
 
-	/* Default password callback. */
-	pem_password_cb *default_passwd_callback;
+		 /* Default password callback. */
+		pem_password_cb* default_passwd_callback;
 
-	/* Default password callback user data. */
-	void *default_passwd_callback_userdata;
+		/* Default password callback user data. */
+		void* default_passwd_callback_userdata;
 
-	/* get client cert callback */
-	int (*client_cert_cb)(SSL *ssl, X509 **x509, EVP_PKEY **pkey);
+		/* get client cert callback */
+		int (*client_cert_cb)(SSL* ssl, X509** x509, EVP_PKEY** pkey);
 
-    /* cookie generate callback */
-    int (*app_gen_cookie_cb)(SSL *ssl, unsigned char *cookie, 
-        unsigned int *cookie_len);
+		/* cookie generate callback */
+		int (*app_gen_cookie_cb)(SSL* ssl, unsigned char* cookie,
+			unsigned int* cookie_len);
 
-    /* verify cookie callback */
-    int (*app_verify_cookie_cb)(SSL *ssl, unsigned char *cookie, 
-        unsigned int cookie_len);
+		/* verify cookie callback */
+		int (*app_verify_cookie_cb)(SSL* ssl, unsigned char* cookie,
+			unsigned int cookie_len);
 
-	CRYPTO_EX_DATA ex_data;
+		CRYPTO_EX_DATA ex_data;
 
-	const EVP_MD *rsa_md5;/* For SSLv2 - name is 'ssl2-md5' */
-	const EVP_MD *md5;	/* For SSLv3/TLSv1 'ssl3-md5' */
-	const EVP_MD *sha1;   /* For SSLv3/TLSv1 'ssl3->sha1' */
+		const EVP_MD* rsa_md5;/* For SSLv2 - name is 'ssl2-md5' */
+		const EVP_MD* md5;	/* For SSLv3/TLSv1 'ssl3-md5' */
+		const EVP_MD* sha1;   /* For SSLv3/TLSv1 'ssl3->sha1' */
 
-	STACK_OF(X509) *extra_certs;
-	STACK_OF(SSL_COMP) *comp_methods; /* stack of SSL_COMP, SSLv3/TLSv1 */
+		STACK_OF(X509)* extra_certs;
+		STACK_OF(SSL_COMP)* comp_methods; /* stack of SSL_COMP, SSLv3/TLSv1 */
 
+		/* Default values used when no per-SSL value is defined follow */
 
-	/* Default values used when no per-SSL value is defined follow */
+		void (*info_callback)(const SSL* ssl, int type, int val); /* used if SSL's info_callback is NULL */
 
-	void (*info_callback)(const SSL *ssl,int type,int val); /* used if SSL's info_callback is NULL */
+		/* what we put in client cert requests */
+		STACK_OF(X509_NAME)* client_CA;
 
-	/* what we put in client cert requests */
-	STACK_OF(X509_NAME) *client_CA;
+		/* Default values to use in SSL structures follow (these are copied by SSL_new) */
 
+		unsigned long options;
+		unsigned long mode;
+		long max_cert_list;
 
-	/* Default values to use in SSL structures follow (these are copied by SSL_new) */
+		struct cert_st /* CERT */* cert;
+		int read_ahead;
 
-	unsigned long options;
-	unsigned long mode;
-	long max_cert_list;
+		/* callback that allows applications to peek at protocol messages */
+		void (*msg_callback)(int write_p, int version, int content_type, const void* buf, size_t len, SSL* ssl, void* arg);
+		void* msg_callback_arg;
 
-	struct cert_st /* CERT */ *cert;
-	int read_ahead;
+		int verify_mode;
+		unsigned int sid_ctx_length;
+		unsigned char sid_ctx[SSL_MAX_SID_CTX_LENGTH];
+		int (*default_verify_callback)(int ok, X509_STORE_CTX* ctx); /* called 'verify_callback' in the SSL */
 
-	/* callback that allows applications to peek at protocol messages */
-	void (*msg_callback)(int write_p, int version, int content_type, const void *buf, size_t len, SSL *ssl, void *arg);
-	void *msg_callback_arg;
+		/* Default generate session ID callback. */
+		GEN_SESSION_CB generate_session_id;
 
-	int verify_mode;
-	unsigned int sid_ctx_length;
-	unsigned char sid_ctx[SSL_MAX_SID_CTX_LENGTH];
-	int (*default_verify_callback)(int ok,X509_STORE_CTX *ctx); /* called 'verify_callback' in the SSL */
-
-	/* Default generate session ID callback. */
-	GEN_SESSION_CB generate_session_id;
-
-	X509_VERIFY_PARAM *param;
+		X509_VERIFY_PARAM* param;
 
 #if 0
-	int purpose;		/* Purpose setting */
-	int trust;		/* Trust setting */
+		int purpose;		/* Purpose setting */
+		int trust;		/* Trust setting */
 #endif
 
-	int quiet_shutdown;
+		int quiet_shutdown;
 
 #ifndef OPENSSL_ENGINE
-	/* Engine to pass requests for client certs to
-	 */
-	ENGINE *client_cert_engine;
+		/* Engine to pass requests for client certs to
+		 */
+		ENGINE* client_cert_engine;
 #endif
 
 #ifndef OPENSSL_NO_TLSEXT
-	/* TLS extensions servername callback */
-	int (*tlsext_servername_callback)(SSL*, int *, void *);
-	void *tlsext_servername_arg;
-	/* RFC 4507 session ticket keys */
-	unsigned char tlsext_tick_key_name[16];
-	unsigned char tlsext_tick_hmac_key[16];
-	unsigned char tlsext_tick_aes_key[16];
-	/* Callback to support customisation of ticket key setting */
-	int (*tlsext_ticket_key_cb)(SSL *ssl,
-					unsigned char *name, unsigned char *iv,
-					EVP_CIPHER_CTX *ectx,
-					HMAC_CTX *hctx, int enc);
+		/* TLS extensions servername callback */
+		int (*tlsext_servername_callback)(SSL*, int*, void*);
+		void* tlsext_servername_arg;
+		/* RFC 4507 session ticket keys */
+		unsigned char tlsext_tick_key_name[16];
+		unsigned char tlsext_tick_hmac_key[16];
+		unsigned char tlsext_tick_aes_key[16];
+		/* Callback to support customisation of ticket key setting */
+		int (*tlsext_ticket_key_cb)(SSL* ssl,
+			unsigned char* name, unsigned char* iv,
+			EVP_CIPHER_CTX* ectx,
+			HMAC_CTX* hctx, int enc);
 
-	/* certificate status request info */
-	/* Callback for status request */
-	int (*tlsext_status_cb)(SSL *ssl, void *arg);
-	void *tlsext_status_arg;
+		/* certificate status request info */
+		/* Callback for status request */
+		int (*tlsext_status_cb)(SSL* ssl, void* arg);
+		void* tlsext_status_arg;
 #endif
-
 	};
 
 #define SSL_SESS_CACHE_OFF			0x0000
@@ -791,13 +782,13 @@ struct ssl_ctx_st
 #define SSL_SESS_CACHE_SERVER			0x0002
 #define SSL_SESS_CACHE_BOTH	(SSL_SESS_CACHE_CLIENT|SSL_SESS_CACHE_SERVER)
 #define SSL_SESS_CACHE_NO_AUTO_CLEAR		0x0080
-/* enough comments already ... see SSL_CTX_set_session_cache_mode(3) */
+	/* enough comments already ... see SSL_CTX_set_session_cache_mode(3) */
 #define SSL_SESS_CACHE_NO_INTERNAL_LOOKUP	0x0100
 #define SSL_SESS_CACHE_NO_INTERNAL_STORE	0x0200
 #define SSL_SESS_CACHE_NO_INTERNAL \
 	(SSL_SESS_CACHE_NO_INTERNAL_LOOKUP|SSL_SESS_CACHE_NO_INTERNAL_STORE)
 
-  struct lhash_st *SSL_CTX_sessions(SSL_CTX *ctx);
+	struct lhash_st* SSL_CTX_sessions(SSL_CTX* ctx);
 #define SSL_CTX_sess_number(ctx) \
 	SSL_CTX_ctrl(ctx,SSL_CTRL_SESS_NUMBER,0,NULL)
 #define SSL_CTX_sess_connect(ctx) \
@@ -823,218 +814,218 @@ struct ssl_ctx_st
 #define SSL_CTX_sess_cache_full(ctx) \
 	SSL_CTX_ctrl(ctx,SSL_CTRL_SESS_CACHE_FULL,0,NULL)
 
-void SSL_CTX_sess_set_new_cb(SSL_CTX *ctx, int (*new_session_cb)(struct ssl_st *ssl,SSL_SESSION *sess));
-int (*SSL_CTX_sess_get_new_cb(SSL_CTX *ctx))(struct ssl_st *ssl, SSL_SESSION *sess);
-void SSL_CTX_sess_set_remove_cb(SSL_CTX *ctx, void (*remove_session_cb)(struct ssl_ctx_st *ctx,SSL_SESSION *sess));
-void (*SSL_CTX_sess_get_remove_cb(SSL_CTX *ctx))(struct ssl_ctx_st *ctx, SSL_SESSION *sess);
-void SSL_CTX_sess_set_get_cb(SSL_CTX *ctx, SSL_SESSION *(*get_session_cb)(struct ssl_st *ssl, unsigned char *data,int len,int *copy));
-SSL_SESSION *(*SSL_CTX_sess_get_get_cb(SSL_CTX *ctx))(struct ssl_st *ssl, unsigned char *Data, int len, int *copy);
-void SSL_CTX_set_info_callback(SSL_CTX *ctx, void (*cb)(const SSL *ssl,int type,int val));
-void (*SSL_CTX_get_info_callback(SSL_CTX *ctx))(const SSL *ssl,int type,int val);
-void SSL_CTX_set_client_cert_cb(SSL_CTX *ctx, int (*client_cert_cb)(SSL *ssl, X509 **x509, EVP_PKEY **pkey));
-int (*SSL_CTX_get_client_cert_cb(SSL_CTX *ctx))(SSL *ssl, X509 **x509, EVP_PKEY **pkey);
+	void SSL_CTX_sess_set_new_cb(SSL_CTX* ctx, int (*new_session_cb)(struct ssl_st* ssl, SSL_SESSION* sess));
+	int (*SSL_CTX_sess_get_new_cb(SSL_CTX* ctx))(struct ssl_st* ssl, SSL_SESSION* sess);
+	void SSL_CTX_sess_set_remove_cb(SSL_CTX* ctx, void (*remove_session_cb)(struct ssl_ctx_st* ctx, SSL_SESSION* sess));
+	void (*SSL_CTX_sess_get_remove_cb(SSL_CTX* ctx))(struct ssl_ctx_st* ctx, SSL_SESSION* sess);
+	void SSL_CTX_sess_set_get_cb(SSL_CTX* ctx, SSL_SESSION* (*get_session_cb)(struct ssl_st* ssl, unsigned char* data, int len, int* copy));
+	SSL_SESSION* (*SSL_CTX_sess_get_get_cb(SSL_CTX* ctx))(struct ssl_st* ssl, unsigned char* Data, int len, int* copy);
+	void SSL_CTX_set_info_callback(SSL_CTX* ctx, void (*cb)(const SSL* ssl, int type, int val));
+	void (*SSL_CTX_get_info_callback(SSL_CTX* ctx))(const SSL* ssl, int type, int val);
+	void SSL_CTX_set_client_cert_cb(SSL_CTX* ctx, int (*client_cert_cb)(SSL* ssl, X509** x509, EVP_PKEY** pkey));
+	int (*SSL_CTX_get_client_cert_cb(SSL_CTX* ctx))(SSL* ssl, X509** x509, EVP_PKEY** pkey);
 #ifndef OPENSSL_NO_ENGINE
-int SSL_CTX_set_client_cert_engine(SSL_CTX *ctx, ENGINE *e);
+	int SSL_CTX_set_client_cert_engine(SSL_CTX* ctx, ENGINE* e);
 #endif
-void SSL_CTX_set_cookie_generate_cb(SSL_CTX *ctx, int (*app_gen_cookie_cb)(SSL *ssl, unsigned char *cookie, unsigned int *cookie_len));
-void SSL_CTX_set_cookie_verify_cb(SSL_CTX *ctx, int (*app_verify_cookie_cb)(SSL *ssl, unsigned char *cookie, unsigned int cookie_len));
+	void SSL_CTX_set_cookie_generate_cb(SSL_CTX* ctx, int (*app_gen_cookie_cb)(SSL* ssl, unsigned char* cookie, unsigned int* cookie_len));
+	void SSL_CTX_set_cookie_verify_cb(SSL_CTX* ctx, int (*app_verify_cookie_cb)(SSL* ssl, unsigned char* cookie, unsigned int cookie_len));
 
 #define SSL_NOTHING	1
 #define SSL_WRITING	2
 #define SSL_READING	3
 #define SSL_X509_LOOKUP	4
 
-/* These will only be used when doing non-blocking IO */
+	/* These will only be used when doing non-blocking IO */
 #define SSL_want_nothing(s)	(SSL_want(s) == SSL_NOTHING)
 #define SSL_want_read(s)	(SSL_want(s) == SSL_READING)
 #define SSL_want_write(s)	(SSL_want(s) == SSL_WRITING)
 #define SSL_want_x509_lookup(s)	(SSL_want(s) == SSL_X509_LOOKUP)
 
-struct ssl_st
+	struct ssl_st
 	{
-	/* protocol version
-	 * (one of SSL2_VERSION, SSL3_VERSION, TLS1_VERSION, DTLS1_VERSION)
-	 */
-	int version;
-	int type; /* SSL_ST_CONNECT or SSL_ST_ACCEPT */
+		/* protocol version
+		 * (one of SSL2_VERSION, SSL3_VERSION, TLS1_VERSION, DTLS1_VERSION)
+		 */
+		int version;
+		int type; /* SSL_ST_CONNECT or SSL_ST_ACCEPT */
 
-	SSL_METHOD *method; /* SSLv3 */
+		SSL_METHOD* method; /* SSLv3 */
 
-	/* There are 2 BIO's even though they are normally both the
-	 * same.  This is so data can be read and written to different
-	 * handlers */
+		/* There are 2 BIO's even though they are normally both the
+		 * same.  This is so data can be read and written to different
+		 * handlers */
 
 #ifndef OPENSSL_NO_BIO
-	BIO *rbio; /* used by SSL_read */
-	BIO *wbio; /* used by SSL_write */
-	BIO *bbio; /* used during session-id reuse to concatenate
-		    * messages */
+		BIO* rbio; /* used by SSL_read */
+		BIO* wbio; /* used by SSL_write */
+		BIO* bbio; /* used during session-id reuse to concatenate
+				* messages */
 #else
-	char *rbio; /* used by SSL_read */
-	char *wbio; /* used by SSL_write */
-	char *bbio;
+		char* rbio; /* used by SSL_read */
+		char* wbio; /* used by SSL_write */
+		char* bbio;
 #endif
-	/* This holds a variable that indicates what we were doing
-	 * when a 0 or -1 is returned.  This is needed for
-	 * non-blocking IO so we know what request needs re-doing when
-	 * in SSL_accept or SSL_connect */
-	int rwstate;
+		/* This holds a variable that indicates what we were doing
+		 * when a 0 or -1 is returned.  This is needed for
+		 * non-blocking IO so we know what request needs re-doing when
+		 * in SSL_accept or SSL_connect */
+		int rwstate;
 
-	/* true when we are actually in SSL_accept() or SSL_connect() */
-	int in_handshake;
-	int (*handshake_func)(SSL *);
+		/* true when we are actually in SSL_accept() or SSL_connect() */
+		int in_handshake;
+		int (*handshake_func)(SSL*);
 
-	/* Imagine that here's a boolean member "init" that is
-	 * switched as soon as SSL_set_{accept/connect}_state
-	 * is called for the first time, so that "state" and
-	 * "handshake_func" are properly initialized.  But as
-	 * handshake_func is == 0 until then, we use this
-	 * test instead of an "init" member.
-	 */
+		/* Imagine that here's a boolean member "init" that is
+		 * switched as soon as SSL_set_{accept/connect}_state
+		 * is called for the first time, so that "state" and
+		 * "handshake_func" are properly initialized.  But as
+		 * handshake_func is == 0 until then, we use this
+		 * test instead of an "init" member.
+		 */
 
-	int server;	/* are we the server side? - mostly used by SSL_clear*/
+		int server;	/* are we the server side? - mostly used by SSL_clear*/
 
-	int new_session;/* 1 if we are to use a new session.
-	                 * 2 if we are a server and are inside a handshake
-	                 *   (i.e. not just sending a HelloRequest)
-	                 * NB: For servers, the 'new' session may actually be a previously
-	                 * cached session or even the previous session unless
-	                 * SSL_OP_NO_SESSION_RESUMPTION_ON_RENEGOTIATION is set */
-	int quiet_shutdown;/* don't send shutdown packets */
-	int shutdown;	/* we have shut things down, 0x01 sent, 0x02
-			 * for received */
-	int state;	/* where we are */
-	int rstate;	/* where we are when reading */
+		int new_session;/* 1 if we are to use a new session.
+						 * 2 if we are a server and are inside a handshake
+						 *   (i.e. not just sending a HelloRequest)
+						 * NB: For servers, the 'new' session may actually be a previously
+						 * cached session or even the previous session unless
+						 * SSL_OP_NO_SESSION_RESUMPTION_ON_RENEGOTIATION is set */
+		int quiet_shutdown;/* don't send shutdown packets */
+		int shutdown;	/* we have shut things down, 0x01 sent, 0x02
+				 * for received */
+		int state;	/* where we are */
+		int rstate;	/* where we are when reading */
 
-	BUF_MEM *init_buf;	/* buffer used during init */
-	void *init_msg;   	/* pointer to handshake message body, set by ssl3_get_message() */
-	int init_num;		/* amount read/written */
-	int init_off;		/* amount read/written */
+		BUF_MEM* init_buf;	/* buffer used during init */
+		void* init_msg;   	/* pointer to handshake message body, set by ssl3_get_message() */
+		int init_num;		/* amount read/written */
+		int init_off;		/* amount read/written */
 
-	/* used internally to point at a raw packet */
-	unsigned char *packet;
-	unsigned int packet_length;
+		/* used internally to point at a raw packet */
+		unsigned char* packet;
+		unsigned int packet_length;
 
-	struct ssl2_state_st *s2; /* SSLv2 variables */
-	struct ssl3_state_st *s3; /* SSLv3 variables */
-	struct dtls1_state_st *d1; /* DTLSv1 variables */
+		struct ssl2_state_st* s2; /* SSLv2 variables */
+		struct ssl3_state_st* s3; /* SSLv3 variables */
+		struct dtls1_state_st* d1; /* DTLSv1 variables */
 
-	int read_ahead;		/* Read as many input bytes as possible
-	               	 	 * (for non-blocking reads) */
+		int read_ahead;		/* Read as many input bytes as possible
+							 * (for non-blocking reads) */
 
-	/* callback that allows applications to peek at protocol messages */
-	void (*msg_callback)(int write_p, int version, int content_type, const void *buf, size_t len, SSL *ssl, void *arg);
-	void *msg_callback_arg;
+							 /* callback that allows applications to peek at protocol messages */
+		void (*msg_callback)(int write_p, int version, int content_type, const void* buf, size_t len, SSL* ssl, void* arg);
+		void* msg_callback_arg;
 
-	int hit;		/* reusing a previous session */
+		int hit;		/* reusing a previous session */
 
-	X509_VERIFY_PARAM *param;
+		X509_VERIFY_PARAM* param;
 
 #if 0
-	int purpose;		/* Purpose setting */
-	int trust;		/* Trust setting */
+		int purpose;		/* Purpose setting */
+		int trust;		/* Trust setting */
 #endif
 
-	/* crypto */
-	STACK_OF(SSL_CIPHER) *cipher_list;
-	STACK_OF(SSL_CIPHER) *cipher_list_by_id;
+		/* crypto */
+		STACK_OF(SSL_CIPHER)* cipher_list;
+		STACK_OF(SSL_CIPHER)* cipher_list_by_id;
 
-	/* These are the ones being used, the ones in SSL_SESSION are
-	 * the ones to be 'copied' into these ones */
+		/* These are the ones being used, the ones in SSL_SESSION are
+		 * the ones to be 'copied' into these ones */
 
-	EVP_CIPHER_CTX *enc_read_ctx;		/* cryptographic state */
-	const EVP_MD *read_hash;		/* used for mac generation */
+		EVP_CIPHER_CTX* enc_read_ctx;		/* cryptographic state */
+		const EVP_MD* read_hash;		/* used for mac generation */
 #ifndef OPENSSL_NO_COMP
-	COMP_CTX *expand;			/* uncompress */
+		COMP_CTX* expand;			/* uncompress */
 #else
-	char *expand;
+		char* expand;
 #endif
 
-	EVP_CIPHER_CTX *enc_write_ctx;		/* cryptographic state */
-	const EVP_MD *write_hash;		/* used for mac generation */
+		EVP_CIPHER_CTX* enc_write_ctx;		/* cryptographic state */
+		const EVP_MD* write_hash;		/* used for mac generation */
 #ifndef OPENSSL_NO_COMP
-	COMP_CTX *compress;			/* compression */
+		COMP_CTX* compress;			/* compression */
 #else
-	char *compress;	
+		char* compress;
 #endif
 
-	/* session info */
+		/* session info */
 
-	/* client cert? */
-	/* This is used to hold the server certificate used */
-	struct cert_st /* CERT */ *cert;
+		/* client cert? */
+		/* This is used to hold the server certificate used */
+		struct cert_st /* CERT */* cert;
 
-	/* the session_id_context is used to ensure sessions are only reused
-	 * in the appropriate context */
-	unsigned int sid_ctx_length;
-	unsigned char sid_ctx[SSL_MAX_SID_CTX_LENGTH];
+		/* the session_id_context is used to ensure sessions are only reused
+		 * in the appropriate context */
+		unsigned int sid_ctx_length;
+		unsigned char sid_ctx[SSL_MAX_SID_CTX_LENGTH];
 
-	/* This can also be in the session once a session is established */
-	SSL_SESSION *session;
+		/* This can also be in the session once a session is established */
+		SSL_SESSION* session;
 
-	/* Default generate session ID callback. */
-	GEN_SESSION_CB generate_session_id;
+		/* Default generate session ID callback. */
+		GEN_SESSION_CB generate_session_id;
 
-	/* Used in SSL2 and SSL3 */
-	int verify_mode;	/* 0 don't care about verify failure.
-				 * 1 fail if verify fails */
-	int (*verify_callback)(int ok,X509_STORE_CTX *ctx); /* fail if callback returns 0 */
+		/* Used in SSL2 and SSL3 */
+		int verify_mode;	/* 0 don't care about verify failure.
+					 * 1 fail if verify fails */
+		int (*verify_callback)(int ok, X509_STORE_CTX* ctx); /* fail if callback returns 0 */
 
-	void (*info_callback)(const SSL *ssl,int type,int val); /* optional informational callback */
+		void (*info_callback)(const SSL* ssl, int type, int val); /* optional informational callback */
 
-	int error;		/* error bytes to be written */
-	int error_code;		/* actual code */
+		int error;		/* error bytes to be written */
+		int error_code;		/* actual code */
 
 #ifndef OPENSSL_NO_KRB5
-	KSSL_CTX *kssl_ctx;     /* Kerberos 5 context */
+		KSSL_CTX* kssl_ctx;     /* Kerberos 5 context */
 #endif	/* OPENSSL_NO_KRB5 */
 
-	SSL_CTX *ctx;
-	/* set this flag to 1 and a sleep(1) is put into all SSL_read()
-	 * and SSL_write() calls, good for nbio debuging :-) */
-	int debug;	
+		SSL_CTX* ctx;
+		/* set this flag to 1 and a sleep(1) is put into all SSL_read()
+		 * and SSL_write() calls, good for nbio debuging :-) */
+		int debug;
 
-	/* extra application data */
-	long verify_result;
-	CRYPTO_EX_DATA ex_data;
+		/* extra application data */
+		long verify_result;
+		CRYPTO_EX_DATA ex_data;
 
-	/* for server side, keep the list of CA_dn we can use */
-	STACK_OF(X509_NAME) *client_CA;
+		/* for server side, keep the list of CA_dn we can use */
+		STACK_OF(X509_NAME)* client_CA;
 
-	int references;
-	unsigned long options; /* protocol behaviour */
-	unsigned long mode; /* API behaviour */
-	long max_cert_list;
-	int first_packet;
-	int client_version;	/* what was passed, used for
-				 * SSLv3/TLS rollback check */
+		int references;
+		unsigned long options; /* protocol behaviour */
+		unsigned long mode; /* API behaviour */
+		long max_cert_list;
+		int first_packet;
+		int client_version;	/* what was passed, used for
+					 * SSLv3/TLS rollback check */
 #ifndef OPENSSL_NO_TLSEXT
-	/* TLS extension debug callback */
-	void (*tlsext_debug_cb)(SSL *s, int client_server, int type,
-					unsigned char *data, int len,
-					void *arg);
-	void *tlsext_debug_arg;
-	char *tlsext_hostname;
-	int servername_done;   /* no further mod of servername 
-	                          0 : call the servername extension callback.
-	                          1 : prepare 2, allow last ack just after in server callback.
-	                          2 : don't call servername callback, no ack in server hello
-	                       */
-	/* certificate status request info */
-	/* Status type or -1 if no status type */
-	int tlsext_status_type;
-	/* Expect OCSP CertificateStatus message */
-	int tlsext_status_expected;
-	/* OCSP status request only */
-	STACK_OF(OCSP_RESPID) *tlsext_ocsp_ids;
-	X509_EXTENSIONS *tlsext_ocsp_exts;
-	/* OCSP response received or to be sent */
-	unsigned char *tlsext_ocsp_resp;
-	int tlsext_ocsp_resplen;
+					 /* TLS extension debug callback */
+		void (*tlsext_debug_cb)(SSL* s, int client_server, int type,
+			unsigned char* data, int len,
+			void* arg);
+		void* tlsext_debug_arg;
+		char* tlsext_hostname;
+		int servername_done;   /* no further mod of servername
+								  0 : call the servername extension callback.
+								  1 : prepare 2, allow last ack just after in server callback.
+								  2 : don't call servername callback, no ack in server hello
+							   */
+							   /* certificate status request info */
+							   /* Status type or -1 if no status type */
+		int tlsext_status_type;
+		/* Expect OCSP CertificateStatus message */
+		int tlsext_status_expected;
+		/* OCSP status request only */
+		STACK_OF(OCSP_RESPID)* tlsext_ocsp_ids;
+		X509_EXTENSIONS* tlsext_ocsp_exts;
+		/* OCSP response received or to be sent */
+		unsigned char* tlsext_ocsp_resp;
+		int tlsext_ocsp_resplen;
 
-	/* RFC4507 session ticket expected to be received or sent */
-	int tlsext_ticket_expected;
-	SSL_CTX * initial_ctx; /* initial ctx, used to store sessions */
+		/* RFC4507 session ticket expected to be received or sent */
+		int tlsext_ticket_expected;
+		SSL_CTX* initial_ctx; /* initial ctx, used to store sessions */
 #define session_ctx initial_ctx
 #else
 #define session_ctx ctx
@@ -1055,7 +1046,7 @@ struct ssl_st
 extern "C" {
 #endif
 
-/* compatibility */
+	/* compatibility */
 #define SSL_set_app_data(s,arg)		(SSL_set_ex_data(s,0,(char *)arg))
 #define SSL_get_app_data(s)		(SSL_get_ex_data(s,0))
 #define SSL_SESSION_set_app_data(s,a)	(SSL_SESSION_set_ex_data(s,0,(char *)a))
@@ -1092,7 +1083,7 @@ extern "C" {
 #define SSL_CB_HANDSHAKE_START		0x10
 #define SSL_CB_HANDSHAKE_DONE		0x20
 
-/* Is the SSL_connection established? */
+ /* Is the SSL_connection established? */
 #define SSL_get_state(a)		SSL_state(a)
 #define SSL_is_init_finished(a)		(SSL_state(a) == SSL_ST_OK)
 #define SSL_in_init(a)			(SSL_state(a)&SSL_ST_INIT)
@@ -1106,15 +1097,15 @@ extern "C" {
 #define SSL_ST_READ_BODY			0xF1
 #define SSL_ST_READ_DONE			0xF2
 
-/* Obtain latest Finished message
- *   -- that we sent (SSL_get_finished)
- *   -- that we expected from peer (SSL_get_peer_finished).
- * Returns length (0 == no Finished so far), copies up to 'count' bytes. */
-size_t SSL_get_finished(const SSL *s, void *buf, size_t count);
-size_t SSL_get_peer_finished(const SSL *s, void *buf, size_t count);
+ /* Obtain latest Finished message
+  *   -- that we sent (SSL_get_finished)
+  *   -- that we expected from peer (SSL_get_peer_finished).
+  * Returns length (0 == no Finished so far), copies up to 'count' bytes. */
+	size_t SSL_get_finished(const SSL* s, void* buf, size_t count);
+	size_t SSL_get_peer_finished(const SSL* s, void* buf, size_t count);
 
-/* use either SSL_VERIFY_NONE or SSL_VERIFY_PEER, the last 2 options
- * are 'ored' with SSL_VERIFY_PEER if they are desired */
+	/* use either SSL_VERIFY_NONE or SSL_VERIFY_PEER, the last 2 options
+	 * are 'ored' with SSL_VERIFY_PEER if they are desired */
 #define SSL_VERIFY_NONE			0x00
 #define SSL_VERIFY_PEER			0x01
 #define SSL_VERIFY_FAIL_IF_NO_PEER_CERT	0x02
@@ -1123,7 +1114,7 @@ size_t SSL_get_peer_finished(const SSL *s, void *buf, size_t count);
 #define OpenSSL_add_ssl_algorithms()	SSL_library_init()
 #define SSLeay_add_ssl_algorithms()	SSL_library_init()
 
-/* this is for backward compatibility */
+	 /* this is for backward compatibility */
 #if 0 /* NEW_SSLEAY */
 #define SSL_CTX_set_default_verify(a,b,c) SSL_CTX_set_verify(a,b,c)
 #define SSL_set_pref_cipher(c,n)	SSL_set_cipher_list(c,n)
@@ -1300,272 +1291,272 @@ size_t SSL_get_peer_finished(const SSL *s, void *buf, size_t count);
 	SSL_CTX_ctrl(ctx,SSL_CTRL_EXTRA_CHAIN_CERT,0,(char *)x509)
 
 #ifndef OPENSSL_NO_BIO
-BIO_METHOD *BIO_f_ssl(void);
-BIO *BIO_new_ssl(SSL_CTX *ctx,int client);
-BIO *BIO_new_ssl_connect(SSL_CTX *ctx);
-BIO *BIO_new_buffer_ssl_connect(SSL_CTX *ctx);
-int BIO_ssl_copy_session_id(BIO *to,BIO *from);
-void BIO_ssl_shutdown(BIO *ssl_bio);
+	BIO_METHOD* BIO_f_ssl(void);
+	BIO* BIO_new_ssl(SSL_CTX* ctx, int client);
+	BIO* BIO_new_ssl_connect(SSL_CTX* ctx);
+	BIO* BIO_new_buffer_ssl_connect(SSL_CTX* ctx);
+	int BIO_ssl_copy_session_id(BIO* to, BIO* from);
+	void BIO_ssl_shutdown(BIO* ssl_bio);
 
 #endif
 
-int	SSL_CTX_set_cipher_list(SSL_CTX *,const char *str);
-SSL_CTX *SSL_CTX_new(SSL_METHOD *meth);
-void	SSL_CTX_free(SSL_CTX *);
-long SSL_CTX_set_timeout(SSL_CTX *ctx,long t);
-long SSL_CTX_get_timeout(const SSL_CTX *ctx);
-X509_STORE *SSL_CTX_get_cert_store(const SSL_CTX *);
-void SSL_CTX_set_cert_store(SSL_CTX *,X509_STORE *);
-int SSL_want(const SSL *s);
-int	SSL_clear(SSL *s);
+	int	SSL_CTX_set_cipher_list(SSL_CTX*, const char* str);
+	SSL_CTX* SSL_CTX_new(SSL_METHOD* meth);
+	void	SSL_CTX_free(SSL_CTX*);
+	long SSL_CTX_set_timeout(SSL_CTX* ctx, long t);
+	long SSL_CTX_get_timeout(const SSL_CTX* ctx);
+	X509_STORE* SSL_CTX_get_cert_store(const SSL_CTX*);
+	void SSL_CTX_set_cert_store(SSL_CTX*, X509_STORE*);
+	int SSL_want(const SSL* s);
+	int	SSL_clear(SSL* s);
 
-void	SSL_CTX_flush_sessions(SSL_CTX *ctx,long tm);
+	void	SSL_CTX_flush_sessions(SSL_CTX* ctx, long tm);
 
-SSL_CIPHER *SSL_get_current_cipher(const SSL *s);
-int	SSL_CIPHER_get_bits(const SSL_CIPHER *c,int *alg_bits);
-char *	SSL_CIPHER_get_version(const SSL_CIPHER *c);
-const char *	SSL_CIPHER_get_name(const SSL_CIPHER *c);
+	SSL_CIPHER* SSL_get_current_cipher(const SSL* s);
+	int	SSL_CIPHER_get_bits(const SSL_CIPHER* c, int* alg_bits);
+	char* SSL_CIPHER_get_version(const SSL_CIPHER* c);
+	const char* SSL_CIPHER_get_name(const SSL_CIPHER* c);
 
-int	SSL_get_fd(const SSL *s);
-int	SSL_get_rfd(const SSL *s);
-int	SSL_get_wfd(const SSL *s);
-const char  * SSL_get_cipher_list(const SSL *s,int n);
-char *	SSL_get_shared_ciphers(const SSL *s, char *buf, int len);
-int	SSL_get_read_ahead(const SSL * s);
-int	SSL_pending(const SSL *s);
+	int	SSL_get_fd(const SSL* s);
+	int	SSL_get_rfd(const SSL* s);
+	int	SSL_get_wfd(const SSL* s);
+	const char* SSL_get_cipher_list(const SSL* s, int n);
+	char* SSL_get_shared_ciphers(const SSL* s, char* buf, int len);
+	int	SSL_get_read_ahead(const SSL* s);
+	int	SSL_pending(const SSL* s);
 #ifndef OPENSSL_NO_SOCK
-int	SSL_set_fd(SSL *s, int fd);
-int	SSL_set_rfd(SSL *s, int fd);
-int	SSL_set_wfd(SSL *s, int fd);
+	int	SSL_set_fd(SSL* s, int fd);
+	int	SSL_set_rfd(SSL* s, int fd);
+	int	SSL_set_wfd(SSL* s, int fd);
 #endif
 #ifndef OPENSSL_NO_BIO
-void	SSL_set_bio(SSL *s, BIO *rbio,BIO *wbio);
-BIO *	SSL_get_rbio(const SSL *s);
-BIO *	SSL_get_wbio(const SSL *s);
+	void	SSL_set_bio(SSL* s, BIO* rbio, BIO* wbio);
+	BIO* SSL_get_rbio(const SSL* s);
+	BIO* SSL_get_wbio(const SSL* s);
 #endif
-int	SSL_set_cipher_list(SSL *s, const char *str);
-void	SSL_set_read_ahead(SSL *s, int yes);
-int	SSL_get_verify_mode(const SSL *s);
-int	SSL_get_verify_depth(const SSL *s);
-int	(*SSL_get_verify_callback(const SSL *s))(int,X509_STORE_CTX *);
-void	SSL_set_verify(SSL *s, int mode,
-		       int (*callback)(int ok,X509_STORE_CTX *ctx));
-void	SSL_set_verify_depth(SSL *s, int depth);
+	int	SSL_set_cipher_list(SSL* s, const char* str);
+	void	SSL_set_read_ahead(SSL* s, int yes);
+	int	SSL_get_verify_mode(const SSL* s);
+	int	SSL_get_verify_depth(const SSL* s);
+	int	(*SSL_get_verify_callback(const SSL* s))(int, X509_STORE_CTX*);
+	void	SSL_set_verify(SSL* s, int mode,
+		int (*callback)(int ok, X509_STORE_CTX* ctx));
+	void	SSL_set_verify_depth(SSL* s, int depth);
 #ifndef OPENSSL_NO_RSA
-int	SSL_use_RSAPrivateKey(SSL *ssl, RSA *rsa);
+	int	SSL_use_RSAPrivateKey(SSL* ssl, RSA* rsa);
 #endif
-int	SSL_use_RSAPrivateKey_ASN1(SSL *ssl, unsigned char *d, long len);
-int	SSL_use_PrivateKey(SSL *ssl, EVP_PKEY *pkey);
-int	SSL_use_PrivateKey_ASN1(int pk,SSL *ssl, const unsigned char *d, long len);
-int	SSL_use_certificate(SSL *ssl, X509 *x);
-int	SSL_use_certificate_ASN1(SSL *ssl, const unsigned char *d, int len);
+	int	SSL_use_RSAPrivateKey_ASN1(SSL* ssl, unsigned char* d, long len);
+	int	SSL_use_PrivateKey(SSL* ssl, EVP_PKEY* pkey);
+	int	SSL_use_PrivateKey_ASN1(int pk, SSL* ssl, const unsigned char* d, long len);
+	int	SSL_use_certificate(SSL* ssl, X509* x);
+	int	SSL_use_certificate_ASN1(SSL* ssl, const unsigned char* d, int len);
 
 #ifndef OPENSSL_NO_STDIO
-int	SSL_use_RSAPrivateKey_file(SSL *ssl, const char *file, int type);
-int	SSL_use_PrivateKey_file(SSL *ssl, const char *file, int type);
-int	SSL_use_certificate_file(SSL *ssl, const char *file, int type);
-int	SSL_CTX_use_RSAPrivateKey_file(SSL_CTX *ctx, const char *file, int type);
-int	SSL_CTX_use_PrivateKey_file(SSL_CTX *ctx, const char *file, int type);
-int	SSL_CTX_use_certificate_file(SSL_CTX *ctx, const char *file, int type);
-int	SSL_CTX_use_certificate_chain_file(SSL_CTX *ctx, const char *file); /* PEM type */
-STACK_OF(X509_NAME) *SSL_load_client_CA_file(const char *file);
-int	SSL_add_file_cert_subjects_to_stack(STACK_OF(X509_NAME) *stackCAs,
-					    const char *file);
+	int	SSL_use_RSAPrivateKey_file(SSL* ssl, const char* file, int type);
+	int	SSL_use_PrivateKey_file(SSL* ssl, const char* file, int type);
+	int	SSL_use_certificate_file(SSL* ssl, const char* file, int type);
+	int	SSL_CTX_use_RSAPrivateKey_file(SSL_CTX* ctx, const char* file, int type);
+	int	SSL_CTX_use_PrivateKey_file(SSL_CTX* ctx, const char* file, int type);
+	int	SSL_CTX_use_certificate_file(SSL_CTX* ctx, const char* file, int type);
+	int	SSL_CTX_use_certificate_chain_file(SSL_CTX* ctx, const char* file); /* PEM type */
+	STACK_OF(X509_NAME)* SSL_load_client_CA_file(const char* file);
+	int	SSL_add_file_cert_subjects_to_stack(STACK_OF(X509_NAME)* stackCAs,
+		const char* file);
 #ifndef OPENSSL_SYS_VMS
 #ifndef OPENSSL_SYS_MACINTOSH_CLASSIC /* XXXXX: Better scheme needed! [was: #ifndef MAC_OS_pre_X] */
-int	SSL_add_dir_cert_subjects_to_stack(STACK_OF(X509_NAME) *stackCAs,
-					   const char *dir);
+	int	SSL_add_dir_cert_subjects_to_stack(STACK_OF(X509_NAME)* stackCAs,
+		const char* dir);
 #endif
 #endif
 
 #endif
 
-void	SSL_load_error_strings(void );
-const char *SSL_state_string(const SSL *s);
-const char *SSL_rstate_string(const SSL *s);
-const char *SSL_state_string_long(const SSL *s);
-const char *SSL_rstate_string_long(const SSL *s);
-long	SSL_SESSION_get_time(const SSL_SESSION *s);
-long	SSL_SESSION_set_time(SSL_SESSION *s, long t);
-long	SSL_SESSION_get_timeout(const SSL_SESSION *s);
-long	SSL_SESSION_set_timeout(SSL_SESSION *s, long t);
-void	SSL_copy_session_id(SSL *to,const SSL *from);
+	void	SSL_load_error_strings(void);
+	const char* SSL_state_string(const SSL* s);
+	const char* SSL_rstate_string(const SSL* s);
+	const char* SSL_state_string_long(const SSL* s);
+	const char* SSL_rstate_string_long(const SSL* s);
+	long	SSL_SESSION_get_time(const SSL_SESSION* s);
+	long	SSL_SESSION_set_time(SSL_SESSION* s, long t);
+	long	SSL_SESSION_get_timeout(const SSL_SESSION* s);
+	long	SSL_SESSION_set_timeout(SSL_SESSION* s, long t);
+	void	SSL_copy_session_id(SSL* to, const SSL* from);
 
-SSL_SESSION *SSL_SESSION_new(void);
-unsigned long SSL_SESSION_hash(const SSL_SESSION *a);
-int	SSL_SESSION_cmp(const SSL_SESSION *a,const SSL_SESSION *b);
-const unsigned char *SSL_SESSION_get_id(const SSL_SESSION *s, unsigned int *len);
+	SSL_SESSION* SSL_SESSION_new(void);
+	unsigned long SSL_SESSION_hash(const SSL_SESSION* a);
+	int	SSL_SESSION_cmp(const SSL_SESSION* a, const SSL_SESSION* b);
+	const unsigned char* SSL_SESSION_get_id(const SSL_SESSION* s, unsigned int* len);
 #ifndef OPENSSL_NO_FP_API
-int	SSL_SESSION_print_fp(FILE *fp,const SSL_SESSION *ses);
+	int	SSL_SESSION_print_fp(FILE* fp, const SSL_SESSION* ses);
 #endif
 #ifndef OPENSSL_NO_BIO
-int	SSL_SESSION_print(BIO *fp,const SSL_SESSION *ses);
+	int	SSL_SESSION_print(BIO* fp, const SSL_SESSION* ses);
 #endif
-void	SSL_SESSION_free(SSL_SESSION *ses);
-int	i2d_SSL_SESSION(SSL_SESSION *in,unsigned char **pp);
-int	SSL_set_session(SSL *to, SSL_SESSION *session);
-int	SSL_CTX_add_session(SSL_CTX *s, SSL_SESSION *c);
-int	SSL_CTX_remove_session(SSL_CTX *,SSL_SESSION *c);
-int	SSL_CTX_set_generate_session_id(SSL_CTX *, GEN_SESSION_CB);
-int	SSL_set_generate_session_id(SSL *, GEN_SESSION_CB);
-int	SSL_has_matching_session_id(const SSL *ssl, const unsigned char *id,
-					unsigned int id_len);
-SSL_SESSION *d2i_SSL_SESSION(SSL_SESSION **a,const unsigned char **pp,
-			     long length);
+	void	SSL_SESSION_free(SSL_SESSION* ses);
+	int	i2d_SSL_SESSION(SSL_SESSION* in, unsigned char** pp);
+	int	SSL_set_session(SSL* to, SSL_SESSION* session);
+	int	SSL_CTX_add_session(SSL_CTX* s, SSL_SESSION* c);
+	int	SSL_CTX_remove_session(SSL_CTX*, SSL_SESSION* c);
+	int	SSL_CTX_set_generate_session_id(SSL_CTX*, GEN_SESSION_CB);
+	int	SSL_set_generate_session_id(SSL*, GEN_SESSION_CB);
+	int	SSL_has_matching_session_id(const SSL* ssl, const unsigned char* id,
+		unsigned int id_len);
+	SSL_SESSION* d2i_SSL_SESSION(SSL_SESSION** a, const unsigned char** pp,
+		long length);
 
 #ifdef HEADER_X509_H
-X509 *	SSL_get_peer_certificate(const SSL *s);
+	X509* SSL_get_peer_certificate(const SSL* s);
 #endif
 
-STACK_OF(X509) *SSL_get_peer_cert_chain(const SSL *s);
+	STACK_OF(X509)* SSL_get_peer_cert_chain(const SSL* s);
 
-int SSL_CTX_get_verify_mode(const SSL_CTX *ctx);
-int SSL_CTX_get_verify_depth(const SSL_CTX *ctx);
-int (*SSL_CTX_get_verify_callback(const SSL_CTX *ctx))(int,X509_STORE_CTX *);
-void SSL_CTX_set_verify(SSL_CTX *ctx,int mode,
-			int (*callback)(int, X509_STORE_CTX *));
-void SSL_CTX_set_verify_depth(SSL_CTX *ctx,int depth);
-void SSL_CTX_set_cert_verify_callback(SSL_CTX *ctx, int (*cb)(X509_STORE_CTX *,void *), void *arg);
+	int SSL_CTX_get_verify_mode(const SSL_CTX* ctx);
+	int SSL_CTX_get_verify_depth(const SSL_CTX* ctx);
+	int (*SSL_CTX_get_verify_callback(const SSL_CTX* ctx))(int, X509_STORE_CTX*);
+	void SSL_CTX_set_verify(SSL_CTX* ctx, int mode,
+		int (*callback)(int, X509_STORE_CTX*));
+	void SSL_CTX_set_verify_depth(SSL_CTX* ctx, int depth);
+	void SSL_CTX_set_cert_verify_callback(SSL_CTX* ctx, int (*cb)(X509_STORE_CTX*, void*), void* arg);
 #ifndef OPENSSL_NO_RSA
-int SSL_CTX_use_RSAPrivateKey(SSL_CTX *ctx, RSA *rsa);
+	int SSL_CTX_use_RSAPrivateKey(SSL_CTX* ctx, RSA* rsa);
 #endif
-int SSL_CTX_use_RSAPrivateKey_ASN1(SSL_CTX *ctx, const unsigned char *d, long len);
-int SSL_CTX_use_PrivateKey(SSL_CTX *ctx, EVP_PKEY *pkey);
-int SSL_CTX_use_PrivateKey_ASN1(int pk,SSL_CTX *ctx,
-	const unsigned char *d, long len);
-int SSL_CTX_use_certificate(SSL_CTX *ctx, X509 *x);
-int SSL_CTX_use_certificate_ASN1(SSL_CTX *ctx, int len, const unsigned char *d);
+	int SSL_CTX_use_RSAPrivateKey_ASN1(SSL_CTX* ctx, const unsigned char* d, long len);
+	int SSL_CTX_use_PrivateKey(SSL_CTX* ctx, EVP_PKEY* pkey);
+	int SSL_CTX_use_PrivateKey_ASN1(int pk, SSL_CTX* ctx,
+		const unsigned char* d, long len);
+	int SSL_CTX_use_certificate(SSL_CTX* ctx, X509* x);
+	int SSL_CTX_use_certificate_ASN1(SSL_CTX* ctx, int len, const unsigned char* d);
 
-void SSL_CTX_set_default_passwd_cb(SSL_CTX *ctx, pem_password_cb *cb);
-void SSL_CTX_set_default_passwd_cb_userdata(SSL_CTX *ctx, void *u);
+	void SSL_CTX_set_default_passwd_cb(SSL_CTX* ctx, pem_password_cb* cb);
+	void SSL_CTX_set_default_passwd_cb_userdata(SSL_CTX* ctx, void* u);
 
-int SSL_CTX_check_private_key(const SSL_CTX *ctx);
-int SSL_check_private_key(const SSL *ctx);
+	int SSL_CTX_check_private_key(const SSL_CTX* ctx);
+	int SSL_check_private_key(const SSL* ctx);
 
-int	SSL_CTX_set_session_id_context(SSL_CTX *ctx,const unsigned char *sid_ctx,
-				       unsigned int sid_ctx_len);
+	int	SSL_CTX_set_session_id_context(SSL_CTX* ctx, const unsigned char* sid_ctx,
+		unsigned int sid_ctx_len);
 
-SSL *	SSL_new(SSL_CTX *ctx);
-int	SSL_set_session_id_context(SSL *ssl,const unsigned char *sid_ctx,
-				   unsigned int sid_ctx_len);
+	SSL* SSL_new(SSL_CTX* ctx);
+	int	SSL_set_session_id_context(SSL* ssl, const unsigned char* sid_ctx,
+		unsigned int sid_ctx_len);
 
-int SSL_CTX_set_purpose(SSL_CTX *s, int purpose);
-int SSL_set_purpose(SSL *s, int purpose);
-int SSL_CTX_set_trust(SSL_CTX *s, int trust);
-int SSL_set_trust(SSL *s, int trust);
+	int SSL_CTX_set_purpose(SSL_CTX* s, int purpose);
+	int SSL_set_purpose(SSL* s, int purpose);
+	int SSL_CTX_set_trust(SSL_CTX* s, int trust);
+	int SSL_set_trust(SSL* s, int trust);
 
-void	SSL_free(SSL *ssl);
-int 	SSL_accept(SSL *ssl);
-int 	SSL_connect(SSL *ssl);
-int 	SSL_read(SSL *ssl,void *buf,int num);
-int 	SSL_peek(SSL *ssl,void *buf,int num);
-int 	SSL_write(SSL *ssl,const void *buf,int num);
-long	SSL_ctrl(SSL *ssl,int cmd, long larg, void *parg);
-long	SSL_callback_ctrl(SSL *, int, void (*)(void));
-long	SSL_CTX_ctrl(SSL_CTX *ctx,int cmd, long larg, void *parg);
-long	SSL_CTX_callback_ctrl(SSL_CTX *, int, void (*)(void));
+	void	SSL_free(SSL* ssl);
+	int 	SSL_accept(SSL* ssl);
+	int 	SSL_connect(SSL* ssl);
+	int 	SSL_read(SSL* ssl, void* buf, int num);
+	int 	SSL_peek(SSL* ssl, void* buf, int num);
+	int 	SSL_write(SSL* ssl, const void* buf, int num);
+	long	SSL_ctrl(SSL* ssl, int cmd, long larg, void* parg);
+	long	SSL_callback_ctrl(SSL*, int, void (*)(void));
+	long	SSL_CTX_ctrl(SSL_CTX* ctx, int cmd, long larg, void* parg);
+	long	SSL_CTX_callback_ctrl(SSL_CTX*, int, void (*)(void));
 
-int	SSL_get_error(const SSL *s,int ret_code);
-const char *SSL_get_version(const SSL *s);
+	int	SSL_get_error(const SSL* s, int ret_code);
+	const char* SSL_get_version(const SSL* s);
 
-/* This sets the 'default' SSL version that SSL_new() will create */
-int SSL_CTX_set_ssl_version(SSL_CTX *ctx,SSL_METHOD *meth);
+	/* This sets the 'default' SSL version that SSL_new() will create */
+	int SSL_CTX_set_ssl_version(SSL_CTX* ctx, SSL_METHOD* meth);
 
-SSL_METHOD *SSLv2_method(void);		/* SSLv2 */
-SSL_METHOD *SSLv2_server_method(void);	/* SSLv2 */
-SSL_METHOD *SSLv2_client_method(void);	/* SSLv2 */
+	SSL_METHOD* SSLv2_method(void);		/* SSLv2 */
+	SSL_METHOD* SSLv2_server_method(void);	/* SSLv2 */
+	SSL_METHOD* SSLv2_client_method(void);	/* SSLv2 */
 
-SSL_METHOD *SSLv3_method(void);		/* SSLv3 */
-SSL_METHOD *SSLv3_server_method(void);	/* SSLv3 */
-SSL_METHOD *SSLv3_client_method(void);	/* SSLv3 */
+	SSL_METHOD* SSLv3_method(void);		/* SSLv3 */
+	SSL_METHOD* SSLv3_server_method(void);	/* SSLv3 */
+	SSL_METHOD* SSLv3_client_method(void);	/* SSLv3 */
 
-SSL_METHOD *SSLv23_method(void);	/* SSLv3 but can rollback to v2 */
-SSL_METHOD *SSLv23_server_method(void);	/* SSLv3 but can rollback to v2 */
-SSL_METHOD *SSLv23_client_method(void);	/* SSLv3 but can rollback to v2 */
+	SSL_METHOD* SSLv23_method(void);	/* SSLv3 but can rollback to v2 */
+	SSL_METHOD* SSLv23_server_method(void);	/* SSLv3 but can rollback to v2 */
+	SSL_METHOD* SSLv23_client_method(void);	/* SSLv3 but can rollback to v2 */
 
-SSL_METHOD *TLSv1_method(void);		/* TLSv1.0 */
-SSL_METHOD *TLSv1_server_method(void);	/* TLSv1.0 */
-SSL_METHOD *TLSv1_client_method(void);	/* TLSv1.0 */
+	SSL_METHOD* TLSv1_method(void);		/* TLSv1.0 */
+	SSL_METHOD* TLSv1_server_method(void);	/* TLSv1.0 */
+	SSL_METHOD* TLSv1_client_method(void);	/* TLSv1.0 */
 
-SSL_METHOD *DTLSv1_method(void);		/* DTLSv1.0 */
-SSL_METHOD *DTLSv1_server_method(void);	/* DTLSv1.0 */
-SSL_METHOD *DTLSv1_client_method(void);	/* DTLSv1.0 */
+	SSL_METHOD* DTLSv1_method(void);		/* DTLSv1.0 */
+	SSL_METHOD* DTLSv1_server_method(void);	/* DTLSv1.0 */
+	SSL_METHOD* DTLSv1_client_method(void);	/* DTLSv1.0 */
 
-STACK_OF(SSL_CIPHER) *SSL_get_ciphers(const SSL *s);
+	STACK_OF(SSL_CIPHER)* SSL_get_ciphers(const SSL* s);
 
-int SSL_do_handshake(SSL *s);
-int SSL_renegotiate(SSL *s);
-int SSL_renegotiate_pending(SSL *s);
-int SSL_shutdown(SSL *s);
+	int SSL_do_handshake(SSL* s);
+	int SSL_renegotiate(SSL* s);
+	int SSL_renegotiate_pending(SSL* s);
+	int SSL_shutdown(SSL* s);
 
-SSL_METHOD *SSL_get_ssl_method(SSL *s);
-int SSL_set_ssl_method(SSL *s,SSL_METHOD *method);
-const char *SSL_alert_type_string_long(int value);
-const char *SSL_alert_type_string(int value);
-const char *SSL_alert_desc_string_long(int value);
-const char *SSL_alert_desc_string(int value);
+	SSL_METHOD* SSL_get_ssl_method(SSL* s);
+	int SSL_set_ssl_method(SSL* s, SSL_METHOD* method);
+	const char* SSL_alert_type_string_long(int value);
+	const char* SSL_alert_type_string(int value);
+	const char* SSL_alert_desc_string_long(int value);
+	const char* SSL_alert_desc_string(int value);
 
-void SSL_set_client_CA_list(SSL *s, STACK_OF(X509_NAME) *name_list);
-void SSL_CTX_set_client_CA_list(SSL_CTX *ctx, STACK_OF(X509_NAME) *name_list);
-STACK_OF(X509_NAME) *SSL_get_client_CA_list(const SSL *s);
-STACK_OF(X509_NAME) *SSL_CTX_get_client_CA_list(const SSL_CTX *s);
-int SSL_add_client_CA(SSL *ssl,X509 *x);
-int SSL_CTX_add_client_CA(SSL_CTX *ctx,X509 *x);
+	void SSL_set_client_CA_list(SSL* s, STACK_OF(X509_NAME)* name_list);
+	void SSL_CTX_set_client_CA_list(SSL_CTX* ctx, STACK_OF(X509_NAME)* name_list);
+	STACK_OF(X509_NAME)* SSL_get_client_CA_list(const SSL* s);
+	STACK_OF(X509_NAME)* SSL_CTX_get_client_CA_list(const SSL_CTX* s);
+	int SSL_add_client_CA(SSL* ssl, X509* x);
+	int SSL_CTX_add_client_CA(SSL_CTX* ctx, X509* x);
 
-void SSL_set_connect_state(SSL *s);
-void SSL_set_accept_state(SSL *s);
+	void SSL_set_connect_state(SSL* s);
+	void SSL_set_accept_state(SSL* s);
 
-long SSL_get_default_timeout(const SSL *s);
+	long SSL_get_default_timeout(const SSL* s);
 
-int SSL_library_init(void );
+	int SSL_library_init(void);
 
-char *SSL_CIPHER_description(SSL_CIPHER *,char *buf,int size);
-STACK_OF(X509_NAME) *SSL_dup_CA_list(STACK_OF(X509_NAME) *sk);
+	char* SSL_CIPHER_description(SSL_CIPHER*, char* buf, int size);
+	STACK_OF(X509_NAME)* SSL_dup_CA_list(STACK_OF(X509_NAME)* sk);
 
-SSL *SSL_dup(SSL *ssl);
+	SSL* SSL_dup(SSL* ssl);
 
-X509 *SSL_get_certificate(const SSL *ssl);
-/* EVP_PKEY */ struct evp_pkey_st *SSL_get_privatekey(SSL *ssl);
+	X509* SSL_get_certificate(const SSL* ssl);
+	/* EVP_PKEY */ struct evp_pkey_st* SSL_get_privatekey(SSL* ssl);
 
-void SSL_CTX_set_quiet_shutdown(SSL_CTX *ctx,int mode);
-int SSL_CTX_get_quiet_shutdown(const SSL_CTX *ctx);
-void SSL_set_quiet_shutdown(SSL *ssl,int mode);
-int SSL_get_quiet_shutdown(const SSL *ssl);
-void SSL_set_shutdown(SSL *ssl,int mode);
-int SSL_get_shutdown(const SSL *ssl);
-int SSL_version(const SSL *ssl);
-int SSL_CTX_set_default_verify_paths(SSL_CTX *ctx);
-int SSL_CTX_load_verify_locations(SSL_CTX *ctx, const char *CAfile,
-	const char *CApath);
+	void SSL_CTX_set_quiet_shutdown(SSL_CTX* ctx, int mode);
+	int SSL_CTX_get_quiet_shutdown(const SSL_CTX* ctx);
+	void SSL_set_quiet_shutdown(SSL* ssl, int mode);
+	int SSL_get_quiet_shutdown(const SSL* ssl);
+	void SSL_set_shutdown(SSL* ssl, int mode);
+	int SSL_get_shutdown(const SSL* ssl);
+	int SSL_version(const SSL* ssl);
+	int SSL_CTX_set_default_verify_paths(SSL_CTX* ctx);
+	int SSL_CTX_load_verify_locations(SSL_CTX* ctx, const char* CAfile,
+		const char* CApath);
 #define SSL_get0_session SSL_get_session /* just peek at pointer */
-SSL_SESSION *SSL_get_session(const SSL *ssl);
-SSL_SESSION *SSL_get1_session(SSL *ssl); /* obtain a reference count */
-SSL_CTX *SSL_get_SSL_CTX(const SSL *ssl);
-SSL_CTX *SSL_set_SSL_CTX(SSL *ssl, SSL_CTX* ctx);
-void SSL_set_info_callback(SSL *ssl,
-			   void (*cb)(const SSL *ssl,int type,int val));
-void (*SSL_get_info_callback(const SSL *ssl))(const SSL *ssl,int type,int val);
-int SSL_state(const SSL *ssl);
+	SSL_SESSION* SSL_get_session(const SSL* ssl);
+	SSL_SESSION* SSL_get1_session(SSL* ssl); /* obtain a reference count */
+	SSL_CTX* SSL_get_SSL_CTX(const SSL* ssl);
+	SSL_CTX* SSL_set_SSL_CTX(SSL* ssl, SSL_CTX* ctx);
+	void SSL_set_info_callback(SSL* ssl,
+		void (*cb)(const SSL* ssl, int type, int val));
+	void (*SSL_get_info_callback(const SSL* ssl))(const SSL* ssl, int type, int val);
+	int SSL_state(const SSL* ssl);
 
-void SSL_set_verify_result(SSL *ssl,long v);
-long SSL_get_verify_result(const SSL *ssl);
+	void SSL_set_verify_result(SSL* ssl, long v);
+	long SSL_get_verify_result(const SSL* ssl);
 
-int SSL_set_ex_data(SSL *ssl,int idx,void *data);
-void *SSL_get_ex_data(const SSL *ssl,int idx);
-int SSL_get_ex_new_index(long argl, void *argp, CRYPTO_EX_new *new_func,
-	CRYPTO_EX_dup *dup_func, CRYPTO_EX_free *free_func);
+	int SSL_set_ex_data(SSL* ssl, int idx, void* data);
+	void* SSL_get_ex_data(const SSL* ssl, int idx);
+	int SSL_get_ex_new_index(long argl, void* argp, CRYPTO_EX_new* new_func,
+		CRYPTO_EX_dup* dup_func, CRYPTO_EX_free* free_func);
 
-int SSL_SESSION_set_ex_data(SSL_SESSION *ss,int idx,void *data);
-void *SSL_SESSION_get_ex_data(const SSL_SESSION *ss,int idx);
-int SSL_SESSION_get_ex_new_index(long argl, void *argp, CRYPTO_EX_new *new_func,
-	CRYPTO_EX_dup *dup_func, CRYPTO_EX_free *free_func);
+	int SSL_SESSION_set_ex_data(SSL_SESSION* ss, int idx, void* data);
+	void* SSL_SESSION_get_ex_data(const SSL_SESSION* ss, int idx);
+	int SSL_SESSION_get_ex_new_index(long argl, void* argp, CRYPTO_EX_new* new_func,
+		CRYPTO_EX_dup* dup_func, CRYPTO_EX_free* free_func);
 
-int SSL_CTX_set_ex_data(SSL_CTX *ssl,int idx,void *data);
-void *SSL_CTX_get_ex_data(const SSL_CTX *ssl,int idx);
-int SSL_CTX_get_ex_new_index(long argl, void *argp, CRYPTO_EX_new *new_func,
-	CRYPTO_EX_dup *dup_func, CRYPTO_EX_free *free_func);
+	int SSL_CTX_set_ex_data(SSL_CTX* ssl, int idx, void* data);
+	void* SSL_CTX_get_ex_data(const SSL_CTX* ssl, int idx);
+	int SSL_CTX_get_ex_new_index(long argl, void* argp, CRYPTO_EX_new* new_func,
+		CRYPTO_EX_dup* dup_func, CRYPTO_EX_free* free_func);
 
-int SSL_get_ex_data_X509_STORE_CTX_idx(void );
+	int SSL_get_ex_data_X509_STORE_CTX_idx(void);
 
 #define SSL_CTX_sess_set_cache_size(ctx,t) \
 	SSL_CTX_ctrl(ctx,SSL_CTRL_SET_SESS_CACHE_SIZE,t,NULL)
@@ -1591,56 +1582,56 @@ int SSL_get_ex_data_X509_STORE_CTX_idx(void );
 #define SSL_set_max_cert_list(ssl,m) \
 	SSL_ctrl(ssl,SSL_CTRL_SET_MAX_CERT_LIST,m,NULL)
 
-     /* NB: the keylength is only applicable when is_export is true */
+	/* NB: the keylength is only applicable when is_export is true */
 #ifndef OPENSSL_NO_RSA
-void SSL_CTX_set_tmp_rsa_callback(SSL_CTX *ctx,
-				  RSA *(*cb)(SSL *ssl,int is_export,
-					     int keylength));
+	void SSL_CTX_set_tmp_rsa_callback(SSL_CTX* ctx,
+		RSA* (*cb)(SSL* ssl, int is_export,
+			int keylength));
 
-void SSL_set_tmp_rsa_callback(SSL *ssl,
-				  RSA *(*cb)(SSL *ssl,int is_export,
-					     int keylength));
+	void SSL_set_tmp_rsa_callback(SSL* ssl,
+		RSA* (*cb)(SSL* ssl, int is_export,
+			int keylength));
 #endif
 #ifndef OPENSSL_NO_DH
-void SSL_CTX_set_tmp_dh_callback(SSL_CTX *ctx,
-				 DH *(*dh)(SSL *ssl,int is_export,
-					   int keylength));
-void SSL_set_tmp_dh_callback(SSL *ssl,
-				 DH *(*dh)(SSL *ssl,int is_export,
-					   int keylength));
+	void SSL_CTX_set_tmp_dh_callback(SSL_CTX* ctx,
+		DH* (*dh)(SSL* ssl, int is_export,
+			int keylength));
+	void SSL_set_tmp_dh_callback(SSL* ssl,
+		DH* (*dh)(SSL* ssl, int is_export,
+			int keylength));
 #endif
 #ifndef OPENSSL_NO_ECDH
-void SSL_CTX_set_tmp_ecdh_callback(SSL_CTX *ctx,
-				 EC_KEY *(*ecdh)(SSL *ssl,int is_export,
-					   int keylength));
-void SSL_set_tmp_ecdh_callback(SSL *ssl,
-				 EC_KEY *(*ecdh)(SSL *ssl,int is_export,
-					   int keylength));
+	void SSL_CTX_set_tmp_ecdh_callback(SSL_CTX* ctx,
+		EC_KEY* (*ecdh)(SSL* ssl, int is_export,
+			int keylength));
+	void SSL_set_tmp_ecdh_callback(SSL* ssl,
+		EC_KEY* (*ecdh)(SSL* ssl, int is_export,
+			int keylength));
 #endif
 
 #ifndef OPENSSL_NO_COMP
-const COMP_METHOD *SSL_get_current_compression(SSL *s);
-const COMP_METHOD *SSL_get_current_expansion(SSL *s);
-const char *SSL_COMP_get_name(const COMP_METHOD *comp);
-STACK_OF(SSL_COMP) *SSL_COMP_get_compression_methods(void);
-int SSL_COMP_add_compression_method(int id,COMP_METHOD *cm);
+	const COMP_METHOD* SSL_get_current_compression(SSL* s);
+	const COMP_METHOD* SSL_get_current_expansion(SSL* s);
+	const char* SSL_COMP_get_name(const COMP_METHOD* comp);
+	STACK_OF(SSL_COMP)* SSL_COMP_get_compression_methods(void);
+	int SSL_COMP_add_compression_method(int id, COMP_METHOD* cm);
 #else
-const void *SSL_get_current_compression(SSL *s);
-const void *SSL_get_current_expansion(SSL *s);
-const char *SSL_COMP_get_name(const void *comp);
-void *SSL_COMP_get_compression_methods(void);
-int SSL_COMP_add_compression_method(int id,void *cm);
+	const void* SSL_get_current_compression(SSL* s);
+	const void* SSL_get_current_expansion(SSL* s);
+	const char* SSL_COMP_get_name(const void* comp);
+	void* SSL_COMP_get_compression_methods(void);
+	int SSL_COMP_add_compression_method(int id, void* cm);
 #endif
 
-/* BEGIN ERROR CODES */
-/* The following lines are auto generated by the script mkerr.pl. Any changes
- * made after this point may be overwritten when the script is next run.
- */
-void ERR_load_SSL_strings(void);
+	/* BEGIN ERROR CODES */
+	/* The following lines are auto generated by the script mkerr.pl. Any changes
+	 * made after this point may be overwritten when the script is next run.
+	 */
+	void ERR_load_SSL_strings(void);
 
-/* Error codes for the SSL functions. */
+	/* Error codes for the SSL functions. */
 
-/* Function codes. */
+	/* Function codes. */
 #define SSL_F_CLIENT_CERTIFICATE			 100
 #define SSL_F_CLIENT_FINISHED				 167
 #define SSL_F_CLIENT_HELLO				 101

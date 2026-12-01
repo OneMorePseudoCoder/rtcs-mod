@@ -32,8 +32,8 @@
 #endif
 
 #ifdef DEBUG
-	extern void try_change_current_entity();
-	extern void restore_actor();
+extern void try_change_current_entity();
+extern void restore_actor();
 #endif
 
 bool g_bDisableAllInput = false;
@@ -41,46 +41,52 @@ extern	float	g_fTimeFactor;
 
 #define CURRENT_ENTITY() game ? CurrentEntity() : NULL
 
-void CLevel::IR_OnMouseWheel( int direction )
+void CLevel::IR_OnMouseWheel(int direction)
 {
-	if(	g_bDisableAllInput	) return;
+	if (g_bDisableAllInput) return;
 
 	if (CurrentGameUI()->IR_UIOnMouseWheel(direction)) return;
-	if( Device.Paused()
+	if (Device.Paused()
 #ifdef DEBUG
-		&& !psActorFlags.test(AF_NO_CLIP) 
+		&& !psActorFlags.test(AF_NO_CLIP)
 #endif //DEBUG
 		) return;
 
-	if (CURRENT_ENTITY())		
+	if (CURRENT_ENTITY())
 	{
-		IInputReceiver*		IR	= smart_cast<IInputReceiver*>	(smart_cast<CGameObject*>(CURRENT_ENTITY()));
+		IInputReceiver* IR = smart_cast<IInputReceiver*>	(smart_cast<CGameObject*>(CURRENT_ENTITY()));
 		if (IR)				IR->IR_OnMouseWheel(direction);
 	}
 }
 
-static int mouse_button_2_key []	=	{MOUSE_1,MOUSE_2,MOUSE_3};
+static int mouse_button_2_key[] = { MOUSE_1,MOUSE_2,MOUSE_3 };
 
 void CLevel::IR_OnMousePress(int btn)
-{	IR_OnKeyboardPress(mouse_button_2_key[btn]);}
-void CLevel::IR_OnMouseRelease(int btn)
-{	IR_OnKeyboardRelease(mouse_button_2_key[btn]);}
-void CLevel::IR_OnMouseHold(int btn)
-{	IR_OnKeyboardHold(mouse_button_2_key[btn]);}
-
-void CLevel::IR_OnMouseMove( int dx, int dy )
 {
-	if(g_bDisableAllInput)							return;
-	if (CurrentGameUI()->IR_UIOnMouseMove(dx,dy))		return;
+	IR_OnKeyboardPress(mouse_button_2_key[btn]);
+}
+void CLevel::IR_OnMouseRelease(int btn)
+{
+	IR_OnKeyboardRelease(mouse_button_2_key[btn]);
+}
+void CLevel::IR_OnMouseHold(int btn)
+{
+	IR_OnKeyboardHold(mouse_button_2_key[btn]);
+}
+
+void CLevel::IR_OnMouseMove(int dx, int dy)
+{
+	if (g_bDisableAllInput)							return;
+	if (CurrentGameUI()->IR_UIOnMouseMove(dx, dy))		return;
 	if (Device.Paused()
 #ifdef DEBUG
-		&& !psActorFlags.test(AF_NO_CLIP) 
+		&& !psActorFlags.test(AF_NO_CLIP)
 #endif //DEBUG
 		)	return;
-	if (CURRENT_ENTITY())		
+	if (CURRENT_ENTITY())
 	{
-		IInputReceiver*		IR	= smart_cast<IInputReceiver*>	(smart_cast<CGameObject*>(CURRENT_ENTITY()));
-		if (IR)				IR->IR_OnMouseMove					(dx,dy);
+		IInputReceiver* IR = smart_cast<IInputReceiver*>	(smart_cast<CGameObject*>(CURRENT_ENTITY()));
+		if (IR)				IR->IR_OnMouseMove(dx, dy);
 	}
 }
 
@@ -95,21 +101,21 @@ extern float g_separate_radius;
 #include "script_engine.h"
 #include "ai_space.h"
 
-void CLevel::IR_OnKeyboardPress	(int key)
+void CLevel::IR_OnKeyboardPress(int key)
 {
-	if(Device.dwPrecacheFrame)
+	if (Device.dwPrecacheFrame)
 		return;
 
 	bool b_ui_exist = (!!CurrentGameUI());
 
 	EGameActions _curr = get_binded_action(key);
 
-	if(_curr==kPAUSE)
+	if (_curr == kPAUSE)
 	{
 		if (!g_block_pause)
 		{
 #ifdef DEBUG
-			if(psActorFlags.test(AF_NO_CLIP))
+			if (psActorFlags.test(AF_NO_CLIP))
 				Device.Pause(!Device.Paused(), TRUE, TRUE, "li_pause_key_no_clip");
 			else
 #endif //DEBUG
@@ -118,9 +124,9 @@ void CLevel::IR_OnKeyboardPress	(int key)
 		return;
 	}
 
-	if(	g_bDisableAllInput )	return;
+	if (g_bDisableAllInput)	return;
 
-	switch ( _curr ) 
+	switch (_curr)
 	{
 	case kSCREENSHOT:
 		Render->Screenshot();
@@ -130,58 +136,59 @@ void CLevel::IR_OnKeyboardPress	(int key)
 		Console->Show();
 		break;
 
-	case kQUIT: 
+	case kQUIT:
+	{
+		if (b_ui_exist && CurrentGameUI()->TopInputReceiver())
 		{
-			if(b_ui_exist && CurrentGameUI()->TopInputReceiver() )
-			{
-					if(CurrentGameUI()->IR_UIOnKeyboardPress(key))	return;//special case for mp and main_menu
-					CurrentGameUI()->TopInputReceiver()->HideDialog();
-			}else
-			{
-				Console->Execute("main_menu");
-			}return;
-		}break;
+			if (CurrentGameUI()->IR_UIOnKeyboardPress(key))	return;//special case for mp and main_menu
+			CurrentGameUI()->TopInputReceiver()->HideDialog();
+		}
+		else
+		{
+			Console->Execute("main_menu");
+		}return;
+	}break;
 	};
 
-	if ( !bReady || !b_ui_exist )			return;
+	if (!bReady || !b_ui_exist)			return;
 
-	if ( b_ui_exist && CurrentGameUI()->IR_UIOnKeyboardPress(key)) return;
+	if (b_ui_exist && CurrentGameUI()->IR_UIOnKeyboardPress(key)) return;
 
-	if ( Device.Paused() 
+	if (Device.Paused()
 #ifdef DEBUG
-		&& !psActorFlags.test(AF_NO_CLIP) 
+		&& !psActorFlags.test(AF_NO_CLIP)
 #endif //DEBUG
 		)	return;
 
-	if ( game && game->OnKeyboardPress(get_binded_action(key)) )	return;
+	if (game && game->OnKeyboardPress(get_binded_action(key)))	return;
 
-	if(_curr == kQUICK_SAVE)
+	if (_curr == kQUICK_SAVE)
 	{
 		Console->Execute("save");
 		return;
 	}
 
-	if(_curr == kQUICK_LOAD)
+	if (_curr == kQUICK_LOAD)
 	{
 #ifdef DEBUG
-		FS.get_path					("$game_config$")->m_Flags.set(FS_Path::flNeedRescan, TRUE);
-		FS.get_path					("$game_scripts$")->m_Flags.set(FS_Path::flNeedRescan, TRUE);
-		FS.rescan_pathes			();
+		FS.get_path("$game_config$")->m_Flags.set(FS_Path::flNeedRescan, TRUE);
+		FS.get_path("$game_scripts$")->m_Flags.set(FS_Path::flNeedRescan, TRUE);
+		FS.rescan_pathes();
 #endif // DEBUG
-		string_path					saved_game,command;
-		strconcat					(sizeof(saved_game),saved_game,Core.UserName," - ","quicksave");
+		string_path					saved_game, command;
+		strconcat(sizeof(saved_game), saved_game, Core.UserName, " - ", "quicksave");
 		if (!CSavedGameWrapper::valid_saved_game(saved_game))
 			return;
 
-		strconcat					(sizeof(command),command,"load ",saved_game);
-		Console->Execute			(command);
+		strconcat(sizeof(command), command, "load ", saved_game);
+		Console->Execute(command);
 		return;
 	}
 
 #ifndef MASTER_GOLD
-	switch (key) 
+	switch (key)
 	{
-	case DIK_F7: 
+	case DIK_F7:
 	{
 		return;
 	}
@@ -189,36 +196,36 @@ void CLevel::IR_OnKeyboardPress	(int key)
 		if (!Server)
 			break;
 
-		SetGameTimeFactor			(g_fTimeFactor);
+		SetGameTimeFactor(g_fTimeFactor);
 
 #ifdef DEBUG
-		if(!m_bEnvPaused)
+		if (!m_bEnvPaused)
 			SetEnvironmentGameTimeFactor(GetEnvironmentGameTime(), g_fTimeFactor);
 #else //DEBUG
 		SetEnvironmentGameTimeFactor(GetEnvironmentGameTime(), g_fTimeFactor);
 #endif //DEBUG
-		
-		break;	
+
+		break;
 	}
 	case DIK_MULTIPLY: {
 		if (!Server)
 			break;
 
-		SetGameTimeFactor			(1000.f);
+		SetGameTimeFactor(1000.f);
 #ifdef DEBUG
-		if(!m_bEnvPaused)
+		if (!m_bEnvPaused)
 			SetEnvironmentGameTimeFactor(GetEnvironmentGameTime(), 1000.f);
 #else //DEBUG
 		SetEnvironmentGameTimeFactor(GetEnvironmentGameTime(), 1000.f);
 #endif //DEBUG
-		
+
 		break;
 	}
 #ifdef DEBUG
-	case DIK_SUBTRACT:{
+	case DIK_SUBTRACT: {
 		if (!Server)
 			break;
-		if(m_bEnvPaused)
+		if (m_bEnvPaused)
 			SetEnvironmentGameTimeFactor(GetEnvironmentGameTime(), g_fTimeFactor);
 		else
 			SetEnvironmentGameTimeFactor(GetEnvironmentGameTime(), 0.00001f);
@@ -227,15 +234,15 @@ void CLevel::IR_OnKeyboardPress	(int key)
 		break;
 	}
 #endif //DEBUG
-	case DIK_NUMPAD5: 
+	case DIK_NUMPAD5:
+	{
+		if (!pInput->iGetAsyncKeyState(DIK_LSHIFT))
 		{
-			if(!pInput->iGetAsyncKeyState(DIK_LSHIFT))
-			{
-				Console->Hide	();
-				Console->Execute("demo_record 1");
-			}
+			Console->Hide();
+			Console->Execute("demo_record 1");
 		}
-		break;
+	}
+	break;
 
 #ifdef DEBUG
 
@@ -248,7 +255,7 @@ void CLevel::IR_OnKeyboardPress	(int key)
 	case DIK_DOWN:
 	{
 		g_separate_factor *= 0.9f;
-		if ( g_separate_factor < 0.1f )
+		if (g_separate_factor < 0.1f)
 		{
 			g_separate_factor = 0.1f;
 		}
@@ -257,7 +264,7 @@ void CLevel::IR_OnKeyboardPress	(int key)
 	case DIK_LEFT:
 	{
 		g_separate_radius *= 0.9f;
-		if ( g_separate_radius < 0 )
+		if (g_separate_radius < 0)
 		{
 			g_separate_radius = 0;
 		}
@@ -268,15 +275,15 @@ void CLevel::IR_OnKeyboardPress	(int key)
 		g_separate_radius /= 0.9f;
 		break;
 	}
-	case DIK_RETURN: 
+	case DIK_RETURN:
 	{
-		bDebug	= !bDebug;
+		bDebug = !bDebug;
 		return;
 	}
 	case DIK_BACK:
 		DRender->NextSceneMode();
 		return;
-	case DIK_F4: 
+	case DIK_F4:
 	{
 		if (pInput->iGetAsyncKeyState(DIK_LALT))
 			break;
@@ -285,15 +292,15 @@ void CLevel::IR_OnKeyboardPress	(int key)
 			break;
 
 		bool bOk = false;
-		u32 i=0, j, n=Objects.o_count();
+		u32 i = 0, j, n = Objects.o_count();
 		if (pCurrentEntity)
-			for ( ; i<n; ++i)
+			for (; i < n; ++i)
 				if (Objects.o_get_by_iterator(i) == pCurrentEntity)
 					break;
 		if (i < n) {
 			j = i;
 			bOk = false;
-			for (++i; i <n; ++i) {
+			for (++i; i < n; ++i) {
 				CEntityAlive* tpEntityAlive = smart_cast<CEntityAlive*>(Objects.o_get_by_iterator(i));
 				if (tpEntityAlive) {
 					bOk = true;
@@ -301,7 +308,7 @@ void CLevel::IR_OnKeyboardPress	(int key)
 				}
 			}
 			if (!bOk)
-				for (i = 0; i <j; ++i) {
+				for (i = 0; i < j; ++i) {
 					CEntityAlive* tpEntityAlive = smart_cast<CEntityAlive*>(Objects.o_get_by_iterator(i));
 					if (tpEntityAlive) {
 						bOk = true;
@@ -309,10 +316,10 @@ void CLevel::IR_OnKeyboardPress	(int key)
 					}
 				}
 			if (bOk) {
-				CObject *tpObject = CurrentEntity();
-				CObject *__I = Objects.o_get_by_iterator(i);
-				CObject **I = &__I;
-				
+				CObject* tpObject = CurrentEntity();
+				CObject* __I = Objects.o_get_by_iterator(i);
+				CObject** I = &__I;
+
 				SetEntity(*I);
 				if (tpObject != *I)
 				{
@@ -322,11 +329,11 @@ void CLevel::IR_OnKeyboardPress	(int key)
 				}
 				if (tpObject)
 				{
-					Engine.Sheduler.Unregister	(tpObject);
-					Engine.Sheduler.Register	(tpObject, TRUE);
+					Engine.Sheduler.Unregister(tpObject);
+					Engine.Sheduler.Register(tpObject, TRUE);
 				};
-				Engine.Sheduler.Unregister	(*I);
-				Engine.Sheduler.Register	(*I, TRUE);
+				Engine.Sheduler.Unregister(*I);
+				Engine.Sheduler.Register(*I, TRUE);
 
 				CActor* pActor = smart_cast<CActor*> (*I);
 				if (pActor)
@@ -334,7 +341,7 @@ void CLevel::IR_OnKeyboardPress	(int key)
 					pActor->inventory().Items_SetCurrentEntityHud(true);
 
 					CHudItem* pHudItem = smart_cast<CHudItem*>(pActor->inventory().ActiveItem());
-					if (pHudItem) 
+					if (pHudItem)
 					{
 						pHudItem->OnStateSwitch(pHudItem->GetState());
 					}
@@ -344,39 +351,38 @@ void CLevel::IR_OnKeyboardPress	(int key)
 		return;
 	}
 	// Lain: added
-	case DIK_F5: 
+	case DIK_F5:
 	{
-		if ( CBaseMonster* pBM = smart_cast<CBaseMonster*>(CurrentEntity()))
+		if (CBaseMonster* pBM = smart_cast<CBaseMonster*>(CurrentEntity()))
 		{
-			DBG().log_debug_info();			
+			DBG().log_debug_info();
 		}
 		break;
 	}
-	case MOUSE_1: 
+	case MOUSE_1:
 	{
 		break;
 	}
 #endif
-
 	}
 #endif // MASTER_GOLD
 
 	if (bindConsoleCmds.execute(key))
 		return;
 
-	if (CURRENT_ENTITY())		
+	if (CURRENT_ENTITY())
 	{
-		IInputReceiver*		IR	= smart_cast<IInputReceiver*>	(smart_cast<CGameObject*>(CURRENT_ENTITY()));
+		IInputReceiver* IR = smart_cast<IInputReceiver*>	(smart_cast<CGameObject*>(CURRENT_ENTITY()));
 		if (IR)
 			IR->IR_OnKeyboardPress(get_binded_action(key));
 	}
 
 #ifdef _DEBUG
-	CObject *obj = Level().Objects.FindObjectByName("monster");
-	if (obj) 
+	CObject* obj = Level().Objects.FindObjectByName("monster");
+	if (obj)
 	{
-		CBaseMonster *monster = smart_cast<CBaseMonster *>(obj);
-		if (monster) 
+		CBaseMonster* monster = smart_cast<CBaseMonster*>(obj);
+		if (monster)
 			monster->debug_on_key(key);
 	}
 #endif
@@ -384,47 +390,47 @@ void CLevel::IR_OnKeyboardPress	(int key)
 
 void CLevel::IR_OnKeyboardRelease(int key)
 {
-	if (!bReady || g_bDisableAllInput	)								return;
-	if ( CurrentGameUI() && CurrentGameUI()->IR_UIOnKeyboardRelease(key)) return;
-	if (game && game->OnKeyboardRelease(get_binded_action(key)) )		return;
-	if (Device.Paused() 
+	if (!bReady || g_bDisableAllInput)								return;
+	if (CurrentGameUI() && CurrentGameUI()->IR_UIOnKeyboardRelease(key)) return;
+	if (game && game->OnKeyboardRelease(get_binded_action(key)))		return;
+	if (Device.Paused()
 #ifdef DEBUG
 		&& !psActorFlags.test(AF_NO_CLIP)
 #endif //DEBUG
 		)				return;
 
-	if (CURRENT_ENTITY())		
+	if (CURRENT_ENTITY())
 	{
-		IInputReceiver*		IR	= smart_cast<IInputReceiver*>	(smart_cast<CGameObject*>(CURRENT_ENTITY()));
+		IInputReceiver* IR = smart_cast<IInputReceiver*>	(smart_cast<CGameObject*>(CURRENT_ENTITY()));
 		if (IR)
-			IR->IR_OnKeyboardRelease			(get_binded_action(key));
+			IR->IR_OnKeyboardRelease(get_binded_action(key));
 	}
 }
 
 void CLevel::IR_OnKeyboardHold(int key)
 {
-	if(g_bDisableAllInput) return;
+	if (g_bDisableAllInput) return;
 
 #ifdef DEBUG
 	// Lain: added
-	if ( key == DIK_UP )
+	if (key == DIK_UP)
 	{
 		static u32 time = Device.dwTimeGlobal;
-		if ( Device.dwTimeGlobal - time > 20 )
+		if (Device.dwTimeGlobal - time > 20)
 		{
-			if ( CBaseMonster* pBM = smart_cast<CBaseMonster*>(CurrentEntity()) )
+			if (CBaseMonster* pBM = smart_cast<CBaseMonster*>(CurrentEntity()))
 			{
 				DBG().debug_info_up();
 				time = Device.dwTimeGlobal;
 			}
 		}
 	}
-	else if ( key == DIK_DOWN )
+	else if (key == DIK_DOWN)
 	{
 		static u32 time = Device.dwTimeGlobal;
-		if ( Device.dwTimeGlobal - time > 20 )
+		if (Device.dwTimeGlobal - time > 20)
 		{
-			if ( CBaseMonster* pBM = smart_cast<CBaseMonster*>(CurrentEntity()) )
+			if (CBaseMonster* pBM = smart_cast<CBaseMonster*>(CurrentEntity()))
 			{
 				DBG().debug_info_down();
 				time = Device.dwTimeGlobal;
@@ -442,45 +448,44 @@ void CLevel::IR_OnKeyboardHold(int key)
 		&& !psActorFlags.test(AF_NO_CLIP)
 #endif //DEBUG
 		) return;
-	if (CURRENT_ENTITY())		
+	if (CURRENT_ENTITY())
 	{
-		IInputReceiver*		IR	= smart_cast<IInputReceiver*>	(smart_cast<CGameObject*>(CURRENT_ENTITY()));
+		IInputReceiver* IR = smart_cast<IInputReceiver*>	(smart_cast<CGameObject*>(CURRENT_ENTITY()));
 		if (IR)
-			IR->IR_OnKeyboardHold				(get_binded_action(key));
+			IR->IR_OnKeyboardHold(get_binded_action(key));
 	}
 }
 
-void CLevel::IR_OnMouseStop( int /**axis/**/, int /**value/**/)
+void CLevel::IR_OnMouseStop(int /**axis/**/, int /**value/**/)
 {
 }
 
 void CLevel::IR_OnActivate()
 {
-	if(!pInput) return;
+	if (!pInput) return;
 	int i;
-	for (i = 0; i < CInput::COUNT_KB_BUTTONS; i++ )
+	for (i = 0; i < CInput::COUNT_KB_BUTTONS; i++)
 	{
-		if(IR_GetKeyState(i))
+		if (IR_GetKeyState(i))
 		{
-
 			EGameActions action = get_binded_action(i);
-			switch (action){
-			case kFWD			:
-			case kBACK			:
-			case kL_STRAFE		:
-			case kR_STRAFE		:
-			case kLEFT			:
-			case kRIGHT			:
-			case kUP			:
-			case kDOWN			:
-			case kCROUCH		:
-			case kACCEL			:
-			case kL_LOOKOUT		:
-			case kR_LOOKOUT		:	
-			case kWPN_FIRE		:
-				{
-					IR_OnKeyboardPress	(i);
-				}break;
+			switch (action) {
+			case kFWD:
+			case kBACK:
+			case kL_STRAFE:
+			case kR_STRAFE:
+			case kLEFT:
+			case kRIGHT:
+			case kUP:
+			case kDOWN:
+			case kCROUCH:
+			case kACCEL:
+			case kL_LOOKOUT:
+			case kR_LOOKOUT:
+			case kWPN_FIRE:
+			{
+				IR_OnKeyboardPress(i);
+			}break;
 			};
 		};
 	}

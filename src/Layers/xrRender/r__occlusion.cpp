@@ -19,7 +19,7 @@ void R_occlusion::occq_create(u32 limit)
 	pool.reserve(limit);
 	used.reserve(limit);
 	fids.reserve(limit);
-	for (u32 it = 0; it < limit; it++) 
+	for (u32 it = 0; it < limit; it++)
 	{
 		_Q	q;
 		q.order = it;
@@ -37,14 +37,14 @@ void R_occlusion::occq_destroy()
 	u32 u_cnt = 0;
 	while (!used.empty())
 	{
-		if (used.back().Q) 
+		if (used.back().Q)
 		{
 			_RELEASE(used.back().Q);
 			u_cnt++;
 		}
 		used.pop_back();
 	}
-	while (!pool.empty()) 
+	while (!pool.empty())
 	{
 		_RELEASE(pool.back().Q);
 		pool.pop_back();
@@ -56,12 +56,12 @@ void R_occlusion::occq_destroy()
 	Msg("* [%s]: released %u used and %u pool queries", __FUNCTION__, u_cnt, p_cnt);
 }
 
-void R_occlusion::cleanup_lost() 
+void R_occlusion::cleanup_lost()
 {
 	u32 cnt = 0;
-	for (u32 ID = 0; ID < used.size(); ID++) 
+	for (u32 ID = 0; ID < used.size(); ID++)
 	{
-		if (used[ID].Q && used[ID].ttl && used[ID].ttl < Device.dwFrame) 
+		if (used[ID].Q && used[ID].ttl && used[ID].ttl < Device.dwFrame)
 		{
 			occq_free(ID);
 			cnt++;
@@ -85,7 +85,7 @@ u32 R_occlusion::occq_begin(u32& ID)
 		return 0;
 	}
 
-	if (last_frame != Device.dwFrame) 
+	if (last_frame != Device.dwFrame)
 	{
 		cleanup_lost();
 		last_frame = Device.dwFrame;
@@ -93,14 +93,14 @@ u32 R_occlusion::occq_begin(u32& ID)
 
 	RImplementation.stats.o_queries++;
 
-	if (!fids.empty()) 
+	if (!fids.empty())
 	{
 		ID = fids.back();
 		fids.pop_back();
 		VERIFY(pool.size());
 		used[ID] = pool.back();
 	}
-	else 
+	else
 	{
 		ID = used.size();
 		VERIFY(pool.size());
@@ -181,7 +181,7 @@ R_occlusion::occq_result R_occlusion::occq_get(u32& ID)
 
 		if (T.GetElapsed_ms() > 500)
 		{
-			fragments = (occq_result) - 1;
+			fragments = (occq_result)-1;
 			break;
 		}
 	}
@@ -207,7 +207,7 @@ R_occlusion::occq_result R_occlusion::occq_get(u32& ID)
 	}
 
 	// remove from used and shrink as nesessary
-	if (used[ID].Q) 
+	if (used[ID].Q)
 	{
 		used[ID].Q = 0;
 		used[ID].status = 0;
@@ -219,9 +219,9 @@ R_occlusion::occq_result R_occlusion::occq_get(u32& ID)
 	return fragments;
 }
 
-void R_occlusion::occq_free(u32 ID) 
+void R_occlusion::occq_free(u32 ID)
 {
-	if (used[ID].Q) 
+	if (used[ID].Q)
 	{
 		pool.push_back(used[ID]);
 		used[ID].Q = nullptr;

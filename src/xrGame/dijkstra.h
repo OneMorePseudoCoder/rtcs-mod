@@ -13,52 +13,52 @@
 
 template <
 	typename _dist_type,
-	typename _priority_queue, 
-	typename _vertex_manager, 
+	typename _priority_queue,
+	typename _vertex_manager,
 	typename _vertex_allocator,
 	bool	 euclidian_heuristics = true,
 	typename _data_storage_base = CVertexPath<euclidian_heuristics>,
 	template <typename _T> class _vertex = CEmptyClassTemplate,
 	template <
-		typename _1,
-		typename _2
+	typename _1,
+	typename _2
 	>
-	class	 _builder_allocator_constructor = CBuilderAllocatorConstructor,
+class	 _builder_allocator_constructor = CBuilderAllocatorConstructor,
 	template <
-		typename _1, 
-		typename _2,
-		typename _3,
-		template <
-			typename _1,
-			typename _2
-		>
-		class	 _4
-	>
-	class	 _manager_builder_allocator_constructor = CManagerBuilderAllocatorConstructor,
+	typename _1,
+	typename _2,
+	typename _3,
 	template <
-		typename _algorithm, 
-		typename _manager, 
-		typename _builder, 
-		typename _allocator,
-		template <typename _T> class _vertex,
-		template <
-			typename _1,
-			typename _2
-		>
-		class	 _builder_allocator_constructor = CBuilderAllocatorConstructor,
-		template <
-			typename _1, 
-			typename _2,
-			typename _3,
-			template <
-				typename _1,
-				typename _2
-			>
-			class	 _4
-		>
-		class	 _manager_builder_allocator_constructor = CManagerBuilderAllocatorConstructor
+	typename _1,
+	typename _2
 	>
-	class _data_storage_constructor = CDataStorageConstructor,
+class	 _4
+	>
+class	 _manager_builder_allocator_constructor = CManagerBuilderAllocatorConstructor,
+	template <
+	typename _algorithm,
+	typename _manager,
+	typename _builder,
+	typename _allocator,
+	template <typename _T> class _vertex,
+	template <
+	typename _1,
+	typename _2
+	>
+class	 _builder_allocator_constructor = CBuilderAllocatorConstructor,
+	template <
+	typename _1,
+	typename _2,
+	typename _3,
+	template <
+	typename _1,
+	typename _2
+	>
+class	 _4
+	>
+class	 _manager_builder_allocator_constructor = CManagerBuilderAllocatorConstructor
+	>
+class _data_storage_constructor = CDataStorageConstructor,
 	typename _iteration_type = u32
 > class CDijkstra
 {
@@ -68,24 +68,23 @@ public:
 		typedef _dist_type _dist_type;
 
 		_dist_type	_f;
-		T1			*_back;
+		T1* _back;
 
-		IC	_dist_type &f()
+		IC	_dist_type& f()
 		{
 			return	(_f);
 		}
 
-		IC	const _dist_type &f() const
+		IC	const _dist_type& f() const
 		{
 			return	(_f);
 		}
 
-		IC	T1	*&back()
+		IC	T1*& back()
 		{
 			return	(_back);
 		}
 	};
-
 
 	typedef _data_storage_constructor<
 		_priority_queue,
@@ -104,23 +103,23 @@ protected:
 
 protected:
 	bool				m_search_started;
-	CDataStorage		*m_data_storage;
+	CDataStorage* m_data_storage;
 
 protected:
 	template <typename _PathManager>
-	IC		void				initialize		(_PathManager &path_manager);
+	IC		void				initialize(_PathManager& path_manager);
 	template <typename _PathManager>
-	IC		bool				step			(_PathManager &path_manager);
+	IC		bool				step(_PathManager& path_manager);
 	template <typename _PathManager>
-	IC		void				finalize		(_PathManager &path_manager);
+	IC		void				finalize(_PathManager& path_manager);
 
 public:
-	IC							CDijkstra		(const u32 max_vertex_count);
-	virtual						~CDijkstra		();
+	IC							CDijkstra(const u32 max_vertex_count);
+	virtual						~CDijkstra();
 	template <typename _PathManager>
-	IC		bool				find			(_PathManager &path_manager);
-	IC		CDataStorage		&data_storage	();
-	IC		const CDataStorage	&data_storage	() const;
+	IC		bool				find(_PathManager& path_manager);
+	IC		CDataStorage& data_storage();
+	IC		const CDataStorage& data_storage() const;
 };
 
 #include "dijkstra_inline.h"

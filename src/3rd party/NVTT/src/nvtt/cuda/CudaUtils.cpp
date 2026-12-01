@@ -1,5 +1,5 @@
 // Copyright NVIDIA Corporation 2007 -- Ignacio Castano <icastano@nvidia.com>
-// 
+//
 // Permission is hereby granted, free of charge, to any person
 // obtaining a copy of this software and associated documentation
 // files (the "Software"), to deal in the Software without
@@ -8,10 +8,10 @@
 // copies of the Software, and to permit persons to whom the
 // Software is furnished to do so, subject to the following
 // conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
 // OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -48,7 +48,6 @@ osvi.dwOSVersionInfoSize = sizeof(OSVERSIONINFO);
 return osvi.dwMajorVersion >= 6;
 }
 
-
 typedef BOOL (WINAPI *LPFN_ISWOW64PROCESS) (HANDLE, PBOOL);
 
 static bool isWow32()
@@ -72,7 +71,6 @@ return !bIsWow64;
 #endif
 */
 
-
 static bool isCudaDriverAvailable(int version)
 {
 #if defined HAVE_CUDA
@@ -90,7 +88,7 @@ static bool isCudaDriverAvailable(int version)
 
 	if (version >= 2000)
 	{
-		void * address = nvcuda.bindSymbol("cuStreamCreate");
+		void* address = nvcuda.bindSymbol("cuStreamCreate");
 		if (address == NULL) {
 			nvDebug("*** CUDA driver version < 2.0.\n");
 			return false;
@@ -99,7 +97,7 @@ static bool isCudaDriverAvailable(int version)
 
 	if (version >= 2010)
 	{
-		void * address = nvcuda.bindSymbol("cuModuleLoadDataEx");
+		void* address = nvcuda.bindSymbol("cuModuleLoadDataEx");
 		if (address == NULL) {
 			nvDebug("*** CUDA driver version < 2.1.\n");
 			return false;
@@ -108,7 +106,7 @@ static bool isCudaDriverAvailable(int version)
 
 	if (version >= 2020)
 	{
-		typedef CUresult (CUDAAPI * PFCU_DRIVERGETVERSION)(int * version);
+		typedef CUresult(CUDAAPI* PFCU_DRIVERGETVERSION)(int* version);
 
 		PFCU_DRIVERGETVERSION driverGetVersion = (PFCU_DRIVERGETVERSION)nvcuda.bindSymbol("cuDriverGetVersion");
 		if (driverGetVersion == NULL) {
@@ -129,7 +127,6 @@ static bool isCudaDriverAvailable(int version)
 
 	return true;
 }
-
 
 /// Determine if CUDA is available.
 bool nv::cuda::isHardwarePresent()
@@ -181,7 +178,6 @@ int nv::cuda::deviceCount()
 #endif
 	return 0;
 }
-
 
 // Make sure device meets requirements:
 // - Not an emulation device.
@@ -240,9 +236,8 @@ int nv::cuda::getFastestDevice()
 	return max_gflops_device;
 }
 
-
 /// Activate the given devices.
-bool nv::cuda::initDevice(int * device_ptr)
+bool nv::cuda::initDevice(int* device_ptr)
 {
 	nvDebugCheck(device_ptr != NULL);
 #if defined HAVE_CUDA

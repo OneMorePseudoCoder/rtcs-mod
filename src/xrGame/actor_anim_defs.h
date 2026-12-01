@@ -8,11 +8,11 @@ struct SAnimState
 	MotionID	legs_back;
 	MotionID	legs_ls;
 	MotionID	legs_rs;
-	void		Create								(IKinematicsAnimated* K, LPCSTR base0, LPCSTR base1);
+	void		Create(IKinematicsAnimated* K, LPCSTR base0, LPCSTR base1);
 };
 
-struct STorsoWpn{
-	enum eMovingState{eIdle, eWalk, eRun, eSprint, eTotal};
+struct STorsoWpn {
+	enum eMovingState { eIdle, eWalk, eRun, eSprint, eTotal };
 	MotionID	moving[eTotal];
 
 	MotionID	zoom;
@@ -31,14 +31,13 @@ struct STorsoWpn{
 	MotionID	all_attack_0;
 	MotionID	all_attack_1;
 	MotionID	all_attack_2;
-	void		Create								(IKinematicsAnimated* K, LPCSTR base0, LPCSTR base1);
+	void		Create(IKinematicsAnimated* K, LPCSTR base0, LPCSTR base1);
 };
 
 #define _total_anim_slots_ 13
 
 struct SActorState
 {
-
 	MotionID		legs_idle;
 	MotionID		jump_begin;
 	MotionID		jump_idle;
@@ -52,22 +51,22 @@ struct SActorState
 	MotionID		m_head_idle;
 
 	MotionID		m_damage[DAMAGE_FX_COUNT];
-	void			Create							(IKinematicsAnimated* K, LPCSTR base);
-	void			CreateClimb						(IKinematicsAnimated* K);
+	void			Create(IKinematicsAnimated* K, LPCSTR base);
+	void			CreateClimb(IKinematicsAnimated* K);
 };
 
-struct SActorSprintState 
+struct SActorSprintState
 {
 	//leg anims
 	MotionID		legs_fwd;
 	MotionID		legs_ls;
 	MotionID		legs_rs;
-	
+
 	MotionID		legs_jump_fwd;
 	MotionID		legs_jump_ls;
 	MotionID		legs_jump_rs;
 
-	void Create		(IKinematicsAnimated* K);
+	void Create(IKinematicsAnimated* K);
 };
 
 struct SActorMotions
@@ -88,15 +87,13 @@ struct	SVehicleAnimCollection
 	MotionID		idles[MAX_IDLES];
 	MotionID		steer_left;
 	MotionID		steer_right;
-					SVehicleAnimCollection	();
-	void			Create				(IKinematicsAnimated* K,u16 num);
+	SVehicleAnimCollection();
+	void			Create(IKinematicsAnimated* K, u16 num);
 };
 struct SActorVehicleAnims
 {
-	static const int TYPES_NUMBER=2;
-	SVehicleAnimCollection m_vehicles_type_collections	[TYPES_NUMBER];
-						SActorVehicleAnims				();
-	void				Create							(IKinematicsAnimated* K);
+	static const int TYPES_NUMBER = 2;
+	SVehicleAnimCollection m_vehicles_type_collections[TYPES_NUMBER];
+	SActorVehicleAnims();
+	void				Create(IKinematicsAnimated* K);
 };
-
-

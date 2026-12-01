@@ -9,7 +9,7 @@
 #endif
 
 class IRender_interface;
-extern XRAPI_API IRender_interface*	Render;
+extern XRAPI_API IRender_interface* Render;
 
 class IRenderFactory;
 extern XRAPI_API IRenderFactory* RenderFactory;
@@ -27,6 +27,6 @@ class CGameMtlLibrary;
 extern XRAPI_API CGameMtlLibrary* PGMLib;
 
 class IDebugRender;
-extern XRAPI_API IDebugRender*	DRender;
+extern XRAPI_API IDebugRender* DRender;
 
 #endif	//	xrApi_included

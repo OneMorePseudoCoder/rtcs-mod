@@ -1,4 +1,3 @@
-
 /*
 typedef unsigned char uint8;
 
@@ -39,7 +38,6 @@ static void PrepareOptTable(uint8 * Table, const uint8 * expand, int size)
 	}
 }
 
-
 void initTables()
 {
 	uint8 Expand5[32];
@@ -59,7 +57,7 @@ void initTables()
 #if __CUDACC__
 __constant__ unsigned short
 #else
-const static uint8 
+const static uint8
 #endif
 OMatch5[256][2] =
 {
@@ -585,4 +583,3 @@ OMatch6[256][2] =
 	{0x3F, 0x3F},
 	{0x3F, 0x3F},
 };
-

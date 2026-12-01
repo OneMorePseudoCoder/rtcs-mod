@@ -38,7 +38,7 @@ CCoverManager::~CCoverManager()
 IC bool CCoverManager::edge_vertex(u32 index) const
 {
 	CLevelGraph::CVertex* v = ai().level_graph().vertex(index);
-	return ((!ai().level_graph().valid_vertex_id(v->link(0)) && (v->high_cover(0) < MIN_COVER_VALUE)) ||(!ai().level_graph().valid_vertex_id(v->link(1)) && (v->high_cover(1) < MIN_COVER_VALUE)) || (!ai().level_graph().valid_vertex_id(v->link(2)) && (v->high_cover(2) < MIN_COVER_VALUE)) || (!ai().level_graph().valid_vertex_id(v->link(3)) && (v->high_cover(3) < MIN_COVER_VALUE)) || (!ai().level_graph().valid_vertex_id(v->link(0)) && (v->low_cover(0) < MIN_COVER_VALUE)) || (!ai().level_graph().valid_vertex_id(v->link(1)) && (v->low_cover(1) < MIN_COVER_VALUE)) || (!ai().level_graph().valid_vertex_id(v->link(2)) && (v->low_cover(2) < MIN_COVER_VALUE)) || (!ai().level_graph().valid_vertex_id(v->link(3)) && (v->low_cover(3) < MIN_COVER_VALUE)));
+	return ((!ai().level_graph().valid_vertex_id(v->link(0)) && (v->high_cover(0) < MIN_COVER_VALUE)) || (!ai().level_graph().valid_vertex_id(v->link(1)) && (v->high_cover(1) < MIN_COVER_VALUE)) || (!ai().level_graph().valid_vertex_id(v->link(2)) && (v->high_cover(2) < MIN_COVER_VALUE)) || (!ai().level_graph().valid_vertex_id(v->link(3)) && (v->high_cover(3) < MIN_COVER_VALUE)) || (!ai().level_graph().valid_vertex_id(v->link(0)) && (v->low_cover(0) < MIN_COVER_VALUE)) || (!ai().level_graph().valid_vertex_id(v->link(1)) && (v->low_cover(1) < MIN_COVER_VALUE)) || (!ai().level_graph().valid_vertex_id(v->link(2)) && (v->low_cover(2) < MIN_COVER_VALUE)) || (!ai().level_graph().valid_vertex_id(v->link(3)) && (v->low_cover(3) < MIN_COVER_VALUE)));
 }
 
 IC bool CCoverManager::cover(CLevelGraph::CVertex* v, u32 index0, u32 index1) const
@@ -48,7 +48,7 @@ IC bool CCoverManager::cover(CLevelGraph::CVertex* v, u32 index0, u32 index1) co
 
 IC bool CCoverManager::critical_point(CLevelGraph::CVertex* v, u32 index, u32 index0, u32 index1) const
 {
-	return (!ai().level_graph().valid_vertex_id(v->link(index)) && (!ai().level_graph().valid_vertex_id(v->link(index0)) || !ai().level_graph().valid_vertex_id(v->link(index1)) || cover(v,index0,index) || cover(v,index1,index)));
+	return (!ai().level_graph().valid_vertex_id(v->link(index)) && (!ai().level_graph().valid_vertex_id(v->link(index0)) || !ai().level_graph().valid_vertex_id(v->link(index1)) || cover(v, index0, index) || cover(v, index1, index)));
 }
 
 IC bool CCoverManager::critical_cover(u32 index) const
@@ -64,8 +64,8 @@ void CCoverManager::compute_static_cover()
 	m_covers = xr_new<CPointQuadTree>(ai().level_graph().header().box(), ai().level_graph().header().cell_size() * .5f, 8 * 65536, 4 * 65536);
 	m_temp.resize(ai().level_graph().header().vertex_count());
 
-    const CLevelGraph& graph = ai().level_graph();
-    const u32 levelVertexCount = ai().level_graph().header().vertex_count();
+	const CLevelGraph& graph = ai().level_graph();
+	const u32 levelVertexCount = ai().level_graph().header().vertex_count();
 	tbb::parallel_for(tbb::blocked_range<u32>(0, levelVertexCount), [&](const tbb::blocked_range<u32>& range)
 		{
 			for (u32 i = range.begin(); i != range.end(); ++i)
@@ -99,9 +99,9 @@ void CCoverManager::clear_covers(PointVector& covers)
 {
 	PointVector::iterator I = covers.begin();
 	PointVector::iterator E = covers.end();
-	for (; I != E; ++I) 
+	for (; I != E; ++I)
 	{
-		if (!(*I)->m_is_smart_cover) 
+		if (!(*I)->m_is_smart_cover)
 		{
 			xr_delete(*I);
 			continue;
@@ -110,7 +110,7 @@ void CCoverManager::clear_covers(PointVector& covers)
 		smart_cover::cover* cover = (smart_cover::cover*)*I;
 		xr_delete(cover);
 	}
-	
+
 	covers.clear();
 }
 
@@ -126,14 +126,15 @@ void CCoverManager::clear()
 	m_smart_covers.clear();
 }
 
-namespace smart_cover 
+namespace smart_cover
 {
-	struct predicate 
+	struct predicate
 	{
 		object const* m_object;
-	
+
 		IC predicate(object const& object) : m_object(&object)
-		{}
+		{
+		}
 
 		IC bool operator()(CCoverPoint* const& cover) const
 		{
@@ -145,13 +146,13 @@ namespace smart_cover
 	};
 } // namespace smart_cover
 
-void CCoverManager::remove_nearby_covers(smart_cover::cover const &cover, smart_cover::object const &object) const
+void CCoverManager::remove_nearby_covers(smart_cover::cover const& cover, smart_cover::object const& object) const
 {
 	m_nearest.clear();
 	typedef smart_cover::description::Loopholes::const_iterator const_iterator;
 	const_iterator I = cover.loopholes().begin();
 	const_iterator E = cover.loopholes().end();
-	for (; I != E; ++I) 
+	for (; I != E; ++I)
 	{
 		Fvector position = cover.fov_position(**I);
 		m_covers->nearest(position, object.Radius() + 1.f, m_nearest);
@@ -168,9 +169,9 @@ void CCoverManager::remove_nearby_covers(smart_cover::cover const &cover, smart_
 	}
 }
 
-CCoverManager::Cover const *CCoverManager::add_smart_cover(LPCSTR table_name, smart_cover::object const &object, bool const &is_combat_cover, bool const &can_fire, luabind::object const &loopholes) const
+CCoverManager::Cover const* CCoverManager::add_smart_cover(LPCSTR table_name, smart_cover::object const& object, bool const& is_combat_cover, bool const& can_fire, luabind::object const& loopholes) const
 {
-	Cover* smart_cover =  xr_new<Cover>(object, m_smart_covers_storage->description(table_name), is_combat_cover, can_fire, loopholes);
+	Cover* smart_cover = xr_new<Cover>(object, m_smart_covers_storage->description(table_name), is_combat_cover, can_fire, loopholes);
 
 	remove_nearby_covers(*smart_cover, object);
 	m_covers->insert(smart_cover);
@@ -181,7 +182,7 @@ CCoverManager::Cover const *CCoverManager::add_smart_cover(LPCSTR table_name, sm
 	return smart_cover;
 }
 
-class id_predicate_less 
+class id_predicate_less
 {
 private:
 	typedef	smart_cover::cover Cover;
@@ -194,7 +195,7 @@ public:
 		return lhs->object().cName()._get() < rhs->object().cName()._get();
 	}
 
-	IC bool operator()(Cover* cover, shared_str const &id)
+	IC bool operator()(Cover* cover, shared_str const& id)
 	{
 		VERIFY(cover);
 		return cover->object().cName()._get() < id._get();
@@ -208,7 +209,7 @@ void CCoverManager::actualize_smart_covers() const
 	m_smart_covers_actual = true;
 }
 
-CCoverManager::Cover *CCoverManager::smart_cover(shared_str const &cover_id) const
+CCoverManager::Cover* CCoverManager::smart_cover(shared_str const& cover_id) const
 {
 	if (!m_smart_covers_actual)
 		actualize_smart_covers();

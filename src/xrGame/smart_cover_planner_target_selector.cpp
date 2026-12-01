@@ -24,39 +24,39 @@ using smart_cover::animation_planner;
 using smart_cover::target_provider;
 using smart_cover::default_behaviour_planner;
 
-void target_selector::setup				(animation_planner *object, CPropertyStorage *storage)
+void target_selector::setup(animation_planner* object, CPropertyStorage* storage)
 {
-	inherited::setup		(object, storage);
-//	inherited_planner::m_use_log = true;
-//	inherited_action::m_use_log = true;
+	inherited::setup(object, storage);
+	//	inherited_planner::m_use_log = true;
+	//	inherited_action::m_use_log = true;
 	CActionPlanner::m_storage.set_property(eWorldPropertyLookedOut, m_random.randF() <= .7f ? true : false);
 	CActionPlanner::m_storage.set_property(eWorldPropertyLoopholeTooMuchTimeFiring, false);
-	add_evaluators			();
-	add_actions				();
+	add_evaluators();
+	add_actions();
 
 	CWorldState				target;
-	target.add_condition	(CWorldProperty(eWorldPropertyPlannerHasTarget, true));
-	set_target_state		(target);
+	target.add_condition(CWorldProperty(eWorldPropertyPlannerHasTarget, true));
+	set_target_state(target);
 }
 
-void target_selector::callback			(callback_type const &callback)
+void target_selector::callback(callback_type const& callback)
 {
-	m_script_callback		= callback;
+	m_script_callback = callback;
 }
 
-void target_selector::update			()
+void target_selector::update()
 {
 	//. think about this line
 	//. probably, we should avoid this update
 	//. when script callback is setup
-	inherited::update		();
+	inherited::update();
 
-	m_script_callback		(object().object().lua_game_object());
+	m_script_callback(object().object().lua_game_object());
 }
 
-void target_selector::add_evaluators	()
+void target_selector::add_evaluators()
 {
-	add_evaluator			(
+	add_evaluator(
 		eWorldPropertyLookedOut,
 		xr_new<CPropertyEvaluatorMember<animation_planner> >(
 			(CPropertyStorage*)0,
@@ -65,8 +65,8 @@ void target_selector::add_evaluators	()
 			true,
 			"looked out"
 		)
-	);	
-	add_evaluator			(
+	);
+	add_evaluator(
 		eWorldPropertyLoopholeTooMuchTimeFiring,
 		xr_new<CPropertyEvaluatorMember<animation_planner> >(
 			(CPropertyStorage*)0,
@@ -75,8 +75,8 @@ void target_selector::add_evaluators	()
 			true,
 			"too much time firing"
 		)
-	);	
-	add_evaluator			(
+	);
+	add_evaluator(
 		eWorldPropertyLoopholeLastHitWasLongAgo,
 		xr_new<evaluators::loophole_hit_long_ago_evaluator>(
 			&object(),
@@ -84,7 +84,7 @@ void target_selector::add_evaluators	()
 			16000
 		)
 	);
-	add_evaluator			(
+	add_evaluator(
 		eWorldPropertyLoopholeCanLookout,
 		xr_new<evaluators::is_action_available_evaluator>(
 			&object(),
@@ -92,7 +92,7 @@ void target_selector::add_evaluators	()
 			"lookout"
 		)
 	);
-	add_evaluator			(
+	add_evaluator(
 		eWorldPropertyLoopholeCanFire,
 		xr_new<evaluators::is_action_available_evaluator>(
 			&object(),
@@ -100,7 +100,7 @@ void target_selector::add_evaluators	()
 			"fire"
 		)
 	);
-	add_evaluator			(
+	add_evaluator(
 		eWorldPropertyLoopholeCanFireNoLookout,
 		xr_new<evaluators::is_action_available_evaluator>(
 			&object(),
@@ -108,21 +108,21 @@ void target_selector::add_evaluators	()
 			"fire_no_lookout"
 		)
 	);
-	add_evaluator			(
+	add_evaluator(
 		eWorldPropertyLoopholeUseDefaultBehaviour,
 		xr_new<evaluators::default_behaviour_evaluator>(
 			&object(),
 			"use default behaviour"
 		)
 	);
-	add_evaluator			(
+	add_evaluator(
 		eWorldPropertyLoopholeCanFireAtEnemy,
 		xr_new<evaluators::can_fire_at_enemy_evaluator>(
 			&object(),
 			"can fire at enemy"
 		)
 	);
-	add_evaluator			(
+	add_evaluator(
 		eWorldPropertyPlannerHasTarget,
 		xr_new<evaluators::loophole_planner_const_evaluator>(
 			&object(),
@@ -132,56 +132,56 @@ void target_selector::add_evaluators	()
 	);
 }
 
-void target_selector::add_actions		()
+void target_selector::add_actions()
 {
-	CActionBase<animation_planner> *action;
+	CActionBase<animation_planner>* action;
 
-	action					= xr_new<target_idle>(&object(), "idle", eWorldPropertyLoopholeIdle, 0);
-//	add_condition			(action, eWorldPropertyLoopholeCanFireAtEnemy,		true);
-//	add_condition			(action, eWorldPropertyLoopholeCanFire,				true);
-//	add_condition			(action, eWorldPropertyLookedOut,					true);
-//	add_condition			(action, eWorldPropertyLoopholeLastHitWasLongAgo,	true);
-	add_condition			(action, eWorldPropertyLoopholeTooMuchTimeFiring,	true);
-	add_effect				(action, eWorldPropertyLoopholeTooMuchTimeFiring,	false);
-	add_operator			(eWorldOperatorLoopholeTargetIdle,					action);
+	action = xr_new<target_idle>(&object(), "idle", eWorldPropertyLoopholeIdle, 0);
+	//	add_condition			(action, eWorldPropertyLoopholeCanFireAtEnemy,		true);
+	//	add_condition			(action, eWorldPropertyLoopholeCanFire,				true);
+	//	add_condition			(action, eWorldPropertyLookedOut,					true);
+	//	add_condition			(action, eWorldPropertyLoopholeLastHitWasLongAgo,	true);
+	add_condition(action, eWorldPropertyLoopholeTooMuchTimeFiring, true);
+	add_effect(action, eWorldPropertyLoopholeTooMuchTimeFiring, false);
+	add_operator(eWorldOperatorLoopholeTargetIdle, action);
 	action->set_inertia_time(1000);
 
-	action					= xr_new<target_provider>(&object(), "lookout", eWorldPropertyLookedOut, 0);
-	add_condition			(action, eWorldPropertyLoopholeCanLookout,			true);
-	add_condition			(action, eWorldPropertyLoopholeUseDefaultBehaviour,	false);
-	add_condition			(action, eWorldPropertyLookedOut,					false);
-	add_condition			(action, eWorldPropertyLoopholeLastHitWasLongAgo,	true);
-	add_condition			(action, eWorldPropertyPlannerHasTarget,			false);
-	add_effect				(action, eWorldPropertyPlannerHasTarget,			true);
-	add_operator			(eWorldOperatorLoopholeTargetLookout,				action);
+	action = xr_new<target_provider>(&object(), "lookout", eWorldPropertyLookedOut, 0);
+	add_condition(action, eWorldPropertyLoopholeCanLookout, true);
+	add_condition(action, eWorldPropertyLoopholeUseDefaultBehaviour, false);
+	add_condition(action, eWorldPropertyLookedOut, false);
+	add_condition(action, eWorldPropertyLoopholeLastHitWasLongAgo, true);
+	add_condition(action, eWorldPropertyPlannerHasTarget, false);
+	add_effect(action, eWorldPropertyPlannerHasTarget, true);
+	add_operator(eWorldOperatorLoopholeTargetLookout, action);
 
-	action					= xr_new<target_fire>(&object(), "fire", eWorldPropertyLoopholeFire, 0);
-	add_condition			(action, eWorldPropertyLoopholeCanFireAtEnemy,		true);
-	add_condition			(action, eWorldPropertyLoopholeCanFire,				true);
-	add_condition			(action, eWorldPropertyLookedOut,					true);
-	add_condition			(action, eWorldPropertyLoopholeLastHitWasLongAgo,	true);
-	add_condition			(action, eWorldPropertyLoopholeTooMuchTimeFiring,	false);
-	add_condition			(action, eWorldPropertyPlannerHasTarget,			false);
-	add_effect				(action, eWorldPropertyPlannerHasTarget,			true);
-	add_operator			(eWorldOperatorLoopholeTargetFire,					action);
+	action = xr_new<target_fire>(&object(), "fire", eWorldPropertyLoopholeFire, 0);
+	add_condition(action, eWorldPropertyLoopholeCanFireAtEnemy, true);
+	add_condition(action, eWorldPropertyLoopholeCanFire, true);
+	add_condition(action, eWorldPropertyLookedOut, true);
+	add_condition(action, eWorldPropertyLoopholeLastHitWasLongAgo, true);
+	add_condition(action, eWorldPropertyLoopholeTooMuchTimeFiring, false);
+	add_condition(action, eWorldPropertyPlannerHasTarget, false);
+	add_effect(action, eWorldPropertyPlannerHasTarget, true);
+	add_operator(eWorldOperatorLoopholeTargetFire, action);
 
-	action					= xr_new<target_fire_no_lookout>(&object(), "fire_no_lookout", eWorldPropertyLoopholeFireNoLookout, 0);
-	add_condition			(action, eWorldPropertyLoopholeCanFireAtEnemy,		true);
-	add_condition			(action, eWorldPropertyLoopholeCanFireNoLookout,	true);
-	add_condition			(action, eWorldPropertyLoopholeLastHitWasLongAgo,	false);
-	add_condition			(action, eWorldPropertyPlannerHasTarget,			false);
-	add_effect				(action, eWorldPropertyPlannerHasTarget,			true);
-	add_operator			(eWorldOperatorLoopholeTargetFireNoLookout,			action);
+	action = xr_new<target_fire_no_lookout>(&object(), "fire_no_lookout", eWorldPropertyLoopholeFireNoLookout, 0);
+	add_condition(action, eWorldPropertyLoopholeCanFireAtEnemy, true);
+	add_condition(action, eWorldPropertyLoopholeCanFireNoLookout, true);
+	add_condition(action, eWorldPropertyLoopholeLastHitWasLongAgo, false);
+	add_condition(action, eWorldPropertyPlannerHasTarget, false);
+	add_effect(action, eWorldPropertyPlannerHasTarget, true);
+	add_operator(eWorldOperatorLoopholeTargetFireNoLookout, action);
 
-	action					= xr_new<default_behaviour_planner>(&object(), "default_behaviour");
-	add_condition			(action, eWorldPropertyLoopholeUseDefaultBehaviour,	true);
-	add_condition			(action, eWorldPropertyLoopholeTooMuchTimeFiring,	false);
-	add_condition			(action, eWorldPropertyPlannerHasTarget,			false);
-	add_effect				(action, eWorldPropertyPlannerHasTarget,			true);
-	add_operator			(eWorldOperatorLoopholeTargetDefaultBehaviour,		action);
+	action = xr_new<default_behaviour_planner>(&object(), "default_behaviour");
+	add_condition(action, eWorldPropertyLoopholeUseDefaultBehaviour, true);
+	add_condition(action, eWorldPropertyLoopholeTooMuchTimeFiring, false);
+	add_condition(action, eWorldPropertyPlannerHasTarget, false);
+	add_effect(action, eWorldPropertyPlannerHasTarget, true);
+	add_operator(eWorldOperatorLoopholeTargetDefaultBehaviour, action);
 }
 
-LPCSTR	target_selector::object_name	() const
+LPCSTR	target_selector::object_name() const
 {
 	return					("target_selector");
 }

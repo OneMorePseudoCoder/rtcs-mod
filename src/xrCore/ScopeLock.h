@@ -4,9 +4,9 @@ class xrCriticalSection;
 
 class XRCORE_API ScopeLock
 {
-    xrCriticalSection* syncObject;
+	xrCriticalSection* syncObject;
 
 public:
-    ScopeLock(xrCriticalSection* SyncObject);
-    ~ScopeLock();
+	ScopeLock(xrCriticalSection* SyncObject);
+	~ScopeLock();
 };

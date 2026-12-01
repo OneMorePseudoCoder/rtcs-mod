@@ -5,21 +5,21 @@
  * This package is an SSL implementation written
  * by Eric Young (eay@cryptsoft.com).
  * The implementation was written so as to conform with Netscapes SSL.
- * 
+ *
  * This library is free for commercial and non-commercial use as long as
  * the following conditions are aheared to.  The following conditions
  * apply to all code found in this distribution, be it the RC4, RSA,
  * lhash, DES, etc., code; not just the SSL code.  The SSL documentation
  * included with this distribution is covered by the same copyright terms
  * except that the holder is Tim Hudson (tjh@cryptsoft.com).
- * 
+ *
  * Copyright remains Eric Young's, and as such any Copyright notices in
  * the code are not to be removed.
  * If this package is used in a product, Eric Young should be given attribution
  * as the author of the parts of the library used.
  * This can be in the form of a textual message at program startup or
  * in documentation (online or textual) provided with the package.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -34,10 +34,10 @@
  *     Eric Young (eay@cryptsoft.com)"
  *    The word 'cryptographic' can be left out if the rouines from the library
  *    being used are not cryptographic related :-).
- * 4. If you include any Windows specific code (or a derivative thereof) from 
+ * 4. If you include any Windows specific code (or a derivative thereof) from
  *    the apps directory (application code) you must include an acknowledgement:
  *    "This product includes software written by Tim Hudson (tjh@cryptsoft.com)"
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY ERIC YOUNG ``AS IS'' AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
  * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
@@ -49,7 +49,7 @@
  * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
  * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
  * SUCH DAMAGE.
- * 
+ *
  * The licence and distribution terms for any publically available version or
  * derivative of this code cannot be changed.  i.e. this code cannot simply be
  * copied and put under another distribution licence
@@ -136,80 +136,79 @@ extern "C" {
 #define PEM_STRING_ECPRIVATEKEY	"EC PRIVATE KEY"
 #define PEM_STRING_CMS		"CMS"
 
-  /* Note that this structure is initialised by PEM_SealInit and cleaned up
-     by PEM_SealFinal (at least for now) */
-typedef struct PEM_Encode_Seal_st
+	/* Note that this structure is initialised by PEM_SealInit and cleaned up
+	   by PEM_SealFinal (at least for now) */
+	typedef struct PEM_Encode_Seal_st
 	{
-	EVP_ENCODE_CTX encode;
-	EVP_MD_CTX md;
-	EVP_CIPHER_CTX cipher;
+		EVP_ENCODE_CTX encode;
+		EVP_MD_CTX md;
+		EVP_CIPHER_CTX cipher;
 	} PEM_ENCODE_SEAL_CTX;
 
-/* enc_type is one off */
+	/* enc_type is one off */
 #define PEM_TYPE_ENCRYPTED      10
 #define PEM_TYPE_MIC_ONLY       20
 #define PEM_TYPE_MIC_CLEAR      30
 #define PEM_TYPE_CLEAR		40
 
-typedef struct pem_recip_st
+	typedef struct pem_recip_st
 	{
-	char *name;
-	X509_NAME *dn;
+		char* name;
+		X509_NAME* dn;
 
-	int cipher;
-	int key_enc;
-	/*	char iv[8]; unused and wrong size */
+		int cipher;
+		int key_enc;
+		/*	char iv[8]; unused and wrong size */
 	} PEM_USER;
 
-typedef struct pem_ctx_st
+	typedef struct pem_ctx_st
 	{
-	int type;		/* what type of object */
+		int type;		/* what type of object */
 
-	struct	{
-		int version;	
-		int mode;		
+		struct {
+			int version;
+			int mode;
 		} proc_type;
 
-	char *domain;
+		char* domain;
 
-	struct	{
-		int cipher;
-	/* unused, and wrong size
-	   unsigned char iv[8]; */
+		struct {
+			int cipher;
+			/* unused, and wrong size
+			   unsigned char iv[8]; */
 		} DEK_info;
-		
-	PEM_USER *originator;
 
-	int num_recipient;
-	PEM_USER **recipient;
+		PEM_USER* originator;
+
+		int num_recipient;
+		PEM_USER** recipient;
 
 #ifndef OPENSSL_NO_STACK
-	STACK *x509_chain;	/* certificate chain */
+		STACK* x509_chain;	/* certificate chain */
 #else
-	char *x509_chain;	/* certificate chain */
+		char* x509_chain;	/* certificate chain */
 #endif
-	EVP_MD *md;		/* signature type */
+		EVP_MD* md;		/* signature type */
 
-	int md_enc;		/* is the md encrypted or not? */
-	int md_len;		/* length of md_data */
-	char *md_data;		/* message digest, could be pkey encrypted */
+		int md_enc;		/* is the md encrypted or not? */
+		int md_len;		/* length of md_data */
+		char* md_data;		/* message digest, could be pkey encrypted */
 
-	EVP_CIPHER *dec;	/* date encryption cipher */
-	int key_len;		/* key length */
-	unsigned char *key;	/* key */
-	/* unused, and wrong size
-	   unsigned char iv[8]; */
+		EVP_CIPHER* dec;	/* date encryption cipher */
+		int key_len;		/* key length */
+		unsigned char* key;	/* key */
+		/* unused, and wrong size
+		   unsigned char iv[8]; */
 
-	
-	int  data_enc;		/* is the data encrypted */
-	int data_len;
-	unsigned char *data;
+		int  data_enc;		/* is the data encrypted */
+		int data_len;
+		unsigned char* data;
 	} PEM_CTX;
 
-/* These macros make the PEM_read/PEM_write functions easier to maintain and
- * write. Now they are all implemented with either:
- * IMPLEMENT_PEM_rw(...) or IMPLEMENT_PEM_rw_cb(...)
- */
+	/* These macros make the PEM_read/PEM_write functions easier to maintain and
+	 * write. Now they are all implemented with either:
+	 * IMPLEMENT_PEM_rw(...) or IMPLEMENT_PEM_rw_cb(...)
+	 */
 
 #ifdef OPENSSL_NO_FP_API
 
@@ -226,7 +225,7 @@ type *PEM_read_##name(FILE *fp, type **x, pem_password_cb *cb, void *u)\
 				str, fp, \
 				CHECKED_PPTR_OF(type, x), \
 				cb, u); \
-} 
+}
 
 #define IMPLEMENT_PEM_write_fp(name, type, str, asn1) \
 int PEM_write_##name(FILE *fp, type *x) \
@@ -319,23 +318,23 @@ int PEM_write_bio_##name(BIO *bp, type *x, const EVP_CIPHER *enc, \
 
 #define IMPLEMENT_PEM_write(name, type, str, asn1) \
 	IMPLEMENT_PEM_write_bio(name, type, str, asn1) \
-	IMPLEMENT_PEM_write_fp(name, type, str, asn1) 
+	IMPLEMENT_PEM_write_fp(name, type, str, asn1)
 
 #define IMPLEMENT_PEM_write_const(name, type, str, asn1) \
 	IMPLEMENT_PEM_write_bio_const(name, type, str, asn1) \
-	IMPLEMENT_PEM_write_fp_const(name, type, str, asn1) 
+	IMPLEMENT_PEM_write_fp_const(name, type, str, asn1)
 
 #define IMPLEMENT_PEM_write_cb(name, type, str, asn1) \
 	IMPLEMENT_PEM_write_cb_bio(name, type, str, asn1) \
-	IMPLEMENT_PEM_write_cb_fp(name, type, str, asn1) 
+	IMPLEMENT_PEM_write_cb_fp(name, type, str, asn1)
 
 #define IMPLEMENT_PEM_write_cb_const(name, type, str, asn1) \
 	IMPLEMENT_PEM_write_cb_bio_const(name, type, str, asn1) \
-	IMPLEMENT_PEM_write_cb_fp_const(name, type, str, asn1) 
+	IMPLEMENT_PEM_write_cb_fp_const(name, type, str, asn1)
 
 #define IMPLEMENT_PEM_read(name, type, str, asn1) \
 	IMPLEMENT_PEM_read_bio(name, type, str, asn1) \
-	IMPLEMENT_PEM_read_fp(name, type, str, asn1) 
+	IMPLEMENT_PEM_read_fp(name, type, str, asn1)
 
 #define IMPLEMENT_PEM_rw(name, type, str, asn1) \
 	IMPLEMENT_PEM_read(name, type, str, asn1) \
@@ -349,7 +348,7 @@ int PEM_write_bio_##name(BIO *bp, type *x, const EVP_CIPHER *enc, \
 	IMPLEMENT_PEM_read(name, type, str, asn1) \
 	IMPLEMENT_PEM_write_cb(name, type, str, asn1)
 
-/* These are the same except they are for the declarations */
+	 /* These are the same except they are for the declarations */
 
 #if defined(OPENSSL_SYS_WIN16) || defined(OPENSSL_NO_FP_API)
 
@@ -398,7 +397,7 @@ int PEM_write_bio_##name(BIO *bp, type *x, const EVP_CIPHER *enc, \
 
 #define DECLARE_PEM_write(name, type) \
 	DECLARE_PEM_write_bio(name, type) \
-	DECLARE_PEM_write_fp(name, type) 
+	DECLARE_PEM_write_fp(name, type)
 
 #define DECLARE_PEM_write_const(name, type) \
 	DECLARE_PEM_write_bio_const(name, type) \
@@ -406,7 +405,7 @@ int PEM_write_bio_##name(BIO *bp, type *x, const EVP_CIPHER *enc, \
 
 #define DECLARE_PEM_write_cb(name, type) \
 	DECLARE_PEM_write_cb_bio(name, type) \
-	DECLARE_PEM_write_cb_fp(name, type) 
+	DECLARE_PEM_write_cb_fp(name, type)
 
 #define DECLARE_PEM_read(name, type) \
 	DECLARE_PEM_read_bio(name, type) \
@@ -558,25 +557,25 @@ int PEM_write_bio_##name(BIO *bp, type *x, const EVP_CIPHER *enc, \
 
 #if 1
 /* "userdata": new with OpenSSL 0.9.4 */
-typedef int pem_password_cb(char *buf, int size, int rwflag, void *userdata);
+	typedef int pem_password_cb(char* buf, int size, int rwflag, void* userdata);
 #else
 /* OpenSSL 0.9.3, 0.9.3a */
-typedef int pem_password_cb(char *buf, int size, int rwflag);
+	typedef int pem_password_cb(char* buf, int size, int rwflag);
 #endif
 
-int	PEM_get_EVP_CIPHER_INFO(char *header, EVP_CIPHER_INFO *cipher);
-int	PEM_do_header (EVP_CIPHER_INFO *cipher, unsigned char *data,long *len,
-	pem_password_cb *callback,void *u);
+	int	PEM_get_EVP_CIPHER_INFO(char* header, EVP_CIPHER_INFO* cipher);
+	int	PEM_do_header(EVP_CIPHER_INFO* cipher, unsigned char* data, long* len,
+		pem_password_cb* callback, void* u);
 
 #ifndef OPENSSL_NO_BIO
-int	PEM_read_bio(BIO *bp, char **name, char **header,
-		unsigned char **data,long *len);
-int	PEM_write_bio(BIO *bp,const char *name,char *hdr,unsigned char *data,
+	int	PEM_read_bio(BIO* bp, char** name, char** header,
+		unsigned char** data, long* len);
+	int	PEM_write_bio(BIO* bp, const char* name, char* hdr, unsigned char* data,
 		long len);
-int PEM_bytes_read_bio(unsigned char **pdata, long *plen, char **pnm, const char *name, BIO *bp,
-	     pem_password_cb *cb, void *u);
-void *	PEM_ASN1_read_bio(d2i_of_void *d2i, const char *name, BIO *bp,
-			  void **x, pem_password_cb *cb, void *u);
+	int PEM_bytes_read_bio(unsigned char** pdata, long* plen, char** pnm, const char* name, BIO* bp,
+		pem_password_cb* cb, void* u);
+	void* PEM_ASN1_read_bio(d2i_of_void* d2i, const char* name, BIO* bp,
+		void** x, pem_password_cb* cb, void* u);
 
 #define PEM_ASN1_read_bio_of(type,d2i,name,bp,x,cb,u) \
     ((type*)PEM_ASN1_read_bio(CHECKED_D2I_OF(type, d2i), \
@@ -584,9 +583,9 @@ void *	PEM_ASN1_read_bio(d2i_of_void *d2i, const char *name, BIO *bp,
 			      CHECKED_PPTR_OF(type, x), \
 			      cb, u))
 
-int	PEM_ASN1_write_bio(i2d_of_void *i2d,const char *name,BIO *bp,char *x,
-			   const EVP_CIPHER *enc,unsigned char *kstr,int klen,
-			   pem_password_cb *cb, void *u);
+	int	PEM_ASN1_write_bio(i2d_of_void* i2d, const char* name, BIO* bp, char* x,
+		const EVP_CIPHER* enc, unsigned char* kstr, int klen,
+		pem_password_cb* cb, void* u);
 
 #define PEM_ASN1_write_bio_of(type,i2d,name,bp,x,enc,kstr,klen,cb,u) \
     (PEM_ASN1_write_bio(CHECKED_I2D_OF(type, i2d), \
@@ -594,139 +593,138 @@ int	PEM_ASN1_write_bio(i2d_of_void *i2d,const char *name,BIO *bp,char *x,
 			CHECKED_PTR_OF(type, x), \
 			enc, kstr, klen, cb, u))
 
-STACK_OF(X509_INFO) *	PEM_X509_INFO_read_bio(BIO *bp, STACK_OF(X509_INFO) *sk, pem_password_cb *cb, void *u);
-int	PEM_X509_INFO_write_bio(BIO *bp,X509_INFO *xi, EVP_CIPHER *enc,
-		unsigned char *kstr, int klen, pem_password_cb *cd, void *u);
+	STACK_OF(X509_INFO)* PEM_X509_INFO_read_bio(BIO* bp, STACK_OF(X509_INFO)* sk, pem_password_cb* cb, void* u);
+	int	PEM_X509_INFO_write_bio(BIO* bp, X509_INFO* xi, EVP_CIPHER* enc,
+		unsigned char* kstr, int klen, pem_password_cb* cd, void* u);
 #endif
 
 #ifndef OPENSSL_SYS_WIN16
-int	PEM_read(FILE *fp, char **name, char **header,
-		unsigned char **data,long *len);
-int	PEM_write(FILE *fp,char *name,char *hdr,unsigned char *data,long len);
-void *  PEM_ASN1_read(d2i_of_void *d2i, const char *name, FILE *fp, void **x,
-		      pem_password_cb *cb, void *u);
-int	PEM_ASN1_write(i2d_of_void *i2d,const char *name,FILE *fp,
-		       char *x,const EVP_CIPHER *enc,unsigned char *kstr,
-		       int klen,pem_password_cb *callback, void *u);
-STACK_OF(X509_INFO) *	PEM_X509_INFO_read(FILE *fp, STACK_OF(X509_INFO) *sk,
-	pem_password_cb *cb, void *u);
+	int	PEM_read(FILE* fp, char** name, char** header,
+		unsigned char** data, long* len);
+	int	PEM_write(FILE* fp, char* name, char* hdr, unsigned char* data, long len);
+	void* PEM_ASN1_read(d2i_of_void* d2i, const char* name, FILE* fp, void** x,
+		pem_password_cb* cb, void* u);
+	int	PEM_ASN1_write(i2d_of_void* i2d, const char* name, FILE* fp,
+		char* x, const EVP_CIPHER* enc, unsigned char* kstr,
+		int klen, pem_password_cb* callback, void* u);
+	STACK_OF(X509_INFO)* PEM_X509_INFO_read(FILE* fp, STACK_OF(X509_INFO)* sk,
+		pem_password_cb* cb, void* u);
 #endif
 
-int	PEM_SealInit(PEM_ENCODE_SEAL_CTX *ctx, EVP_CIPHER *type,
-		EVP_MD *md_type, unsigned char **ek, int *ekl,
-		unsigned char *iv, EVP_PKEY **pubk, int npubk);
-void	PEM_SealUpdate(PEM_ENCODE_SEAL_CTX *ctx, unsigned char *out, int *outl,
-		unsigned char *in, int inl);
-int	PEM_SealFinal(PEM_ENCODE_SEAL_CTX *ctx, unsigned char *sig,int *sigl,
-		unsigned char *out, int *outl, EVP_PKEY *priv);
+	int	PEM_SealInit(PEM_ENCODE_SEAL_CTX* ctx, EVP_CIPHER* type,
+		EVP_MD* md_type, unsigned char** ek, int* ekl,
+		unsigned char* iv, EVP_PKEY** pubk, int npubk);
+	void	PEM_SealUpdate(PEM_ENCODE_SEAL_CTX* ctx, unsigned char* out, int* outl,
+		unsigned char* in, int inl);
+	int	PEM_SealFinal(PEM_ENCODE_SEAL_CTX* ctx, unsigned char* sig, int* sigl,
+		unsigned char* out, int* outl, EVP_PKEY* priv);
 
-void    PEM_SignInit(EVP_MD_CTX *ctx, EVP_MD *type);
-void    PEM_SignUpdate(EVP_MD_CTX *ctx,unsigned char *d,unsigned int cnt);
-int	PEM_SignFinal(EVP_MD_CTX *ctx, unsigned char *sigret,
-		unsigned int *siglen, EVP_PKEY *pkey);
+	void    PEM_SignInit(EVP_MD_CTX* ctx, EVP_MD* type);
+	void    PEM_SignUpdate(EVP_MD_CTX* ctx, unsigned char* d, unsigned int cnt);
+	int	PEM_SignFinal(EVP_MD_CTX* ctx, unsigned char* sigret,
+		unsigned int* siglen, EVP_PKEY* pkey);
 
-int	PEM_def_callback(char *buf, int num, int w, void *key);
-void	PEM_proc_type(char *buf, int type);
-void	PEM_dek_info(char *buf, const char *type, int len, char *str);
+	int	PEM_def_callback(char* buf, int num, int w, void* key);
+	void	PEM_proc_type(char* buf, int type);
+	void	PEM_dek_info(char* buf, const char* type, int len, char* str);
 
 #ifndef SSLEAY_MACROS
 
 #include <openssl/symhacks.h>
 
-DECLARE_PEM_rw(X509, X509)
+	DECLARE_PEM_rw(X509, X509)
 
-DECLARE_PEM_rw(X509_AUX, X509)
+	DECLARE_PEM_rw(X509_AUX, X509)
 
-DECLARE_PEM_rw(X509_CERT_PAIR, X509_CERT_PAIR)
+	DECLARE_PEM_rw(X509_CERT_PAIR, X509_CERT_PAIR)
 
-DECLARE_PEM_rw(X509_REQ, X509_REQ)
-DECLARE_PEM_write(X509_REQ_NEW, X509_REQ)
+	DECLARE_PEM_rw(X509_REQ, X509_REQ)
+	DECLARE_PEM_write(X509_REQ_NEW, X509_REQ)
 
-DECLARE_PEM_rw(X509_CRL, X509_CRL)
+	DECLARE_PEM_rw(X509_CRL, X509_CRL)
 
-DECLARE_PEM_rw(PKCS7, PKCS7)
+	DECLARE_PEM_rw(PKCS7, PKCS7)
 
-DECLARE_PEM_rw(NETSCAPE_CERT_SEQUENCE, NETSCAPE_CERT_SEQUENCE)
+	DECLARE_PEM_rw(NETSCAPE_CERT_SEQUENCE, NETSCAPE_CERT_SEQUENCE)
 
-DECLARE_PEM_rw(PKCS8, X509_SIG)
+	DECLARE_PEM_rw(PKCS8, X509_SIG)
 
-DECLARE_PEM_rw(PKCS8_PRIV_KEY_INFO, PKCS8_PRIV_KEY_INFO)
+	DECLARE_PEM_rw(PKCS8_PRIV_KEY_INFO, PKCS8_PRIV_KEY_INFO)
 
 #ifndef OPENSSL_NO_RSA
 
-DECLARE_PEM_rw_cb(RSAPrivateKey, RSA)
+	DECLARE_PEM_rw_cb(RSAPrivateKey, RSA)
 
-DECLARE_PEM_rw_const(RSAPublicKey, RSA)
-DECLARE_PEM_rw(RSA_PUBKEY, RSA)
+	DECLARE_PEM_rw_const(RSAPublicKey, RSA)
+	DECLARE_PEM_rw(RSA_PUBKEY, RSA)
 
 #endif
 
 #ifndef OPENSSL_NO_DSA
 
-DECLARE_PEM_rw_cb(DSAPrivateKey, DSA)
+	DECLARE_PEM_rw_cb(DSAPrivateKey, DSA)
 
-DECLARE_PEM_rw(DSA_PUBKEY, DSA)
+	DECLARE_PEM_rw(DSA_PUBKEY, DSA)
 
-DECLARE_PEM_rw_const(DSAparams, DSA)
+	DECLARE_PEM_rw_const(DSAparams, DSA)
 
 #endif
 
 #ifndef OPENSSL_NO_EC
-DECLARE_PEM_rw_const(ECPKParameters, EC_GROUP)
-DECLARE_PEM_rw_cb(ECPrivateKey, EC_KEY)
-DECLARE_PEM_rw(EC_PUBKEY, EC_KEY)
+	DECLARE_PEM_rw_const(ECPKParameters, EC_GROUP)
+	DECLARE_PEM_rw_cb(ECPrivateKey, EC_KEY)
+	DECLARE_PEM_rw(EC_PUBKEY, EC_KEY)
 #endif
 
 #ifndef OPENSSL_NO_DH
 
-DECLARE_PEM_rw_const(DHparams, DH)
+	DECLARE_PEM_rw_const(DHparams, DH)
 
 #endif
 
-DECLARE_PEM_rw_cb(PrivateKey, EVP_PKEY)
+	DECLARE_PEM_rw_cb(PrivateKey, EVP_PKEY)
 
-DECLARE_PEM_rw(PUBKEY, EVP_PKEY)
+	DECLARE_PEM_rw(PUBKEY, EVP_PKEY)
 
-int PEM_write_bio_PKCS8PrivateKey_nid(BIO *bp, EVP_PKEY *x, int nid,
-				  char *kstr, int klen,
-				  pem_password_cb *cb, void *u);
-int PEM_write_bio_PKCS8PrivateKey(BIO *, EVP_PKEY *, const EVP_CIPHER *,
-                                  char *, int, pem_password_cb *, void *);
-int i2d_PKCS8PrivateKey_bio(BIO *bp, EVP_PKEY *x, const EVP_CIPHER *enc,
-				  char *kstr, int klen,
-				  pem_password_cb *cb, void *u);
-int i2d_PKCS8PrivateKey_nid_bio(BIO *bp, EVP_PKEY *x, int nid,
-				  char *kstr, int klen,
-				  pem_password_cb *cb, void *u);
-EVP_PKEY *d2i_PKCS8PrivateKey_bio(BIO *bp, EVP_PKEY **x, pem_password_cb *cb, void *u);
+	int PEM_write_bio_PKCS8PrivateKey_nid(BIO* bp, EVP_PKEY* x, int nid,
+		char* kstr, int klen,
+		pem_password_cb* cb, void* u);
+	int PEM_write_bio_PKCS8PrivateKey(BIO*, EVP_PKEY*, const EVP_CIPHER*,
+		char*, int, pem_password_cb*, void*);
+	int i2d_PKCS8PrivateKey_bio(BIO* bp, EVP_PKEY* x, const EVP_CIPHER* enc,
+		char* kstr, int klen,
+		pem_password_cb* cb, void* u);
+	int i2d_PKCS8PrivateKey_nid_bio(BIO* bp, EVP_PKEY* x, int nid,
+		char* kstr, int klen,
+		pem_password_cb* cb, void* u);
+	EVP_PKEY* d2i_PKCS8PrivateKey_bio(BIO* bp, EVP_PKEY** x, pem_password_cb* cb, void* u);
 
-int i2d_PKCS8PrivateKey_fp(FILE *fp, EVP_PKEY *x, const EVP_CIPHER *enc,
-				  char *kstr, int klen,
-				  pem_password_cb *cb, void *u);
-int i2d_PKCS8PrivateKey_nid_fp(FILE *fp, EVP_PKEY *x, int nid,
-				  char *kstr, int klen,
-				  pem_password_cb *cb, void *u);
-int PEM_write_PKCS8PrivateKey_nid(FILE *fp, EVP_PKEY *x, int nid,
-				  char *kstr, int klen,
-				  pem_password_cb *cb, void *u);
+	int i2d_PKCS8PrivateKey_fp(FILE* fp, EVP_PKEY* x, const EVP_CIPHER* enc,
+		char* kstr, int klen,
+		pem_password_cb* cb, void* u);
+	int i2d_PKCS8PrivateKey_nid_fp(FILE* fp, EVP_PKEY* x, int nid,
+		char* kstr, int klen,
+		pem_password_cb* cb, void* u);
+	int PEM_write_PKCS8PrivateKey_nid(FILE* fp, EVP_PKEY* x, int nid,
+		char* kstr, int klen,
+		pem_password_cb* cb, void* u);
 
-EVP_PKEY *d2i_PKCS8PrivateKey_fp(FILE *fp, EVP_PKEY **x, pem_password_cb *cb, void *u);
+	EVP_PKEY* d2i_PKCS8PrivateKey_fp(FILE* fp, EVP_PKEY** x, pem_password_cb* cb, void* u);
 
-int PEM_write_PKCS8PrivateKey(FILE *fp,EVP_PKEY *x,const EVP_CIPHER *enc,
-			      char *kstr,int klen, pem_password_cb *cd, void *u);
+	int PEM_write_PKCS8PrivateKey(FILE* fp, EVP_PKEY* x, const EVP_CIPHER* enc,
+		char* kstr, int klen, pem_password_cb* cd, void* u);
 
 #endif /* SSLEAY_MACROS */
 
+	/* BEGIN ERROR CODES */
+	/* The following lines are auto generated by the script mkerr.pl. Any changes
+	 * made after this point may be overwritten when the script is next run.
+	 */
+	void ERR_load_PEM_strings(void);
 
-/* BEGIN ERROR CODES */
-/* The following lines are auto generated by the script mkerr.pl. Any changes
- * made after this point may be overwritten when the script is next run.
- */
-void ERR_load_PEM_strings(void);
+	/* Error codes for the PEM functions. */
 
-/* Error codes for the PEM functions. */
-
-/* Function codes. */
+	/* Function codes. */
 #define PEM_F_D2I_PKCS8PRIVATEKEY_BIO			 120
 #define PEM_F_D2I_PKCS8PRIVATEKEY_FP			 121
 #define PEM_F_DO_PK8PKEY				 126

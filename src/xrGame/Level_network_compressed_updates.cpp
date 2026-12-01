@@ -14,7 +14,7 @@ void CLevel::ProcessCompressedUpdate(NET_Packet& P, u8 const compress_type)
 	{
 		if (compress_type & eto_ppmd_compression)
 		{
-			R_ASSERT(m_trained_stream);			
+			R_ASSERT(m_trained_stream);
 			uncompressed_packet.B.count = ppmd_trained_decompress(
 				uncompressed_packet.B.data,
 				sizeof(uncompressed_packet.B.data),
@@ -22,7 +22,7 @@ void CLevel::ProcessCompressedUpdate(NET_Packet& P, u8 const compress_type)
 				next_size,
 				m_trained_stream
 			);
-		} 
+		}
 		else if (compress_type & eto_lzo_compression)
 		{
 			R_ASSERT(m_lzo_dictionary.data);
@@ -36,12 +36,12 @@ void CLevel::ProcessCompressedUpdate(NET_Packet& P, u8 const compress_type)
 				m_lzo_dictionary.data,
 				m_lzo_dictionary.size
 			);
-		} 
+		}
 		else
 		{
 			NODEFAULT;
 		}
-		
+
 		VERIFY2(uncompressed_packet.B.count <= sizeof(uncompressed_packet.B.data), "stack owerflow after decompressing");
 
 		P.r_seek(P.r_tell() + next_size);
@@ -53,7 +53,7 @@ void CLevel::ProcessCompressedUpdate(NET_Packet& P, u8 const compress_type)
 
 	IClientStatistic pStat = Level().GetStatistic();
 	u32 dTime = 0;
-	
+
 	if ((Level().timeServer() + pStat.getPing()) < P.timeReceive)
 	{
 		dTime = pStat.getPing();
@@ -78,7 +78,7 @@ void CLevel::deinit_compression()
 {
 	if (m_trained_stream)
 	{
-		compression::deinit_ppmd_trained_stream(m_trained_stream);		
+		compression::deinit_ppmd_trained_stream(m_trained_stream);
 	}
 	if (m_lzo_working_buffer)
 	{

@@ -10,7 +10,7 @@
 #include "../../xrServerEntities/script_engine.h"
 #include "../string_table.h"
 
-CUIAchievements::CUIAchievements(CUIScrollView* parent):m_parent(parent)
+CUIAchievements::CUIAchievements(CUIScrollView* parent) :m_parent(parent)
 {
 }
 
@@ -27,24 +27,24 @@ void CUIAchievements::init_from_xml(CUIXml& xml)
 	XML_NODE* node = xml.NavigateToNode("achievements_itm", 0);
 	xml.SetLocalRoot(node);
 
-	m_name	= UIHelper::CreateTextWnd	(xml, "name", this);
-	m_descr	= UIHelper::CreateTextWnd	(xml, "descr", this);
-	m_icon	= UIHelper::CreateStatic	(xml, "icon", this);
-	m_hint	= UIHelper::CreateHint		(xml, "hint_wnd");
+	m_name = UIHelper::CreateTextWnd(xml, "name", this);
+	m_descr = UIHelper::CreateTextWnd(xml, "descr", this);
+	m_icon = UIHelper::CreateStatic(xml, "icon", this);
+	m_hint = UIHelper::CreateHint(xml, "hint_wnd");
 
 	xml.SetLocalRoot(stored_root);
 	Show(false);
 }
 void CUIAchievements::Update()
 {
-	if(ParentHasMe() && !m_repeat)
+	if (ParentHasMe() && !m_repeat)
 		return;
 
 	luabind::functor<bool> f;
 	R_ASSERT(ai().script_engine().functor(m_functor_str, f));
-	if(f())
+	if (f())
 	{
-		if(!ParentHasMe())
+		if (!ParentHasMe())
 		{
 			m_parent->AddWindow(this, false);
 			Show(true);
@@ -52,7 +52,7 @@ void CUIAchievements::Update()
 	}
 	else
 	{
-		if(ParentHasMe())
+		if (ParentHasMe())
 		{
 			m_parent->RemoveWindow(this);
 			Show(false);
@@ -75,7 +75,7 @@ void CUIAchievements::SetDescription(LPCSTR desc)
 	m_descr->AdjustHeightToText();
 	Fvector2 descr_size = m_descr->GetWndSize();
 	descr_size.y += 30.0f;
-	if(descr_size.y>GetWndSize().y)
+	if (descr_size.y > GetWndSize().y)
 		SetWndSize(Fvector2().set(GetWndSize().x, descr_size.y));
 }
 
@@ -91,7 +91,7 @@ void CUIAchievements::SetIcon(LPCSTR icon)
 
 void CUIAchievements::SetFunctor(LPCSTR func)
 {
-//	string128 str = "xr_statistic.";
+	//	string128 str = "xr_statistic.";
 	xr_sprintf(m_functor_str, sizeof(m_functor_str), "%s", func);
 }
 
@@ -105,13 +105,13 @@ void CUIAchievements::DrawHint()
 	Frect r;
 	GetAbsoluteRect(r);
 	Fvector2 pos = UI().GetUICursor().GetCursorPosition();
-	if(r.in(pos))
+	if (r.in(pos))
 		m_hint->Draw();
 }
 
 void CUIAchievements::Reset()
 {
-	if(ParentHasMe())
+	if (ParentHasMe())
 	{
 		m_parent->RemoveWindow(this);
 		Show(false);

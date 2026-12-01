@@ -20,15 +20,15 @@ public:
 
 private:
 	void Construct(
-		ID3D11ComputeShader*	cs,
+		ID3D11ComputeShader* cs,
 		ref_ctable				ctable,
-		xr_vector<ID3D11SamplerState*>&			Samplers,
-		xr_vector<ID3D11ShaderResourceView*>&	Textures,
-		xr_vector<ID3D11UnorderedAccessView*>&	Outputs
+		xr_vector<ID3D11SamplerState*>& Samplers,
+		xr_vector<ID3D11ShaderResourceView*>& Textures,
+		xr_vector<ID3D11UnorderedAccessView*>& Outputs
 	);
 
 private:
-	ID3D11ComputeShader*	m_cs;
+	ID3D11ComputeShader* m_cs;
 	ref_ctable				m_ctable;
 	xr_vector<ID3D11SamplerState*>			m_Samplers;
 	xr_vector<ID3D11ShaderResourceView*>	m_Textures;

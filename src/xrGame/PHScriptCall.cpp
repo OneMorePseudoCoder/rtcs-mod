@@ -1,12 +1,9 @@
 #include "pch_script.h"
 
-
 #include "PHScriptCall.h"
 #include "PHCommander.h"
 
-
 #include "../xrEngine/xr_object.h"
-
 
 /*
 IC bool compare_safe(const luabind::object &o1 , const luabind::object &o2)
@@ -15,19 +12,19 @@ IC bool compare_safe(const luabind::object &o1 , const luabind::object &o2)
 }
 /**/
 
-CPHScriptCondition::CPHScriptCondition(const luabind::functor<bool> &func)
+CPHScriptCondition::CPHScriptCondition(const luabind::functor<bool>& func)
 {
-	m_lua_function		= xr_new<luabind::functor<bool> >(func);
+	m_lua_function = xr_new<luabind::functor<bool> >(func);
 }
 
-CPHScriptCondition::CPHScriptCondition(const CPHScriptCondition &func)
+CPHScriptCondition::CPHScriptCondition(const CPHScriptCondition& func)
 {
-	m_lua_function		= xr_new<luabind::functor<bool> >(*func.m_lua_function);
+	m_lua_function = xr_new<luabind::functor<bool> >(*func.m_lua_function);
 }
 
 CPHScriptCondition::~CPHScriptCondition()
 {
-	xr_delete			(m_lua_function);
+	xr_delete(m_lua_function);
 }
 
 bool CPHScriptCondition::is_true()
@@ -41,16 +38,16 @@ bool CPHScriptCondition::obsolete()const
 }
 
 //
-CPHScriptAction::CPHScriptAction(const luabind::functor<void> &func)
+CPHScriptAction::CPHScriptAction(const luabind::functor<void>& func)
 {
-	b_obsolete		= false;
-	m_lua_function	= xr_new<luabind::functor<void> >(func);
+	b_obsolete = false;
+	m_lua_function = xr_new<luabind::functor<void> >(func);
 }
 
-CPHScriptAction::CPHScriptAction(const CPHScriptAction &action)
+CPHScriptAction::CPHScriptAction(const CPHScriptAction& action)
 {
-	b_obsolete		= action.b_obsolete;
-	m_lua_function	= xr_new<luabind::functor<void> >(*action.m_lua_function);
+	b_obsolete = action.b_obsolete;
+	m_lua_function = xr_new<luabind::functor<void> >(*action.m_lua_function);
 }
 
 CPHScriptAction::~CPHScriptAction()
@@ -61,7 +58,7 @@ CPHScriptAction::~CPHScriptAction()
 void CPHScriptAction::run()
 {
 	(*m_lua_function)();
-	b_obsolete=true;
+	b_obsolete = true;
 }
 
 bool CPHScriptAction::obsolete()const
@@ -70,18 +67,18 @@ bool CPHScriptAction::obsolete()const
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////
-CPHScriptObjectAction::CPHScriptObjectAction(const luabind::object &lua_object, LPCSTR method)
+CPHScriptObjectAction::CPHScriptObjectAction(const luabind::object& lua_object, LPCSTR method)
 {
-	b_obsolete		= false;
-	m_lua_object	= xr_new<luabind::object>(lua_object);
-	m_method_name	= method;
+	b_obsolete = false;
+	m_lua_object = xr_new<luabind::object>(lua_object);
+	m_method_name = method;
 }
 
-CPHScriptObjectAction::CPHScriptObjectAction(const CPHScriptObjectAction &object)
+CPHScriptObjectAction::CPHScriptObjectAction(const CPHScriptObjectAction& object)
 {
-	b_obsolete		= object.b_obsolete;
-	m_lua_object	= xr_new<luabind::object>(*object.m_lua_object);
-	m_method_name	= object.m_method_name;
+	b_obsolete = object.b_obsolete;
+	m_lua_object = xr_new<luabind::object>(*object.m_lua_object);
+	m_method_name = object.m_method_name;
 }
 
 CPHScriptObjectAction::~CPHScriptObjectAction()
@@ -89,14 +86,14 @@ CPHScriptObjectAction::~CPHScriptObjectAction()
 	xr_delete(m_lua_object);
 }
 
-bool CPHScriptObjectAction::compare(const	CPHScriptObjectAction* v)		const		
+bool CPHScriptObjectAction::compare(const	CPHScriptObjectAction* v)		const
 {
-	return m_method_name==v->m_method_name&&compare_safe(*m_lua_object,*(v->m_lua_object));
+	return m_method_name == v->m_method_name && compare_safe(*m_lua_object, *(v->m_lua_object));
 }
 void CPHScriptObjectAction::run()
 {
-	luabind::call_member<void>(*m_lua_object,*m_method_name);
-	b_obsolete=true;
+	luabind::call_member<void>(*m_lua_object, *m_method_name);
+	b_obsolete = true;
 }
 
 bool CPHScriptObjectAction::obsolete()const
@@ -105,30 +102,30 @@ bool CPHScriptObjectAction::obsolete()const
 }
 
 //
-CPHScriptObjectCondition::CPHScriptObjectCondition(const luabind::object &lua_object, LPCSTR method)
+CPHScriptObjectCondition::CPHScriptObjectCondition(const luabind::object& lua_object, LPCSTR method)
 {
-	m_lua_object	= xr_new<luabind::object>(lua_object);
-	m_method_name	= method;
+	m_lua_object = xr_new<luabind::object>(lua_object);
+	m_method_name = method;
 }
 
-CPHScriptObjectCondition::CPHScriptObjectCondition	(const CPHScriptObjectCondition &object)
+CPHScriptObjectCondition::CPHScriptObjectCondition(const CPHScriptObjectCondition& object)
 {
-	m_lua_object	= xr_new<luabind::object>(*object.m_lua_object);
-	m_method_name	= object.m_method_name;
+	m_lua_object = xr_new<luabind::object>(*object.m_lua_object);
+	m_method_name = object.m_method_name;
 }
 
 CPHScriptObjectCondition::~CPHScriptObjectCondition()
 {
 	xr_delete(m_lua_object);
 }
-bool	CPHScriptObjectCondition::compare(const	CPHScriptObjectCondition* v)	const	
+bool	CPHScriptObjectCondition::compare(const	CPHScriptObjectCondition* v)	const
 {
-	return m_method_name==v->m_method_name&&compare_safe(*m_lua_object,*(v->m_lua_object));
+	return m_method_name == v->m_method_name && compare_safe(*m_lua_object, *(v->m_lua_object));
 }
 
 bool CPHScriptObjectCondition::is_true()
 {
-	return luabind::call_member<bool>(*m_lua_object,*m_method_name);
+	return luabind::call_member<bool>(*m_lua_object, *m_method_name);
 }
 bool CPHScriptObjectCondition::obsolete()const
 {
@@ -136,10 +133,10 @@ bool CPHScriptObjectCondition::obsolete()const
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-CPHScriptObjectActionN::CPHScriptObjectActionN( const luabind::object &object,const luabind::functor<void> &functor)
+CPHScriptObjectActionN::CPHScriptObjectActionN(const luabind::object& object, const luabind::functor<void>& functor)
 {
 	b_obsolete = false;
-	m_callback.set(functor,object);
+	m_callback.set(functor, object);
 }
 
 CPHScriptObjectActionN::~CPHScriptObjectActionN()
@@ -150,7 +147,7 @@ CPHScriptObjectActionN::~CPHScriptObjectActionN()
 void CPHScriptObjectActionN::run()
 {
 	m_callback();
-	b_obsolete=true;
+	b_obsolete = true;
 }
 
 bool CPHScriptObjectActionN::obsolete()const
@@ -158,9 +155,9 @@ bool CPHScriptObjectActionN::obsolete()const
 	return b_obsolete;
 }
 
-CPHScriptObjectConditionN::CPHScriptObjectConditionN(const luabind::object &object,const luabind::functor<bool> &functor)
+CPHScriptObjectConditionN::CPHScriptObjectConditionN(const luabind::object& object, const luabind::functor<bool>& functor)
 {
-	m_callback.set(functor,object);
+	m_callback.set(functor, object);
 }
 
 CPHScriptObjectConditionN::~CPHScriptObjectConditionN()

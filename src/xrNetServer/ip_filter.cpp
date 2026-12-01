@@ -16,7 +16,7 @@ ip_filter::~ip_filter()
 
 struct subnet_comparator
 {
-	bool operator()(subnet_item const * left, subnet_item const * right) const
+	bool operator()(subnet_item const* left, subnet_item const* right) const
 	{
 		return ((left->subnet_ip.data & left->subnet_mask) < (right->subnet_ip.data & right->subnet_mask));
 	}
@@ -24,7 +24,7 @@ struct subnet_comparator
 
 struct ip_searcher
 {
-	bool operator()(subnet_item const * left, subnet_item const * right) const
+	bool operator()(subnet_item const* left, subnet_item const* right) const
 	{
 		if (left->subnet_mask)
 		{
@@ -34,7 +34,7 @@ struct ip_searcher
 	}
 };
 
-static void hton_bo(u32 const source_ip, subnet_item & dest)
+static void hton_bo(u32 const source_ip, subnet_item& dest)
 {
 	subnet_item source;
 	source.subnet_ip.data = source_ip;
@@ -48,9 +48,9 @@ static void hton_bo(u32 const source_ip, subnet_item & dest)
 u32 ip_filter::load()
 {
 	string_path			temp;
-	FS.update_path		(temp,"$app_data_root$", "ip_filter.ltx");
+	FS.update_path(temp, "$app_data_root$", "ip_filter.ltx");
 	CInifile			ini(temp);
-	
+
 	if (!ini.section_exist(SUBNET_LIST_SECT_NAME))
 		return 0;
 
@@ -62,16 +62,16 @@ u32 ip_filter::load()
 		ini.r_line(SUBNET_LIST_SECT_NAME, i, &address, &line);
 		if (!xr_strlen(address))
 			continue;
-		
+
 		subnet_item* tmp_item = xr_new<subnet_item>();
 		unsigned int parse_data[5];
 		unsigned int parsed_params = sscanf_s(
-				address, "%u.%u.%u.%u/%u",
-				&parse_data[0],
-				&parse_data[1],
-				&parse_data[2],
-				&parse_data[3],
-				&parse_data[4]
+			address, "%u.%u.%u.%u/%u",
+			&parse_data[0],
+			&parse_data[1],
+			&parse_data[2],
+			&parse_data[3],
+			&parse_data[4]
 		);
 		if ((parsed_params != 5) ||
 			(parse_data[0] > 255) ||
@@ -113,4 +113,3 @@ void ip_filter::unload()
 	}
 	m_all_subnets.clear();
 }
-

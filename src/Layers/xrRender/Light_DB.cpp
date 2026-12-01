@@ -12,47 +12,47 @@ CLight_DB::~CLight_DB()
 {
 }
 
-void CLight_DB::Load			(IReader *fs) 
+void CLight_DB::Load(IReader* fs)
 {
-	IReader* F	= 0;
+	IReader* F = 0;
 
 	// Lights itself
-	sun_adapted			= NULL;
+	sun_adapted = NULL;
 
 	{
-		F				= fs->open_chunk		(fsL_LIGHT_DYNAMIC);
+		F = fs->open_chunk(fsL_LIGHT_DYNAMIC);
 
-		u32 size		= F->length();
-		u32 element		= sizeof(Flight)+4;
-		u32 count		= size/element;
-		VERIFY			(count*element == size);
+		u32 size = F->length();
+		u32 element = sizeof(Flight) + 4;
+		u32 count = size / element;
+		VERIFY(count * element == size);
 		v_static.reserve(count);
-		for (u32 i=0; i<count; i++) 
+		for (u32 i = 0; i < count; i++)
 		{
 			Flight		Ldata;
-			light*		L				= Create	();
-			L->flags.bStatic			= true;
-			L->set_type					(IRender_Light::POINT);
+			light* L = Create();
+			L->flags.bStatic = true;
+			L->set_type(IRender_Light::POINT);
 
 #if RENDER==R_R1
-			L->set_shadow				(false);
+			L->set_shadow(false);
 #else
-			L->set_shadow				(true);
+			L->set_shadow(true);
 #endif
-			u32 controller				= 0;
-			F->r						(&controller,4);
-			F->r						(&Ldata,sizeof(Flight));
-			if (Ldata.type == D3DLIGHT_DIRECTIONAL)	
+			u32 controller = 0;
+			F->r(&controller, 4);
+			F->r(&Ldata, sizeof(Flight));
+			if (Ldata.type == D3DLIGHT_DIRECTIONAL)
 			{
 				Fvector tmp_R;
-				tmp_R.set(1,0,0);
+				tmp_R.set(1, 0, 0);
 
 				// directional (base)
 				sun_adapted = L = Create();
 				L->flags.bStatic = true;
 				L->set_type(IRender_Light::DIRECT);
 				L->set_shadow(true);
-				L->set_rotation(Ldata.direction,tmp_R);
+				L->set_rotation(Ldata.direction, tmp_R);
 			}
 			else
 			{
@@ -82,7 +82,7 @@ void CLight_DB::LoadHemi()
 	string_path fn_game;
 	if (FS.exist(fn_game, "$level$", "build.lights"))
 	{
-		IReader *F = FS.r_open(fn_game);
+		IReader* F = FS.r_open(fn_game);
 		IReader* chunk = F->open_chunk(1); //Hemispheric light chunk
 
 		if (chunk)
@@ -92,7 +92,7 @@ void CLight_DB::LoadHemi()
 			u32 count = size / element;
 			VERIFY(count * element == size);
 			v_hemi.reserve(count);
-			for (u32 i = 0; i < count; i++) 
+			for (u32 i = 0; i < count; i++)
 			{
 				R_Light Ldata;
 
@@ -104,7 +104,7 @@ void CLight_DB::LoadHemi()
 					L->flags.bStatic = true;
 					L->set_type(IRender_Light::POINT);
 
-					Fvector tmp_D,tmp_R;
+					Fvector tmp_D, tmp_R;
 					tmp_D.set(0, 0, -1);	// forward
 					tmp_R.set(1, 0, 0);	// right
 
@@ -143,17 +143,17 @@ light* CLight_DB::Create()
 }
 
 #if RENDER==R_R1
-void			CLight_DB::add_light		(light* L)
+void			CLight_DB::add_light(light* L)
 {
-	if (Device.dwFrame==L->frame_render)	return;
-	L->frame_render							=	Device.dwFrame;
+	if (Device.dwFrame == L->frame_render)	return;
+	L->frame_render = Device.dwFrame;
 	if (L->flags.bStatic)					return;	// skip static lighting, 'cause they are in lmaps
-	if (ps_r1_flags.test(R1FLAG_DLIGHTS))	RImplementation.L_Dynamic->add	(L);
+	if (ps_r1_flags.test(R1FLAG_DLIGHTS))	RImplementation.L_Dynamic->add(L);
 }
 #endif
 
 #if (RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4)
-void			CLight_DB::add_light		(light* L)
+void			CLight_DB::add_light(light* L)
 {
 	if (Device.dwFrame == L->frame_render && L->vp_render == RImplementation.currentViewPort)	return;
 	L->frame_render = Device.dwFrame;
@@ -169,29 +169,29 @@ void CLight_DB::Update()
 	// set sun params
 	if (sun_adapted)
 	{
-		light* _sun_adapted = (light*) sun_adapted._get();
-		CEnvDescriptor&	E = *g_pGamePersistent->Environment().CurrentEnv;
+		light* _sun_adapted = (light*)sun_adapted._get();
+		CEnvDescriptor& E = *g_pGamePersistent->Environment().CurrentEnv;
 		VERIFY(_valid(E.sun_dir));
 #ifdef DEBUG
-		if(E.sun_dir.y>=0)
+		if (E.sun_dir.y >= 0)
 		{
 			Log("E.sun_dir", E.sun_dir);
-			Log("E.wind_direction",E.wind_direction);
-			Log("E.wind_velocity",E.wind_velocity);
-			Log("E.sun_color",E.sun_color);
-			Log("E.rain_color",E.rain_color);
-			Log("E.rain_density",E.rain_density);
-			Log("E.fog_distance",E.fog_distance);
-			Log("E.fog_density",E.fog_density);
-			Log("E.fog_color",E.fog_color);
-			Log("E.far_plane",E.far_plane);
-			Log("E.sky_rotation",E.sky_rotation);
-			Log("E.sky_color",E.sky_color);
+			Log("E.wind_direction", E.wind_direction);
+			Log("E.wind_velocity", E.wind_velocity);
+			Log("E.sun_color", E.sun_color);
+			Log("E.rain_color", E.rain_color);
+			Log("E.rain_density", E.rain_density);
+			Log("E.fog_distance", E.fog_distance);
+			Log("E.fog_density", E.fog_density);
+			Log("E.fog_color", E.fog_color);
+			Log("E.far_plane", E.far_plane);
+			Log("E.sky_rotation", E.sky_rotation);
+			Log("E.sky_color", E.sky_color);
 		}
 #endif
 
 		VERIFY2(E.sun_dir.y < 0, "Invalid sun direction settings in evironment-config");
-		Fvector OD,OP;
+		Fvector OD, OP;
 		OD.set(E.sun_dir).normalize();
 		OP.mad(Device.vCameraPosition, OD, -500.f);
 

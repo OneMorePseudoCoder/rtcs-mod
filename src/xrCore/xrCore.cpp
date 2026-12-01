@@ -17,90 +17,90 @@ XRCORE_API LPCSTR build_date;
 
 namespace CPU
 {
-extern void Detect();
+	extern void Detect();
 };
 
 static u32 init_counter = 0;
 
 void xrCore::_initialize(LPCSTR _ApplicationName, LogCallback cb, BOOL init_fs, LPCSTR fs_fname)
 {
-    xr_strcpy(ApplicationName, _ApplicationName);
-    if (0 == init_counter)
-    {
+	xr_strcpy(ApplicationName, _ApplicationName);
+	if (0 == init_counter)
+	{
 #ifdef XRCORE_STATIC
-        _clear87();
-        _control87(_PC_53, MCW_PC);
-        _control87(_RC_CHOP, MCW_RC);
-        _control87(_RC_NEAR, MCW_RC);
-        _control87(_MCW_EM, MCW_EM);
+		_clear87();
+		_control87(_PC_53, MCW_PC);
+		_control87(_RC_CHOP, MCW_RC);
+		_control87(_RC_NEAR, MCW_RC);
+		_control87(_MCW_EM, MCW_EM);
 #endif
-        // Init COM so we can use CoCreateInstance
-        // HRESULT co_res =
-        Params = xr_strdup(GetCommandLine());
-        xr_strlwr(Params);
-        if (!strstr(Params, "-editor"))
-            CoInitializeEx(NULL, COINIT_MULTITHREADED);
+		// Init COM so we can use CoCreateInstance
+		// HRESULT co_res =
+		Params = xr_strdup(GetCommandLine());
+		xr_strlwr(Params);
+		if (!strstr(Params, "-editor"))
+			CoInitializeEx(NULL, COINIT_MULTITHREADED);
 
-        string_path fn, dr, di;
+		string_path fn, dr, di;
 
-        // application path
-        GetModuleFileName(GetModuleHandle(MODULE_NAME), fn, sizeof(fn));
-        _splitpath(fn, dr, di, 0, 0);
-        strconcat(sizeof(ApplicationPath), ApplicationPath, dr, di);
+		// application path
+		GetModuleFileName(GetModuleHandle(MODULE_NAME), fn, sizeof(fn));
+		_splitpath(fn, dr, di, 0, 0);
+		strconcat(sizeof(ApplicationPath), ApplicationPath, dr, di);
 
-        GetCurrentDirectory(sizeof(WorkingPath), WorkingPath);
+		GetCurrentDirectory(sizeof(WorkingPath), WorkingPath);
 
-        // User/Comp Name
-        DWORD sz_user = sizeof(UserName);
-        GetUserName(UserName, &sz_user);
+		// User/Comp Name
+		DWORD sz_user = sizeof(UserName);
+		GetUserName(UserName, &sz_user);
 
-        DWORD sz_comp = sizeof(CompName);
-        GetComputerName(CompName, &sz_comp);
+		DWORD sz_comp = sizeof(CompName);
+		GetComputerName(CompName, &sz_comp);
 
-        // Mathematics & PSI detection
-        CPU::Detect();
+		// Mathematics & PSI detection
+		CPU::Detect();
 
-        Memory._initialize(strstr(Params, "-mem_debug") ? TRUE : FALSE);
+		Memory._initialize(strstr(Params, "-mem_debug") ? TRUE : FALSE);
 
-        DUMP_PHASE;
+		DUMP_PHASE;
 
-        InitLog();
-        _initialize_cpu();
+		InitLog();
+		_initialize_cpu();
 
-        // Debug._initialize ();
+		// Debug._initialize ();
 
-        rtc_initialize();
+		rtc_initialize();
 
-        xr_FS = xr_new<CLocatorAPI>();
+		xr_FS = xr_new<CLocatorAPI>();
 
-        xr_EFS = xr_new<EFS_Utils>();
-        //. R_ASSERT (co_res==S_OK);
-    }
-    if (init_fs)
-    {
-        u32 flags = 0;
-        if (0 != strstr(Params, "-build")) flags |= CLocatorAPI::flBuildCopy;
-        if (0 != strstr(Params, "-ebuild")) flags |= CLocatorAPI::flBuildCopy | CLocatorAPI::flEBuildCopy;
+		xr_EFS = xr_new<EFS_Utils>();
+		//. R_ASSERT (co_res==S_OK);
+	}
+	if (init_fs)
+	{
+		u32 flags = 0;
+		if (0 != strstr(Params, "-build")) flags |= CLocatorAPI::flBuildCopy;
+		if (0 != strstr(Params, "-ebuild")) flags |= CLocatorAPI::flBuildCopy | CLocatorAPI::flEBuildCopy;
 #ifdef DEBUG
-        if (strstr(Params, "-cache")) flags |= CLocatorAPI::flCacheFiles;
-        else flags &= ~CLocatorAPI::flCacheFiles;
+		if (strstr(Params, "-cache")) flags |= CLocatorAPI::flCacheFiles;
+		else flags &= ~CLocatorAPI::flCacheFiles;
 #endif // DEBUG
 
-        flags |= CLocatorAPI::flScanAppRoot;
+		flags |= CLocatorAPI::flScanAppRoot;
 
 #ifndef ELocatorAPIH
-        if (0 != strstr(Params, "-file_activity")) flags |= CLocatorAPI::flDumpFileActivity;
+		if (0 != strstr(Params, "-file_activity")) flags |= CLocatorAPI::flDumpFileActivity;
 #endif
-        FS._initialize(flags, 0, fs_fname);
+		FS._initialize(flags, 0, fs_fname);
 		Msg("Build: %d\nBuild date: %s\n", build_id, build_date);
 		Msg("Engine Discord: https://discord.gg/MVu2FzyJV5");
-        EFS._initialize();
+		EFS._initialize();
 #ifdef DEBUG
-        Msg("Process heap 0x%08x", GetProcessHeap());
+		Msg("Process heap 0x%08x", GetProcessHeap());
 #endif // DEBUG
-    }
-    SetLogCB(cb);
-    init_counter++;
+	}
+	SetLogCB(cb);
+	init_counter++;
 }
 
 #include "compression_ppmd_stream.h"
@@ -108,51 +108,51 @@ extern compression::ppmd::stream* trained_model;
 
 void xrCore::_destroy()
 {
-    --init_counter;
-    if (0 == init_counter)
-    {
-        FS._destroy();
-        EFS._destroy();
-        xr_delete(xr_FS);
-        xr_delete(xr_EFS);
+	--init_counter;
+	if (0 == init_counter)
+	{
+		FS._destroy();
+		EFS._destroy();
+		xr_delete(xr_FS);
+		xr_delete(xr_EFS);
 
-        if (trained_model)
-        {
-            void* buffer = trained_model->buffer();
-            xr_free(buffer);
-            xr_delete(trained_model);
-        }
-        xr_free(Params);
-        Memory._destroy();
-    }
+		if (trained_model)
+		{
+			void* buffer = trained_model->buffer();
+			xr_free(buffer);
+			xr_delete(trained_model);
+		}
+		xr_free(Params);
+		Memory._destroy();
+	}
 }
 
 #ifndef XRCORE_STATIC
 BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD ul_reason_for_call, LPVOID lpvReserved)
 {
-    switch (ul_reason_for_call)
-    {
-    case DLL_PROCESS_ATTACH:
-    {
-        _clearfp();
-        _controlfp(_RC_CHOP, _MCW_RC);
-        _controlfp(_RC_NEAR, _MCW_RC);
-        _control87(_MCW_EM, MCW_EM);
-    }
-    break;
-    case DLL_THREAD_ATTACH:
-        if (!strstr(GetCommandLine(), "-editor"))
-            CoInitializeEx(NULL, COINIT_MULTITHREADED);
-        timeBeginPeriod(1);
-        break;
-    case DLL_THREAD_DETACH:
-        break;
-    case DLL_PROCESS_DETACH:
+	switch (ul_reason_for_call)
+	{
+	case DLL_PROCESS_ATTACH:
+	{
+		_clearfp();
+		_controlfp(_RC_CHOP, _MCW_RC);
+		_controlfp(_RC_NEAR, _MCW_RC);
+		_control87(_MCW_EM, MCW_EM);
+	}
+	break;
+	case DLL_THREAD_ATTACH:
+		if (!strstr(GetCommandLine(), "-editor"))
+			CoInitializeEx(NULL, COINIT_MULTITHREADED);
+		timeBeginPeriod(1);
+		break;
+	case DLL_THREAD_DETACH:
+		break;
+	case DLL_PROCESS_DETACH:
 #ifdef USE_MEMORY_MONITOR
-        memory_monitor::flush_each_time(true);
+		memory_monitor::flush_each_time(true);
 #endif // USE_MEMORY_MONITOR
-        break;
-    }
-    return TRUE;
+		break;
+	}
+	return TRUE;
 }
 #endif // XRCORE_STATIC

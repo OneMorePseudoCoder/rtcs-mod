@@ -19,10 +19,10 @@ public:
 	virtual CUICellItem* RemoveItem(CUICellItem* itm, bool force_root);
 
 	void Initialize();
-	CUICellContainer* GetContainer() {return m_container;};
+	CUICellContainer* GetContainer() { return m_container; };
 	void LoadItemTexture(LPCSTR section, Ivector2 cell_pos);
 	void ReloadReferences(CInventoryOwner* pActor);
 
-	virtual void __stdcall	OnItemDBClick		(CUIWindow* w, void* pData);
-	virtual void __stdcall	OnItemDrop			(CUIWindow* w, void* pData);
+	virtual void __stdcall	OnItemDBClick(CUIWindow* w, void* pData);
+	virtual void __stdcall	OnItemDrop(CUIWindow* w, void* pData);
 };

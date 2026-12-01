@@ -1,11 +1,9 @@
 #pragma once
 
-
 #include "ui/UIStatic.h"
 
 class CActor;
 class CUIMiniMap;
-
 
 class CUIZoneMap
 {
@@ -13,10 +11,10 @@ public:
 	bool						visible;
 
 private:
-	CUIMiniMap*					m_activeMap;
+	CUIMiniMap* m_activeMap;
 
 	CUIStatic					m_background;
-	CUIStatic*					m_clock_wnd;
+	CUIStatic* m_clock_wnd;
 	CUIStatic					m_center;
 	CUIStatic					m_compass;
 	CUIWindow					m_clipFrame;
@@ -25,25 +23,24 @@ private:
 	u8							m_current_map_idx;
 
 public:
-								CUIZoneMap		();
-	virtual						~CUIZoneMap		();
+	CUIZoneMap();
+	virtual						~CUIZoneMap();
 
-	void						Init			();
+	void						Init();
 
-	void						Render			();
-	void						Update			();
+	void						Render();
+	void						Update();
 
-	bool						ZoomIn			();
-	bool						ZoomOut			();
+	bool						ZoomIn();
+	bool						ZoomOut();
 
-	CUIStatic&					Background		()									{return m_background;};
-	CUIWindow&					MapFrame		()									{return m_clipFrame;};
-	void						SetupCurrentMap	();
-	void						OnSectorChanged	(int sector);
+	CUIStatic& Background() { return m_background; };
+	CUIWindow& MapFrame() { return m_clipFrame; };
+	void						SetupCurrentMap();
+	void						OnSectorChanged(int sector);
 	void						Counter_ResetClrAnimation();
 
 private:
-	void						SetHeading		(float angle);
-	void						UpdateRadar		(Fvector pos);
-
+	void						SetHeading(float angle);
+	void						UpdateRadar(Fvector pos);
 };

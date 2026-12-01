@@ -18,5 +18,3 @@ DECLARE_RP(AppStart);
 DECLARE_RP(AppEnd);
 DECLARE_RP(DeviceReset);
 DECLARE_RP(ScreenResolutionChanged);
-
-

@@ -15,32 +15,32 @@
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
-CHangingLamp::CHangingLamp	()
+CHangingLamp::CHangingLamp()
 {
 	Init();
 }
 
-CHangingLamp::~CHangingLamp	()
+CHangingLamp::~CHangingLamp()
 {
 }
 
 void CHangingLamp::Init()
 {
-	fHealth					= 100.f;
-	light_bone				= BI_NONE;
-	ambient_bone			= BI_NONE;
-	lanim					= 0;
-	ambient_power			= 0.f;
-	light_render			= 0;
-	light_ambient			= 0;
-	glow_render				= 0;
-	m_bState				= 1;
+	fHealth = 100.f;
+	light_bone = BI_NONE;
+	ambient_bone = BI_NONE;
+	lanim = 0;
+	ambient_power = 0.f;
+	light_render = 0;
+	light_ambient = 0;
+	glow_render = 0;
+	m_bState = 1;
 }
 
 void CHangingLamp::RespawnInit()
 {
 	Init();
-	if(Visual())
+	if (Visual())
 	{
 		IKinematics* K = smart_cast<IKinematics*>(Visual());
 		K->LL_SetBonesVisible(u64(-1));
@@ -49,74 +49,75 @@ void CHangingLamp::RespawnInit()
 	}
 }
 
-void CHangingLamp::Center	(Fvector& C) const 
-{ 
-	if (renderable.visual){
-		renderable.xform.transform_tiny(C,renderable.visual->getVisData().sphere.P);	
-	}else{
-		C.set	(XFORM().c);
+void CHangingLamp::Center(Fvector& C) const
+{
+	if (renderable.visual) {
+		renderable.xform.transform_tiny(C, renderable.visual->getVisData().sphere.P);
+	}
+	else {
+		C.set(XFORM().c);
 	}
 }
 
-float CHangingLamp::Radius	() const 
-{ 
-	return (renderable.visual)?renderable.visual->getVisData().sphere.R:EPS;
+float CHangingLamp::Radius() const
+{
+	return (renderable.visual) ? renderable.visual->getVisData().sphere.R : EPS;
 }
 
-void CHangingLamp::Load		(LPCSTR section)
+void CHangingLamp::Load(LPCSTR section)
 {
-	inherited::Load			(section);
+	inherited::Load(section);
 }
 
 void CHangingLamp::net_Destroy()
 {
-	light_render.destroy	();
-	light_ambient.destroy	();
-	glow_render.destroy		();
-	RespawnInit				();
-	if(Visual())CPHSkeleton::RespawnInit();
-	inherited::net_Destroy	();
+	light_render.destroy();
+	light_ambient.destroy();
+	glow_render.destroy();
+	RespawnInit();
+	if (Visual())CPHSkeleton::RespawnInit();
+	inherited::net_Destroy();
 }
 
 BOOL CHangingLamp::net_Spawn(CSE_Abstract* DC)
 {
-	CSE_Abstract			*e		= (CSE_Abstract*)(DC);
-	CSE_ALifeObjectHangingLamp	*lamp	= smart_cast<CSE_ALifeObjectHangingLamp*>(e);
-	R_ASSERT				(lamp);
-	inherited::net_Spawn	(DC);
+	CSE_Abstract* e = (CSE_Abstract*)(DC);
+	CSE_ALifeObjectHangingLamp* lamp = smart_cast<CSE_ALifeObjectHangingLamp*>(e);
+	R_ASSERT(lamp);
+	inherited::net_Spawn(DC);
 	Fcolor					clr;
 
 	// set bone id
 	xr_delete(collidable.model);
 	if (Visual())
 	{
-		IKinematics* K		= smart_cast<IKinematics*>(Visual());
-		R_ASSERT			(Visual()&&smart_cast<IKinematics*>(Visual()));
-		light_bone			= K->LL_BoneID	(*lamp->light_main_bone);	VERIFY(light_bone!=BI_NONE);
-		ambient_bone		= K->LL_BoneID	(*lamp->light_ambient_bone);VERIFY(ambient_bone!=BI_NONE);
-		collidable.model	= xr_new<CCF_Skeleton>				(this);
+		IKinematics* K = smart_cast<IKinematics*>(Visual());
+		R_ASSERT(Visual() && smart_cast<IKinematics*>(Visual()));
+		light_bone = K->LL_BoneID(*lamp->light_main_bone);	VERIFY(light_bone != BI_NONE);
+		ambient_bone = K->LL_BoneID(*lamp->light_ambient_bone); VERIFY(ambient_bone != BI_NONE);
+		collidable.model = xr_new<CCF_Skeleton>(this);
 	}
-	fBrightness				= lamp->brightness;
-	clr.set					(lamp->color);
+	fBrightness = lamp->brightness;
+	clr.set(lamp->color);
 	clr.a = 1.f;
-	clr.mul_rgb				(fBrightness);
+	clr.mul_rgb(fBrightness);
 
-	light_render			= ::Render->light_create();
+	light_render = ::Render->light_create();
 	light_render->set_shadow(!!lamp->flags.is(CSE_ALifeObjectHangingLamp::flCastShadow));
 	light_render->set_volumetric(!!lamp->flags.is(CSE_ALifeObjectHangingLamp::flVolumetric));
-	light_render->set_type	(lamp->flags.is(CSE_ALifeObjectHangingLamp::flTypeSpot)?IRender_Light::SPOT:IRender_Light::POINT);
-	light_render->set_range	(lamp->range);
+	light_render->set_type(lamp->flags.is(CSE_ALifeObjectHangingLamp::flTypeSpot) ? IRender_Light::SPOT : IRender_Light::POINT);
+	light_render->set_range(lamp->range);
 	light_render->set_virtual_size(lamp->m_virtual_size);
-	light_render->set_color	(clr);
-	light_render->set_cone	(lamp->spot_cone_angle);
+	light_render->set_color(clr);
+	light_render->set_cone(lamp->spot_cone_angle);
 	light_render->set_texture(*lamp->light_texture);
 	light_render->set_virtual_size(lamp->m_virtual_size);
 
 	light_render->set_volumetric_quality(lamp->m_volumetric_quality);
 	light_render->set_volumetric_intensity(lamp->m_volumetric_intensity);
-	light_render->set_volumetric_distance(lamp->m_volumetric_distance);	
+	light_render->set_volumetric_distance(lamp->m_volumetric_distance);
 
-	if (lamp->glow_texture.size())	
+	if (lamp->glow_texture.size())
 	{
 		glow_render = ::Render->glow_create();
 		glow_render->set_texture(*lamp->glow_texture);
@@ -128,7 +129,7 @@ BOOL CHangingLamp::net_Spawn(CSE_Abstract* DC)
 	{
 		ambient_power = lamp->m_ambient_power;
 		light_ambient = ::Render->light_create();
-		light_ambient->set_type	(IRender_Light::POINT);
+		light_ambient->set_type(IRender_Light::POINT);
 		light_ambient->set_shadow(false);
 		clr.mul_rgb(ambient_power);
 		light_ambient->set_range(lamp->m_ambient_radius);
@@ -160,17 +161,16 @@ BOOL CHangingLamp::net_Spawn(CSE_Abstract* DC)
 		processing_activate();	// temporal enable
 		TurnOff();	// -> and here is disable :)
 	}
-	
+
 	setVisible((BOOL)!!Visual());
 	setEnabled((BOOL)!!collidable.model);
 
 	return						(TRUE);
 }
 
-
-void CHangingLamp::SpawnInitPhysics(CSE_Abstract* D)	
+void CHangingLamp::SpawnInitPhysics(CSE_Abstract* D)
 {
-	CSE_ALifeObjectHangingLamp* lamp = smart_cast<CSE_ALifeObjectHangingLamp*>(D);	
+	CSE_ALifeObjectHangingLamp* lamp = smart_cast<CSE_ALifeObjectHangingLamp*>(D);
 	if (lamp->flags.is(CSE_ALifeObjectHangingLamp::flPhysic))
 		CreateBody(lamp);
 	if (smart_cast<IKinematics*>(Visual()))
@@ -180,35 +180,35 @@ void CHangingLamp::SpawnInitPhysics(CSE_Abstract* D)
 	}
 }
 
-void	CHangingLamp::CopySpawnInit		()
+void	CHangingLamp::CopySpawnInit()
 {
 	CPHSkeleton::CopySpawnInit();
-	IKinematics* K=smart_cast<IKinematics*>(Visual());
-	if(!K->LL_GetBoneVisible(light_bone))
+	IKinematics* K = smart_cast<IKinematics*>(Visual());
+	if (!K->LL_GetBoneVisible(light_bone))
 		TurnOff();
 }
 
-void	CHangingLamp::net_Save			(NET_Packet& P)	
+void	CHangingLamp::net_Save(NET_Packet& P)
 {
 	inherited::net_Save(P);
 	CPHSkeleton::SaveNetState(P);
 }
 
-BOOL	CHangingLamp::net_SaveRelevant	()
+BOOL	CHangingLamp::net_SaveRelevant()
 {
 	return (TRUE);
 }
 
-void	CHangingLamp::	save			(NET_Packet &output_packet)
+void	CHangingLamp::save(NET_Packet& output_packet)
 {
 	inherited::save(output_packet);
 	output_packet.w_u8((u8)m_bState);
 }
 
-void	CHangingLamp::load				(IReader &input_packet)
+void	CHangingLamp::load(IReader& input_packet)
 {
 	inherited::load(input_packet);
-	m_bState	= (u8)input_packet.r_u8();
+	m_bState = (u8)input_packet.r_u8();
 }
 
 void CHangingLamp::shedule_Update(u32 dt)
@@ -231,15 +231,15 @@ void CHangingLamp::UpdateCL()
 
 		// update T&R from light (main) bone
 		Fmatrix xf;
-		if (light_bone!=BI_NONE)
+		if (light_bone != BI_NONE)
 		{
 			Fmatrix& M = smart_cast<IKinematics*>(Visual())->LL_GetTransform(light_bone);
-			xf.mul		(XFORM(),M);
+			xf.mul(XFORM(), M);
 			VERIFY(!fis_zero(DET(xf)));
 		}
 		else
 		{
-			xf.set		(XFORM());
+			xf.set(XFORM());
 		}
 		light_render->set_rotation(xf.k, xf.i);
 		light_render->set_position(xf.c);
@@ -247,67 +247,68 @@ void CHangingLamp::UpdateCL()
 			glow_render->set_position(xf.c);
 
 		// update T&R from ambient bone
-		if (light_ambient){	
-			if (ambient_bone!=light_bone){
-				if (ambient_bone!=BI_NONE){
+		if (light_ambient) {
+			if (ambient_bone != light_bone) {
+				if (ambient_bone != BI_NONE) {
 					Fmatrix& M = smart_cast<IKinematics*>(Visual())->LL_GetTransform(ambient_bone);
-					xf.mul		(XFORM(),M);
+					xf.mul(XFORM(), M);
 					VERIFY(!fis_zero(DET(xf)));
-				}else{
-					xf.set		(XFORM());
+				}
+				else {
+					xf.set(XFORM());
 				}
 			}
-			light_ambient->set_rotation	(xf.k,xf.i);
-			light_ambient->set_position	(xf.c);
+			light_ambient->set_rotation(xf.k, xf.i);
+			light_ambient->set_position(xf.c);
 		}
-		
-		if (lanim){
+
+		if (lanim) {
 			int frame;
-			u32 clr					= lanim->CalculateBGR(Device.fTimeGlobal,frame); // возвращает в формате BGR
+			u32 clr = lanim->CalculateBGR(Device.fTimeGlobal, frame); // возвращает в формате BGR
 			Fcolor					fclr;
-			fclr.set				((float)color_get_B(clr),(float)color_get_G(clr),(float)color_get_R(clr),1.f);
-			fclr.mul_rgb			(fBrightness/255.f);
-			light_render->set_color	(fclr);
-			if (glow_render)		glow_render->set_color	(fclr);
+			fclr.set((float)color_get_B(clr), (float)color_get_G(clr), (float)color_get_R(clr), 1.f);
+			fclr.mul_rgb(fBrightness / 255.f);
+			light_render->set_color(fclr);
+			if (glow_render)		glow_render->set_color(fclr);
 			if (light_ambient) {
-				fclr.mul_rgb		(ambient_power);
+				fclr.mul_rgb(ambient_power);
 				light_ambient->set_color(fclr);
 			}
 		}
 	}
 }
 
-void CHangingLamp::TurnOn	()
+void CHangingLamp::TurnOn()
 {
 	if (!Alive())
 		return;
 
-	Fvector p						= XFORM().c;
-	light_render->set_position		(p);
-	light_render->set_active		(true);
-	if (glow_render)	
+	Fvector p = XFORM().c;
+	light_render->set_position(p);
+	light_render->set_active(true);
+	if (glow_render)
 	{
-		glow_render->set_position		(p);
-		glow_render->set_active		(true);
+		glow_render->set_position(p);
+		glow_render->set_active(true);
 	}
-	if (light_ambient)	
+	if (light_ambient)
 	{
-		light_ambient->set_position	(p);
-		light_ambient->set_active	(true);
+		light_ambient->set_position(p);
+		light_ambient->set_active(true);
 	}
 	if (Visual())
 	{
-		IKinematics* K				= smart_cast<IKinematics*>(Visual());
-		K->LL_SetBoneVisible		(light_bone, TRUE, TRUE);
+		IKinematics* K = smart_cast<IKinematics*>(Visual());
+		K->LL_SetBoneVisible(light_bone, TRUE, TRUE);
 		K->CalculateBones_Invalidate();
-		K->CalculateBones			(TRUE);
-		K->LL_SetBoneVisible		(light_bone, TRUE, TRUE); //hack		
+		K->CalculateBones(TRUE);
+		K->LL_SetBoneVisible(light_bone, TRUE, TRUE); //hack
 	}
-	processing_activate		();
-	m_bState				= 1;
+	processing_activate();
+	m_bState = 1;
 }
 
-void CHangingLamp::TurnOff	()
+void CHangingLamp::TurnOff()
 {
 	if (!m_bState)
 		return;
@@ -320,7 +321,7 @@ void CHangingLamp::TurnOff	()
 	if (light_ambient)
 		light_ambient->set_active(false);
 
-	if (Visual())		
+	if (Visual())
 	{
 		IKinematics* K = smart_cast<IKinematics*>(Visual());
 		VERIFY(K);
@@ -328,67 +329,68 @@ void CHangingLamp::TurnOff	()
 		VERIFY2(K->LL_GetBonesVisible() != 0, make_string("can not Turn Off lamp: %s, visual %s - because all bones become invisible", cNameVisual().c_str(), cName().c_str()));
 	}
 
-	processing_deactivate	();
-	m_bState				= 0;
+	processing_deactivate();
+	m_bState = 0;
 }
 
-void	CHangingLamp::Hit					(SHit* pHDS)
+void	CHangingLamp::Hit(SHit* pHDS)
 {
 	SHit	HDS = *pHDS;
 	callback(GameObject::eHit)(
-		lua_game_object(), 
+		lua_game_object(),
 		HDS.power,
 		HDS.dir,
 		smart_cast<const CGameObject*>(HDS.who)->lua_game_object(),
 		HDS.bone()
 		);
-	BOOL	bWasAlive		= Alive		();
+	BOOL	bWasAlive = Alive();
 
-	if(m_pPhysicsShell) m_pPhysicsShell->applyHit(pHDS->p_in_bone_space,pHDS->dir,pHDS->impulse,pHDS->boneID,pHDS->hit_type);
+	if (m_pPhysicsShell) m_pPhysicsShell->applyHit(pHDS->p_in_bone_space, pHDS->dir, pHDS->impulse, pHDS->boneID, pHDS->hit_type);
 
-	if (pHDS->boneID==light_bone)fHealth =	0.f;
-	else	fHealth -=	pHDS->damage()*100.f;
+	if (pHDS->boneID == light_bone)fHealth = 0.f;
+	else	fHealth -= pHDS->damage() * 100.f;
 
-	if (bWasAlive && (!Alive()))		TurnOff	();
+	if (bWasAlive && (!Alive()))		TurnOff();
 }
 
-static BONE_P_MAP bone_map=BONE_P_MAP();
-void CHangingLamp::CreateBody(CSE_ALifeObjectHangingLamp	*lamp)
+static BONE_P_MAP bone_map = BONE_P_MAP();
+void CHangingLamp::CreateBody(CSE_ALifeObjectHangingLamp* lamp)
 {
 	if (!Visual())			return;
 	if (m_pPhysicsShell)	return;
-	
-	IKinematics* pKinematics= smart_cast<IKinematics*>	(Visual());
 
-	m_pPhysicsShell			= P_create_Shell();
+	IKinematics* pKinematics = smart_cast<IKinematics*>	(Visual());
 
-	bone_map					.clear();
-	LPCSTR	fixed_bones=*lamp->fixed_bones;
-	if(fixed_bones){
-		int count =					_GetItemCount(fixed_bones);
-		for (int i=0 ;i<count; ++i){
-			string64					fixed_bone							;
-			_GetItem					(fixed_bones,i,fixed_bone)			;
-			u16 fixed_bone_id=pKinematics->LL_BoneID(fixed_bone)			;
-			R_ASSERT2(BI_NONE!=fixed_bone_id,"wrong fixed bone")			;
-			bone_map.insert(std::make_pair(fixed_bone_id,physicsBone()))			;
+	m_pPhysicsShell = P_create_Shell();
+
+	bone_map.clear();
+	LPCSTR	fixed_bones = *lamp->fixed_bones;
+	if (fixed_bones) {
+		int count = _GetItemCount(fixed_bones);
+		for (int i = 0; i < count; ++i) {
+			string64					fixed_bone;
+			_GetItem(fixed_bones, i, fixed_bone);
+			u16 fixed_bone_id = pKinematics->LL_BoneID(fixed_bone);
+			R_ASSERT2(BI_NONE != fixed_bone_id, "wrong fixed bone");
+			bone_map.insert(std::make_pair(fixed_bone_id, physicsBone()));
 		}
-	}else{
-		bone_map.insert(std::make_pair(pKinematics->LL_GetBoneRoot(),physicsBone()))			;
+	}
+	else {
+		bone_map.insert(std::make_pair(pKinematics->LL_GetBoneRoot(), physicsBone()));
 	}
 
-	phys_shell_verify_object_model ( *this );
-	
-	m_pPhysicsShell->build_FromKinematics(pKinematics,&bone_map);
+	phys_shell_verify_object_model(*this);
+
+	m_pPhysicsShell->build_FromKinematics(pKinematics, &bone_map);
 	m_pPhysicsShell->set_PhysicsRefObject(this);
 	m_pPhysicsShell->mXFORM.set(XFORM());
 	m_pPhysicsShell->Activate(true);
 	m_pPhysicsShell->SetAirResistance();
 
-	BONE_P_PAIR_IT i=bone_map.begin(),e=bone_map.end();
-	for (;i != e; i++)
+	BONE_P_PAIR_IT i = bone_map.begin(), e = bone_map.end();
+	for (; i != e; i++)
 	{
-		CPhysicsElement* fixed_element=i->second.element;
+		CPhysicsElement* fixed_element = i->second.element;
 		if (fixed_element)
 			fixed_element->Fix();
 	}
@@ -403,12 +405,12 @@ void CHangingLamp::CreateBody(CSE_ALifeObjectHangingLamp	*lamp)
 
 void CHangingLamp::net_Export(NET_Packet& P)
 {
-	VERIFY					(Local());
+	VERIFY(Local());
 }
 
 void CHangingLamp::net_Import(NET_Packet& P)
 {
-	VERIFY					(Remote());
+	VERIFY(Remote());
 }
 
 BOOL CHangingLamp::UsedAI_Locations()
@@ -417,13 +419,13 @@ BOOL CHangingLamp::UsedAI_Locations()
 }
 
 #pragma optimize("s",on)
-void CHangingLamp::script_register(lua_State *L)
+void CHangingLamp::script_register(lua_State* L)
 {
 	luabind::module(L)
-	[
-		luabind::class_<CHangingLamp,CGameObject>("hanging_lamp")
-			.def(luabind::constructor<>())
-			.def("turn_on",		&CHangingLamp::TurnOn)
-			.def("turn_off",	&CHangingLamp::TurnOff)
-	];
+		[
+			luabind::class_<CHangingLamp, CGameObject>("hanging_lamp")
+				.def(luabind::constructor<>())
+				.def("turn_on", &CHangingLamp::TurnOn)
+				.def("turn_off", &CHangingLamp::TurnOff)
+		];
 }

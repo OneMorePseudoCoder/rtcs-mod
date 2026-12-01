@@ -23,7 +23,7 @@
 #endif
 #define vsscanf _vsscanf
 #define chdir _chdir
-#define getcwd _getcwd 
+#define getcwd _getcwd
 
 #define va_copy(a, b)	a = b
 
@@ -35,9 +35,8 @@
 #define __attribute__(X)
 
 #if !defined __FUNC__
-#define __FUNC__ __FUNCTION__ 
+#define __FUNC__ __FUNCTION__
 #endif
-
 
 // Type definitions
 typedef unsigned char       uint8;
@@ -54,7 +53,6 @@ typedef signed __int64      int64;
 
 // Aliases
 typedef uint32              uint;
-
 
 // Unwanted VC++ warnings to disable.
 /*

@@ -8,7 +8,6 @@
 
 #include "PhraseDialogDefs.h"
 
-
 struct SInfoPortionData : CSharedResource
 {
 						SInfoPortionData ();
@@ -18,13 +17,13 @@ struct SInfoPortionData : CSharedResource
 	//из этого InfoPortion
 	DIALOG_ID_VECTOR	m_DialogNames;
 
-	//список статей в энциклопедии, которые становятся известными 
+	//список статей в энциклопедии, которые становятся известными
 	ARTICLE_ID_VECTOR	m_Articles;
 	//список статей в энциклопедии, которые становятся неизвестными (на тот случай если
 	//нужно заменить одну статью другой)
 	ARTICLE_ID_VECTOR	m_ArticlesDisable;
-    	
-	//скриптовые действия, которые активируется после того как 
+
+	//скриптовые действия, которые активируется после того как
 	//информацию получает персонаж
 	CDialogScriptHelper		m_InfoScriptHelper;
 
@@ -33,7 +32,6 @@ struct SInfoPortionData : CSharedResource
 	DEFINE_VECTOR		(shared_str, INFO_ID_VECTOR, INFO_ID_VECTOR_IT);
 	INFO_ID_VECTOR		m_DisableInfo;
 };
-
 
 class CInfoPortion;
 
@@ -58,14 +56,14 @@ public:
 	const ARTICLE_ID_VECTOR&						ArticlesDisable	()	const {return info_data()->m_ArticlesDisable;}
 	const DIALOG_ID_VECTOR&							DialogNames	()	const {return info_data()->m_DialogNames;}
 	const SInfoPortionData::INFO_ID_VECTOR&			DisableInfos()	const {return info_data()->m_DisableInfo;}
-	
+
 			void									RunScriptActions		(const CGameObject* pOwner)	{info_data()->m_InfoScriptHelper.Action(pOwner, NULL, NULL);}
 
 	//текстовое представление информации
 			shared_str								GetText () const ;
 
 protected:
-    shared_str		m_InfoId;
+	shared_str		m_InfoId;
 
 	void			load_shared						(LPCSTR);
 	SInfoPortionData* info_data						() { VERIFY(inherited_shared::get_sd()); return inherited_shared::get_sd();}
@@ -78,6 +76,6 @@ class CInfoPortion
 {
 	shared_str			m_InfoId;
 public:
-	void				Load	(const shared_str& info_id) {m_InfoId = info_id;}
-	const shared_str&	InfoId	() const					{return m_InfoId;}
+	void				Load(const shared_str& info_id) { m_InfoId = info_id; }
+	const shared_str& InfoId() const { return m_InfoId; }
 };

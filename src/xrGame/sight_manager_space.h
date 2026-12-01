@@ -10,7 +10,7 @@
 
 namespace SightManager {
 	enum ESightType {
-		eSightTypeCurrentDirection	= u32(0),
+		eSightTypeCurrentDirection = u32(0),
 		eSightTypePathDirection,
 		eSightTypeDirection,
 		eSightTypePosition,
@@ -22,6 +22,6 @@ namespace SightManager {
 		eSightTypeFireObject,
 		eSightTypeFirePosition,		// must be removed
 		eSightTypeAnimationDirection,
-		eSightTypeDummy				= u32(-1),
+		eSightTypeDummy = u32(-1),
 	};
 };

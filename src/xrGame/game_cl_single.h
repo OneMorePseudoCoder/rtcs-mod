@@ -6,41 +6,37 @@ class game_cl_Single :public game_cl_GameState
 {
 	typedef game_cl_GameState	inherited;
 public:
-										game_cl_Single			();
-	virtual		CUIGameCustom*			createGameUI			();
-	virtual		char*					getTeamSection			(int Team);
+	game_cl_Single();
+	virtual		CUIGameCustom* createGameUI();
+	virtual		char* getTeamSection(int Team);
 
-	virtual		ALife::_TIME_ID			GetStartGameTime		();
-	virtual		ALife::_TIME_ID			GetGameTime				();	
-	virtual		float					GetGameTimeFactor		();	
-	virtual		void					SetGameTimeFactor		(const float fTimeFactor);
+	virtual		ALife::_TIME_ID			GetStartGameTime();
+	virtual		ALife::_TIME_ID			GetGameTime();
+	virtual		float					GetGameTimeFactor();
+	virtual		void					SetGameTimeFactor(const float fTimeFactor);
 
-	virtual		ALife::_TIME_ID		GetEnvironmentGameTime		();
+	virtual		ALife::_TIME_ID		GetEnvironmentGameTime();
 	virtual		float				GetEnvironmentGameTimeFactor();
 	virtual		void				SetEnvironmentGameTimeFactor(const float fTimeFactor);
 
-	void		OnDifficultyChanged		();
+	void		OnDifficultyChanged();
 };
 
 // game difficulty
 enum ESingleGameDifficulty
 {
-	egdNovice			= 0,
-	egdStalker			= 1,
-	egdVeteran			= 2,
-	egdMaster			= 3,
+	egdNovice = 0,
+	egdStalker = 1,
+	egdVeteran = 2,
+	egdMaster = 3,
 	egdCount,
-	egd_force_u32		= u32(-1)
+	egd_force_u32 = u32(-1)
 };
 
 extern ESingleGameDifficulty g_SingleGameDifficulty;
-xr_token		difficulty_type_token	[ ];
+xr_token		difficulty_type_token[];
 
 typedef enum_exporter<ESingleGameDifficulty> CScriptGameDifficulty;
 add_to_type_list(CScriptGameDifficulty)
 #undef script_type_list
 #define script_type_list save_type_list(CScriptGameDifficulty)
-
-
-
-

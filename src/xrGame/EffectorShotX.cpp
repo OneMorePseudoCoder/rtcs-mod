@@ -38,7 +38,7 @@ void CCameraShotEffectorX::Shot			(float angle)
 	float dAC = fAngleVert - fAC_Old;
 	float dAH = fAngleHorz - fAH_Old;
 
-	UpdateActorCamera(-dAC, -dAH);	
+	UpdateActorCamera(-dAC, -dAH);
 }
 
 void	CCameraShotEffectorX::Clear				()
@@ -67,6 +67,5 @@ void	CCameraShotEffectorX::UpdateActorCamera		(float dPitch, float dYaw)
 
 	if (pACam->bClampYaw)	clamp(pACam->yaw,pACam->lim_yaw[0],pACam->lim_yaw[1]);
 	if (pACam->bClampPitch)	clamp(pACam->pitch,pACam->lim_pitch[0],pACam->lim_pitch[1]);
-
 }
 */

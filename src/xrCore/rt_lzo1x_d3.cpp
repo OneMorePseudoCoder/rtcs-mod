@@ -36,11 +36,9 @@
    http://www.oberhumer.com/opensource/lzo/
  */
 
-
 #include "rt_config1x.h"
 
 #define LZO_TEST_OVERRUN
-
 
 #define SLOW_MEMCPY(a,b,l)      { do *a++ = *b++; while (--l > 0); }
 #define FAST_MEMCPY(a,b,l)      { lzo_memcpy(a,b,l); a += l; }
@@ -59,7 +57,6 @@
 #if !defined(FAST_MEMCPY)
 #  define FAST_MEMCPY   SLOW_MEMCPY
 #endif
-
 
 #define COPY_DICT_DICT(m_len,m_off) \
     { \
@@ -88,20 +85,14 @@
     else \
         COPY_DICT_DICT(m_len,m_off)
 
-
-
-
 LZO_PUBLIC(int)
-lzo1x_decompress_dict_safe ( const lzo_bytep in,  lzo_uint  in_len,
-                                   lzo_bytep out, lzo_uintp out_len,
-                                   lzo_voidp wrkmem /* NOT USED */,
-                             const lzo_bytep dict, lzo_uint dict_len)
-
+lzo1x_decompress_dict_safe(const lzo_bytep in, lzo_uint  in_len,
+	lzo_bytep out, lzo_uintp out_len,
+	lzo_voidp wrkmem /* NOT USED */,
+	const lzo_bytep dict, lzo_uint dict_len)
 
 #include "rt_lzo1x_d.ch"
 
-
-/*
-vi:ts=4:et
-*/
-
+	/*
+	vi:ts=4:et
+	*/

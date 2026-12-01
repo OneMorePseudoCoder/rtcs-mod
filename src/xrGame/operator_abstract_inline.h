@@ -16,97 +16,97 @@
 #define CAbstractOperator COperatorAbstract<_world_property,_edge_value_type>
 
 TEMPLATE_SPECIALIZATION
-IC	CAbstractOperator::COperatorAbstract	()
+IC	CAbstractOperator::COperatorAbstract()
 {
-	m_actuality			= 0;
-	m_weight_actual		= true;
-	m_min_weight		= 0;
+	m_actuality = 0;
+	m_weight_actual = true;
+	m_min_weight = 0;
 }
 
 TEMPLATE_SPECIALIZATION
-IC	CAbstractOperator::COperatorAbstract	(const CSConditionState &conditions, const CSConditionState &effects)
+IC	CAbstractOperator::COperatorAbstract(const CSConditionState& conditions, const CSConditionState& effects)
 {
-	m_conditions		= conditions;
-	m_effects			= effects;
-	m_actuality			= 0;
-	m_weight_actual		= false;
-	m_min_weight		= 0;
+	m_conditions = conditions;
+	m_effects = effects;
+	m_actuality = 0;
+	m_weight_actual = false;
+	m_min_weight = 0;
 }
 
 TEMPLATE_SPECIALIZATION
-CAbstractOperator::~COperatorAbstract	()
-{
-}
-
-TEMPLATE_SPECIALIZATION
-void CAbstractOperator::Load						(LPCSTR section)
+CAbstractOperator::~COperatorAbstract()
 {
 }
 
 TEMPLATE_SPECIALIZATION
-void CAbstractOperator::setup						(bool *actuality)
+void CAbstractOperator::Load(LPCSTR section)
 {
-	VERIFY				(actuality);
-	m_actuality			= actuality;
-	*m_actuality		= false;
 }
 
 TEMPLATE_SPECIALIZATION
-IC	void CAbstractOperator::actual					(bool value)
+void CAbstractOperator::setup(bool* actuality)
+{
+	VERIFY(actuality);
+	m_actuality = actuality;
+	*m_actuality = false;
+}
+
+TEMPLATE_SPECIALIZATION
+IC	void CAbstractOperator::actual(bool value)
 {
 	if (!this) return;
 	if (!m_actuality)
 		return;
 
-	*m_actuality		= *m_actuality && value;
+	*m_actuality = *m_actuality && value;
 }
 
 TEMPLATE_SPECIALIZATION
-IC	const typename CAbstractOperator::CSConditionState	&CAbstractOperator::conditions	() const
+IC	const typename CAbstractOperator::CSConditionState& CAbstractOperator::conditions() const
 {
 	return				(m_conditions);
 }
 
 TEMPLATE_SPECIALIZATION
-IC	const typename CAbstractOperator::CSConditionState	&CAbstractOperator::effects		() const
+IC	const typename CAbstractOperator::CSConditionState& CAbstractOperator::effects() const
 {
 	return				(m_effects);
 }
 
 TEMPLATE_SPECIALIZATION
-IC	void CAbstractOperator::add_condition	(const COperatorCondition &condition)
+IC	void CAbstractOperator::add_condition(const COperatorCondition& condition)
 {
 	if (!this) return;
-	actual						(false);
-	m_conditions.add_condition	(condition);
+	actual(false);
+	m_conditions.add_condition(condition);
 }
 
 TEMPLATE_SPECIALIZATION
-IC	void CAbstractOperator::remove_condition(const typename COperatorCondition::_condition_type &condition)
+IC	void CAbstractOperator::remove_condition(const typename COperatorCondition::_condition_type& condition)
 {
 	if (!this) return;
-	actual						(false);
+	actual(false);
 	m_conditions.remove_condition(condition);
 }
 
 TEMPLATE_SPECIALIZATION
-IC	void CAbstractOperator::add_effect		(const COperatorCondition &effect)
+IC	void CAbstractOperator::add_effect(const COperatorCondition& effect)
 {
 	if (!this) return;
-	actual						(false);
-	m_effects.add_condition		(effect);
+	actual(false);
+	m_effects.add_condition(effect);
 }
 
 TEMPLATE_SPECIALIZATION
-IC	void CAbstractOperator::remove_effect	(const typename COperatorCondition::_condition_type &effect)
+IC	void CAbstractOperator::remove_effect(const typename COperatorCondition::_condition_type& effect)
 {
 	if (!this) return;
-	actual						(false);
-	m_effects.remove_condition	(effect);
+	actual(false);
+	m_effects.remove_condition(effect);
 }
 
 TEMPLATE_SPECIALIZATION
-IC	bool CAbstractOperator::applicable_reverse	(const CSConditionState &condition, const CSConditionState &start, const CSConditionState &self_condition) const
+IC	bool CAbstractOperator::applicable_reverse(const CSConditionState& condition, const CSConditionState& start, const CSConditionState& self_condition) const
 {
 	xr_vector<COperatorCondition>::const_iterator	i = self_condition.conditions().begin();
 	xr_vector<COperatorCondition>::const_iterator	e = self_condition.conditions().end();
@@ -114,7 +114,7 @@ IC	bool CAbstractOperator::applicable_reverse	(const CSConditionState &condition
 	xr_vector<COperatorCondition>::const_iterator	E = condition.conditions().end();
 	xr_vector<COperatorCondition>::const_iterator	J = start.conditions().begin();
 	xr_vector<COperatorCondition>::const_iterator	EE = start.conditions().end();
-	for ( ; (I != E) && (i != e); )
+	for (; (I != E) && (i != e); )
 		if ((*I).condition() < (*i).condition())
 			++I;
 		else
@@ -138,7 +138,7 @@ IC	bool CAbstractOperator::applicable_reverse	(const CSConditionState &condition
 	if (i == e)
 		return				(true);
 
-	for ( ; (J != EE) && (i != e); )
+	for (; (J != EE) && (i != e); )
 		if ((*J).condition() < (*i).condition())
 			++J;
 		else
@@ -154,9 +154,9 @@ IC	bool CAbstractOperator::applicable_reverse	(const CSConditionState &condition
 }
 
 TEMPLATE_SPECIALIZATION
-IC	bool CAbstractOperator::apply_reverse	(const CSConditionState &condition, const CSConditionState &start, CSConditionState &result, const CSConditionState &self_condition) const
+IC	bool CAbstractOperator::apply_reverse(const CSConditionState& condition, const CSConditionState& start, CSConditionState& result, const CSConditionState& self_condition) const
 {
-	result.clear			();
+	result.clear();
 	bool					changed = false;
 	xr_vector<COperatorCondition>::const_iterator	i = self_condition.conditions().begin();
 	xr_vector<COperatorCondition>::const_iterator	e = self_condition.conditions().end();
@@ -164,13 +164,13 @@ IC	bool CAbstractOperator::apply_reverse	(const CSConditionState &condition, con
 	xr_vector<COperatorCondition>::const_iterator	E = condition.conditions().end();
 	xr_vector<COperatorCondition>::const_iterator	J = start.conditions().begin();
 	xr_vector<COperatorCondition>::const_iterator	EE = start.conditions().end();
-	for ( ; (I != E) && (i != e); )
+	for (; (I != E) && (i != e); )
 		if ((*I).condition() < (*i).condition()) {
 			while ((J != EE) && ((*J).condition() < (*I).condition()))
 				++J;
 			if ((J != EE) && ((*J).condition() == (*I).condition())) {
-				VERIFY		((*J).value() == (*I).value());
-				changed		= true;
+				VERIFY((*J).value() == (*I).value());
+				changed = true;
 				++J;
 			}
 			else
@@ -184,7 +184,7 @@ IC	bool CAbstractOperator::apply_reverse	(const CSConditionState &condition, con
 			}
 			else {
 				if ((*I).value() != (*i).value())
-					changed	= true;
+					changed = true;
 				result.add_condition_back(*i);
 				++I;
 				++i;
@@ -193,12 +193,12 @@ IC	bool CAbstractOperator::apply_reverse	(const CSConditionState &condition, con
 	if (I == E) {
 		if (!changed)
 			return			(false);
-		for ( ; (i != e); ++i)
+		for (; (i != e); ++i)
 			result.add_condition_back(*i);
 		return				(true);
 	}
 
-	for ( ; (J != EE) && (I != E); )
+	for (; (J != EE) && (I != E); )
 		if ((*J).condition() < (*I).condition())
 			++J;
 		else
@@ -207,8 +207,8 @@ IC	bool CAbstractOperator::apply_reverse	(const CSConditionState &condition, con
 				++I;
 			}
 			else {
-				VERIFY		((*J).value() == (*I).value());
-				changed		= true;
+				VERIFY((*J).value() == (*I).value());
+				changed = true;
 				++J;
 				++I;
 			}
@@ -217,7 +217,7 @@ IC	bool CAbstractOperator::apply_reverse	(const CSConditionState &condition, con
 		return				(false);
 
 	if ((J == EE) && (I != E))
-		for ( ; (I != E); ++I)
+		for (; (I != E); ++I)
 			result.add_condition_back(*I);
 
 	return					(true);
@@ -225,7 +225,7 @@ IC	bool CAbstractOperator::apply_reverse	(const CSConditionState &condition, con
 
 TEMPLATE_SPECIALIZATION
 template <typename T>
-IC	bool CAbstractOperator::applicable	(const CSConditionState &current, const CSConditionState &start, const CSConditionState &conditions,T &problem_solver) const
+IC	bool CAbstractOperator::applicable(const CSConditionState& current, const CSConditionState& start, const CSConditionState& conditions, T& problem_solver) const
 {
 	xr_vector<COperatorCondition>::const_iterator	I = current.conditions().begin();
 	xr_vector<COperatorCondition>::const_iterator	E = current.conditions().end();
@@ -233,15 +233,15 @@ IC	bool CAbstractOperator::applicable	(const CSConditionState &current, const CS
 	xr_vector<COperatorCondition>::const_iterator	e = conditions.conditions().end();
 	xr_vector<COperatorCondition>::const_iterator	II = start.conditions().begin();
 	xr_vector<COperatorCondition>::const_iterator	EE = start.conditions().end();
-	for ( ; (I != E) && (i != e); ) {
+	for (; (I != E) && (i != e); ) {
 		if ((*I).condition() < (*i).condition())
 			++I;
 		else
 			if ((*I).condition() > (*i).condition()) {
-				for ( ; (II != EE) && ((*II).condition() < (*i).condition()); )
+				for (; (II != EE) && ((*II).condition() < (*i).condition()); )
 					++II;
 				if ((II == EE) || ((*II).condition() > (*i).condition()))
-					problem_solver.evaluate_condition(II,EE,(*i).condition());
+					problem_solver.evaluate_condition(II, EE, (*i).condition());
 				if ((*II).value() != (*i).value())
 					return	(false);
 				++II;
@@ -262,46 +262,46 @@ IC	bool CAbstractOperator::applicable	(const CSConditionState &current, const CS
 	else
 		return	(true);
 
-	for ( ; i != e; ) {
+	for (; i != e; ) {
 		if ((I == E) || ((*I).condition() > (*i).condition()))
-			problem_solver.evaluate_condition(I,E,(*i).condition());
+			problem_solver.evaluate_condition(I, E, (*i).condition());
 
 		if ((*I).condition() < (*i).condition())
 			++I;
 		else {
-			VERIFY	((*I).condition() == (*i).condition());
+			VERIFY((*I).condition() == (*i).condition());
 			if ((*I).value() != (*i).value())
 				return	(false);
 			++I;
 			++i;
 		}
 	}
-	
+
 	return		(true);
 }
 
 TEMPLATE_SPECIALIZATION
 template <typename T>
-IC	const typename CAbstractOperator::CSConditionState &CAbstractOperator::apply	(const CSConditionState &current, const CSConditionState &effects, CSConditionState &result, CSConditionState &start,T &problem_solver) const
+IC	const typename CAbstractOperator::CSConditionState& CAbstractOperator::apply(const CSConditionState& current, const CSConditionState& effects, CSConditionState& result, CSConditionState& start, T& problem_solver) const
 {
-	result.clear			();
+	result.clear();
 	xr_vector<COperatorCondition>::const_iterator	I = current.conditions().begin();
 	xr_vector<COperatorCondition>::const_iterator	E = current.conditions().end();
 	xr_vector<COperatorCondition>::const_iterator	i = effects.conditions().begin();
 	xr_vector<COperatorCondition>::const_iterator	e = effects.conditions().end();
 	xr_vector<COperatorCondition>::const_iterator	II = start.conditions().begin();
 	xr_vector<COperatorCondition>::const_iterator	EE = start.conditions().end();
-	for ( ; (I != E) && (i != e); ) {
+	for (; (I != E) && (i != e); ) {
 		if ((*I).condition() < (*i).condition()) {
 			result.add_condition_back(*I);
 			++I;
 		}
 		else
 			if ((*I).condition() > (*i).condition()) {
-				for ( ; (II != EE) && ((*II).condition() < (*i).condition()); )
+				for (; (II != EE) && ((*II).condition() < (*i).condition()); )
 					++II;
 				if ((II == EE) || ((*II).condition() > (*i).condition()))
-					problem_solver.evaluate_condition(II,EE,(*i).condition());
+					problem_solver.evaluate_condition(II, EE, (*i).condition());
 				if ((*II).value() != (*i).value())
 					result.add_condition_back(*i);
 				++II;
@@ -319,19 +319,19 @@ IC	const typename CAbstractOperator::CSConditionState &CAbstractOperator::apply	
 		E = EE;
 	}
 	else {
-		for ( ; I != E; ++I)
+		for (; I != E; ++I)
 			result.add_condition_back(*I);
 		return	(result);
 	}
 
-	for ( ; i != e; ) {
+	for (; i != e; ) {
 		if ((I == E) || ((*I).condition() > (*i).condition()))
-			problem_solver.evaluate_condition(I,E,(*i).condition());
+			problem_solver.evaluate_condition(I, E, (*i).condition());
 
 		if ((*I).condition() < (*i).condition())
 			++I;
 		else {
-			VERIFY	((*I).condition() == (*i).condition());
+			VERIFY((*I).condition() == (*i).condition());
 			if ((*I).value() != (*i).value())
 				result.add_condition_back(*i);
 			++I;
@@ -343,14 +343,14 @@ IC	const typename CAbstractOperator::CSConditionState &CAbstractOperator::apply	
 }
 
 TEMPLATE_SPECIALIZATION
-IC	const typename CAbstractOperator::CSConditionState &CAbstractOperator::apply	(const CSConditionState &condition, const CSConditionState &self_condition, CSConditionState &result) const
+IC	const typename CAbstractOperator::CSConditionState& CAbstractOperator::apply(const CSConditionState& condition, const CSConditionState& self_condition, CSConditionState& result) const
 {
-	result.clear			();
+	result.clear();
 	xr_vector<COperatorCondition>::const_iterator	i = self_condition.conditions().begin();
 	xr_vector<COperatorCondition>::const_iterator	e = self_condition.conditions().end();
 	xr_vector<COperatorCondition>::const_iterator	I = condition.conditions().begin();
 	xr_vector<COperatorCondition>::const_iterator	E = condition.conditions().end();
-	for ( ; (I != E) && (i != e); )
+	for (; (I != E) && (i != e); )
 		if ((*I).condition() < (*i).condition()) {
 			result.add_condition_back(*I);
 			++I;
@@ -361,18 +361,18 @@ IC	const typename CAbstractOperator::CSConditionState &CAbstractOperator::apply	
 				++i;
 			}
 			else {
-				VERIFY			((*I).condition() == (*i).condition());
+				VERIFY((*I).condition() == (*i).condition());
 				result.add_condition_back(*i);
 				++I;
 				++i;
 			}
 
 	if (i == e) {
-		for ( ; I != E; ++I)
+		for (; I != E; ++I)
 			result.add_condition_back(*I);
 	}
 	else {
-		for ( ; i != e; ++i)
+		for (; i != e; ++i)
 			result.add_condition_back(*i);
 	}
 
@@ -380,23 +380,23 @@ IC	const typename CAbstractOperator::CSConditionState &CAbstractOperator::apply	
 }
 
 TEMPLATE_SPECIALIZATION
-IC	typename CAbstractOperator::_edge_value_type CAbstractOperator::weight	(const CSConditionState &condition0, const CSConditionState &condition1) const
+IC	typename CAbstractOperator::_edge_value_type CAbstractOperator::weight(const CSConditionState& condition0, const CSConditionState& condition1) const
 {
 	return					(min_weight());
 }
 
 TEMPLATE_SPECIALIZATION
-IC	typename CAbstractOperator::_edge_value_type CAbstractOperator::min_weight	() const
+IC	typename CAbstractOperator::_edge_value_type CAbstractOperator::min_weight() const
 {
 	if (m_weight_actual)
 		return				(m_min_weight);
 
-	m_min_weight			= 0;
+	m_min_weight = 0;
 	xr_vector<COperatorCondition>::const_iterator	I = conditions().conditions().begin();
 	xr_vector<COperatorCondition>::const_iterator	E = conditions().conditions().end();
 	xr_vector<COperatorCondition>::const_iterator	i = effects().conditions().begin();
 	xr_vector<COperatorCondition>::const_iterator	e = effects().conditions().end();
-	for ( ; (i != e) && (I != E); ) {
+	for (; (i != e) && (I != E); ) {
 		if ((*I).condition() < (*i).condition())
 			++I;
 		else
@@ -412,9 +412,9 @@ IC	typename CAbstractOperator::_edge_value_type CAbstractOperator::min_weight	()
 			}
 	}
 	if (i != e)
-		m_min_weight		= m_min_weight + _edge_value_type(e - i);
+		m_min_weight = m_min_weight + _edge_value_type(e - i);
 
-	m_weight_actual			= true;
+	m_weight_actual = true;
 	return					(m_min_weight);
 }
 

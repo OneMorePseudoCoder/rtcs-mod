@@ -20,13 +20,13 @@ using namespace RatSpace;
 
 void CAI_Rat::activate_state_free_active()
 {
-	m_tSpawnPosition.set	(m_home_position);
-	m_fGoalChangeDelta		= m_fSafeGoalChangeDelta;
-	m_tVarGoal.set			(m_tGoalVariation);
-	m_fASpeed				= m_fAngleSpeed;
+	m_tSpawnPosition.set(m_home_position);
+	m_fGoalChangeDelta = m_fSafeGoalChangeDelta;
+	m_tVarGoal.set(m_tGoalVariation);
+	m_fASpeed = m_fAngleSpeed;
 
 	if (bfCheckIfGoalChanged()) {
-		if ((Position().distance_to(m_tSpawnPosition) > m_fStableDistance) || (::Random.randF(0,1) > m_fChangeActiveStateProbability))
+		if ((Position().distance_to(m_tSpawnPosition) > m_fStableDistance) || (::Random.randF(0, 1) > m_fChangeActiveStateProbability))
 			if (Position().distance_to(m_home_position) > m_fMaxHomeRadius)
 				m_fSpeed = m_fSafeSpeed = m_fMaxSpeed;
 			else
@@ -37,14 +37,14 @@ void CAI_Rat::activate_state_free_active()
 		}
 	}
 
-	if ((fis_zero(m_fSpeed) && (angle_difference(movement().m_body.target.yaw,movement().m_body.current.yaw) < PI_DIV_6)))
+	if ((fis_zero(m_fSpeed) && (angle_difference(movement().m_body.target.yaw, movement().m_body.current.yaw) < PI_DIV_6)))
 		vfChooseNewSpeed();
 
 	vfUpdateTime(m_fTimeUpdateDelta);
 
 	set_movement_type(false);
 
-	sound().play	(eRatSoundVoice, 45*1000,15*1000);
+	sound().play(eRatSoundVoice, 45 * 1000, 15 * 1000);
 }
 
 void CAI_Rat::activate_state_free_passive()
@@ -70,7 +70,7 @@ void CAI_Rat::activate_state_free_passive()
 	vfAddStandingMember();
 	add_active_member();
 
-	sound().play	(eRatSoundVoice,45*1000,15*1000);
+	sound().play(eRatSoundVoice, 45 * 1000, 15 * 1000);
 }
 
 void CAI_Rat::activate_turn()
@@ -89,19 +89,18 @@ void CAI_Rat::activate_turn()
 
 void CAI_Rat::activate_state_move()
 {
-
 	vfUpdateTime(m_fTimeUpdateDelta);
 
 	m_fSpeed = m_fAttackSpeed;
 
-	set_movement_type(true,true);
+	set_movement_type(true, true);
 }
 
 void CAI_Rat::activate_move()
 {
 	vfUpdateTime(m_fTimeUpdateDelta);
 	m_fSpeed = m_fSafeSpeed = m_fMaxSpeed;
-	set_movement_type(m_bWayCanAdjustSpeed,m_bWayStraightForward);
+	set_movement_type(m_bWayCanAdjustSpeed, m_bWayStraightForward);
 }
 
 void CAI_Rat::activate_state_attack_range()
@@ -117,7 +116,7 @@ void CAI_Rat::activate_state_attack_range()
 		m_attack_rebuild = false;
 	}
 
-	m_fSpeed		= 0.f;
+	m_fSpeed = 0.f;
 
 	fire(true);
 
@@ -128,16 +127,16 @@ void CAI_Rat::activate_state_free_recoil()
 {
 	m_fSpeed = m_fSafeSpeed = m_fMaxSpeed;
 
-	set_movement_type(true,true);
+	set_movement_type(true, true);
 
-	sound().play	(eRatSoundVoice,45*1000,15*1000);
+	sound().play(eRatSoundVoice, 45 * 1000, 15 * 1000);
 }
 void CAI_Rat::activate_state_home()
 {
-	m_tSpawnPosition.set	(m_home_position);
-	m_fGoalChangeDelta		= m_fSafeGoalChangeDelta;
-	m_tVarGoal.set			(m_tGoalVariation);
-	m_fASpeed				= m_fAngleSpeed;
+	m_tSpawnPosition.set(m_home_position);
+	m_fGoalChangeDelta = m_fSafeGoalChangeDelta;
+	m_tVarGoal.set(m_tGoalVariation);
+	m_fASpeed = m_fAngleSpeed;
 	m_fSpeed = m_fSafeSpeed = m_fAttackSpeed;
 	vfUpdateTime(m_fTimeUpdateDelta);
 
@@ -149,38 +148,38 @@ void CAI_Rat::activate_state_home()
 void CAI_Rat::activate_state_eat()
 {
 	Fvector								temp_position;
-	memory().item().selected()->Center						(temp_position);
+	memory().item().selected()->Center(temp_position);
 
 	if ((Device.dwTimeGlobal - m_previous_query_time > TIME_TO_GO) || !m_previous_query_time)
-		m_tGoalDir.set					(temp_position);
+		m_tGoalDir.set(temp_position);
 
-	vfUpdateTime						(m_fTimeUpdateDelta);
+	vfUpdateTime(m_fTimeUpdateDelta);
 
 	bool								a = temp_position.distance_to(Position()) <= m_fAttackDistance;
 	Fvector								direction;
-	direction.sub						(temp_position,Position());
-	float								y,p;
-	direction.getHP						(y,p);
-	if (a && angle_difference(y,-movement().m_body.current.yaw) < PI_DIV_6) {
-		m_fSpeed						= 0;
+	direction.sub(temp_position, Position());
+	float								y, p;
+	direction.getHP(y, p);
+	if (a && angle_difference(y, -movement().m_body.current.yaw) < PI_DIV_6) {
+		m_fSpeed = 0;
 		if (Device.dwTimeGlobal - m_previous_query_time > m_dwHitInterval) {
-			m_previous_query_time		= Device.dwTimeGlobal;
-			const CEntityAlive			*const_corpse = smart_cast<const CEntityAlive*>(memory().item().selected());
-			VERIFY						(const_corpse);
-			CEntityAlive				*corpse = const_cast<CEntityAlive*>(const_corpse);
-			VERIFY						(corpse);
-			corpse->m_fFood				-= m_fHitPower/10.f;
+			m_previous_query_time = Device.dwTimeGlobal;
+			const CEntityAlive* const_corpse = smart_cast<const CEntityAlive*>(memory().item().selected());
+			VERIFY(const_corpse);
+			CEntityAlive* corpse = const_cast<CEntityAlive*>(const_corpse);
+			VERIFY(corpse);
+			corpse->m_fFood -= m_fHitPower / 10.f;
 		}
 		m_bFiring = true;
-		set_movement_type			(false);
-		sound().play				(eRatSoundEat);
+		set_movement_type(false);
+		sound().play(eRatSoundEat);
 	}
 	else {
 		sound().remove_active_sounds(u32(-1));
 		if (!a)
-			m_fSpeed					= m_fMaxSpeed;
+			m_fSpeed = m_fMaxSpeed;
 		else
-			m_fSpeed					= 0.f;
-		set_movement_type			(true,true);
+			m_fSpeed = 0.f;
+		set_movement_type(true, true);
 	}
 }

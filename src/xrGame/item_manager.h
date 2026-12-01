@@ -19,16 +19,16 @@ public:
 	typedef OBJECTS								ITEMS;
 
 private:
-	CCustomMonster		*m_object;
-	CAI_Stalker			*m_stalker;
+	CCustomMonster* m_object;
+	CAI_Stalker* m_stalker;
 
 public:
-						CItemManager	(CCustomMonster *object);
-	virtual bool		useful			(const CGameObject *object) const;
-	virtual bool		is_useful		(const CGameObject *object) const;
-	virtual	float		evaluate		(const CGameObject *object) const;
-	virtual	float		do_evaluate		(const CGameObject *object) const;
-	virtual void		update			();
-			void		remove_links	(CObject *object);
-	virtual	void		on_restrictions_change	();
+	CItemManager(CCustomMonster* object);
+	virtual bool		useful(const CGameObject* object) const;
+	virtual bool		is_useful(const CGameObject* object) const;
+	virtual	float		evaluate(const CGameObject* object) const;
+	virtual	float		do_evaluate(const CGameObject* object) const;
+	virtual void		update();
+	void		remove_links(CObject* object);
+	virtual	void		on_restrictions_change();
 };

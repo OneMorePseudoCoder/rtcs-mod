@@ -22,10 +22,8 @@
 
 #include <luabind/error.hpp>
 
-
 namespace luabind
 {
-
 	namespace
 	{
 		pcall_callback_fun pcall_callback = 0;
@@ -35,7 +33,6 @@ namespace luabind
 		cast_failed_callback_fun cast_failed_callback = 0;
 #endif
 	}
-
 
 #ifdef LUABIND_NO_EXCEPTIONS
 
@@ -83,5 +80,4 @@ namespace luabind
 	{
 		return pregister_callback;
 	}
-
 }

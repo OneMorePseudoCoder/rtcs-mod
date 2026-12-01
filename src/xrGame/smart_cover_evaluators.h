@@ -13,204 +13,200 @@
 
 class CAI_Stalker;
 
-typedef CWrapperAbstract2<CAI_Stalker,CPropertyEvaluator>		CStalkerPropertyEvaluator;
+typedef CWrapperAbstract2<CAI_Stalker, CPropertyEvaluator>		CStalkerPropertyEvaluator;
 
 namespace smart_cover {
+	class animation_planner;
+	class target_selector;
 
-class animation_planner;
-class target_selector;
+	namespace evaluators {
+		//////////////////////////////////////////////////////////////////////////
+		// in_cover_evaluator
+		//////////////////////////////////////////////////////////////////////////
 
-namespace evaluators {
+		class in_cover_evaluator : public CStalkerPropertyEvaluator {
+		private:
+			typedef CStalkerPropertyEvaluator inherited;
 
-//////////////////////////////////////////////////////////////////////////
-// in_cover_evaluator
-//////////////////////////////////////////////////////////////////////////
+		public:
+			in_cover_evaluator(CAI_Stalker* object, LPCSTR evaluator_name);
+			virtual	_value_type	evaluate();
+		};
 
-class in_cover_evaluator : public CStalkerPropertyEvaluator {
-private:
-	typedef CStalkerPropertyEvaluator inherited;
+		//////////////////////////////////////////////////////////////////////////
+		// cover_actual_evaluator
+		//////////////////////////////////////////////////////////////////////////
 
-public:
-						in_cover_evaluator							(CAI_Stalker *object, LPCSTR evaluator_name);
-	virtual	_value_type	evaluate									();
-};
+		class cover_actual_evaluator : public CStalkerPropertyEvaluator {
+		private:
+			typedef CStalkerPropertyEvaluator inherited;
 
-//////////////////////////////////////////////////////////////////////////
-// cover_actual_evaluator
-//////////////////////////////////////////////////////////////////////////
+		public:
+			cover_actual_evaluator(CAI_Stalker* object, LPCSTR evaluator_name);
+			virtual	_value_type	evaluate();
+		};
 
-class cover_actual_evaluator : public CStalkerPropertyEvaluator {
-private:
-	typedef CStalkerPropertyEvaluator inherited;
+		//////////////////////////////////////////////////////////////////////////
+		// cover_entered_evaluator
+		//////////////////////////////////////////////////////////////////////////
 
-public:
-						cover_actual_evaluator						(CAI_Stalker *object, LPCSTR evaluator_name);
-	virtual	_value_type	evaluate									();
-};
+		class cover_entered_evaluator : public CStalkerPropertyEvaluator {
+		private:
+			typedef CStalkerPropertyEvaluator inherited;
 
-//////////////////////////////////////////////////////////////////////////
-// cover_entered_evaluator
-//////////////////////////////////////////////////////////////////////////
+		public:
+			cover_entered_evaluator(CAI_Stalker* object, LPCSTR evaluator_name);
+			virtual	_value_type	evaluate();
+		};
 
-class cover_entered_evaluator : public CStalkerPropertyEvaluator {
-private:
-	typedef CStalkerPropertyEvaluator inherited;
+		//////////////////////////////////////////////////////////////////////////
+		// loophole_actual_evaluator
+		//////////////////////////////////////////////////////////////////////////
 
-public:
-						cover_entered_evaluator						(CAI_Stalker *object, LPCSTR evaluator_name);
-	virtual	_value_type	evaluate									();
-};
+		class	loophole_actual_evaluator : public CStalkerPropertyEvaluator {
+		private:
+			typedef CStalkerPropertyEvaluator inherited;
 
-//////////////////////////////////////////////////////////////////////////
-// loophole_actual_evaluator
-//////////////////////////////////////////////////////////////////////////
-
-class	loophole_actual_evaluator : public CStalkerPropertyEvaluator {
-private:
-	typedef CStalkerPropertyEvaluator inherited;
-
-private:
+		private:
 			u32			m_loophole_value;
-			animation_planner *m_planner;
+			animation_planner* m_planner;
 
-public:
-						loophole_actual_evaluator					(CAI_Stalker *object, LPCSTR evaluator_name, animation_planner *planner, u32 const &loophole_value);
-	virtual	_value_type	evaluate									();
-};
+		public:
+			loophole_actual_evaluator(CAI_Stalker* object, LPCSTR evaluator_name, animation_planner* planner, u32 const& loophole_value);
+			virtual	_value_type	evaluate();
+		};
 
-//////////////////////////////////////////////////////////////////////////
-// loophole_hit_long_ago_evaluator
-//////////////////////////////////////////////////////////////////////////
+		//////////////////////////////////////////////////////////////////////////
+		// loophole_hit_long_ago_evaluator
+		//////////////////////////////////////////////////////////////////////////
 
-class loophole_hit_long_ago_evaluator : public CPropertyEvaluator<animation_planner> {
-private:
-	typedef CPropertyEvaluator<animation_planner> inherited;
+		class loophole_hit_long_ago_evaluator : public CPropertyEvaluator<animation_planner> {
+		private:
+			typedef CPropertyEvaluator<animation_planner> inherited;
 
-private:
+		private:
 			u32			m_time_to_wait;
-public:
-						loophole_hit_long_ago_evaluator				(animation_planner *object, LPCSTR evaluator_name, u32 const &time_to_wait);
-	virtual	_value_type	evaluate									();
-};
+		public:
+			loophole_hit_long_ago_evaluator(animation_planner* object, LPCSTR evaluator_name, u32 const& time_to_wait);
+			virtual	_value_type	evaluate();
+		};
 
-//////////////////////////////////////////////////////////////////////////
-// loophole_planner_const_evaluator
-//////////////////////////////////////////////////////////////////////////
+		//////////////////////////////////////////////////////////////////////////
+		// loophole_planner_const_evaluator
+		//////////////////////////////////////////////////////////////////////////
 
-class loophole_planner_const_evaluator : public CPropertyEvaluator<animation_planner> {
-private:
-	typedef CPropertyEvaluator<animation_planner> inherited;
+		class loophole_planner_const_evaluator : public CPropertyEvaluator<animation_planner> {
+		private:
+			typedef CPropertyEvaluator<animation_planner> inherited;
 
-private:
+		private:
 			bool		m_value;
 
-public:
-						loophole_planner_const_evaluator			(animation_planner *object, LPCSTR evaluator_name, bool const &value);
-	virtual	_value_type	evaluate									();
-};
+		public:
+			loophole_planner_const_evaluator(animation_planner* object, LPCSTR evaluator_name, bool const& value);
+			virtual	_value_type	evaluate();
+		};
 
-//////////////////////////////////////////////////////////////////////////
-// is_action_available_evaluator
-//////////////////////////////////////////////////////////////////////////
+		//////////////////////////////////////////////////////////////////////////
+		// is_action_available_evaluator
+		//////////////////////////////////////////////////////////////////////////
 
-class is_action_available_evaluator : public CPropertyEvaluator<animation_planner> {
-private:
-	typedef CPropertyEvaluator<animation_planner> inherited;
+		class is_action_available_evaluator : public CPropertyEvaluator<animation_planner> {
+		private:
+			typedef CPropertyEvaluator<animation_planner> inherited;
 
-private:
+		private:
 			shared_str	m_action_id;
 
-public:
-						is_action_available_evaluator				(animation_planner *object, LPCSTR evaluator_name, LPCSTR action_id);
-	virtual	_value_type	evaluate									();
-};
+		public:
+			is_action_available_evaluator(animation_planner* object, LPCSTR evaluator_name, LPCSTR action_id);
+			virtual	_value_type	evaluate();
+		};
 
-//////////////////////////////////////////////////////////////////////////
-// loophole_exitable_evaluator
-//////////////////////////////////////////////////////////////////////////
+		//////////////////////////////////////////////////////////////////////////
+		// loophole_exitable_evaluator
+		//////////////////////////////////////////////////////////////////////////
 
-class loophole_exitable_evaluator : public CStalkerPropertyEvaluator {
-private:
-	typedef CStalkerPropertyEvaluator inherited;
+		class loophole_exitable_evaluator : public CStalkerPropertyEvaluator {
+		private:
+			typedef CStalkerPropertyEvaluator inherited;
 
-public:
-						loophole_exitable_evaluator					(CAI_Stalker *object, LPCSTR evaluator_name);
-	virtual	_value_type	evaluate									();
-};
+		public:
+			loophole_exitable_evaluator(CAI_Stalker* object, LPCSTR evaluator_name);
+			virtual	_value_type	evaluate();
+		};
 
-//////////////////////////////////////////////////////////////////////////
-// can_exit_loophole_with_animation
-//////////////////////////////////////////////////////////////////////////
+		//////////////////////////////////////////////////////////////////////////
+		// can_exit_loophole_with_animation
+		//////////////////////////////////////////////////////////////////////////
 
-class can_exit_loophole_with_animation : public CStalkerPropertyEvaluator {
-private:
-	typedef CStalkerPropertyEvaluator inherited;
+		class can_exit_loophole_with_animation : public CStalkerPropertyEvaluator {
+		private:
+			typedef CStalkerPropertyEvaluator inherited;
 
-public:
-						can_exit_loophole_with_animation			(CAI_Stalker *object, LPCSTR evaluator_name);
-	virtual	_value_type	evaluate									();
-};
+		public:
+			can_exit_loophole_with_animation(CAI_Stalker* object, LPCSTR evaluator_name);
+			virtual	_value_type	evaluate();
+		};
 
-//////////////////////////////////////////////////////////////////////////
-// default_behaviour_evaluator
-//////////////////////////////////////////////////////////////////////////
+		//////////////////////////////////////////////////////////////////////////
+		// default_behaviour_evaluator
+		//////////////////////////////////////////////////////////////////////////
 
-class default_behaviour_evaluator : public CPropertyEvaluator<animation_planner> {
-private:
-	typedef CPropertyEvaluator<animation_planner> inherited;
+		class default_behaviour_evaluator : public CPropertyEvaluator<animation_planner> {
+		private:
+			typedef CPropertyEvaluator<animation_planner> inherited;
 
-public:
-						default_behaviour_evaluator					(animation_planner *object, LPCSTR evaluator_name);
-	virtual	_value_type	evaluate									();
-};
+		public:
+			default_behaviour_evaluator(animation_planner* object, LPCSTR evaluator_name);
+			virtual	_value_type	evaluate();
+		};
 
-//////////////////////////////////////////////////////////////////////////
-// can_fire_at_enemy_evaluator
-//////////////////////////////////////////////////////////////////////////
+		//////////////////////////////////////////////////////////////////////////
+		// can_fire_at_enemy_evaluator
+		//////////////////////////////////////////////////////////////////////////
 
-class can_fire_at_enemy_evaluator : public CPropertyEvaluator<animation_planner> {
-private:
-	typedef CPropertyEvaluator<animation_planner> inherited;
+		class can_fire_at_enemy_evaluator : public CPropertyEvaluator<animation_planner> {
+		private:
+			typedef CPropertyEvaluator<animation_planner> inherited;
 
-public:
-						can_fire_at_enemy_evaluator					(animation_planner *object, LPCSTR evaluator_name);
-	virtual	_value_type	evaluate									();
-};
+		public:
+			can_fire_at_enemy_evaluator(animation_planner* object, LPCSTR evaluator_name);
+			virtual	_value_type	evaluate();
+		};
 
-//////////////////////////////////////////////////////////////////////////
-// idle_time_interval_passed_evaluator
-//////////////////////////////////////////////////////////////////////////
+		//////////////////////////////////////////////////////////////////////////
+		// idle_time_interval_passed_evaluator
+		//////////////////////////////////////////////////////////////////////////
 
-class idle_time_interval_passed_evaluator : public CPropertyEvaluator<animation_planner> {
-private:
-	typedef CPropertyEvaluator<animation_planner> inherited;
+		class idle_time_interval_passed_evaluator : public CPropertyEvaluator<animation_planner> {
+		private:
+			typedef CPropertyEvaluator<animation_planner> inherited;
 
-private:
-	u32					m_time_interval;
+		private:
+			u32					m_time_interval;
 
-public:
-						idle_time_interval_passed_evaluator			(animation_planner *object, LPCSTR evaluator_name, u32 const &time_interval);
-	virtual	_value_type	evaluate									();
-};
+		public:
+			idle_time_interval_passed_evaluator(animation_planner* object, LPCSTR evaluator_name, u32 const& time_interval);
+			virtual	_value_type	evaluate();
+		};
 
-//////////////////////////////////////////////////////////////////////////
-// lookout_time_interval_passed_evaluator
-//////////////////////////////////////////////////////////////////////////
+		//////////////////////////////////////////////////////////////////////////
+		// lookout_time_interval_passed_evaluator
+		//////////////////////////////////////////////////////////////////////////
 
-class lookout_time_interval_passed_evaluator : public CPropertyEvaluator<animation_planner> {
-private:
-	typedef CPropertyEvaluator<animation_planner> inherited;
+		class lookout_time_interval_passed_evaluator : public CPropertyEvaluator<animation_planner> {
+		private:
+			typedef CPropertyEvaluator<animation_planner> inherited;
 
-private:
-	u32					m_time_interval;
+		private:
+			u32					m_time_interval;
 
-public:
-						lookout_time_interval_passed_evaluator		(animation_planner *object, LPCSTR evaluator_name, u32 const &time_interval);
-	virtual	_value_type	evaluate									();
-};
-
-} // namespace evaluators
-
+		public:
+			lookout_time_interval_passed_evaluator(animation_planner* object, LPCSTR evaluator_name, u32 const& time_interval);
+			virtual	_value_type	evaluate();
+		};
+	} // namespace evaluators
 } // namespace smart_covers
 
 #endif // SMART_COVER_EVALUATORS_H_INCLUDED

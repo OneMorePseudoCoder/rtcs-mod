@@ -5,7 +5,6 @@
 
 CWeaponPistol::CWeaponPistol()
 {
-
 }
 
 CWeaponPistol::~CWeaponPistol(void)
@@ -17,9 +16,9 @@ void CWeaponPistol::net_Destroy()
 	inherited::net_Destroy();
 }
 
-void CWeaponPistol::OnH_B_Chield		()
+void CWeaponPistol::OnH_B_Chield()
 {
-	inherited::OnH_B_Chield		();
+	inherited::OnH_B_Chield();
 }
 
 void CWeaponPistol::switch2_Reload()

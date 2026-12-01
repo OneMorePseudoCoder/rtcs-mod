@@ -31,16 +31,16 @@ using std::swap;
 
 namespace std
 {
-    template<class _Tp1, class _Tp2>
-    inline xalloc<_Tp2>& __stl_alloc_rebind(xalloc<_Tp1>& __a, const _Tp2*)
-    {
-        return (xalloc<_Tp2>&)(__a);
-    }
-    template<class _Tp1, class _Tp2>
-    inline xalloc<_Tp2> __stl_alloc_create(xalloc<_Tp1>&, const _Tp2*)
-    {
-        return xalloc<_Tp2>();
-    }
+	template<class _Tp1, class _Tp2>
+	inline xalloc<_Tp2>& __stl_alloc_rebind(xalloc<_Tp1>& __a, const _Tp2*)
+	{
+		return (xalloc<_Tp2>&)(__a);
+	}
+	template<class _Tp1, class _Tp2>
+	inline xalloc<_Tp2> __stl_alloc_create(xalloc<_Tp1>&, const _Tp2*)
+	{
+		return xalloc<_Tp2>();
+	}
 }
 
 template <typename V, class _HashFcn = std::hash<V>, class _EqualKey = std::equal_to<V>, typename allocator = xalloc<V> > class xr_hash_set : public std::hash_set < V, _HashFcn, _EqualKey, allocator > { public: u32 size() const { return (u32)__super::size(); } };
@@ -54,11 +54,11 @@ template <typename K, class V, class _HashFcn = std::hash<K>, class _EqualKey = 
 #endif
 #include <hash_map>
 template <typename K, class V, class _Traits = stdext::hash_compare<K, std::less<K>>,
-    typename allocator = xalloc<std::pair<const K, V>>>
-    class xr_hash_map : public stdext::hash_map<K, V, _Traits, allocator>
+	typename allocator = xalloc<std::pair<const K, V>>>
+class xr_hash_map : public stdext::hash_map<K, V, _Traits, allocator>
 {
 public:
-    u32 size() const { return (u32) __super ::size(); }
+	u32 size() const { return (u32) __super ::size(); }
 };
 #endif // #ifdef STLPORT
 

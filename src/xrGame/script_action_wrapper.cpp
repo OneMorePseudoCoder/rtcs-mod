@@ -12,44 +12,44 @@
 #include "ai_space.h"
 #include "script_engine.h"
 
-void CScriptActionWrapper::setup				(CScriptGameObject *object, CPropertyStorage *storage)
+void CScriptActionWrapper::setup(CScriptGameObject* object, CPropertyStorage* storage)
 {
-	luabind::call_member<void>			(this,"setup",object,storage);
+	luabind::call_member<void>(this, "setup", object, storage);
 }
 
-void CScriptActionWrapper::setup_static			(CScriptActionBase *action, CScriptGameObject *object, CPropertyStorage *storage)
+void CScriptActionWrapper::setup_static(CScriptActionBase* action, CScriptGameObject* object, CPropertyStorage* storage)
 {
-	action->CScriptActionBase::setup		(object,storage);
+	action->CScriptActionBase::setup(object, storage);
 }
 
-void CScriptActionWrapper::initialize			()
+void CScriptActionWrapper::initialize()
 {
-	luabind::call_member<void>			(this,"initialize");
+	luabind::call_member<void>(this, "initialize");
 }
 
-void CScriptActionWrapper::initialize_static	(CScriptActionBase *action)
+void CScriptActionWrapper::initialize_static(CScriptActionBase* action)
 {
-	action->CScriptActionBase::initialize	();
+	action->CScriptActionBase::initialize();
 }
 
-void CScriptActionWrapper::execute				()
+void CScriptActionWrapper::execute()
 {
-	luabind::call_member<void>			(this,"execute");
+	luabind::call_member<void>(this, "execute");
 }
 
-void CScriptActionWrapper::execute_static		(CScriptActionBase *action)
+void CScriptActionWrapper::execute_static(CScriptActionBase* action)
 {
-	action->CScriptActionBase::execute		();
+	action->CScriptActionBase::execute();
 }
 
-void CScriptActionWrapper::finalize				()
+void CScriptActionWrapper::finalize()
 {
-	luabind::call_member<void>			(this,"finalize");
+	luabind::call_member<void>(this, "finalize");
 }
 
-void CScriptActionWrapper::finalize_static		(CScriptActionBase *action)
+void CScriptActionWrapper::finalize_static(CScriptActionBase* action)
 {
-	action->CScriptActionBase::finalize		();
+	action->CScriptActionBase::finalize();
 }
 
 //CScriptActionWrapper::_edge_value_type CScriptActionWrapper::weight	(const CSConditionState &condition0, const CSConditionState &condition1) const

@@ -17,9 +17,9 @@ void dxUIRender::DestroyUIGeom()
 	hGeom_LIT = NULL;
 }
 
-void dxUIRender::SetShader(IUIShader &shader)
+void dxUIRender::SetShader(IUIShader& shader)
 {
-	dxUIShader *pShader = (dxUIShader*) &shader;
+	dxUIShader* pShader = (dxUIShader*)&shader;
 	VERIFY(&pShader);
 	VERIFY(pShader->hShader);
 	RCache.set_Shader(pShader->hShader);
@@ -34,13 +34,13 @@ void dxUIRender::SetScissor(Irect* rect)
 {
 #if (RENDER == R_R3) || (RENDER == R_R4)
 	RCache.set_Scissor(rect);
-	StateManager.OverrideScissoring( rect?true:false, TRUE );
+	StateManager.OverrideScissoring(rect ? true : false, TRUE);
 #else	//	(RENDER == R_R3) || (RENDER == R_R4)
 	RCache.set_Scissor(rect);
 #endif	//	(RENDER == R_R3) || (RENDER == R_R4)
 }
 
-void dxUIRender::GetActiveTextureResolution(Fvector2 &res)
+void dxUIRender::GetActiveTextureResolution(Fvector2& res)
 {
 	CTexture* T = RCache.get_ActiveTexture(0);
 	res.set(float(T->get_Width()), float(T->get_Height()));
@@ -103,13 +103,13 @@ void dxUIRender::FlushPrimitive()
 	switch (m_PointType)
 	{
 	case pttLIT:
-		p_cnt = LIT_pv-LIT_start_pv;
+		p_cnt = LIT_pv - LIT_start_pv;
 		VERIFY(u32(p_cnt) <= m_iMaxVerts);
 		RCache.Vertex.Unlock(u32(p_cnt), hGeom_LIT.stride());
 		RCache.set_Geometry(hGeom_LIT);
 		break;
 	case pttTL:
-		p_cnt = TL_pv-TL_start_pv;
+		p_cnt = TL_pv - TL_start_pv;
 		VERIFY(u32(p_cnt) <= m_iMaxVerts);
 		RCache.Vertex.Unlock(u32(p_cnt), hGeom_TL.stride());
 		RCache.set_Geometry(hGeom_TL);
@@ -141,7 +141,7 @@ void dxUIRender::FlushPrimitive()
 		NODEFAULT;
 	}
 
-	if (primCount > 0) 
+	if (primCount > 0)
 		RCache.Render(d3dPrimType, vOffset, primCount);
 
 	PrimitiveType = ptNone;
@@ -157,4 +157,3 @@ void dxUIRender::CacheSetCullMode(CullMode m)
 {
 	RCache.set_CullMode(CULL_NONE + m);
 }
-

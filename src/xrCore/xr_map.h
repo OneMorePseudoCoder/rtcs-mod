@@ -23,4 +23,3 @@ using xr_multimap = std::multimap<K, V, P, allocator>;
 #define DEFINE_MMAP(K, T, N, I)\
     typedef xr_multimap<K, T> N;\
     typedef N::iterator I;
-    

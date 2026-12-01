@@ -17,10 +17,10 @@
 
 using namespace luabind;
 
-CMainMenu*	MainMenu();
+CMainMenu* MainMenu();
 
 #pragma optimize("s",on)
-void UIRegistrator::script_register(lua_State *L)
+void UIRegistrator::script_register(lua_State* L)
 {
 	CUIWindow::script_register(L);
 	CUIStatic::script_register(L);
@@ -38,22 +38,22 @@ void UIRegistrator::script_register(lua_State *L)
 	CUIGameCustom::script_register(L);
 
 	module(L)
-	[
+		[
 
-		class_<CGameFont>("CGameFont")
-			.enum_("EAligment")
-			[
-				value("alLeft",						int(CGameFont::alLeft)),
-				value("alRight",					int(CGameFont::alRight)),
-				value("alCenter",					int(CGameFont::alCenter))
-			],
+			class_<CGameFont>("CGameFont")
+				.enum_("EAligment")
+				[
+					value("alLeft", int(CGameFont::alLeft)),
+					value("alRight", int(CGameFont::alRight)),
+					value("alCenter", int(CGameFont::alCenter))
+				],
 
-		class_<CMainMenu>("CMainMenu")
-			.def("GetGameVer",				&CMainMenu::GetGameVer)
-	];
+				class_<CMainMenu>("CMainMenu")
+				.def("GetGameVer", &CMainMenu::GetGameVer)
+		];
 
-	module(L,"main_menu")
-	[
-		def("get_main_menu",				&MainMenu)
-	];
+	module(L, "main_menu")
+		[
+			def("get_main_menu", &MainMenu)
+		];
 }

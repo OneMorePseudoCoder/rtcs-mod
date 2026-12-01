@@ -8,7 +8,7 @@ class CWeaponUSP45 :
 {
 	typedef CWeaponPistol inherited;
 public:
-				CWeaponUSP45();
+	CWeaponUSP45();
 	virtual		~CWeaponUSP45();
 
 	DECLARE_SCRIPT_REGISTER_FUNCTION

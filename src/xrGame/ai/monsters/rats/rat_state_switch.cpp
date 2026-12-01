@@ -20,14 +20,14 @@
 
 bool CAI_Rat::switch_to_attack_melee()
 {
-	if (!switch_if_porsuit() ||	!switch_if_home())
+	if (!switch_if_porsuit() || !switch_if_home())
 	{
 		return true;
 	}
 	return false;
 }
 
-const CEntityAlive *CAI_Rat::get_enemy()
+const CEntityAlive* CAI_Rat::get_enemy()
 {
 	return memory().enemy().selected();
 }
@@ -88,7 +88,7 @@ bool CAI_Rat::get_if_dw_time()
 
 bool CAI_Rat::get_if_tp_entity()
 {
-	if ( m_tLastSound.tpEntity && (m_tLastSound.tpEntity->g_Team() != g_Team()) && (!bfCheckIfSoundFrightful()))
+	if (m_tLastSound.tpEntity && (m_tLastSound.tpEntity->g_Team() != g_Team()) && (!bfCheckIfSoundFrightful()))
 	{
 		return true;
 	}
@@ -103,16 +103,16 @@ void CAI_Rat::set_previous_query_time()
 SRotation CAI_Rat::sub_rotation()
 {
 	Fvector tTemp;
-	tTemp.sub(memory().enemy().selected()->Position(),Position());
+	tTemp.sub(memory().enemy().selected()->Position(), Position());
 	vfNormalizeSafe(tTemp);
 	SRotation sTemp;
-	mk_rotation(tTemp,sTemp);
+	mk_rotation(tTemp, sTemp);
 	return sTemp;
 }
 
 CAI_Rat::ERatStates CAI_Rat::get_state()
 {
-	return ERatStates(dwfChooseAction(m_dwActionRefreshRate,m_fAttackSuccessProbability,m_fAttackSuccessProbability,m_fAttackSuccessProbability,m_fAttackSuccessProbability,g_Team(),g_Squad(),g_Group(),aiRatAttackMelee,aiRatAttackMelee,aiRatAttackMelee,aiRatRetreat,aiRatRetreat,this,30.f));
+	return ERatStates(dwfChooseAction(m_dwActionRefreshRate, m_fAttackSuccessProbability, m_fAttackSuccessProbability, m_fAttackSuccessProbability, m_fAttackSuccessProbability, g_Team(), g_Squad(), g_Group(), aiRatAttackMelee, aiRatAttackMelee, aiRatAttackMelee, aiRatRetreat, aiRatRetreat, this, 30.f));
 }
 
 bool CAI_Rat::switch_if_porsuit()
@@ -127,7 +127,7 @@ bool CAI_Rat::switch_if_porsuit()
 void CAI_Rat::set_dir()
 {
 	if ((Device.dwTimeGlobal - m_previous_query_time > TIME_TO_GO) || !m_previous_query_time) {
-		CMonsterSquad *squad	= monster_squad().get_squad(this);
+		CMonsterSquad* squad = monster_squad().get_squad(this);
 		Fvector m_enemy_position = memory().enemy().selected()->Position();
 		if (squad && squad->SquadActive())
 		{
@@ -142,7 +142,7 @@ void CAI_Rat::set_dir()
 			m_heading = angle_normalize(m_heading + m_delta_Angle * squad->get_index(this));
 			m_dest_direction.setHP(m_heading, m_pitch);
 			m_dest_direction.mul(0.5f);
-			m_enemy_position.add(m_enemy_position,m_dest_direction);
+			m_enemy_position.add(m_enemy_position, m_dest_direction);
 		}
 
 		m_tGoalDir.set(m_enemy_position);
@@ -151,7 +151,6 @@ void CAI_Rat::set_dir()
 
 void CAI_Rat::set_dir_m()
 {
-
 	if ((Device.dwTimeGlobal - m_previous_query_time > TIME_TO_GO) || !m_previous_query_time)
 		m_tGoalDir.set(memory().memory(memory().enemy().selected()).m_object_params.m_position);
 }
@@ -169,25 +168,25 @@ void CAI_Rat::set_way_point()
 
 bool CAI_Rat::switch_if_no_enemy()
 {
-	if	(!switch_if_enemy() ||
-		(switch_if_enemy() && 
-		(
-		!switch_if_alife()
-		|| 
-		(
-		(Device.dwTimeGlobal - memory().memory(memory().enemy().selected()).m_level_time > m_dwRetreatTime) && 
-		(
-		(m_tLastSound.dwTime < m_dwLastUpdateTime) || 
-		!m_tLastSound.tpEntity || 
-		(m_tLastSound.tpEntity->g_Team() == g_Team()) || 
-		!bfCheckIfSoundFrightful()
-		)
-		)
-		)
-		)
+	if (!switch_if_enemy() ||
+		(switch_if_enemy() &&
+			(
+				!switch_if_alife()
+				||
+				(
+					(Device.dwTimeGlobal - memory().memory(memory().enemy().selected()).m_level_time > m_dwRetreatTime) &&
+					(
+						(m_tLastSound.dwTime < m_dwLastUpdateTime) ||
+						!m_tLastSound.tpEntity ||
+						(m_tLastSound.tpEntity->g_Team() == g_Team()) ||
+						!bfCheckIfSoundFrightful()
+						)
+					)
+				)
+			)
 		)
 	{
-		memory().enable	(memory().enemy().selected(),false);
+		memory().enable(memory().enemy().selected(), false);
 		return true;
 	}
 	return false;
@@ -195,15 +194,15 @@ bool CAI_Rat::switch_if_no_enemy()
 
 bool CAI_Rat::switch_to_free_recoil()
 {
-	if	(
-		(m_tLastSound.dwTime >= m_dwLastUpdateTime) && 
+	if (
+		(m_tLastSound.dwTime >= m_dwLastUpdateTime) &&
 		(
-		!m_tLastSound.tpEntity || 
-		(
-		(!switch_to_eat() || (memory().item().selected()->ID() != m_tLastSound.tpEntity->ID())) && 
-		(m_tLastSound.tpEntity->g_Team() != g_Team())
-		)
-		) && 
+			!m_tLastSound.tpEntity ||
+			(
+				(!switch_to_eat() || (memory().item().selected()->ID() != m_tLastSound.tpEntity->ID())) &&
+				(m_tLastSound.tpEntity->g_Team() != g_Team())
+				)
+			) &&
 		!switch_if_enemy()
 		)
 	{
@@ -214,9 +213,9 @@ bool CAI_Rat::switch_to_free_recoil()
 
 bool CAI_Rat::switch_if_lost_time()
 {
-	if (switch_if_enemy() && (Device.dwTimeGlobal - memory().memory(memory().enemy().selected()).m_level_time >= m_dwLostMemoryTime)) 
+	if (switch_if_enemy() && (Device.dwTimeGlobal - memory().memory(memory().enemy().selected()).m_level_time >= m_dwLostMemoryTime))
 	{
-		memory().enable(memory().enemy().selected(),false);
+		memory().enable(memory().enemy().selected(), false);
 		return true;
 	}
 	return false;
@@ -243,7 +242,7 @@ bool CAI_Rat::switch_if_alife()
 bool CAI_Rat::switch_if_diff()
 {
 	SRotation sTemp = sub_rotation();
-	if (angle_difference(movement().m_body.current.yaw,sTemp.yaw) > m_fAttackAngle)
+	if (angle_difference(movement().m_body.current.yaw, sTemp.yaw) > m_fAttackAngle)
 	{
 		return true;
 	}
@@ -259,10 +258,9 @@ bool CAI_Rat::switch_if_dist_no_angle()
 	return false;
 }
 
-
 bool CAI_Rat::switch_if_dist_angle()
 {
-	if(!switch_if_position() && !switch_if_diff())
+	if (!switch_if_position() && !switch_if_diff())
 	{
 		return true;
 	}
@@ -272,12 +270,12 @@ bool CAI_Rat::switch_if_dist_angle()
 void CAI_Rat::set_rew_position()
 {
 	Fvector tTemp;
-	tTemp.sub(memory().enemy().selected()->Position(),Position());
+	tTemp.sub(memory().enemy().selected()->Position(), Position());
 	vfNormalizeSafe(tTemp);
-	tTemp.sub(Position(),memory().enemy().selected()->Position());
+	tTemp.sub(Position(), memory().enemy().selected()->Position());
 	tTemp.normalize_safe();
 	tTemp.mul(m_fRetreatDistance);
-	m_tSpawnPosition.add(Position(),tTemp);
+	m_tSpawnPosition.add(Position(), tTemp);
 }
 
 bool CAI_Rat::switch_if_time()
@@ -292,16 +290,16 @@ bool CAI_Rat::switch_if_time()
 void CAI_Rat::set_rew_cur_position()
 {
 	Fvector tTemp;
-	tTemp.setHP(-movement().m_body.current.yaw,-movement().m_body.current.pitch);
+	tTemp.setHP(-movement().m_body.current.yaw, -movement().m_body.current.pitch);
 	tTemp.normalize_safe();
 	tTemp.mul(m_fUnderFireDistance);
-	m_tSpawnPosition.add(Position(),tTemp);
+	m_tSpawnPosition.add(Position(), tTemp);
 }
 
 void CAI_Rat::set_home_pos()
 {
 	if ((Device.dwTimeGlobal - m_previous_query_time > TIME_TO_GO) || !m_previous_query_time)
-		m_tGoalDir.set			(m_home_position);
+		m_tGoalDir.set(m_home_position);
 }
 
 void CAI_Rat::set_goal_time(float f_val)
@@ -320,12 +318,12 @@ bool CAI_Rat::get_alife()
 
 void CAI_Rat::set_movement_type(bool bCanAdjustSpeed, bool bStraightForward)
 {
-	m_bCanAdjustSpeed	= bCanAdjustSpeed;
-	m_bStraightForward	= bStraightForward;
+	m_bCanAdjustSpeed = bCanAdjustSpeed;
+	m_bStraightForward = bStraightForward;
 }
 
 bool CAI_Rat::check_completion_no_way()
 {
-	if(time_to_next_attack + time_old_attack < Device.dwTimeGlobal ) return true;
+	if (time_to_next_attack + time_old_attack < Device.dwTimeGlobal) return true;
 	return false;
 }

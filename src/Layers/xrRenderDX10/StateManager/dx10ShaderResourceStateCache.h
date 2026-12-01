@@ -11,23 +11,23 @@ public:
 
 	void	Apply();
 
-	void	SetPSResource( u32 uiSlot, ID3DShaderResourceView	*pRes );
-	void	SetGSResource( u32 uiSlot, ID3DShaderResourceView	*pRes );
-	void	SetVSResource( u32 uiSlot, ID3DShaderResourceView	*pRes );
+	void	SetPSResource(u32 uiSlot, ID3DShaderResourceView* pRes);
+	void	SetGSResource(u32 uiSlot, ID3DShaderResourceView* pRes);
+	void	SetVSResource(u32 uiSlot, ID3DShaderResourceView* pRes);
 #ifdef USE_DX11
-	void	SetDSResource( u32 uiSlot, ID3DShaderResourceView	*pRes );
-	void	SetHSResource( u32 uiSlot, ID3DShaderResourceView	*pRes );
-	void	SetCSResource( u32 uiSlot, ID3DShaderResourceView	*pRes );
+	void	SetDSResource(u32 uiSlot, ID3DShaderResourceView* pRes);
+	void	SetHSResource(u32 uiSlot, ID3DShaderResourceView* pRes);
+	void	SetCSResource(u32 uiSlot, ID3DShaderResourceView* pRes);
 #endif
 
 private:
-	ID3DShaderResourceView	*m_PSViews[CBackend::mtMaxPixelShaderTextures];
-	ID3DShaderResourceView	*m_GSViews[CBackend::mtMaxGeometryShaderTextures];
-	ID3DShaderResourceView	*m_VSViews[CBackend::mtMaxVertexShaderTextures];
+	ID3DShaderResourceView* m_PSViews[CBackend::mtMaxPixelShaderTextures];
+	ID3DShaderResourceView* m_GSViews[CBackend::mtMaxGeometryShaderTextures];
+	ID3DShaderResourceView* m_VSViews[CBackend::mtMaxVertexShaderTextures];
 #ifdef USE_DX11
-	ID3DShaderResourceView	*m_HSViews[CBackend::mtMaxHullShaderTextures];
-	ID3DShaderResourceView	*m_DSViews[CBackend::mtMaxDomainShaderTextures];
-	ID3DShaderResourceView	*m_CSViews[CBackend::mtMaxComputeShaderTextures];
+	ID3DShaderResourceView* m_HSViews[CBackend::mtMaxHullShaderTextures];
+	ID3DShaderResourceView* m_DSViews[CBackend::mtMaxDomainShaderTextures];
+	ID3DShaderResourceView* m_CSViews[CBackend::mtMaxComputeShaderTextures];
 #endif
 
 	u32		m_uiMinPSView;

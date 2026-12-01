@@ -13,15 +13,15 @@
 using namespace luabind;
 
 #pragma optimize("s",on)
-void CActor::script_register(lua_State *L)
+void CActor::script_register(lua_State* L)
 {
 	module(L)
-	[
-		class_<CActor,CGameObject>("CActor")
-			.def(constructor<>())
-			
-		,
-		class_<CLevelChanger,CGameObject>("CLevelChanger")
-			.def(constructor<>())
-	];
+		[
+			class_<CActor, CGameObject>("CActor")
+				.def(constructor<>())
+
+				,
+				class_<CLevelChanger, CGameObject>("CLevelChanger")
+				.def(constructor<>())
+		];
 }

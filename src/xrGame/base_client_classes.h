@@ -77,4 +77,3 @@ typedef class_exporter<IKinematicsAnimated>	IKinematicsAnimatedScript;
 add_to_type_list(IKinematicsAnimatedScript)
 #undef script_type_list
 #define script_type_list save_type_list(IKinematicsAnimatedScript)
-

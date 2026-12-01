@@ -17,78 +17,78 @@
 
 #ifdef DEBUG
 #	include "../../ai_debug.h"
-	extern Flags32 psAI_Flags;
+extern Flags32 psAI_Flags;
 #endif // DEBUG
 
 bool CAI_Stalker::feel_vision_isRelevant(CObject* O)
 {
 	if (!g_Alive())
 		return		false;
-	CEntityAlive*	E = smart_cast<CEntityAlive*>		(O);
-	CInventoryItem*	I = smart_cast<CInventoryItem*>	(O);
+	CEntityAlive* E = smart_cast<CEntityAlive*>		(O);
+	CInventoryItem* I = smart_cast<CInventoryItem*>	(O);
 	if (!E && !I)	return	(false);
-//	if (E && (E->g_Team() == g_Team()))			return false;
+	//	if (E && (E->g_Team() == g_Team()))			return false;
 	return(true);
 }
 
-void CAI_Stalker::renderable_Render	()
+void CAI_Stalker::renderable_Render()
 {
-	inherited::renderable_Render		();
+	inherited::renderable_Render();
 
 	if (!already_dead())
-		CInventoryOwner::renderable_Render	();
+		CInventoryOwner::renderable_Render();
 
 #ifdef DEBUG
 	if (g_Alive()) {
 		if (psAI_Flags.test(aiAnimationStats))
-			animation().add_animation_stats	();
+			animation().add_animation_stats();
 	}
 #endif // DEBUG
 }
 
-void CAI_Stalker::Exec_Look			(float dt)
+void CAI_Stalker::Exec_Look(float dt)
 {
-	sight().Exec_Look				(dt);
+	sight().Exec_Look(dt);
 }
 
 bool CAI_Stalker::bfCheckForNodeVisibility(u32 dwNodeID, bool bIfRayPick)
 {
-	return							(memory().visual().visible(dwNodeID,movement().m_head.current.yaw,ffGetFov()));
+	return							(memory().visual().visible(dwNodeID, movement().m_head.current.yaw, ffGetFov()));
 }
 
-bool CAI_Stalker::feel_touch_contact	(CObject *O)
+bool CAI_Stalker::feel_touch_contact(CObject* O)
 {
-	if ( !m_take_items_enabled && smart_cast<CInventoryItem*>(O) )
+	if (!m_take_items_enabled && smart_cast<CInventoryItem*>(O))
 		return						(false);
 
 	if (O == this)
-        return						(false);
+		return						(false);
 
 	if (!inherited::feel_touch_contact(O))
-        return						(false);
+		return						(false);
 
-	CGameObject						*game_object = smart_cast<CGameObject*>(O);
+	CGameObject* game_object = smart_cast<CGameObject*>(O);
 	if (!game_object)
-        return						(false);
+		return						(false);
 
 	return							(game_object->feel_touch_on_contact(this));
 }
 
-bool CAI_Stalker::feel_touch_on_contact	(CObject *O)
+bool CAI_Stalker::feel_touch_on_contact(CObject* O)
 {
-	VERIFY							(O != this);
+	VERIFY(O != this);
 
 	if ((O->spatial.type | STYPE_VISIBLEFORAI) != O->spatial.type)
-        return	(false);
+		return	(false);
 
 	return		(inherited::feel_touch_on_contact(O));
 }
 
-void CAI_Stalker::feel_touch_delete		(CObject* O)
+void CAI_Stalker::feel_touch_delete(CObject* O)
 {
 	ignored_touched_objects_type::iterator	i = std::find(m_ignored_touched_objects.begin(), m_ignored_touched_objects.end(), O);
-	if ( i == m_ignored_touched_objects.end() )
+	if (i == m_ignored_touched_objects.end())
 		return;
 
-	m_ignored_touched_objects.erase			( i );
+	m_ignored_touched_objects.erase(i);
 }

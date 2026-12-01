@@ -8,7 +8,7 @@ using namespace luabind;
 
 ESingleGameDifficulty g_SingleGameDifficulty = egdStalker;
 
-xr_token	difficulty_type_token						[ ]={
+xr_token	difficulty_type_token[] = {
 	{ "gd_novice",						egdNovice									},
 	{ "gd_stalker",						egdStalker									},
 	{ "gd_veteran",						egdVeteran									},
@@ -22,18 +22,18 @@ game_cl_Single::game_cl_Single()
 
 CUIGameCustom* game_cl_Single::createGameUI()
 {
-	CLASS_ID clsid			= CLSID_GAME_UI_SINGLE;
-	CUIGameSP*	pUIGame		= smart_cast<CUIGameSP*> ( NEW_INSTANCE ( clsid ) );
-	R_ASSERT				(pUIGame);
-	pUIGame->Load			();
-	pUIGame->SetClGame		(this);
-	pUIGame->Init			(0);
-	pUIGame->Init			(1);
-	pUIGame->Init			(2);
+	CLASS_ID clsid = CLSID_GAME_UI_SINGLE;
+	CUIGameSP* pUIGame = smart_cast<CUIGameSP*> (NEW_INSTANCE(clsid));
+	R_ASSERT(pUIGame);
+	pUIGame->Load();
+	pUIGame->SetClGame(this);
+	pUIGame->Init(0);
+	pUIGame->Init(1);
+	pUIGame->Init(2);
 	return					pUIGame;
 }
 
-char*	game_cl_Single::getTeamSection(int Team)
+char* game_cl_Single::getTeamSection(int Team)
 {
 	return NULL;
 };
@@ -46,7 +46,7 @@ void game_cl_Single::OnDifficultyChanged()
 #include "ai_space.h"
 #include "alife_simulator.h"
 #include "alife_time_manager.h"
-ALife::_TIME_ID game_cl_Single::GetGameTime		()
+ALife::_TIME_ID game_cl_Single::GetGameTime()
 {
 	if (ai().get_alife() && ai().alife().initialized())
 		return(ai().alife().time_manager().game_time());
@@ -54,7 +54,7 @@ ALife::_TIME_ID game_cl_Single::GetGameTime		()
 		return(inherited::GetGameTime());
 }
 
-ALife::_TIME_ID game_cl_Single::GetStartGameTime	()
+ALife::_TIME_ID game_cl_Single::GetStartGameTime()
 {
 	if (ai().get_alife() && ai().alife().initialized())
 		return(ai().alife().time_manager().start_game_time());
@@ -62,7 +62,7 @@ ALife::_TIME_ID game_cl_Single::GetStartGameTime	()
 		return(inherited::GetStartGameTime());
 }
 
-float game_cl_Single::GetGameTimeFactor		()
+float game_cl_Single::GetGameTimeFactor()
 {
 	if (ai().get_alife() && ai().alife().initialized())
 		return(ai().alife().time_manager().time_factor());
@@ -75,7 +75,7 @@ void game_cl_Single::SetGameTimeFactor(const float fTimeFactor)
 	Level().Server->game->SetGameTimeFactor(fTimeFactor);
 }
 
-ALife::_TIME_ID game_cl_Single::GetEnvironmentGameTime	()
+ALife::_TIME_ID game_cl_Single::GetEnvironmentGameTime()
 {
 	if (ai().get_alife() && ai().alife().initialized())
 		return	(ai().alife().time_manager().game_time());
@@ -83,7 +83,7 @@ ALife::_TIME_ID game_cl_Single::GetEnvironmentGameTime	()
 		return	(inherited::GetEnvironmentGameTime());
 }
 
-float game_cl_Single::GetEnvironmentGameTimeFactor		()
+float game_cl_Single::GetEnvironmentGameTimeFactor()
 {
 	if (ai().get_alife() && ai().alife().initialized())
 		return	(ai().alife().time_manager().time_factor());
@@ -91,7 +91,7 @@ float game_cl_Single::GetEnvironmentGameTimeFactor		()
 		return	(inherited::GetEnvironmentGameTimeFactor());
 }
 
-void game_cl_Single::SetEnvironmentGameTimeFactor		(const float fTimeFactor)
+void game_cl_Single::SetEnvironmentGameTimeFactor(const float fTimeFactor)
 {
 	if (ai().get_alife() && ai().alife().initialized())
 		Level().Server->game->SetGameTimeFactor(fTimeFactor);
@@ -100,17 +100,17 @@ void game_cl_Single::SetEnvironmentGameTimeFactor		(const float fTimeFactor)
 }
 
 #pragma optimize("s",on)
-void CScriptGameDifficulty::script_register(lua_State *L)
+void CScriptGameDifficulty::script_register(lua_State* L)
 {
 	module(L)
 		[
 			class_<enum_exporter<ESingleGameDifficulty> >("game_difficulty")
-			.enum_("game_difficulty")
-			[
-				value("novice",				int(egdNovice			)),
-				value("stalker",			int(egdStalker			)),
-				value("veteran",			int(egdVeteran			)),
-				value("master",				int(egdMaster			))
-			]
+				.enum_("game_difficulty")
+				[
+					value("novice", int(egdNovice)),
+					value("stalker", int(egdStalker)),
+					value("veteran", int(egdVeteran)),
+					value("master", int(egdMaster))
+				]
 		];
 }

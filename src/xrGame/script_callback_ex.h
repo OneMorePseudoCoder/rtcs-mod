@@ -45,7 +45,6 @@ public:
 	CScriptCallbackEx() = default;
 	CScriptCallbackEx(const CScriptCallbackEx& callback)
 	{
-
 		clear();
 		*this = callback;
 	}

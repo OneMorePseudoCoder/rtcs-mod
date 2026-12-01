@@ -4,7 +4,6 @@
 
 using namespace nv;
 
-
 /// Normalize basis vectors.
 void Basis::normalize(float epsilon /*= NV_EPSILON*/)
 {
@@ -12,7 +11,6 @@ void Basis::normalize(float epsilon /*= NV_EPSILON*/)
 	tangent = ::normalize(tangent, epsilon);
 	bitangent = ::normalize(bitangent, epsilon);
 }
-
 
 /// Gram-Schmidt orthogonalization.
 /// @note Works only if the vectors are close to orthogonal.
@@ -32,15 +30,14 @@ void Basis::orthonormalize(float epsilon /*= NV_EPSILON*/)
 	bitangent = ::normalize(bitangent, epsilon);
 }
 
-
-/// Robust orthonormalization. 
+/// Robust orthonormalization.
 /// Returns an orthonormal basis even when the original is degenerate.
 void Basis::robustOrthonormalize(float epsilon /*= NV_EPSILON*/)
 {
 	if (length(normal) < epsilon)
 	{
 		normal = cross(tangent, bitangent);
-		
+
 		if (length(normal) < epsilon)
 		{
 			tangent = Vector3(1, 0, 0);
@@ -50,10 +47,10 @@ void Basis::robustOrthonormalize(float epsilon /*= NV_EPSILON*/)
 		}
 	}
 	normal = ::normalize(normal, epsilon);
-	
+
 	tangent -= normal * dot(normal, tangent);
 	bitangent -= normal * dot(normal, bitangent);
-	
+
 	if (length(tangent) < epsilon)
 	{
 		if (length(bitangent) < epsilon)
@@ -70,7 +67,7 @@ void Basis::robustOrthonormalize(float epsilon /*= NV_EPSILON*/)
 	{
 		tangent = ::normalize(tangent, epsilon);
 		bitangent -= tangent * dot(tangent, bitangent);
-		
+
 		if (length(bitangent) < epsilon)
 		{
 			bitangent = cross(tangent, normal);
@@ -81,7 +78,7 @@ void Basis::robustOrthonormalize(float epsilon /*= NV_EPSILON*/)
 			tangent = ::normalize(tangent, epsilon);
 		}
 	}
-	
+
 	// Check vector lengths.
 	nvCheck(isNormalized(normal, epsilon));
 	nvCheck(isNormalized(tangent, epsilon));
@@ -96,7 +93,6 @@ void Basis::robustOrthonormalize(float epsilon /*= NV_EPSILON*/)
 	const float det = dot(cross(normal, tangent), bitangent);
 	nvCheck(equal(det, 1.0f, epsilon) || equal(det, -1.0f, epsilon));
 }
-
 
 /// Build an arbitrary frame for the given direction.
 void Basis::buildFrameForDirection(Vector3::Arg d)
@@ -125,8 +121,6 @@ void Basis::buildFrameForDirection(Vector3::Arg d)
 	bitangent = cross(normal, tangent);
 }
 
-
-
 /*
 /// Transform by this basis. (From this basis to object space).
 Vector3 Basis::transform(Vector3::Arg v) const
@@ -149,7 +143,7 @@ Vector3 Basis::transformI(Vector3::Arg v) const
 {
 	const float det = determinant();
 	nvCheck(!equalf(det, 0.0f));
-	
+
 	const float idet = 1.0f / det;
 
 	// Rows of the inverse matrix.
@@ -167,7 +161,5 @@ Vector3 Basis::transformI(Vector3::Arg v) const
 	r2.z =  (tangent.x() * bitangent.y() - tangent.y() * bitangent.x()) * idet;
 
 	return Vector3(dot(v, r0), dot(v, r1), dot(v, r2));
-}	
+}
 */
-
-

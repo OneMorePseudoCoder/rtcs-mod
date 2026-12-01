@@ -5,13 +5,13 @@
 
 ICollidable::ICollidable()
 {
-    collidable.model = NULL;
-    ISpatial* self = dynamic_cast<ISpatial*> (this);
-    if (self)
-        self->spatial.type |= STYPE_COLLIDEABLE;
+	collidable.model = NULL;
+	ISpatial* self = dynamic_cast<ISpatial*> (this);
+	if (self)
+		self->spatial.type |= STYPE_COLLIDEABLE;
 };
 
 ICollidable::~ICollidable()
 {
-    xr_delete(collidable.model);
+	xr_delete(collidable.model);
 };

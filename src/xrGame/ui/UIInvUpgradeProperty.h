@@ -13,10 +13,12 @@
 #include "inventory_item.h"
 #include "inventory_upgrade_property.h"
 
-namespace inventory { namespace upgrade {
-	class Upgrade;
-	class Property;
-} } // namespace upgrade, inventory
+namespace inventory {
+	namespace upgrade {
+		class Upgrade;
+		class Property;
+	}
+} // namespace upgrade, inventory
 
 class UIProperty : public CUIWindow
 {
@@ -30,21 +32,20 @@ private:
 protected:
 	shared_str		m_property_id;
 
-	CUIStatic*		m_ui_icon;
-	CUITextWnd*		m_ui_text;
+	CUIStatic* m_ui_icon;
+	CUITextWnd* m_ui_text;
 	string256		m_text;
 
 public:
-					UIProperty();
+	UIProperty();
 	virtual			~UIProperty();
-		void		init_from_xml( CUIXml& ui_xml );
-		bool		init_property( shared_str const& property_id );
-	Property_type*	get_property();
+	void		init_from_xml(CUIXml& ui_xml);
+	bool		init_property(shared_str const& property_id);
+	Property_type* get_property();
 
-		bool		read_value_from_section( LPCSTR section, LPCSTR param, float& result );
-		bool		compute_value( ItemUpgrades_type const& item_upgrades );
-		bool		show_result( LPCSTR values );
-
+	bool		read_value_from_section(LPCSTR section, LPCSTR param, float& result);
+	bool		compute_value(ItemUpgrades_type const& item_upgrades);
+	bool		show_result(LPCSTR values);
 }; // class UIProperty
 
 // =========================================================================================
@@ -60,19 +61,18 @@ private:
 protected:
 	Properties_type		m_properties_ui;
 	ItemUpgrades_type	m_temp_upgrade_vector;
-	CUIStatic*			m_Upgr_line;
+	CUIStatic* m_Upgr_line;
 
 public:
-					UIInvUpgPropertiesWnd();
+	UIInvUpgPropertiesWnd();
 	virtual			~UIInvUpgPropertiesWnd();
-		void		init_from_xml( LPCSTR xml_name );
-		
-		void		set_upgrade_info( Upgrade_type& upgrade );
-		void		set_item_info( CInventoryItem& item );
+	void		init_from_xml(LPCSTR xml_name);
+
+	void		set_upgrade_info(Upgrade_type& upgrade);
+	void		set_item_info(CInventoryItem& item);
 
 protected:
-		void		set_info( ItemUpgrades_type const& item_upgrades );
-
+	void		set_info(ItemUpgrades_type const& item_upgrades);
 }; // class UIInvUpgPropertiesWnd
 
 #endif // UI_INVENTORY_UPGRADE_PROPERTY_H_INCLUDED

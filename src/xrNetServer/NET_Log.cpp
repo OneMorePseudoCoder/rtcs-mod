@@ -66,10 +66,9 @@ INetLog::INetLog(LPCSTR sFileName, u32 dwStartTime)
 	m_pLogFile = NULL;
 	m_pLogFile = fopen(sFileName, "wb");
 	m_dwStartTime = 0;//dwStartTime;
-
 }
 
-INetLog::~INetLog() 
+INetLog::~INetLog()
 {
 	FlushLog();
 	if (m_pLogFile) fclose(m_pLogFile);
@@ -80,10 +79,10 @@ void	INetLog::FlushLog()
 {
 	if (m_pLogFile)
 	{
-		for(xr_vector<SLogPacket>::iterator it = m_aLogPackets.begin(); it != m_aLogPackets.end(); it++)
+		for (xr_vector<SLogPacket>::iterator it = m_aLogPackets.begin(); it != m_aLogPackets.end(); it++)
 		{
 			SLogPacket* pLPacket = &(*it);
-			if (pLPacket->m_u16Type >= sizeof(PacketName)/sizeof(PacketName[0]))
+			if (pLPacket->m_u16Type >= sizeof(PacketName) / sizeof(PacketName[0]))
 				fprintf(m_pLogFile, "%s %10u %10u %10u\n", pLPacket->m_bIsIn ? "In:" : "Out:", pLPacket->m_u32Time, pLPacket->m_u16Type, pLPacket->m_u32Size);
 			else
 				fprintf(m_pLogFile, "%s %10u %10s %10u\n", pLPacket->m_bIsIn ? "In:" : "Out:", pLPacket->m_u32Time, PacketName[pLPacket->m_u16Type], pLPacket->m_u32Size);
@@ -98,9 +97,9 @@ void		INetLog::LogPacket(u32 Time, NET_Packet* pPacket, bool IsIn)
 	if (!pPacket) return;
 
 	m_cs.Enter();
-	
+
 	SLogPacket NewPacket;
-	
+
 	NewPacket.m_u16Type = *((u16*)&pPacket->B.data);
 	NewPacket.m_u32Size = pPacket->B.count;
 	NewPacket.m_u32Time = Time - m_dwStartTime;
@@ -119,7 +118,7 @@ void		INetLog::LogData(u32 Time, void* data, u32 size, bool IsIn)
 	m_cs.Enter();
 
 	SLogPacket NewPacket;
-	
+
 	NewPacket.m_u16Type = *((u16*)data);
 	NewPacket.m_u32Size = size;
 	NewPacket.m_u32Time = Time - m_dwStartTime;

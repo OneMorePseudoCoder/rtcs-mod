@@ -13,9 +13,9 @@ VertexCache::~VertexCache()
 	entries.clear();
 }
 
-int VertexCache::At	(int index)
+int VertexCache::At(int index)
 {
-  return entries[index];
+	return entries[index];
 }
 
 void VertexCache::Set(int index, int value)

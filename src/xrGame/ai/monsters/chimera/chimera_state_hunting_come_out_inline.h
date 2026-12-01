@@ -7,10 +7,9 @@
 #define CStateChimeraHuntingMoveToCoverAbstract CStateChimeraHuntingMoveToCover<_Object>
 
 TEMPLATE_SPECIALIZATION
-CStateChimeraHuntingMoveToCoverAbstract::CStateChimeraHuntingMoveToCover(_Object *obj) : inherited(obj)
+CStateChimeraHuntingMoveToCoverAbstract::CStateChimeraHuntingMoveToCover(_Object* obj) : inherited(obj)
 {
 }
-
 
 TEMPLATE_SPECIALIZATION
 bool CStateChimeraHuntingMoveToCoverAbstract::check_start_conditions()
@@ -31,7 +30,6 @@ void CStateChimeraHuntingMoveToCoverAbstract::reselect_state()
 	else if (prev_substate == eStateMoveToCover)	select_state(eStateComeOut);
 	else											select_state(eStateMoveToCover);
 }
-
 
 #undef TEMPLATE_SPECIALIZATION
 #undef CStateChimeraHuntingMoveToCoverAbstract

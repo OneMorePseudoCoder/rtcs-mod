@@ -23,18 +23,17 @@ void CBackend::DestroyDebugDraw()
 
 void CBackend::dbg_DP(D3DPRIMITIVETYPE pt, ref_geom geom, u32 vBase, u32 pc)
 {
-	RCache.set_Geometry		(geom);
-	RCache.Render			(pt,vBase,pc);
+	RCache.set_Geometry(geom);
+	RCache.Render(pt, vBase, pc);
 }
 
 void CBackend::dbg_DIP(D3DPRIMITIVETYPE pt, ref_geom geom, u32 baseV, u32 startV, u32 countV, u32 startI, u32 PC)
 {
-	RCache.set_Geometry		(geom);
-	RCache.Render			(pt,baseV,startV,countV,startI,PC);
+	RCache.set_Geometry(geom);
+	RCache.Render(pt, baseV, startV, countV, startI, PC);
 }
 
-
-void CBackend::dbg_Draw			(D3DPRIMITIVETYPE T, FVF::L* pVerts, int vcnt, u16* pIdx, int pcnt)
+void CBackend::dbg_Draw(D3DPRIMITIVETYPE T, FVF::L* pVerts, int vcnt, u16* pIdx, int pcnt)
 {
 #if defined(USE_DX10) || defined(USE_DX11)
 	u32 vBase;
@@ -61,15 +60,15 @@ void CBackend::dbg_Draw			(D3DPRIMITIVETYPE T, FVF::L* pVerts, int vcnt, u16* pI
 	set_Stencil(FALSE);
 	Render(T, vBase, 0, vcnt, iBase, pcnt);
 #else	//	USE_DX10
-	OnFrameEnd					();
-	CHK_DX(HW.pDevice->SetFVF	(FVF::F_L));
+	OnFrameEnd();
+	CHK_DX(HW.pDevice->SetFVF(FVF::F_L));
 	CHK_DX(HW.pDevice->DrawIndexedPrimitiveUP(T, 0, vcnt, pcnt,
 		pIdx, D3DFMT_INDEX16,
 		pVerts, sizeof(FVF::L)
-		));
+	));
 #endif	//	USE_DX10
 }
-void CBackend::dbg_Draw			(D3DPRIMITIVETYPE T, FVF::L* pVerts, int pcnt)
+void CBackend::dbg_Draw(D3DPRIMITIVETYPE T, FVF::L* pVerts, int pcnt)
 {
 #if defined(USE_DX10) || defined(USE_DX11)
 	u32 vBase;
@@ -88,45 +87,45 @@ void CBackend::dbg_Draw			(D3DPRIMITIVETYPE T, FVF::L* pVerts, int pcnt)
 	set_Stencil(FALSE);
 	Render(T, vBase, pcnt);
 #else	//	USE_DX10
-	OnFrameEnd					();
-	CHK_DX(HW.pDevice->SetFVF	(FVF::F_L));
-	CHK_DX(HW.pDevice->DrawPrimitiveUP(T, pcnt, pVerts, sizeof(FVF::L)	));
+	OnFrameEnd();
+	CHK_DX(HW.pDevice->SetFVF(FVF::F_L));
+	CHK_DX(HW.pDevice->DrawPrimitiveUP(T, pcnt, pVerts, sizeof(FVF::L)));
 #endif	//	USE_DX10
 }
 
 #define RGBA_GETALPHA(rgb)      ((rgb) >> 24)
-void CBackend::dbg_DrawOBB		(Fmatrix& T, Fvector& half_dim, u32 C)
+void CBackend::dbg_DrawOBB(Fmatrix& T, Fvector& half_dim, u32 C)
 {
-	Fmatrix mL2W_Transform,mScaleTransform;
+	Fmatrix mL2W_Transform, mScaleTransform;
 
 	mScaleTransform.scale(half_dim);
-	mL2W_Transform.mul_43(T,mScaleTransform);
+	mL2W_Transform.mul_43(T, mScaleTransform);
 
 	FVF::L  aabb[8];
-	aabb[0].set( -1, -1, -1, C ); // 0
-	aabb[1].set( -1, +1, -1, C ); // 1
-	aabb[2].set( +1, +1, -1, C ); // 2
-	aabb[3].set( +1, -1, -1, C ); // 3
-	aabb[4].set( -1, -1, +1, C ); // 4
-	aabb[5].set( -1, +1, +1, C ); // 5
-	aabb[6].set( +1, +1, +1, C ); // 6
-	aabb[7].set( +1, -1, +1, C ); // 7
+	aabb[0].set(-1, -1, -1, C); // 0
+	aabb[1].set(-1, +1, -1, C); // 1
+	aabb[2].set(+1, +1, -1, C); // 2
+	aabb[3].set(+1, -1, -1, C); // 3
+	aabb[4].set(-1, -1, +1, C); // 4
+	aabb[5].set(-1, +1, +1, C); // 5
+	aabb[6].set(+1, +1, +1, C); // 6
+	aabb[7].set(+1, -1, +1, C); // 7
 
-	u16		aabb_id[12*2] = {
+	u16		aabb_id[12 * 2] = {
 		0,1,  1,2,  2,3,  3,0,  4,5,  5,6,  6,7,  7,4,  1,5,  2,6,  3,7,  0,4
 	};
-	set_xform_world	(mL2W_Transform);
-	dbg_Draw(D3DPT_LINELIST,aabb,8,aabb_id,12);
+	set_xform_world(mL2W_Transform);
+	dbg_Draw(D3DPT_LINELIST, aabb, 8, aabb_id, 12);
 }
-void CBackend::dbg_DrawTRI	(Fmatrix& T, Fvector& p1, Fvector& p2, Fvector& p3, u32 C)
+void CBackend::dbg_DrawTRI(Fmatrix& T, Fvector& p1, Fvector& p2, Fvector& p3, u32 C)
 {
 	FVF::L	tri[3];
 	tri[0].p = p1; tri[0].color = C;
 	tri[1].p = p2; tri[1].color = C;
 	tri[2].p = p3; tri[2].color = C;
 
-	set_xform_world	(T);
-	dbg_Draw(D3DPT_TRIANGLESTRIP,tri,1);
+	set_xform_world(T);
+	dbg_Draw(D3DPT_TRIANGLESTRIP, tri, 1);
 }
 void CBackend::dbg_DrawLINE(Fmatrix& T, Fvector& p1, Fvector& p2, u32 C)
 {
@@ -134,8 +133,8 @@ void CBackend::dbg_DrawLINE(Fmatrix& T, Fvector& p1, Fvector& p2, u32 C)
 	line[0].p = p1; line[0].color = C;
 	line[1].p = p2; line[1].color = C;
 
-	set_xform_world	(T);
-	dbg_Draw(D3DPT_LINELIST,line,1);
+	set_xform_world(T);
+	dbg_Draw(D3DPT_LINELIST, line, 1);
 }
 void CBackend::dbg_DrawEllipse(Fmatrix& T, u32 C)
 {
@@ -180,7 +179,7 @@ void CBackend::dbg_DrawEllipse(Fmatrix& T, u32 C)
 			0.3536f,-0.1464f,-0.9239f,  0.3827f,0.0000f,-0.9239f,  0.3536f,0.1464f,-0.9239f,
 			0.2706f,0.2706f,-0.9239f,  0.1464f,0.3536f,-0.9239f,  0.0000f,0.0000f,-1.0000f
 	};
-	u16 gFaces[224*3] =
+	u16 gFaces[224 * 3] =
 	{
 		0,1,2, 0,2,3, 0,3,4, 0,4,5, 0,5,6, 0,6,7, 0,7,8, 0,8,9, 0,9,10,
 			0,10,11, 0,11,12, 0,12,13, 0,13,14, 0,14,15, 0,15,16, 0,16,1, 1,17,18, 1,18,2,
@@ -209,21 +208,20 @@ void CBackend::dbg_DrawEllipse(Fmatrix& T, u32 C)
 			113,106,105, 113,107,106, 113,108,107, 113,109,108, 113,110,109, 113,111,110, 113,112,111, 113,97,112
 	};
 
-	const int vcnt = sizeof(gVertices)/(sizeof(float)*3);
+	const int vcnt = sizeof(gVertices) / (sizeof(float) * 3);
 	FVF::L  verts[vcnt];
-	for (int i=0; i<vcnt; i++) {
-		int k=i*3;
-		verts[i].set(gVertices[k],gVertices[k+1],gVertices[k+2],C);
+	for (int i = 0; i < vcnt; i++) {
+		int k = i * 3;
+		verts[i].set(gVertices[k], gVertices[k + 1], gVertices[k + 2], C);
 	}
 
-	set_xform_world				(T);
+	set_xform_world(T);
 
 #if defined(USE_DX10) || defined(USE_DX11)
 
 #else	//	USE_DX10
-	HW.pDevice->SetRenderState	(D3DRS_FILLMODE, D3DFILL_WIREFRAME);
-	dbg_Draw(D3DPT_TRIANGLELIST,verts,vcnt,gFaces,224);
-	HW.pDevice->SetRenderState	(D3DRS_FILLMODE, D3DFILL_SOLID);
+	HW.pDevice->SetRenderState(D3DRS_FILLMODE, D3DFILL_WIREFRAME);
+	dbg_Draw(D3DPT_TRIANGLELIST, verts, vcnt, gFaces, 224);
+	HW.pDevice->SetRenderState(D3DRS_FILLMODE, D3DFILL_SOLID);
 #endif	//	USE_DX10
 }
-

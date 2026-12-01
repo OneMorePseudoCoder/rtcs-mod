@@ -10,7 +10,7 @@
 /***
 *
 * int _cpuid (_p_info *pinfo)
-* 
+*
 * Entry:
 *
 *   pinfo: pointer to _p_info, NULL is not allowed!
@@ -38,8 +38,8 @@ DWORD countSetBits(ULONG_PTR bitMask)
 
 #undef _CPUID_DEBUG
 
-int _cpuid ( _processor_info *pinfo )
-{	
+int _cpuid(_processor_info* pinfo)
+{
 	ZeroMemory(pinfo, sizeof(_processor_info));
 
 	std::bitset<32> f_1_ECX;

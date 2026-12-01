@@ -52,7 +52,7 @@ struct ViewPortRT
 #endif
 
 //////////////////////////////////////////////////////////////////////////
-class		CRT		:	public xr_resource_named	{
+class		CRT : public xr_resource_named {
 public:
 	CRT();
 	~CRT();
@@ -64,7 +64,6 @@ private:
 public:
 	ViewPort					vpStored;
 	bool						isTwoViewPorts;
-
 
 	ID3DTexture2D* temp;
 	ID3DDepthStencilView* pZRT;
@@ -91,16 +90,16 @@ public:
 	void	destroy();
 	void	reset_begin();
 	void	reset_end();
-	IC BOOL	valid()	{ return !!pTexture; }
+	IC BOOL	valid() { return !!pTexture; }
 public:
-	ID3DTexture2D*			pSurface;
-	ID3DRenderTargetView*	pRT;
+	ID3DTexture2D* pSurface;
+	ID3DRenderTargetView* pRT;
 
 	ref_texture				pTexture;
 	D3DFORMAT				fmt;
 	u64						_order;
 };
-struct 		resptrcode_crt	: public resptr_base<CRT>
+struct 		resptrcode_crt : public resptr_base<CRT>
 {
 #ifdef USE_DX11
 	void create(LPCSTR Name, xr_vector<RtCreationParams>& vp_params, D3DFORMAT f, u32 SampleCount = 1, bool useUAV = false);
@@ -143,9 +142,8 @@ struct 		resptrcode_crt	: public resptr_base<CRT>
 #else
 	void				create(LPCSTR Name, u32 w, u32 h, D3DFORMAT f, u32 SampleCount = 1);
 #endif
-	void				destroy			()	{ _set(NULL);		}
+	void				destroy() { _set(NULL); }
 };
-typedef	resptr_core<CRT,resptrcode_crt>		ref_rt;
-
+typedef	resptr_core<CRT, resptrcode_crt>		ref_rt;
 
 #endif // SH_RT_H

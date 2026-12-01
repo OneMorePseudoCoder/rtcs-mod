@@ -1,7 +1,6 @@
 #pragma once
 #include <atomic>
 
-
 #ifdef CONFIG_PROFILE_LOCKS
 typedef void (*add_profile_portion_callback)(LPCSTR id, const u64& time);
 void XRCORE_API set_add_profile_portion(add_profile_portion_callback callback);
@@ -12,30 +11,30 @@ void XRCORE_API set_add_profile_portion(add_profile_portion_callback callback);
 
 class XRCORE_API xrCriticalSection
 {
-    struct LockImpl* impl;
+	struct LockImpl* impl;
 public:
 #ifdef CONFIG_PROFILE_LOCKS
-    Lock(const char* id);
+	Lock(const char* id);
 #else
-    xrCriticalSection();
+	xrCriticalSection();
 #endif
-    ~xrCriticalSection();
+	~xrCriticalSection();
 
 #ifdef CONFIG_PROFILE_LOCKS
-    void Enter();
+	void Enter();
 #else
-    void Enter();
+	void Enter();
 #endif
 
-    bool TryEnter();
+	bool TryEnter();
 
-    void Leave();
+	void Leave();
 
-    bool IsLocked() const { return !!lockCounter; }
+	bool IsLocked() const { return !!lockCounter; }
 
 private:
-    std::atomic_int lockCounter;
+	std::atomic_int lockCounter;
 #ifdef CONFIG_PROFILE_LOCKS
-    const char* id;
+	const char* id;
 #endif
 };

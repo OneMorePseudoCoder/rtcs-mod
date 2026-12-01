@@ -12,11 +12,9 @@ class CPolterTele;
 
 //////////////////////////////////////////////////////////////////////////
 
-
-class CPoltergeist :	public CBaseMonster ,
-						public CTelekinesis,
-						public CEnergyHolder {
-	
+class CPoltergeist : public CBaseMonster,
+	public CTelekinesis,
+	public CEnergyHolder {
 	typedef		CBaseMonster	inherited;
 	typedef		CEnergyHolder	Energy;
 
@@ -28,15 +26,14 @@ class CPoltergeist :	public CBaseMonster ,
 
 	SMotionVel				invisible_vel;
 
-
-	CPolterSpecialAbility	*m_flame;
-	CPolterSpecialAbility	*m_tele;
+	CPolterSpecialAbility* m_flame;
+	CPolterSpecialAbility* m_tele;
 
 	bool					m_actor_ignore;
 
 	TTime					m_last_detection_time;
 	Fvector					m_last_actor_pos;
-	char const*				m_detection_pp_effector_name;
+	char const* m_detection_pp_effector_name;
 	u32						m_detection_pp_type_index;
 	float					m_detection_near_range_factor;
 	float					m_detection_far_range_factor;
@@ -51,104 +48,100 @@ public:
 	bool					m_detect_without_sight;
 
 public:
-					CPoltergeist		();
-	virtual			~CPoltergeist		();	
+	CPoltergeist();
+	virtual			~CPoltergeist();
 
-	virtual void	Load				(LPCSTR section);
-	virtual void	reload				(LPCSTR section);
-	virtual void	reinit				();
+	virtual void	Load(LPCSTR section);
+	virtual void	reload(LPCSTR section);
+	virtual void	reinit();
 
-	virtual BOOL	net_Spawn			(CSE_Abstract* DC);
-	virtual void	net_Destroy			();
-	virtual void	net_Relcase			(CObject *O);
+	virtual BOOL	net_Spawn(CSE_Abstract* DC);
+	virtual void	net_Destroy();
+	virtual void	net_Relcase(CObject* O);
 
-	virtual void	UpdateCL			();
-	virtual	void	shedule_Update		(u32 dt);
+	virtual void	UpdateCL();
+	virtual	void	shedule_Update(u32 dt);
 
-			void	set_actor_ignore	(bool const actor_ignore) { m_actor_ignore = actor_ignore; }
-			bool	get_actor_ignore	() const { return m_actor_ignore; }
+	void	set_actor_ignore(bool const actor_ignore) { m_actor_ignore = actor_ignore; }
+	bool	get_actor_ignore() const { return m_actor_ignore; }
 
-	virtual void	Die					(CObject* who);
+	virtual void	Die(CObject* who);
 
-	virtual CMovementManager *create_movement_manager();
-	
-	virtual void	ForceFinalAnimation	();
+	virtual CMovementManager* create_movement_manager();
 
-	virtual	void	on_activate			();
-	virtual	void	on_deactivate		();
-	virtual	void	Hit					(SHit* pHDS);
-	virtual	char*	get_monster_class_name () { return "poltergeist"; }
+	virtual void	ForceFinalAnimation();
 
-			bool	detected_enemy		();
-			float	get_fly_around_distance	() const { return m_fly_around_distance; }
-			float	get_fly_around_change_direction_time() const { return m_fly_around_change_direction_time; }
+	virtual	void	on_activate();
+	virtual	void	on_deactivate();
+	virtual	void	Hit(SHit* pHDS);
+	virtual	char* get_monster_class_name() { return "poltergeist"; }
 
-	virtual	void	renderable_Render	();
+	bool	detected_enemy();
+	float	get_fly_around_distance() const { return m_fly_around_distance; }
+	float	get_fly_around_change_direction_time() const { return m_fly_around_change_direction_time; }
 
-	IC		CPolterSpecialAbility		*ability() {return (m_flame ? m_flame : m_tele);}
-	
-	
+	virtual	void	renderable_Render();
 
-	IC		bool	is_hidden			() {return state_invisible;}
+	IC		CPolterSpecialAbility* ability() { return (m_flame ? m_flame : m_tele); }
 
-	
+	IC		bool	is_hidden() { return state_invisible; }
+
 	// Poltergeist ability
-			void	PhysicalImpulse		(const Fvector &position);
-			void	StrangeSounds		(const Fvector &position);
-			
-			ref_sound m_strange_sound;
-	
+	void	PhysicalImpulse(const Fvector& position);
+	void	StrangeSounds(const Fvector& position);
+
+	ref_sound m_strange_sound;
+
 	// Movement
-			Fvector m_current_position;		// Позиция на ноде
+	Fvector m_current_position;		// Позиция на ноде
 
 	// Dynamic Height
-			u32		time_height_updated;
-			float	target_height;
+	u32		time_height_updated;
+	float	target_height;
 
-			void	UpdateHeight			();
+	void	UpdateHeight();
 
-	// Invisibility 
+	// Invisibility
 
-			void	EnableHide				(){m_disable_hide = false;}
-			void	DisableHide				(){m_disable_hide = true;}
+	void	EnableHide() { m_disable_hide = false; }
+	void	DisableHide() { m_disable_hide = true; }
 
 public:
-	virtual bool	run_home_point_when_enemy_inaccessible () const { return false; }
-	
+	virtual bool	run_home_point_when_enemy_inaccessible() const { return false; }
+
 private:
-			void	Hide					();
-			void	Show					();
+	void	Hide();
+	void	Show();
 
-			float	m_height_change_velocity;
-			u32		m_height_change_min_time;
-			u32		m_height_change_max_time;
-			float	m_height_min;
-			float	m_height_max;
-			
-			float	m_fly_around_level;
-			float	m_fly_around_distance;
-			float	m_fly_around_change_direction_time;
+	float	m_height_change_velocity;
+	u32		m_height_change_min_time;
+	u32		m_height_change_max_time;
+	float	m_height_min;
+	float	m_height_max;
 
-			float	get_current_detection_level			() const { return m_current_detection_level; }
-			bool	check_work_condition				() const;
-			void    remove_pp_effector					();
-			void	update_detection					();
+	float	m_fly_around_level;
+	float	m_fly_around_distance;
+	float	m_fly_around_change_direction_time;
 
-			float	get_detection_near_range_factor		();
-			float	get_detection_far_range_factor		();
-			float	get_detection_loose_speed			();
-			float	get_detection_far_range				();
-			float	get_detection_speed_factor			();
-			float	get_detection_success_level			();
-			float   xr_stdcall get_post_process_factor	() const;
+	float	get_current_detection_level() const { return m_current_detection_level; }
+	bool	check_work_condition() const;
+	void    remove_pp_effector();
+	void	update_detection();
+
+	float	get_detection_near_range_factor();
+	float	get_detection_far_range_factor();
+	float	get_detection_loose_speed();
+	float	get_detection_far_range();
+	float	get_detection_speed_factor();
+	float	get_detection_success_level();
+	float   xr_stdcall get_post_process_factor() const;
 
 public:
 #ifdef DEBUG
-			virtual CBaseMonster::SDebugInfo show_debug_info();
+	virtual CBaseMonster::SDebugInfo show_debug_info();
 #endif
-	
 
-			friend class CPolterFlame;
+	friend class CPolterFlame;
 	DECLARE_SCRIPT_REGISTER_FUNCTION
 };
 
@@ -156,15 +149,13 @@ add_to_type_list(CPoltergeist)
 #undef script_type_list
 #define script_type_list save_type_list(CPoltergeist)
 
-
 //////////////////////////////////////////////////////////////////////////
 // Interface
 //////////////////////////////////////////////////////////////////////////
 
 class CPolterSpecialAbility {
-
-	CParticlesObject	*m_particles_object;
-	CParticlesObject	*m_particles_object_electro;
+	CParticlesObject* m_particles_object;
+	CParticlesObject* m_particles_object_electro;
 
 	LPCSTR				m_particles_hidden;
 	LPCSTR				m_particles_damage;
@@ -175,29 +166,26 @@ class CPolterSpecialAbility {
 	u32					m_last_hit_frame;
 
 protected:
-	CPoltergeist		*m_object;	
+	CPoltergeist* m_object;
 
-public:			
-					CPolterSpecialAbility		(CPoltergeist *polter);
-	virtual			~CPolterSpecialAbility		();
+public:
+	CPolterSpecialAbility(CPoltergeist* polter);
+	virtual			~CPolterSpecialAbility();
 
-	virtual void	load						(LPCSTR section);
-	virtual void	update_schedule				();
-	virtual void	update_frame				();
-	virtual void	on_hide						();
-	virtual void	on_show						();
-	virtual void	on_destroy					(){}
-	virtual void	on_die						();
-	virtual void	on_hit						(SHit* pHDS);
+	virtual void	load(LPCSTR section);
+	virtual void	update_schedule();
+	virtual void	update_frame();
+	virtual void	on_hide();
+	virtual void	on_show();
+	virtual void	on_destroy() {}
+	virtual void	on_die();
+	virtual void	on_hit(SHit* pHDS);
 };
-
-
 
 //////////////////////////////////////////////////////////////////////////
 // Flame
 //////////////////////////////////////////////////////////////////////////
 class CPolterFlame : public CPolterSpecialAbility {
-
 	typedef CPolterSpecialAbility inherited;
 
 	ref_sound				m_sound;
@@ -223,12 +211,11 @@ class CPolterFlame : public CPolterSpecialAbility {
 
 	float					m_pmt_aura_radius;
 
-	
 	// Scanner
 	float					m_scan_radius;
 	u32						m_scan_delay_min;
 	u32						m_scan_delay_max;
-	
+
 	SPPInfo					m_scan_effector_info;
 	float					m_scan_effector_time;
 	float					m_scan_effector_time_attack;
@@ -238,46 +225,42 @@ class CPolterFlame : public CPolterSpecialAbility {
 	bool					m_state_scanning;
 	u32						m_scan_next_time;
 
-
 	enum EFlameState {
 		ePrepare,
 		eFire,
 		eStop
 	};
 
-
 public:
 	struct SFlameElement {
-		const CObject		*target_object;
+		const CObject* target_object;
 		Fvector				position;
 		Fvector				target_dir;
 		u32					time_started;
 		ref_sound			sound;
-		CParticlesObject	*particles_object;
+		CParticlesObject* particles_object;
 		EFlameState			state;
 		u32					time_last_hit;
 	};
 
-
 private:
-	DEFINE_VECTOR			(SFlameElement*, FLAME_ELEMS_VEC, FLAME_ELEMS_IT);
+	DEFINE_VECTOR(SFlameElement*, FLAME_ELEMS_VEC, FLAME_ELEMS_IT);
 	FLAME_ELEMS_VEC			m_flames;
 
-public:	
-					CPolterFlame				(CPoltergeist *polter);
-	virtual			~CPolterFlame				();
+public:
+	CPolterFlame(CPoltergeist* polter);
+	virtual			~CPolterFlame();
 
-	virtual void	load						(LPCSTR section);
-	virtual void	update_schedule				();
-	virtual void	on_destroy					();
-	virtual void	on_die						();
+	virtual void	load(LPCSTR section);
+	virtual void	update_schedule();
+	virtual void	on_destroy();
+	virtual void	on_die();
 
 private:
-			void	select_state				(SFlameElement *elem, EFlameState state);
-			bool	get_valid_flame_position	(const CObject *target_object, Fvector &res_pos);
-			void	create_flame				(const CObject *target_object);
+	void	select_state(SFlameElement* elem, EFlameState state);
+	bool	get_valid_flame_position(const CObject* target_object, Fvector& res_pos);
+	void	create_flame(const CObject* target_object);
 };
-
 
 //////////////////////////////////////////////////////////////////////////
 // TELE
@@ -317,19 +300,18 @@ class CPolterTele : public CPolterSpecialAbility {
 	u32					m_time;
 	u32					m_time_next;
 
-public:	
-					CPolterTele						(CPoltergeist *polter);
-	virtual			~CPolterTele					();
+public:
+	CPolterTele(CPoltergeist* polter);
+	virtual			~CPolterTele();
 
-	virtual void	load							(LPCSTR section);
-	virtual void	update_schedule					();
-	virtual void	update_frame					();
+	virtual void	load(LPCSTR section);
+	virtual void	update_schedule();
+	virtual void	update_frame();
 
 private:
-			void	tele_find_objects				(xr_vector<CObject*> &objects, const Fvector &pos);
-			bool	tele_raise_objects				();
-			void	tele_fire_objects				();
+	void	tele_find_objects(xr_vector<CObject*>& objects, const Fvector& pos);
+	bool	tele_raise_objects();
+	void	tele_fire_objects();
 
-			bool	trace_object					(CObject *obj, const Fvector &target);
+	bool	trace_object(CObject* obj, const Fvector& target);
 };
-

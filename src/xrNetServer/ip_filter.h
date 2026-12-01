@@ -22,18 +22,17 @@ struct subnet_item
 	}
 };
 
-
 class ip_filter
 {
 	typedef xr_vector<subnet_item*> subnets_coll_t;
 	subnets_coll_t m_all_subnets;
 public:
-	ip_filter		();
-	~ip_filter		();
+	ip_filter();
+	~ip_filter();
 
-	u32		load			();
-	void	unload			();
-	bool	is_ip_present	(u32 ip_address);
+	u32		load();
+	void	unload();
+	bool	is_ip_present(u32 ip_address);
 };
 
 #endif //#ifndef NET_SERVER_IP_FILTER

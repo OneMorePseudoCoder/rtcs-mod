@@ -69,7 +69,6 @@ void calc_cam_diff_pos(Fmatrix item_transform, Fvector diff, Fvector& res)
 	cam_m.k.set(Device.vCameraDirection);
 	cam_m.c.set(Device.vCameraPosition);
 
-
 	Fvector							res1;
 	cam_m.transform_dir(res1, diff);
 
@@ -209,7 +208,6 @@ void attachable_hud_item::debug_draw_firedeps()
 			render.draw_aabb(fd.vLastSP, 0.005f, 0.005f, 0.005f, D3DCOLOR_XRGB(0, 255, 0));
 	}
 }
-
 
 void player_hud::tune(Ivector _values)
 {
@@ -420,7 +418,6 @@ void hud_draw_adjust_mode()
 	case 9:
 		_text = "adjusting rot STEP";
 		break;
-
 	};
 	if (_text)
 	{

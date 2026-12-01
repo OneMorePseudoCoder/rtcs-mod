@@ -202,7 +202,6 @@ void CActor::IR_OnMouseWheel(int direction)
 
 	if (inventory().Action((direction > 0) ? (u16)kWPN_ZOOM_DEC : (u16)kWPN_ZOOM_INC, CMD_START)) return;
 
-
 	if (direction > 0)
 		OnNextWeaponSlot();
 	else
@@ -228,8 +227,6 @@ void CActor::IR_OnKeyboardRelease(int cmd)
 		}
 		else
 			if (inventory().Action((u16)cmd, CMD_STOP))		return;
-
-
 
 		switch (cmd)
 		{
@@ -306,14 +303,12 @@ void CActor::IR_OnKeyboardHold(int cmd)
 	{
 		if (!psActorFlags.test(AF_CROUCH_TOGGLE))
 			mstate_wishful |= mcCrouch;
-
 	}break;
 	}
 }
 
 void CActor::IR_OnMouseMove(int dx, int dy)
 {
-
 	if (hud_adj_mode)
 	{
 		g_player_hud->tune(Ivector().set(dx, dy, 0));
@@ -348,7 +343,6 @@ void CActor::IR_OnMouseMove(int dx, int dy)
 #include "HudItem.h"
 bool CActor::use_Holder(CHolderCustom* holder)
 {
-
 	if (m_holder) {
 		bool b = false;
 		CGameObject* holderGO = smart_cast<CGameObject*>(m_holder);
@@ -384,7 +378,7 @@ bool CActor::use_Holder(CHolderCustom* holder)
 			}
 		}
 
-		if (inventory().ActiveItem()) 
+		if (inventory().ActiveItem())
 		{
 			CHudItem* hi = smart_cast<CHudItem*>(inventory().ActiveItem());
 			if (hi)
@@ -571,7 +565,6 @@ float	CActor::GetLookFactor()
 {
 	if (m_input_external_handler)
 		return m_input_external_handler->mouse_scale_factor();
-
 
 	float factor = 1.f;
 

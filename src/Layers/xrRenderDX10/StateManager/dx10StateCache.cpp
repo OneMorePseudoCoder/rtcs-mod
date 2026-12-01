@@ -18,12 +18,12 @@ dx10StateCache<IDeviceState, StateDecs>
 ::~dx10StateCache()
 {
 	ClearStateArray();
-//	VERIFY(m_StateArray.empty());
+	//	VERIFY(m_StateArray.empty());
 }
 
 /*
 template <class IDeviceState, class StateDecs>
-void 
+void
 dx10StateCache<IDeviceState, StateDecs>
 ::FlushStates()
 {
@@ -32,11 +32,11 @@ dx10StateCache<IDeviceState, StateDecs>
 */
 
 template <class IDeviceState, class StateDecs>
-void 
+void
 dx10StateCache<IDeviceState, StateDecs>
 ::ClearStateArray()
 {
-	for (u32 i=0; i<m_StateArray.size(); ++i)
+	for (u32 i = 0; i < m_StateArray.size(); ++i)
 	{
 		_RELEASE(m_StateArray[i].m_pState);
 	}
@@ -45,11 +45,11 @@ dx10StateCache<IDeviceState, StateDecs>
 }
 
 template <>
-void 
+void
 dx10StateCache<ID3DRasterizerState, D3D_RASTERIZER_DESC>
-::CreateState( D3D_RASTERIZER_DESC desc, ID3DRasterizerState** ppIState )
+::CreateState(D3D_RASTERIZER_DESC desc, ID3DRasterizerState** ppIState)
 {
-	CHK_DX(HW.pDevice->CreateRasterizerState( &desc, ppIState));
+	CHK_DX(HW.pDevice->CreateRasterizerState(&desc, ppIState));
 
 	//	TODO: DX10: Remove this.
 #ifdef	DEBUG
@@ -58,11 +58,11 @@ dx10StateCache<ID3DRasterizerState, D3D_RASTERIZER_DESC>
 }
 
 template <>
-void 
+void
 dx10StateCache<ID3DDepthStencilState, D3D_DEPTH_STENCIL_DESC>
-::CreateState( D3D_DEPTH_STENCIL_DESC desc, ID3DDepthStencilState** ppIState )
+::CreateState(D3D_DEPTH_STENCIL_DESC desc, ID3DDepthStencilState** ppIState)
 {
-	CHK_DX(HW.pDevice->CreateDepthStencilState( &desc, ppIState));
+	CHK_DX(HW.pDevice->CreateDepthStencilState(&desc, ppIState));
 
 	//	TODO: DX10: Remove this.
 #ifdef	DEBUG
@@ -71,11 +71,11 @@ dx10StateCache<ID3DDepthStencilState, D3D_DEPTH_STENCIL_DESC>
 }
 
 template <>
-void 
+void
 dx10StateCache<ID3DBlendState, D3D_BLEND_DESC>
-::CreateState( D3D_BLEND_DESC desc, ID3DBlendState** ppIState )
+::CreateState(D3D_BLEND_DESC desc, ID3DBlendState** ppIState)
 {
-	CHK_DX(HW.pDevice->CreateBlendState( &desc, ppIState));
+	CHK_DX(HW.pDevice->CreateBlendState(&desc, ppIState));
 
 	//	TODO: DX10: Remove this.
 #ifdef	DEBUG
@@ -85,7 +85,7 @@ dx10StateCache<ID3DBlendState, D3D_BLEND_DESC>
 
 /*
 template <>
-void 
+void
 dx10StateCache<ID3DxxRasterizerState, D3D_RASTERIZER_DESC>
 ::ResetDescription( D3D_RASTERIZER_DESC &desc )
 {
@@ -103,7 +103,7 @@ dx10StateCache<ID3DxxRasterizerState, D3D_RASTERIZER_DESC>
 }
 
 template <>
-void 
+void
 dx10StateCache<ID3DxxDepthStencilState, D3D_DEPTH_STENCIL_DESC>
 ::ResetDescription( D3D_DEPTH_STENCIL_DESC &desc )
 {
@@ -127,7 +127,7 @@ dx10StateCache<ID3DxxDepthStencilState, D3D_DEPTH_STENCIL_DESC>
 }
 
 template <>
-void 
+void
 dx10StateCache< ID3DxxBlendState , D3D_BLEND_DESC >
 ::ResetDescription( D3D_BLEND_DESC &desc )
 {

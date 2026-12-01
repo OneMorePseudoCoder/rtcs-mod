@@ -25,10 +25,10 @@ public:
 
 	void	SetScreenSize(int width, int height);
 
-	void	Draw(const dx103DFluidData &FluidData);
+	void	Draw(const dx103DFluidData& FluidData);
 
-	static LPCSTR*	GetRTNames() { return m_pRTNames; }
-	static LPCSTR*	GetResourceRTNames() { return m_pResourceRTNames; }
+	static LPCSTR* GetRTNames() { return m_pRTNames; }
+	static LPCSTR* GetResourceRTNames() { return m_pResourceRTNames; }
 
 private:
 	enum RendererShader
@@ -36,7 +36,7 @@ private:
 		RS_CompRayData_Back = 0,
 		RS_CompRayData_Front,
 		RS_QuadDownSampleRayDataTexture,
-		
+
 		RS_QuadEdgeDetect,
 		RS_QuadRaycastFog,
 		RS_QuadRaycastCopyFog,
@@ -46,11 +46,11 @@ private:
 		RS_NumShaders
 	};
 
-	struct FogLighting 
+	struct FogLighting
 	{
 		Fvector3	m_vLightIntencity;
 
-		void Reset() { ZeroMemory(this, sizeof(*this));}
+		void Reset() { ZeroMemory(this, sizeof(*this)); }
 	};
 
 private:
@@ -63,7 +63,7 @@ private:
 	void	CreateHHGGTexture();
 
 	void	CalculateRenderTextureSize(int screenWidth, int screenHeight);
-	void	CreateRayDataResources( int width, int height );
+	void	CreateRayDataResources(int width, int height);
 
 	void	ComputeRayData();
 	void	ComputeEdgeTexture();
@@ -71,7 +71,7 @@ private:
 	void	DrawScreenQuad();
 	void	DrawBox();
 
-	void	CalculateLighting(const dx103DFluidData &FluidData, FogLighting  &LightData);
+	void	CalculateLighting(const dx103DFluidData& FluidData, FogLighting& LightData);
 
 private:
 	bool		m_bInited;
@@ -85,24 +85,24 @@ private:
 	D3DXMATRIX	m_gridMatrix;
 	//Fmatrix		m_gridMatrix;
 
-	D3DFORMAT				RTFormats[ RRT_NumRT ];
-	ref_rt					RT[ RRT_NumRT ];
-	static LPCSTR			m_pRTNames[ RRT_NumRT ];
-	static LPCSTR			m_pResourceRTNames[ RRT_NumRT ];
+	D3DFORMAT				RTFormats[RRT_NumRT];
+	ref_rt					RT[RRT_NumRT];
+	static LPCSTR			m_pRTNames[RRT_NumRT];
+	static LPCSTR			m_pResourceRTNames[RRT_NumRT];
 
-	ref_selement	m_RendererTechnique[ RS_NumShaders ];
+	ref_selement	m_RendererTechnique[RS_NumShaders];
 
 	ref_texture		m_JitterTexture;
 	ref_texture		m_HHGGTexture;
 
 	ref_geom					m_GeomGridBox;
-	ID3DVertexBuffer			*m_pGridBoxVertexBuffer;
-	ID3DIndexBuffer				*m_pGridBoxIndexBuffer;
+	ID3DVertexBuffer* m_pGridBoxVertexBuffer;
+	ID3DIndexBuffer* m_pGridBoxIndexBuffer;
 	int							m_iGridBoxVertNum;
 	int							m_iGridBoxFaceNum;
 
 	ref_geom					m_GeomQuadVertex;
-	ID3DVertexBuffer			*m_pQuadVertexBuffer;
+	ID3DVertexBuffer* m_pQuadVertexBuffer;
 
 	//	Cache vectors to avoid memory reallocations
 	//	TODO: DX10: Reserve memory on object creation

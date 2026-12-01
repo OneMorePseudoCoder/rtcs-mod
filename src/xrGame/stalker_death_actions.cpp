@@ -27,17 +27,17 @@ using namespace StalkerDecisionSpace;
 // CStalkerActionDead
 //////////////////////////////////////////////////////////////////////////
 
-CStalkerActionDead::CStalkerActionDead	(CAI_Stalker *object, LPCSTR action_name) :
-	inherited							(object,action_name)
+CStalkerActionDead::CStalkerActionDead(CAI_Stalker* object, LPCSTR action_name) :
+	inherited(object, action_name)
 {
 }
 
-bool CStalkerActionDead::fire			() const
+bool CStalkerActionDead::fire() const
 {
 	if (object().inventory().TotalWeight() <= 0)
 		return							(false);
-	
-	CWeapon								*weapon = smart_cast<CWeapon*>(object().inventory().ActiveItem());
+
+	CWeapon* weapon = smart_cast<CWeapon*>(object().inventory().ActiveItem());
 	if (!weapon)
 		return							(false);
 
@@ -56,9 +56,9 @@ bool CStalkerActionDead::fire			() const
 	return								(true);
 }
 
-void CStalkerActionDead::initialize		()
+void CStalkerActionDead::initialize()
 {
-	inherited::initialize				();
+	inherited::initialize();
 
 	if (object().getDestroy())
 		return;
@@ -66,42 +66,42 @@ void CStalkerActionDead::initialize		()
 	if (!fire())
 		return;
 
-	object().inventory().Action			(kWPN_FIRE,CMD_START);
+	object().inventory().Action(kWPN_FIRE, CMD_START);
 
-	u16 active_slot						= object().inventory().GetActiveSlot();
+	u16 active_slot = object().inventory().GetActiveSlot();
 	if (active_slot == INV_SLOT_3) {
-		CInventoryItem*					item = object().inventory().ItemFromSlot(active_slot);
+		CInventoryItem* item = object().inventory().ItemFromSlot(active_slot);
 		if (item) {
-			CWeaponMagazined*			weapon = smart_cast<CWeaponMagazined*>(item);
-			VERIFY						(weapon);
-			weapon->SetQueueSize		(weapon->GetAmmoElapsed());
+			CWeaponMagazined* weapon = smart_cast<CWeaponMagazined*>(item);
+			VERIFY(weapon);
+			weapon->SetQueueSize(weapon->GetAmmoElapsed());
 		}
 	}
 
 	u16 I = object().inventory().FirstSlot();
 	u16 E = object().inventory().LastSlot();
-	for ( ; I <= E; ++I) 
+	for (; I <= E; ++I)
 	{
-		if (I==BOLT_SLOT)
+		if (I == BOLT_SLOT)
 			continue;
 
 		if (I == object().inventory().GetActiveSlot())
 			continue;
-		
+
 		PIItem item = object().inventory().ItemFromSlot(I);
 		if (item)
-			object().inventory().Ruck		(item);
+			object().inventory().Ruck(item);
 	}
 }
 
-void CStalkerActionDead::execute		()
+void CStalkerActionDead::execute()
 {
-	inherited::execute					();
+	inherited::execute();
 
 	if (object().getDestroy())
 		return;
 
-	object().movement().enable_movement	(false);
+	object().movement().enable_movement(false);
 
 	if (fire())
 		return;
@@ -111,13 +111,13 @@ void CStalkerActionDead::execute		()
 
 	u16 I = object().inventory().FirstSlot();
 	u16 E = object().inventory().LastSlot();
-	for ( ; I <= E; ++I) 
+	for (; I <= E; ++I)
 	{
-		if (I==BOLT_SLOT)
+		if (I == BOLT_SLOT)
 			continue;
 
 		PIItem item = object().inventory().ItemFromSlot(I);
-		if(!item)
+		if (!item)
 			continue;
 
 		if (I == object().inventory().GetActiveSlot())
@@ -125,9 +125,8 @@ void CStalkerActionDead::execute		()
 			item->SetDropManual(TRUE);
 			continue;
 		}
-		object().inventory().Ruck		(item);
+		object().inventory().Ruck(item);
 	}
 
-
-	set_property						(eWorldPropertyDead,true);
+	set_property(eWorldPropertyDead, true);
 }

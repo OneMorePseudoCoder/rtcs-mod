@@ -2,26 +2,26 @@
 #include "../BaseMonster/base_monster.h"
 #include "../../../../xrServerEntities/script_export_space.h"
 
-class CChimera : public CBaseMonster 
+class CChimera : public CBaseMonster
 {
 public:
-							CChimera					();
-	virtual					~CChimera					();	
+	CChimera();
+	virtual					~CChimera();
 
-	virtual void			Load						(LPCSTR section);
-	virtual void			reinit						();
-	virtual	void			UpdateCL					();
+	virtual void			Load(LPCSTR section);
+	virtual void			reinit();
+	virtual	void			UpdateCL();
 
-	virtual void			CheckSpecParams				(u32 spec_params);
-	virtual void			HitEntityInJump				(const CEntity *pEntity);
-	virtual void			jump						(Fvector const &position, float factor);
+	virtual void			CheckSpecParams(u32 spec_params);
+	virtual void			HitEntityInJump(const CEntity* pEntity);
+	virtual void			jump(Fvector const& position, float factor);
 
 private:
-	virtual	char*			get_monster_class_name		() { return "chimera"; }
-	virtual EAction			CustomVelocityIndex2Action	(u32 velocity_index);
+	virtual	char* get_monster_class_name() { return "chimera"; }
+	virtual EAction			CustomVelocityIndex2Action(u32 velocity_index);
 
 	typedef					CBaseMonster				inherited;
-	
+
 	SVelocityParam 			m_velocity_rotate;
 	SVelocityParam 			m_velocity_jump_start;
 
@@ -39,10 +39,8 @@ private:
 	attack_params			m_attack_params;
 
 public:
-	attack_params const&	get_attack_params			() const { return m_attack_params; }
+	attack_params const& get_attack_params() const { return m_attack_params; }
 
-
-	
 	DECLARE_SCRIPT_REGISTER_FUNCTION
 };
 

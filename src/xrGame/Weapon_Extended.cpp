@@ -21,7 +21,7 @@ bool CWeaponMagazined::CheckAnimationExist(LPCSTR anim_name)
 }
 void CWeaponMagazined::ReloadAnimationsExist()
 {
-	for (auto &it : psAnimationList)
+	for (auto& it : psAnimationList)
 	{
 		it.second = pSettings->line_exist(hud_sect, it.first);
 	}

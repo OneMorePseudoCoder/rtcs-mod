@@ -32,122 +32,122 @@ ref_light precache_light = 0;
 
 BOOL CRenderDevice::Begin()
 {
-    switch (m_pRender->GetDeviceState())
-    {
-    case IRenderDeviceRender::dsOK:
-        break;
+	switch (m_pRender->GetDeviceState())
+	{
+	case IRenderDeviceRender::dsOK:
+		break;
 
-    case IRenderDeviceRender::dsLost:
-        // If the device was lost, do not render until we get it back
-        Sleep(33);
-        return FALSE;
-        break;
+	case IRenderDeviceRender::dsLost:
+		// If the device was lost, do not render until we get it back
+		Sleep(33);
+		return FALSE;
+		break;
 
-    case IRenderDeviceRender::dsNeedReset:
-        // Check if the device is ready to be reset
-        Reset();
-        break;
+	case IRenderDeviceRender::dsNeedReset:
+		// Check if the device is ready to be reset
+		Reset();
+		break;
 
-    default:
-        R_ASSERT(0);
-    }
+	default:
+		R_ASSERT(0);
+	}
 
-    m_pRender->Begin();
+	m_pRender->Begin();
 
-    FPU::m24r();
-    g_bRendering = TRUE;
+	FPU::m24r();
+	g_bRendering = TRUE;
 
-    return TRUE;
+	return TRUE;
 }
 
 void CRenderDevice::Clear()
 {
-    m_pRender->Clear();
+	m_pRender->Clear();
 }
 
 extern void CheckPrivilegySlowdown();
 
 void CRenderDevice::End(void)
 {
-    if (dwPrecacheFrame)
-    {
-        ::Sound->set_master_volume(0.f);
-        dwPrecacheFrame--;
-        if (0 == dwPrecacheFrame)
-        {
-            m_pRender->updateGamma();
+	if (dwPrecacheFrame)
+	{
+		::Sound->set_master_volume(0.f);
+		dwPrecacheFrame--;
+		if (0 == dwPrecacheFrame)
+		{
+			m_pRender->updateGamma();
 
-            if (precache_light) precache_light->set_active(false);
-            if (precache_light) precache_light.destroy();
-            ::Sound->set_master_volume(1.f);
+			if (precache_light) precache_light->set_active(false);
+			if (precache_light) precache_light.destroy();
+			::Sound->set_master_volume(1.f);
 
-            m_pRender->ResourcesDestroyNecessaryTextures();
-            Memory.mem_compact();
+			m_pRender->ResourcesDestroyNecessaryTextures();
+			Memory.mem_compact();
 			Msg("* MEMORY USAGE: %lld K", Memory.mem_usage() / 1024);
-            Msg("* End of synchronization A[%d] R[%d]", b_is_Active, b_is_Ready);
+			Msg("* End of synchronization A[%d] R[%d]", b_is_Active, b_is_Ready);
 
 #ifdef FIND_CHUNK_BENCHMARK_ENABLE
-            g_find_chunk_counter.flush();
+			g_find_chunk_counter.flush();
 #endif // FIND_CHUNK_BENCHMARK_ENABLE
 
-            CheckPrivilegySlowdown();
+			CheckPrivilegySlowdown();
 
-            if (g_pGamePersistent->GameType() == 1)//haCk
-            {
-                WINDOWINFO wi;
-                GetWindowInfo(m_hWnd, &wi);
-                if (wi.dwWindowStatus != WS_ACTIVECAPTION)
-                    Pause(TRUE, TRUE, TRUE, "application start");
-            }
-        }
-    }
+			if (g_pGamePersistent->GameType() == 1)//haCk
+			{
+				WINDOWINFO wi;
+				GetWindowInfo(m_hWnd, &wi);
+				if (wi.dwWindowStatus != WS_ACTIVECAPTION)
+					Pause(TRUE, TRUE, TRUE, "application start");
+			}
+		}
+	}
 
-    g_bRendering = FALSE;
-    // end scene
+	g_bRendering = FALSE;
+	// end scene
 
-    m_pRender->End();
+	m_pRender->End();
 }
 
 void CRenderDevice::SecondaryThreadProc(void* context)
 {
-    auto& device = *static_cast<CRenderDevice*>(context);
-    while (true)
-    {
-        device.syncProcessFrame.Wait();
-        if (device.mt_bMustExit)
-        {
-            device.mt_bMustExit = FALSE;
-            device.syncThreadExit.Set();
-            return;
-        }
-        for (u32 pit = 0; pit < device.seqParallel.size(); pit++)
-            device.seqParallel[pit]();
-        device.seqParallel.clear();
-        device.seqFrameMT.Process(rp_Frame);
-        device.syncFrameDone.Set();
-    }
+	auto& device = *static_cast<CRenderDevice*>(context);
+	while (true)
+	{
+		device.syncProcessFrame.Wait();
+		if (device.mt_bMustExit)
+		{
+			device.mt_bMustExit = FALSE;
+			device.syncThreadExit.Set();
+			return;
+		}
+		for (u32 pit = 0; pit < device.seqParallel.size(); pit++)
+			device.seqParallel[pit]();
+		device.seqParallel.clear();
+		device.seqFrameMT.Process(rp_Frame);
+		device.syncFrameDone.Set();
+	}
 }
 
 void CRenderDevice::PreCache(u32 amount, bool b_draw_loadscreen, bool b_wait_user_input)
 {
-    if (m_pRender->GetForceGPU_REF())
+	if (m_pRender->GetForceGPU_REF())
 		amount = 0;
 
-    dwPrecacheFrame = dwPrecacheTotal = amount;
-    if (amount && !precache_light && g_pGameLevel && g_loading_events.empty())
-    {
-        precache_light = ::Render->light_create();
-        precache_light->set_shadow(false);
-        precache_light->set_position(vCameraPosition);
-        precache_light->set_color(255, 255, 255);
-        precache_light->set_range(5.0f);
-        precache_light->set_active(true);
-    }
+	dwPrecacheFrame = dwPrecacheTotal = amount;
+	if (amount && !precache_light && g_pGameLevel && g_loading_events.empty())
+	{
+		precache_light = ::Render->light_create();
+		precache_light->set_shadow(false);
+		precache_light->set_position(vCameraPosition);
+		precache_light->set_color(255, 255, 255);
+		precache_light->set_range(5.0f);
+		precache_light->set_active(true);
+	}
 
-    if (amount && b_draw_loadscreen && load_screen_renderer.b_registered == false)
-    {
-        load_screen_renderer.start(b_wait_user_input);
-    }
+	if (amount && b_draw_loadscreen && load_screen_renderer.b_registered == false)
+	{
+		load_screen_renderer.start(b_wait_user_input);
+	}
 }
 
 ENGINE_API xr_list<LOADING_EVENT> g_loading_events;
@@ -156,56 +156,56 @@ ENGINE_API xr_list<LOADING_EVENT> g_loading_events;
 
 bool CRenderDevice::bMainMenuActive()
 {
-    return g_pGamePersistent && g_pGamePersistent->m_pMainMenu && g_pGamePersistent->m_pMainMenu->IsActive();
+	return g_pGamePersistent && g_pGamePersistent->m_pMainMenu && g_pGamePersistent->m_pMainMenu->IsActive();
 }
 
 void CRenderDevice::on_idle()
 {
-    if (!b_is_Ready)
-    {
-        Sleep(100);
-        return;
-    }
+	if (!b_is_Ready)
+	{
+		Sleep(100);
+		return;
+	}
 
-    const u64 frameStartTime = TimerGlobal.GetElapsed_ms();
+	const u64 frameStartTime = TimerGlobal.GetElapsed_ms();
 
-    if (psDeviceFlags.test(rsStatistic))
+	if (psDeviceFlags.test(rsStatistic))
 		g_bEnableStatGather = TRUE;
-    else
+	else
 		g_bEnableStatGather = FALSE;
 
-    if (g_loading_events.size())
-    {
-        if (g_loading_events.front()())
-            g_loading_events.pop_front();
-        pApp->LoadDraw();
-        return;
-    }
-    else
-    {
-        FrameMove();
-    }
+	if (g_loading_events.size())
+	{
+		if (g_loading_events.front()())
+			g_loading_events.pop_front();
+		pApp->LoadDraw();
+		return;
+	}
+	else
+	{
+		FrameMove();
+	}
 
-    // Precache
-    if (dwPrecacheFrame)
-    {
-        float factor = float(dwPrecacheFrame) / float(dwPrecacheTotal);
-        float angle = PI_MUL_2 * factor;
-        vCameraDirection.set(_sin(angle), 0, _cos(angle));
-        vCameraDirection.normalize();
-        vCameraTop.set(0, 1, 0);
-        vCameraRight.crossproduct(vCameraTop, vCameraDirection);
+	// Precache
+	if (dwPrecacheFrame)
+	{
+		float factor = float(dwPrecacheFrame) / float(dwPrecacheTotal);
+		float angle = PI_MUL_2 * factor;
+		vCameraDirection.set(_sin(angle), 0, _cos(angle));
+		vCameraDirection.normalize();
+		vCameraTop.set(0, 1, 0);
+		vCameraRight.crossproduct(vCameraTop, vCameraDirection);
 
-        mView.build_camera_dir(vCameraPosition, vCameraDirection, vCameraTop);
-    }
+		mView.build_camera_dir(vCameraPosition, vCameraDirection, vCameraTop);
+	}
 
 	// Render Viewports
 	if (Device.m_SecondViewport.IsSVPActive() && Device.m_SecondViewport.IsSVPFrame())
 	{
-        Render->firstViewPort = MAIN_VIEWPORT;
-        Render->lastViewPort = SECONDARY_WEAPON_SCOPE;
-        Render->viewPortsThisFrame.push_back(MAIN_VIEWPORT);
-        Render->viewPortsThisFrame.push_back(SECONDARY_WEAPON_SCOPE);
+		Render->firstViewPort = MAIN_VIEWPORT;
+		Render->lastViewPort = SECONDARY_WEAPON_SCOPE;
+		Render->viewPortsThisFrame.push_back(MAIN_VIEWPORT);
+		Render->viewPortsThisFrame.push_back(SECONDARY_WEAPON_SCOPE);
 	}
 	else
 	{
@@ -217,7 +217,7 @@ void CRenderDevice::on_idle()
 	Statistic->RenderTOTAL_Real.FrameStart();
 	Statistic->RenderTOTAL_Real.Begin();
 
-    u32 t_width = Device.dwWidth, t_height = Device.dwHeight;
+	u32 t_width = Device.dwWidth, t_height = Device.dwHeight;
 
 	for (size_t i = 0; i < Render->viewPortsThisFrame.size(); i++)
 	{
@@ -275,104 +275,104 @@ void CRenderDevice::on_idle()
 			Device.dwHeight = t_height;
 		}
 	}
-	
+
 	// Restore main vp saved stuff for the needs of new frame
-    if (Device.m_SecondViewport.IsSVPActive())
-    {
-        vCameraPosition_saved = mainVPCamPosSaved;
-        mFullTransform_saved = mainVPFullTrans;
-        mView_saved = mainVPViewSaved;
-        mProject_saved = mainVPProjectSaved;
-    }
+	if (Device.m_SecondViewport.IsSVPActive())
+	{
+		vCameraPosition_saved = mainVPCamPosSaved;
+		mFullTransform_saved = mainVPFullTrans;
+		mView_saved = mainVPViewSaved;
+		mProject_saved = mainVPProjectSaved;
+	}
 
 	Statistic->RenderTOTAL_Real.End();
 	Statistic->RenderTOTAL_Real.FrameEnd();
 	Statistic->RenderTOTAL.accum = Statistic->RenderTOTAL_Real.accum;
 
 	Render->viewPortsThisFrame.clear();
-	
+
 	if (g_pGameLevel) // reapply camera params as for the main vp, for next frame stuff(we dont want to use last vp camera in next frame possible usages)
 		g_pGameLevel->ApplyCamera();
-    
-    const u64 frameEndTime = TimerGlobal.GetElapsed_ms();
-    const u64 frameTime = frameEndTime - frameStartTime;
 
-    float fps_to_rate = fps_limit == 900? 0 : 1000.f / fps_limit;
+	const u64 frameEndTime = TimerGlobal.GetElapsed_ms();
+	const u64 frameTime = frameEndTime - frameStartTime;
 
-    u32 updateDelta = 1; // 1 ms
+	float fps_to_rate = fps_limit == 900 ? 0 : 1000.f / fps_limit;
 
-    IMainMenu* pMainMenu = g_pGamePersistent ? g_pGamePersistent->m_pMainMenu : 0;
+	u32 updateDelta = 1; // 1 ms
 
-    if (Device.Paused() || bMainMenuActive())
-        updateDelta = 16; // 16 ms, ~60 FPS max while paused
-    else
-        updateDelta = fps_to_rate;
-        
-    if (fps_to_rate != 0)
-    {
-        if (frameTime < updateDelta)
-            Sleep(updateDelta - frameTime);
-    }
+	IMainMenu* pMainMenu = g_pGamePersistent ? g_pGamePersistent->m_pMainMenu : 0;
 
-    syncFrameDone.Wait(); // wait until secondary thread finish its job
+	if (Device.Paused() || bMainMenuActive())
+		updateDelta = 16; // 16 ms, ~60 FPS max while paused
+	else
+		updateDelta = fps_to_rate;
 
-    if (!b_is_Active)
-        Sleep(1);
+	if (fps_to_rate != 0)
+	{
+		if (frameTime < updateDelta)
+			Sleep(updateDelta - frameTime);
+	}
+
+	syncFrameDone.Wait(); // wait until secondary thread finish its job
+
+	if (!b_is_Active)
+		Sleep(1);
 }
 
 void CRenderDevice::message_loop()
 {
-    MSG msg;
-    PeekMessage(&msg, NULL, 0U, 0U, PM_NOREMOVE);
-    while (msg.message != WM_QUIT)
-    {
-        if (PeekMessage(&msg, NULL, 0U, 0U, PM_REMOVE))
-        {
-            TranslateMessage(&msg);
-            DispatchMessage(&msg);
-            continue;
-        }
+	MSG msg;
+	PeekMessage(&msg, NULL, 0U, 0U, PM_NOREMOVE);
+	while (msg.message != WM_QUIT)
+	{
+		if (PeekMessage(&msg, NULL, 0U, 0U, PM_REMOVE))
+		{
+			TranslateMessage(&msg);
+			DispatchMessage(&msg);
+			continue;
+		}
 
-        on_idle();
-    }
+		on_idle();
+	}
 }
 
 void CRenderDevice::Run()
 {
-    g_bLoaded = FALSE;
-    Log("Starting engine...");
-    thread_name("X-RAY Primary thread");
+	g_bLoaded = FALSE;
+	Log("Starting engine...");
+	thread_name("X-RAY Primary thread");
 
-    // Startup timers and calculate timer delta
-    dwTimeGlobal = 0;
-    Timer_MM_Delta = 0;
-    {
-        u32 time_mm = timeGetTime();
-        while (timeGetTime() == time_mm); // wait for next tick
-        u32 time_system = timeGetTime();
-        u32 time_local = TimerAsync();
-        Timer_MM_Delta = time_system - time_local;
-    }
+	// Startup timers and calculate timer delta
+	dwTimeGlobal = 0;
+	Timer_MM_Delta = 0;
+	{
+		u32 time_mm = timeGetTime();
+		while (timeGetTime() == time_mm); // wait for next tick
+		u32 time_system = timeGetTime();
+		u32 time_local = TimerAsync();
+		Timer_MM_Delta = time_system - time_local;
+	}
 
-    // Start all threads
-    mt_bMustExit = FALSE;
-    thread_spawn(SecondaryThreadProc, "X-RAY Secondary thread", 0, this);
+	// Start all threads
+	mt_bMustExit = FALSE;
+	thread_spawn(SecondaryThreadProc, "X-RAY Secondary thread", 0, this);
 
-    // Message cycle
-    seqAppStart.Process(rp_AppStart);
+	// Message cycle
+	seqAppStart.Process(rp_AppStart);
 
-    m_pRender->ClearTarget();
+	m_pRender->ClearTarget();
 
-    message_loop();
+	message_loop();
 
-    seqAppEnd.Process(rp_AppEnd);
+	seqAppEnd.Process(rp_AppEnd);
 
-    // Stop Balance-Thread
-    mt_bMustExit = TRUE;
-    syncProcessFrame.Set();
-    syncThreadExit.Wait();
-    while (mt_bMustExit)
-        Sleep(0);
+	// Stop Balance-Thread
+	mt_bMustExit = TRUE;
+	syncProcessFrame.Set();
+	syncThreadExit.Wait();
+	while (mt_bMustExit)
+		Sleep(0);
 }
 
 u32 app_inactive_time = 0;
@@ -381,174 +381,175 @@ u32 app_inactive_time_start = 0;
 void ProcessLoading(RP_FUNC* f);
 void CRenderDevice::FrameMove()
 {
-    dwFrame++;
+	dwFrame++;
 
-    Core.dwFrame = dwFrame;
+	Core.dwFrame = dwFrame;
 
-    dwTimeContinual = TimerMM.GetElapsed_ms() - app_inactive_time;
+	dwTimeContinual = TimerMM.GetElapsed_ms() - app_inactive_time;
 
-    if (psDeviceFlags.test(rsConstantFPS))
-    {
-        fTimeDelta = 0.033f;
-        fTimeGlobal += 0.033f;
-        dwTimeDelta = 33;
-        dwTimeGlobal += 33;
-    }
-    else
-    {
-        // Timer
-        float fPreviousFrameTime = Timer.GetElapsed_sec();
-        Timer.Start(); // previous frame
-        fTimeDelta = 0.1f * fTimeDelta + 0.9f * fPreviousFrameTime; // smooth random system activity - worst case ~7% error
-        if (fTimeDelta > .1f)
-            fTimeDelta = .1f; // limit to 15fps minimum
+	if (psDeviceFlags.test(rsConstantFPS))
+	{
+		fTimeDelta = 0.033f;
+		fTimeGlobal += 0.033f;
+		dwTimeDelta = 33;
+		dwTimeGlobal += 33;
+	}
+	else
+	{
+		// Timer
+		float fPreviousFrameTime = Timer.GetElapsed_sec();
+		Timer.Start(); // previous frame
+		fTimeDelta = 0.1f * fTimeDelta + 0.9f * fPreviousFrameTime; // smooth random system activity - worst case ~7% error
+		if (fTimeDelta > .1f)
+			fTimeDelta = .1f; // limit to 15fps minimum
 
-        if (fTimeDelta <= 0.f)
-            fTimeDelta = EPS_S + EPS_S; // limit to 15fps minimum
+		if (fTimeDelta <= 0.f)
+			fTimeDelta = EPS_S + EPS_S; // limit to 15fps minimum
 
-        if (Paused())
-            fTimeDelta = 0.0f;
+		if (Paused())
+			fTimeDelta = 0.0f;
 
-        fTimeGlobal = TimerGlobal.GetElapsed_sec();
-        u32 _old_global = dwTimeGlobal;
-        dwTimeGlobal = TimerGlobal.GetElapsed_ms();
-        dwTimeDelta = dwTimeGlobal - _old_global;
-    }
+		fTimeGlobal = TimerGlobal.GetElapsed_sec();
+		u32 _old_global = dwTimeGlobal;
+		dwTimeGlobal = TimerGlobal.GetElapsed_ms();
+		dwTimeDelta = dwTimeGlobal - _old_global;
+	}
 
-    // Frame move
-    Statistic->EngineTOTAL.Begin();
+	// Frame move
+	Statistic->EngineTOTAL.Begin();
 
-    ProcessLoading(rp_Frame);
+	ProcessLoading(rp_Frame);
 
-    Statistic->EngineTOTAL.End();
+	Statistic->EngineTOTAL.End();
 }
 
 void ProcessLoading(RP_FUNC* f)
 {
-    Device.seqFrame.Process(rp_Frame);
-    g_bLoaded = TRUE;
+	Device.seqFrame.Process(rp_Frame);
+	g_bLoaded = TRUE;
 }
 
 ENGINE_API BOOL bShowPauseString = TRUE;
 
 void CRenderDevice::Pause(BOOL bOn, BOOL bTimer, BOOL bSound, LPCSTR reason)
 {
-    static int snd_emitters_ = -1;
+	static int snd_emitters_ = -1;
 
-    if (bOn)
-    {
-        if (!Paused())
-            bShowPauseString =
+	if (bOn)
+	{
+		if (!Paused())
+			bShowPauseString =
 #ifdef DEBUG
-                !xr_strcmp(reason, "li_pause_key_no_clip") ? FALSE :
+			!xr_strcmp(reason, "li_pause_key_no_clip") ? FALSE :
 #endif // DEBUG
-                TRUE;
+			TRUE;
 
-        if (bTimer && (!g_pGamePersistent || g_pGamePersistent->CanBePaused()))
-        {
-            g_pauseMngr.Pause(TRUE);
+		if (bTimer && (!g_pGamePersistent || g_pGamePersistent->CanBePaused()))
+		{
+			g_pauseMngr.Pause(TRUE);
 #ifdef DEBUG
-            if (!xr_strcmp(reason, "li_pause_key_no_clip"))
-                TimerGlobal.Pause(FALSE);
+			if (!xr_strcmp(reason, "li_pause_key_no_clip"))
+				TimerGlobal.Pause(FALSE);
 #endif // DEBUG
-        }
+		}
 
-        if (bSound && ::Sound)
-        {
-            snd_emitters_ = ::Sound->pause_emitters(true);
-        }
-    }
-    else
-    {
-        if (bTimer && g_pauseMngr.Paused())
-        {
-            fTimeDelta = EPS_S + EPS_S;
-            g_pauseMngr.Pause(FALSE);
-        }
+		if (bSound && ::Sound)
+		{
+			snd_emitters_ = ::Sound->pause_emitters(true);
+		}
+	}
+	else
+	{
+		if (bTimer && g_pauseMngr.Paused())
+		{
+			fTimeDelta = EPS_S + EPS_S;
+			g_pauseMngr.Pause(FALSE);
+		}
 
-        if (bSound)
-        {
-            if (snd_emitters_ > 0) //avoid crash
-            {
-                snd_emitters_ = ::Sound->pause_emitters(false);
-            }
-            else
-            {
+		if (bSound)
+		{
+			if (snd_emitters_ > 0) //avoid crash
+			{
+				snd_emitters_ = ::Sound->pause_emitters(false);
+			}
+			else
+			{
 #ifdef DEBUG
-                Log("Sound->pause_emitters underflow");
+				Log("Sound->pause_emitters underflow");
 #endif // DEBUG
-            }
-        }
-    }
+			}
+		}
+	}
 }
 
 BOOL CRenderDevice::Paused()
 {
-    return g_pauseMngr.Paused();
+	return g_pauseMngr.Paused();
 };
 
 void CRenderDevice::OnWM_Activate(WPARAM wParam, LPARAM lParam)
 {
-    u16 fActive = LOWORD(wParam);
-    BOOL fMinimized = (BOOL)HIWORD(wParam);
-    BOOL bActive = ((fActive != WA_INACTIVE) && (!fMinimized)) ? TRUE : FALSE;
+	u16 fActive = LOWORD(wParam);
+	BOOL fMinimized = (BOOL)HIWORD(wParam);
+	BOOL bActive = ((fActive != WA_INACTIVE) && (!fMinimized)) ? TRUE : FALSE;
 
-    if (bActive != Device.b_is_Active)
-    {
-        Device.b_is_Active = bActive;
+	if (bActive != Device.b_is_Active)
+	{
+		Device.b_is_Active = bActive;
 
-        if (Device.b_is_Active)
-        {
-            Device.seqAppActivate.Process(rp_AppActivate);
-            app_inactive_time += TimerMM.GetElapsed_ms() - app_inactive_time_start;
-            ShowCursor(FALSE);
-        }
-        else
-        {
-            app_inactive_time_start = TimerMM.GetElapsed_ms();
-            Device.seqAppDeactivate.Process(rp_AppDeactivate);
-            ShowCursor(TRUE);
-        }
-    }
+		if (Device.b_is_Active)
+		{
+			Device.seqAppActivate.Process(rp_AppActivate);
+			app_inactive_time += TimerMM.GetElapsed_ms() - app_inactive_time_start;
+			ShowCursor(FALSE);
+		}
+		else
+		{
+			app_inactive_time_start = TimerMM.GetElapsed_ms();
+			Device.seqAppDeactivate.Process(rp_AppDeactivate);
+			ShowCursor(TRUE);
+		}
+	}
 }
 
 void CRenderDevice::AddSeqFrame(pureFrame* f, bool mt)
 {
-    if (mt)
-        seqFrameMT.Add(f, REG_PRIORITY_HIGH);
-    else
-        seqFrame.Add(f, REG_PRIORITY_LOW);
+	if (mt)
+		seqFrameMT.Add(f, REG_PRIORITY_HIGH);
+	else
+		seqFrame.Add(f, REG_PRIORITY_LOW);
 }
 
 void CRenderDevice::RemoveSeqFrame(pureFrame* f)
 {
-    seqFrameMT.Remove(f);
-    seqFrame.Remove(f);
+	seqFrameMT.Remove(f);
+	seqFrame.Remove(f);
 }
 
 CLoadScreenRenderer::CLoadScreenRenderer() : b_registered(false), b_need_user_input(false)
-{}
+{
+}
 
 void CLoadScreenRenderer::start(bool b_user_input)
 {
-    Device.seqRender.Add(this, 0);
-    b_registered = true;
-    b_need_user_input = b_user_input;
+	Device.seqRender.Add(this, 0);
+	b_registered = true;
+	b_need_user_input = b_user_input;
 }
 
 void CLoadScreenRenderer::stop()
 {
-    if (!b_registered)
-        return;
-    Device.seqRender.Remove(this);
-    pApp->destroy_loading_shaders();
-    b_registered = false;
-    b_need_user_input = false;
+	if (!b_registered)
+		return;
+	Device.seqRender.Remove(this);
+	pApp->destroy_loading_shaders();
+	b_registered = false;
+	b_need_user_input = false;
 }
 
 void CLoadScreenRenderer::OnRender()
 {
-    pApp->load_draw_internal();
+	pApp->load_draw_internal();
 }
 
 void CSecondVPParams::SetSVPActive(bool bState) //--#SM+#-- +SecondVP+

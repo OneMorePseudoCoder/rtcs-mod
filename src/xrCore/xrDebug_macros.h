@@ -15,11 +15,10 @@
 #endif // __BORLANDC__
 
 #ifdef ANONYMOUS_BUILD
-	#define _TRE(arg)	""
+#define _TRE(arg)	""
 #else
-	#define _TRE(arg)	arg
+#define _TRE(arg)	arg
 #endif
-
 
 #	define CHECK_OR_EXIT(expr,message)	do {if (!(expr)) ::Debug.do_exit(message);} while (0)
 
@@ -72,7 +71,7 @@
 	" ------------------------------------------------\n" \
 	"|  FIXME :  " #x "\n" \
 	" -------------------------------------------------\n" )
-#define todo( x )  message( __FILE__LINE__" TODO :   " #x "\n" ) 
-#define fixme( x )  message( __FILE__LINE__" FIXME:   " #x "\n" ) 
+#define todo( x )  message( __FILE__LINE__" TODO :   " #x "\n" )
+#define fixme( x )  message( __FILE__LINE__" FIXME:   " #x "\n" )
 
 #endif // xrDebug_macrosH

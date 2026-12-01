@@ -14,17 +14,17 @@ public:
 	light_Package			package[2];
 
 public:
-	void					add_light			(light*		L	);
+	void					add_light(light* L);
 
-	void					Load				(IReader*	fs	);
+	void					Load(IReader* fs);
 #if RENDER != R_R1
-	void					LoadHemi			();
+	void					LoadHemi();
 #endif
-	void					Unload				();
+	void					Unload();
 
-	light*					Create				();
-	void					Update				();
+	light* Create();
+	void					Update();
 
-	CLight_DB				();
-	~CLight_DB				();
+	CLight_DB();
+	~CLight_DB();
 };

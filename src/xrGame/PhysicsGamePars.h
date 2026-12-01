@@ -4,7 +4,6 @@
 extern float collide_volume_max;
 extern float collide_volume_min;
 
-
 struct EffectPars
 {
 	const static  float vel_cret_sound;
@@ -19,5 +18,5 @@ struct CharacterEffectPars
 	const static float vel_cret_wallmark;
 };
 
-void	LoadPhysicsGameParams	()	;
+void	LoadPhysicsGameParams();
 #endif

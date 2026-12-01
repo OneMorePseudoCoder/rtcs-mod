@@ -32,35 +32,35 @@ public:
 	~dx103DFluidManager();
 
 	//		Manager setup
-	void	Initialize( int width, int height, int depth );
+	void	Initialize(int width, int height, int depth);
 	void	Destroy();
-	void	SetScreenSize( int width, int height ) {if (m_bInited) m_pRenderer->SetScreenSize( width, height ); }
+	void	SetScreenSize(int width, int height) { if (m_bInited) m_pRenderer->SetScreenSize(width, height); }
 
-	//		Interface for fluid volume 
-	void	Update( dx103DFluidData &FluidData, float timestep );
-	void	RenderFluid( dx103DFluidData &FluidData );
+	//		Interface for fluid volume
+	void	Update(dx103DFluidData& FluidData, float timestep);
+	void	RenderFluid(dx103DFluidData& FluidData);
 
 	//		Interface for blenders
 	int		GetTextureWidth() const { return m_iTextureWidth; }
 	int		GetTextureHeight() const { return m_iTextureHeight; }
 	int		GetTextureDepth() const { return m_iTextureDepth; }
 
-//	float	GetDecay() { return m_fDecay; }
+	//	float	GetDecay() { return m_fDecay; }
 	float	GetImpulseSize() const { return m_fImpulseSize; }
 
-	static LPCSTR*	GetEngineTextureNames() { return m_pEngineTextureNames; }
-	static LPCSTR*	GetShaderTextureNames() { return m_pShaderTextureNames; }
+	static LPCSTR* GetEngineTextureNames() { return m_pEngineTextureNames; }
+	static LPCSTR* GetShaderTextureNames() { return m_pShaderTextureNames; }
 
 	//	Allow real-time config reload
 #ifdef	DEBUG
-	void	RegisterFluidData(dx103DFluidData* pData, const xr_string &SectionName);
+	void	RegisterFluidData(dx103DFluidData* pData, const xr_string& SectionName);
 	void	DeregisterFluidData(dx103DFluidData* pData);
 	void	UpdateProfiles();
 #endif	//	DEBUG
 
 private:
 	enum	SimulationShader
-	{		
+	{
 		SS_Advect = 0,
 		SS_AdvectBFECC,
 		SS_AdvectTemp,
@@ -83,44 +83,43 @@ private:
 	void	InitShaders();
 	void	DestroyShaders();
 
-	void	PrepareTexture( int rtIndex );
-	void	CreateRTTextureAndViews( int rtIndex, D3D_TEXTURE3D_DESC TexDesc );
-	void	DestroyRTTextureAndViews( int rtIndex );
+	void	PrepareTexture(int rtIndex);
+	void	CreateRTTextureAndViews(int rtIndex, D3D_TEXTURE3D_DESC TexDesc);
+	void	DestroyRTTextureAndViews(int rtIndex);
 
 	void	Reset();
 
 	//		Simlulation data initialisation
-	void	AttachFluidData( dx103DFluidData &FluidData );
-	void	DetachAndSwapFluidData( dx103DFluidData &FluidData );
+	void	AttachFluidData(dx103DFluidData& FluidData);
+	void	DetachAndSwapFluidData(dx103DFluidData& FluidData);
 
 	//	Simulation code
-	void	AdvectColorBFECC( float timestep, bool bTeperature );
-	void	AdvectColor( float timestep, bool bTeperature );
-	void	AdvectVelocity( float timestep, float fGravity );
-	void	ApplyVorticityConfinement( float timestep );
-	void	ApplyExternalForces(const dx103DFluidData &FluidData, float timestep );
-	void	ComputeVelocityDivergence( float timestep );
-	void	ComputePressure( float timestep );
-	void	ProjectVelocity( float timestep );
-	void	UpdateObstacles( const dx103DFluidData &FluidData, float timestep );
+	void	AdvectColorBFECC(float timestep, bool bTeperature);
+	void	AdvectColor(float timestep, bool bTeperature);
+	void	AdvectVelocity(float timestep, float fGravity);
+	void	ApplyVorticityConfinement(float timestep);
+	void	ApplyExternalForces(const dx103DFluidData& FluidData, float timestep);
+	void	ComputeVelocityDivergence(float timestep);
+	void	ComputePressure(float timestep);
+	void	ProjectVelocity(float timestep);
+	void	UpdateObstacles(const dx103DFluidData& FluidData, float timestep);
 
 private:
 	bool	m_bInited;
 
-	DXGI_FORMAT				RenderTargetFormats[ NUM_RENDER_TARGETS ];
-	ID3DRenderTargetView	*pRenderTargetViews[ NUM_RENDER_TARGETS ];
-	ref_texture				pRTTextures[ NUM_RENDER_TARGETS ];
-	static LPCSTR			m_pEngineTextureNames[ NUM_RENDER_TARGETS ];
-	static LPCSTR			m_pShaderTextureNames[ NUM_RENDER_TARGETS ];
-	
-	ref_selement			m_SimulationTechnique[ SS_NumShaders ];
+	DXGI_FORMAT				RenderTargetFormats[NUM_RENDER_TARGETS];
+	ID3DRenderTargetView* pRenderTargetViews[NUM_RENDER_TARGETS];
+	ref_texture				pRTTextures[NUM_RENDER_TARGETS];
+	static LPCSTR			m_pEngineTextureNames[NUM_RENDER_TARGETS];
+	static LPCSTR			m_pShaderTextureNames[NUM_RENDER_TARGETS];
 
-	//	
-	dx103DFluidGrid		*m_pGrid;
-	dx103DFluidRenderer	*m_pRenderer;
-	dx103DFluidObstacles*m_pObstaclesHandler;
-	dx103DFluidEmitters	*m_pEmittersHandler;
-	
+	ref_selement			m_SimulationTechnique[SS_NumShaders];
+
+	//
+	dx103DFluidGrid* m_pGrid;
+	dx103DFluidRenderer* m_pRenderer;
+	dx103DFluidObstacles* m_pObstaclesHandler;
+	dx103DFluidEmitters* m_pEmittersHandler;
 
 	//	Simulation options
 	int		m_nIterations;
@@ -136,13 +135,13 @@ private:
 	int		m_iTextureHeight;
 	int		m_iTextureDepth;
 
-//	Allow real-time config reload
+	//	Allow real-time config reload
 #ifdef	DEBUG
 	xr_vector<xr_string>		m_lstSectionNames;
 	xr_vector<dx103DFluidData*>	m_lstFluidData;
 #endif	//	DEBUG
 
-//	Allow real-time config reload
+	//	Allow real-time config reload
 #ifdef	DEBUG
 #endif	//	DEBUG
 };

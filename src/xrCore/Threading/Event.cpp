@@ -13,4 +13,6 @@ void Event::Set() { SetEvent(handle); }
 void Event::Wait() const { WaitForSingleObject(handle, INFINITE); }
 
 bool Event::Wait(u32 millisecondsTimeout) const
-{ return WaitForSingleObject(handle, millisecondsTimeout)!=WAIT_TIMEOUT; }
+{
+	return WaitForSingleObject(handle, millisecondsTimeout) != WAIT_TIMEOUT;
+}

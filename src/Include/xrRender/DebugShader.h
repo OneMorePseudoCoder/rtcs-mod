@@ -7,5 +7,4 @@
 
 typedef FactoryPtr<IUIShader>	debug_shader;
 
-
 #endif	//	DebugShader_included

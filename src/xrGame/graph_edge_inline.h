@@ -16,27 +16,27 @@
 #define CSGraphEdge CEdgeBase<_edge_weight_type,_vertex_type>
 
 TEMPLATE_SPECIALIZATION
-IC	CSGraphEdge::CEdgeBase	(const _edge_weight_type &weight, _vertex_type *vertex)
+IC	CSGraphEdge::CEdgeBase(const _edge_weight_type& weight, _vertex_type* vertex)
 {
-	m_weight		= weight;
-	VERIFY			(vertex);
-	m_vertex		= vertex;
+	m_weight = weight;
+	VERIFY(vertex);
+	m_vertex = vertex;
 }
 
 TEMPLATE_SPECIALIZATION
-IC	typename const CSGraphEdge::_edge_weight_type &CSGraphEdge::weight	() const
+IC	typename const CSGraphEdge::_edge_weight_type& CSGraphEdge::weight() const
 {
 	return			(m_weight);
 }
 
 TEMPLATE_SPECIALIZATION
-IC	typename CSGraphEdge::_vertex_type *CSGraphEdge::vertex				() const
+IC	typename CSGraphEdge::_vertex_type* CSGraphEdge::vertex() const
 {
 	return			(m_vertex);
 }
 
 TEMPLATE_SPECIALIZATION
-IC	const typename CSGraphEdge::_vertex_id_type &CSGraphEdge::vertex_id	() const
+IC	const typename CSGraphEdge::_vertex_id_type& CSGraphEdge::vertex_id() const
 {
 	return			(vertex()->vertex_id());
 }
@@ -57,19 +57,19 @@ IC	const typename CSGraphEdge::_vertex_id_type &CSGraphEdge::vertex_id	() const
 #define CSGraphEdge CEdge<_edge_weight_type, _vertex_type, _edge_data_type>
 
 TEMPLATE_SPECIALIZATION
-IC	CSGraphEdge::CEdge	(const _edge_weight_type &weight, _vertex_type *vertex) :
-	inherited	(weight, vertex)
+IC	CSGraphEdge::CEdge(const _edge_weight_type& weight, _vertex_type* vertex) :
+	inherited(weight, vertex)
 {
 }
 
 TEMPLATE_SPECIALIZATION
-IC	bool CSGraphEdge::operator==	(const _vertex_id_type &vertex_id) const
+IC	bool CSGraphEdge::operator==	(const _vertex_id_type& vertex_id) const
 {
 	return			(vertex()->vertex_id() == vertex_id);
 }
 
 TEMPLATE_SPECIALIZATION
-IC	bool CSGraphEdge::operator==	(const CEdge &obj) const
+IC	bool CSGraphEdge::operator==	(const CEdge& obj) const
 {
 	if (weight() != obj.weight())
 		return		(false);
@@ -78,13 +78,13 @@ IC	bool CSGraphEdge::operator==	(const CEdge &obj) const
 }
 
 TEMPLATE_SPECIALIZATION
-IC	const _edge_data_type &CSGraphEdge::data() const
+IC	const _edge_data_type& CSGraphEdge::data() const
 {
 	return			(m_data);
 }
 
 TEMPLATE_SPECIALIZATION
-IC	_edge_data_type &CSGraphEdge::data		()
+IC	_edge_data_type& CSGraphEdge::data()
 {
 	return			(m_data);
 }
@@ -104,19 +104,19 @@ IC	_edge_data_type &CSGraphEdge::data		()
 #define CSGraphEdge CEdge<_edge_weight_type, _vertex_type, Loki::EmptyType>
 
 TEMPLATE_SPECIALIZATION
-IC	CSGraphEdge::CEdge	(const _edge_weight_type &weight, _vertex_type *vertex) :
-	inherited	(weight, vertex)
+IC	CSGraphEdge::CEdge(const _edge_weight_type& weight, _vertex_type* vertex) :
+	inherited(weight, vertex)
 {
 }
 
 TEMPLATE_SPECIALIZATION
-IC	bool CSGraphEdge::operator==	(const _vertex_id_type &vertex_id) const
+IC	bool CSGraphEdge::operator==	(const _vertex_id_type& vertex_id) const
 {
 	return			(vertex()->vertex_id() == vertex_id);
 }
 
 TEMPLATE_SPECIALIZATION
-IC	bool CSGraphEdge::operator==	(const CEdge &obj) const
+IC	bool CSGraphEdge::operator==	(const CEdge& obj) const
 {
 	if (weight() != obj.weight())
 		return		(false);

@@ -6,7 +6,7 @@
 #pragma once
 #include "artefact.h"
 
-class CNeedles: public CArtefact 
+class CNeedles : public CArtefact
 {
 private:
 	typedef CArtefact inherited;

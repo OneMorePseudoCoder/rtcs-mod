@@ -10,9 +10,9 @@ public:
 	dxThunderboltRender();
 	virtual ~dxThunderboltRender();
 
-	virtual void Copy(IThunderboltRender &_in);
+	virtual void Copy(IThunderboltRender& _in);
 
-	virtual void Render(CEffect_Thunderbolt &owner);
+	virtual void Render(CEffect_Thunderbolt& owner);
 private:
 	ref_geom			  		hGeom_model;
 	ref_geom			  		hGeom_gradient;

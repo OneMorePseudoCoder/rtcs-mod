@@ -2,8 +2,6 @@
 
 #include "blender_cut.h"
 
-
-
 void CBlender_cut::Compile(CBlender_Compile& C)
 {
 	IBlender::Compile(C);

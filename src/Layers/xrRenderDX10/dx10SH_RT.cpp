@@ -7,26 +7,26 @@
 
 #include "dx10TextureUtils.h"
 
-CRT::CRT			()
+CRT::CRT()
 {
-	pSurface		= NULL;
-	pRT				= NULL;
-	pZRT			= NULL;
+	pSurface = NULL;
+	pRT = NULL;
+	pZRT = NULL;
 #ifdef USE_DX11
-	pUAView			= NULL;
+	pUAView = NULL;
 #endif
-	rtWidth			= 0;
-	rtHeight		= 0;
-	fmt				= D3DFMT_UNKNOWN;
+	rtWidth = 0;
+	rtHeight = 0;
+	fmt = D3DFMT_UNKNOWN;
 
-	vpStored		= (ViewPort)0;
+	vpStored = (ViewPort)0;
 }
-CRT::~CRT			()
+CRT::~CRT()
 {
-	destroy			();
+	destroy();
 
 	// release external reference
-	DEV->_DeleteRT	(this);
+	DEV->_DeleteRT(this);
 }
 
 #ifdef USE_DX11
@@ -34,7 +34,7 @@ void CRT::create(LPCSTR Name, xr_vector<RtCreationParams>& vp_params, D3DFORMAT 
 #elif USE_DX10
 void CRT::create(LPCSTR Name, xr_vector<RtCreationParams>& vp_params, D3DFORMAT f, u32 SampleCount)
 #else
-void CRT::create	(LPCSTR Name, u32 w, u32 h,	D3DFORMAT f, u32 SampleCount )
+void CRT::create(LPCSTR Name, u32 w, u32 h, D3DFORMAT f, u32 SampleCount)
 #endif
 {
 	if (valid()) return;
@@ -42,43 +42,39 @@ void CRT::create	(LPCSTR Name, u32 w, u32 h,	D3DFORMAT f, u32 SampleCount )
 	rtName = Name;
 
 	R_ASSERT(HW.pDevice && Name && Name[0]);
-	_order		= CPU::GetCLK()	;	//Device.GetTimerGlobal()->GetElapsed_clk();
+	_order = CPU::GetCLK();	//Device.GetTimerGlobal()->GetElapsed_clk();
 
 	creationParams = vp_params; // for device reset
 
-	fmt			= f;
+	fmt = f;
 
 	// Select usage
-	u32 usage	= 0;
-	if (D3DFMT_D24X8==fmt)									usage = D3DUSAGE_DEPTHSTENCIL;
-	else if (D3DFMT_D24S8		==fmt)						usage = D3DUSAGE_DEPTHSTENCIL;
-	else if (D3DFMT_D15S1		==fmt)						usage = D3DUSAGE_DEPTHSTENCIL;
-	else if (D3DFMT_D16			==fmt)						usage = D3DUSAGE_DEPTHSTENCIL;
-	else if (D3DFMT_D16_LOCKABLE==fmt)						usage = D3DUSAGE_DEPTHSTENCIL;
-	else if (D3DFMT_D32F_LOCKABLE==fmt)						usage = D3DUSAGE_DEPTHSTENCIL;
-	else if ((D3DFORMAT)MAKEFOURCC('D','F','2','4') == fmt)	usage = D3DUSAGE_DEPTHSTENCIL;
+	u32 usage = 0;
+	if (D3DFMT_D24X8 == fmt)									usage = D3DUSAGE_DEPTHSTENCIL;
+	else if (D3DFMT_D24S8 == fmt)						usage = D3DUSAGE_DEPTHSTENCIL;
+	else if (D3DFMT_D15S1 == fmt)						usage = D3DUSAGE_DEPTHSTENCIL;
+	else if (D3DFMT_D16 == fmt)						usage = D3DUSAGE_DEPTHSTENCIL;
+	else if (D3DFMT_D16_LOCKABLE == fmt)						usage = D3DUSAGE_DEPTHSTENCIL;
+	else if (D3DFMT_D32F_LOCKABLE == fmt)						usage = D3DUSAGE_DEPTHSTENCIL;
+	else if ((D3DFORMAT)MAKEFOURCC('D', 'F', '2', '4') == fmt)	usage = D3DUSAGE_DEPTHSTENCIL;
 	else													usage = D3DUSAGE_RENDERTARGET;
 
-
 	DXGI_FORMAT dx10FMT;
-   
-   if( fmt != D3DFMT_D24S8 )
-      dx10FMT = dx10TextureUtils::ConvertTextureFormat(fmt);
-   else
-      {
-      dx10FMT = DXGI_FORMAT_R24G8_TYPELESS;
-      usage = D3DUSAGE_DEPTHSTENCIL;
-      }
 
-	bool	bUseAsDepth = (usage == D3DUSAGE_RENDERTARGET)?false:true;
+	if (fmt != D3DFMT_D24S8)
+		dx10FMT = dx10TextureUtils::ConvertTextureFormat(fmt);
+	else
+	{
+		dx10FMT = DXGI_FORMAT_R24G8_TYPELESS;
+		usage = D3DUSAGE_DEPTHSTENCIL;
+	}
 
+	bool	bUseAsDepth = (usage == D3DUSAGE_RENDERTARGET) ? false : true;
 
 	//DEV->Evict				();
 
-
-
 	D3D_TEXTURE2D_DESC desc;
-	ZeroMemory( &desc, sizeof(desc) );
+	ZeroMemory(&desc, sizeof(desc));
 	desc.Width = 0; // dwWidth;
 	desc.Height = 0; // dwHeight;
 	desc.MipLevels = 1;
@@ -86,19 +82,19 @@ void CRT::create	(LPCSTR Name, u32 w, u32 h,	D3DFORMAT f, u32 SampleCount )
 	desc.Format = dx10FMT;
 	desc.SampleDesc.Count = SampleCount;
 	desc.Usage = D3D_USAGE_DEFAULT;
-   if( SampleCount <= 1 )
-	   desc.BindFlags = D3D_BIND_SHADER_RESOURCE | (bUseAsDepth ? D3D_BIND_DEPTH_STENCIL : D3D_BIND_RENDER_TARGET);
-   else
-   {
-      desc.BindFlags = (bUseAsDepth ? D3D_BIND_DEPTH_STENCIL : (D3D_BIND_SHADER_RESOURCE | D3D_BIND_RENDER_TARGET));
-      if( RImplementation.o.dx10_msaa_opt )
-      {
-         desc.SampleDesc.Quality = UINT(D3D_STANDARD_MULTISAMPLE_PATTERN);
-      }
-   }
+	if (SampleCount <= 1)
+		desc.BindFlags = D3D_BIND_SHADER_RESOURCE | (bUseAsDepth ? D3D_BIND_DEPTH_STENCIL : D3D_BIND_RENDER_TARGET);
+	else
+	{
+		desc.BindFlags = (bUseAsDepth ? D3D_BIND_DEPTH_STENCIL : (D3D_BIND_SHADER_RESOURCE | D3D_BIND_RENDER_TARGET));
+		if (RImplementation.o.dx10_msaa_opt)
+		{
+			desc.SampleDesc.Quality = UINT(D3D_STANDARD_MULTISAMPLE_PATTERN);
+		}
+	}
 
 #ifdef USE_DX11
-	if (HW.FeatureLevel>=D3D_FEATURE_LEVEL_11_0 && !bUseAsDepth && SampleCount == 1 && useUAV )
+	if (HW.FeatureLevel >= D3D_FEATURE_LEVEL_11_0 && !bUseAsDepth && SampleCount == 1 && useUAV)
 		desc.BindFlags |= D3D11_BIND_UNORDERED_ACCESS;
 #endif
 
@@ -115,10 +111,10 @@ void CRT::create	(LPCSTR Name, u32 w, u32 h,	D3DFORMAT f, u32 SampleCount )
 	if (bUseAsDepth)
 	{
 		//D3D_DEPTH_STENCIL_VIEW_DESC	ViewDesc;
-		ZeroMemory( &ViewDesc, sizeof(ViewDesc) );
+		ZeroMemory(&ViewDesc, sizeof(ViewDesc));
 
 		ViewDesc.Format = DXGI_FORMAT_UNKNOWN;
-		if( SampleCount <= 1 )
+		if (SampleCount <= 1)
 		{
 			ViewDesc.ViewDimension = D3D_DSV_DIMENSION_TEXTURE2D;
 		}
@@ -197,7 +193,6 @@ void CRT::create	(LPCSTR Name, u32 w, u32 h,	D3DFORMAT f, u32 SampleCount )
 
 		if (pTexture->Description().SampleDesc.Count <= 1 || pTexture->Description().Format != DXGI_FORMAT_R24G8_TYPELESS)
 			R_ASSERT2(it.first->second.shaderResView, make_string("%s", rtName.c_str()));
-
 	}
 
 	auto it = viewPortStuff.begin();
@@ -212,14 +207,13 @@ void CRT::create	(LPCSTR Name, u32 w, u32 h,	D3DFORMAT f, u32 SampleCount )
 	rtHeight = it->second.rtHeight;
 	pTexture->SurfaceSetRT(it->second.textureSurface, it->second.shaderResView);
 
-
 	//pTexture	= DEV->_CreateTexture	(Name);
 	//pTexture->surface_set(pSurface);
 }
 
-void CRT::destroy		()
+void CRT::destroy()
 {
-	if (pTexture._get())	
+	if (pTexture._get())
 	{
 		pTexture->surface_null();
 		pTexture.destroy();
@@ -240,11 +234,11 @@ void CRT::destroy		()
 		_RELEASE(it->second.shaderResView);
 	}
 }
-void CRT::reset_begin	()
+void CRT::reset_begin()
 {
-	destroy		();
+	destroy();
 }
-void CRT::reset_end		()
+void CRT::reset_end()
 {
 	create(*cName, creationParams, fmt);
 }
@@ -282,7 +276,6 @@ void CRT::SwitchViewPortResources(ViewPort vp)
 
 	if (pTexture->Description().SampleDesc.Count <= 1 || pTexture->Description().Format != DXGI_FORMAT_R24G8_TYPELESS)
 		R_ASSERT2(value.shaderResView, make_string("%s", rtName.c_str()));
-
 
 	pTexture->SurfaceSetRT(value.textureSurface, value.shaderResView);
 }

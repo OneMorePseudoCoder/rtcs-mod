@@ -9,19 +9,19 @@ float const CFireDispertionController::default_inertion = 5.91f;	//time to pass 
 
 CFireDispertionController::CFireDispertionController()
 {
-	start_disp		= 0.f;
-	end_disp		= 0.f;
-	start_time		= 0.f;
-	current_disp	= 0.f;
+	start_disp = 0.f;
+	end_disp = 0.f;
+	start_time = 0.f;
+	current_disp = 0.f;
 }
 
 void	CFireDispertionController::SetDispertion(float const new_disp)
 {
 	if (!fsimilar(new_disp, end_disp))
 	{
-		start_disp	= fsimilar(start_disp, 0.f) ? new_disp : current_disp;
-		end_disp	= new_disp;
-		start_time	= Device.fTimeGlobal;
+		start_disp = fsimilar(start_disp, 0.f) ? new_disp : current_disp;
+		end_disp = new_disp;
+		start_time = Device.fTimeGlobal;
 	}
 	Update();
 }
@@ -43,8 +43,8 @@ void	CFireDispertionController::Update()
 			tmp_inertion = tmp_weapon->GetCrosshairInertion();
 		}
 	}
-	float diff_time		= tmp_inertion * _abs(end_disp - start_disp);
-	float end_time		= start_time + diff_time;
+	float diff_time = tmp_inertion * _abs(end_disp - start_disp);
+	float end_time = start_time + diff_time;
 	float current_time = Device.fTimeGlobal;
 	if (end_time == start_time)
 	{
@@ -56,7 +56,7 @@ void	CFireDispertionController::Update()
 		current_disp = end_disp;
 		return;
 	}
-	current_disp	= start_disp + ((end_disp - start_disp) * 
+	current_disp = start_disp + ((end_disp - start_disp) *
 		((current_time - start_time) / (end_time - start_time))
-	);
+		);
 }

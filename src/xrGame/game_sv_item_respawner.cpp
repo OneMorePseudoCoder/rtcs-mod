@@ -20,7 +20,7 @@ item_respawn_manager::spawn_item::spawn_item(u32 r_time)
 	last_spawn_time = 0;
 }
 
-item_respawn_manager::spawn_item::spawn_item(spawn_item const & clone)
+item_respawn_manager::spawn_item::spawn_item(spawn_item const& clone)
 {
 	item_object = clone.item_object;
 	respawn_time = clone.respawn_time;
@@ -28,11 +28,11 @@ item_respawn_manager::spawn_item::spawn_item(spawn_item const & clone)
 	last_spawn_time = clone.last_spawn_time;
 }
 
-bool item_respawn_manager::search_by_id_predicate::operator()(spawn_item const & left, u16 right) const
+bool item_respawn_manager::search_by_id_predicate::operator()(spawn_item const& left, u16 right) const
 {
 	if (left.last_game_id == right)
 		return true;
-	
+
 	return false;
 }
 
@@ -62,24 +62,24 @@ item_respawn_manager::~item_respawn_manager()
 	clear_respawn_sections();
 }
 
-CSE_Abstract* item_respawn_manager::make_respawn_entity(shared_str const & section_name, u8 addons, u16 count_of_ammo)
+CSE_Abstract* item_respawn_manager::make_respawn_entity(shared_str const& section_name, u8 addons, u16 count_of_ammo)
 {
 	R_ASSERT(m_server);
 	R_ASSERT(m_server->game);
-	CSE_Abstract*			temp_entity = F_entity_Create(section_name.c_str());
+	CSE_Abstract* temp_entity = F_entity_Create(section_name.c_str());
 	R_ASSERT2(temp_entity, make_string("failed to create entity [%s]",
 		section_name.c_str()).c_str());
 
-	temp_entity->ID					=	0xffff;								// server must generate ID
-	temp_entity->ID_Parent			=	0xffff;								// no-parent
-	temp_entity->ID_Phantom			=	0xffff;								// no-phantom
-	temp_entity->RespawnTime		=	0;									// no-respawn
-	CSE_ALifeItemWeapon*	pWeapon	=	smart_cast<CSE_ALifeItemWeapon*>(temp_entity);
-	
+	temp_entity->ID = 0xffff;								// server must generate ID
+	temp_entity->ID_Parent = 0xffff;								// no-parent
+	temp_entity->ID_Phantom = 0xffff;								// no-phantom
+	temp_entity->RespawnTime = 0;									// no-respawn
+	CSE_ALifeItemWeapon* pWeapon = smart_cast<CSE_ALifeItemWeapon*>(temp_entity);
+
 	if (pWeapon)
 	{
-		pWeapon->a_elapsed	= pWeapon->get_ammo_magsize();
-		
+		pWeapon->a_elapsed = pWeapon->get_ammo_magsize();
+
 		if (count_of_ammo < pWeapon->a_elapsed)
 			pWeapon->a_elapsed = count_of_ammo;
 
@@ -88,22 +88,21 @@ CSE_Abstract* item_respawn_manager::make_respawn_entity(shared_str const & secti
 	return temp_entity;
 }
 
-bool item_respawn_manager::parse_string(char const * str, u32 str_size, section_item & result)
+bool item_respawn_manager::parse_string(char const* str, u32 str_size, section_item& result)
 {
 	string256	temp_string;
 	int			params_count = _GetItemCount(str);
-	
+
 	if (params_count == 0)
 		return false;
 
-	result.respawn_time		= 0;
-	result.addons			= 0;
-	result.count_of_ammo	= 0;
-
+	result.respawn_time = 0;
+	result.addons = 0;
+	result.count_of_ammo = 0;
 
 	_GetItem(str, 0, temp_string);
-	result.section_name		= temp_string;
-	
+	result.section_name = temp_string;
+
 	if (params_count >= 2)
 	{
 		_GetItem(str, 1, temp_string);
@@ -115,7 +114,7 @@ bool item_respawn_manager::parse_string(char const * str, u32 str_size, section_
 		_GetItem(str, 2, temp_string);
 		result.addons = static_cast<u8>(atoi(temp_string));
 	}
-	
+
 	if (params_count >= 4)
 	{
 		_GetItem(str, 3, temp_string);
@@ -124,7 +123,7 @@ bool item_respawn_manager::parse_string(char const * str, u32 str_size, section_
 	return true;
 }
 
-u32 item_respawn_manager::load_section_items(CInifile & ini, const char* section_name, section_items* items)
+u32 item_respawn_manager::load_section_items(CInifile& ini, const char* section_name, section_items* items)
 {
 	if (!ini.section_exist(section_name))
 	{
@@ -133,13 +132,13 @@ u32 item_respawn_manager::load_section_items(CInifile & ini, const char* section
 #endif // #ifndef MASTER_GOLD
 		return 0;
 	}
-	
+
 	string32	item_name;
 	string512	item_value;
 
 	u32			item_number = 0;
 	u32			added_items = 0;
-	xr_sprintf	(item_name, "item%d", item_number);
+	xr_sprintf(item_name, "item%d", item_number);
 
 	while (ini.line_exist(section_name, item_name))
 	{
@@ -148,22 +147,23 @@ u32 item_respawn_manager::load_section_items(CInifile & ini, const char* section
 		if (!parse_string(item_value, xr_strlen(item_value), temp_sect_item))
 		{
 			Msg("! WARNING: failed to parse item [%s] in section [%s]", item_name, section_name);
-		} else
+		}
+		else
 		{
 			items->push_back(temp_sect_item);
 			++added_items;
 		}
 		++item_number;
-		xr_sprintf	(item_name, "item%d", item_number);
+		xr_sprintf(item_name, "item%d", item_number);
 	}
 	return added_items;
 }
 
 item_respawn_manager::respawn_section_iter
-	item_respawn_manager::load_respawn_section(shared_str const & section_name)
+item_respawn_manager::load_respawn_section(shared_str const& section_name)
 {
 	string_path				fn;
-	FS.update_path			(fn,"$game_config$", "mp\\respawn_items.ltx");
+	FS.update_path(fn, "$game_config$", "mp\\respawn_items.ltx");
 	CInifile				ini(fn);
 
 	u32 sections_count = _GetItemCount(section_name.c_str());
@@ -179,7 +179,7 @@ item_respawn_manager::respawn_section_iter
 			Msg("! WARNING: section [%s] is empty", temp_section_name);
 		}
 	}
-	std::pair<respawn_section_iter, bool> insert_res = 
+	std::pair<respawn_section_iter, bool> insert_res =
 		m_respawn_sections_cache.insert(std::make_pair(section_name, tmp_sect_items));
 	if (insert_res.second)
 		return insert_res.first;
@@ -200,11 +200,10 @@ void item_respawn_manager::clear_respawn_sections()
 	m_respawn_sections_cache.clear();
 }
 
-
-void item_respawn_manager::add_new_rpoint(shared_str profile_sect, RPoint const & point)
+void item_respawn_manager::add_new_rpoint(shared_str profile_sect, RPoint const& point)
 {
 	respawn_section_iter	tmp_resp_sect = m_respawn_sections_cache.find(profile_sect);
-	
+
 	if (tmp_resp_sect == m_respawn_sections_cache.end())
 	{
 		tmp_resp_sect = load_respawn_section(profile_sect);
@@ -216,25 +215,26 @@ void item_respawn_manager::add_new_rpoint(shared_str profile_sect, RPoint const 
 			return;
 		}
 	}
-	R_ASSERT2(tmp_resp_sect->second, 
+	R_ASSERT2(tmp_resp_sect->second,
 		make_string("collection of respawn items section (%s) is NULL",
-		profile_sect.c_str()).c_str());
-	
+			profile_sect.c_str()).c_str());
+
 	section_items_iter		iter_ie = tmp_resp_sect->second->end();
 	for (section_items_iter	iter_rsect = tmp_resp_sect->second->begin();
 		iter_rsect != iter_ie; ++iter_rsect)
 	{
 		spawn_item				new_item(iter_rsect->respawn_time);
-		new_item.item_object	=  make_respawn_entity(
-				iter_rsect->section_name,
-				iter_rsect->addons,
-				iter_rsect->count_of_ammo);
+		new_item.item_object = make_respawn_entity(
+			iter_rsect->section_name,
+			iter_rsect->addons,
+			iter_rsect->count_of_ammo);
 		if (new_item.item_object)
 		{
 			new_item.item_object->o_Position.set(point.P);
 			new_item.item_object->o_Angle.set(point.A);
 			m_respawns.push_back(new_item);
-		} else
+		}
+		else
 		{
 #ifndef MASTER_GOLD
 			Msg("! ERROR: failed to create entity [%s] with addons [%d]", iter_rsect->section_name, iter_rsect->addons);
@@ -265,7 +265,7 @@ void item_respawn_manager::update(u32 current_time)
 	respawn_iter ie = m_respawns.end();
 	for (respawn_iter i = m_respawns.begin(); i != ie; ++i)
 	{
-		if (i->last_spawn_time && 
+		if (i->last_spawn_time &&
 			((i->last_spawn_time + i->respawn_time) <= current_time))
 		{
 			R_ASSERT2(i->item_object, "bad respawn item");
@@ -280,8 +280,8 @@ void item_respawn_manager::respawn_all_items()
 	respawn_iter	ie = m_respawns.end();
 	for (respawn_iter i = m_respawns.begin(); i != ie; ++i)
 	{
-		i->last_game_id		= respawn_item(i->item_object);
-		i->last_spawn_time	= 0;
+		i->last_game_id = respawn_item(i->item_object);
+		i->last_spawn_time = 0;
 	}
 }
 
@@ -316,7 +316,7 @@ void item_respawn_manager::clear_level_items()
 #ifndef MASTER_GOLD
 		Msg("---Destroying level item [%d] before respawn...", *i);
 #endif // #ifndef MASTER_GOLD
-		m_server->Perform_destroy(entity, net_flags(TRUE,TRUE));
+		m_server->Perform_destroy(entity, net_flags(TRUE, TRUE));
 	}
 	level_items_respawn.clear();
 }
@@ -327,23 +327,23 @@ void item_respawn_manager::respawn_level_items()
 	string_path				fn_spawn;
 	if (FS.exist(fn_spawn, "$level$", "level_rs.spawn"))
 	{
-		IReader*			SP		= FS.r_open(fn_spawn);
+		IReader* SP = FS.r_open(fn_spawn);
 		NET_Packet			P;
 		u32					S_id;
-		for (IReader *S = SP->open_chunk_iterator(S_id); S; S = SP->open_chunk_iterator(S_id,S)) {
-			P.B.count		= S->length();
-			S->r			(P.B.data,P.B.count);
-			
-			u16				ID;
-			P.r_begin		(ID);
-			R_ASSERT		(M_SPAWN==ID);
-			ClientID clientID;clientID.set(0);
+		for (IReader* S = SP->open_chunk_iterator(S_id); S; S = SP->open_chunk_iterator(S_id, S)) {
+			P.B.count = S->length();
+			S->r(P.B.data, P.B.count);
 
-			CSE_Abstract			*entity = m_server->Process_spawn(P,clientID);
-			
+			u16				ID;
+			P.r_begin(ID);
+			R_ASSERT(M_SPAWN == ID);
+			ClientID clientID; clientID.set(0);
+
+			CSE_Abstract* entity = m_server->Process_spawn(P, clientID);
+
 			if (entity)
 				level_items_respawn.insert(entity->ID);
 		}
-		FS.r_close			(SP);
+		FS.r_close(SP);
 	}
 }

@@ -45,12 +45,10 @@
 	defined by the base class, it is a legal operation, to override it.
 	we cannot look at the pointer offset, since it always will be zero for one of the bases.
 
-
-
 	TODO:
 	------------------------------------------------------
 
- 	finish smart pointer support
+	finish smart pointer support
 		* the adopt policy should not be able to adopt pointers to held_types. This
 		must be prohibited.
 		* name_of_type must recognize holder_types and not return "custom"
@@ -62,7 +60,7 @@
 	support the __concat metamethod. This is a bit tricky, since it cannot be
 	treated as a normal operator. It is a binary operator but we want to use the
 	__tostring implementation for both arguments.
-	
+
 */
 
 #include <luabind/prefix.hpp>
@@ -106,7 +104,7 @@
 #endif
 
 namespace luabind
-{	
+{
 	namespace detail
 	{
 		template<class Derived> struct operator_;
@@ -117,18 +115,18 @@ namespace luabind
 	template<class T, typename... Xs>
 	struct class_;
 
-/*    template <typename... Ts>
-    detail::null_type* get_const_holder(Ts&&...)
-    {
-        static_assert(imdex::false_v<Ts...>, "this function will only be invoked if the user hasn't defined a correct overload");
-        return nullptr;
-    }*/
-    // TODO: this function will only be invoked if the user hasn't defined a correct overload
-    // maybe we should have a static assert in here?
-    inline detail::null_type* get_const_holder(...)
-    {
-        return nullptr;
-    }
+	/*    template <typename... Ts>
+		detail::null_type* get_const_holder(Ts&&...)
+		{
+			static_assert(imdex::false_v<Ts...>, "this function will only be invoked if the user hasn't defined a correct overload");
+			return nullptr;
+		}*/
+		// TODO: this function will only be invoked if the user hasn't defined a correct overload
+		// maybe we should have a static assert in here?
+	inline detail::null_type* get_const_holder(...)
+	{
+		return nullptr;
+	}
 
 	namespace detail
 	{
@@ -137,30 +135,30 @@ namespace luabind
 		{
 		};
 
-        template<typename... Ts>
-        struct is_bases<bases<Ts...>> : public std::true_type
-        {
-        };
+		template<typename... Ts>
+		struct is_bases<bases<Ts...>> : public std::true_type
+		{
+		};
 
-        template <typename Predicate>
-        struct get_predicate
-        {
-            template <typename T>
-            using type = typename Predicate::template type<T>;
-        };
+		template <typename Predicate>
+		struct get_predicate
+		{
+			template <typename T>
+			using type = typename Predicate::template type<T>;
+		};
 
-        template <typename Pred, typename DefaultValue, typename... Parameters>
-        struct extract_parameter
-        {
-            using pred = get_predicate<Pred>;
-            using iterator = imdex::find_if_t<pred, Parameters...>;
+		template <typename Pred, typename DefaultValue, typename... Parameters>
+		struct extract_parameter
+		{
+			using pred = get_predicate<Pred>;
+			using iterator = imdex::find_if_t<pred, Parameters...>;
 
-            using type = std::conditional_t<
-                std::is_same_v<iterator, imdex::end_t>,
-                DefaultValue,
-                iterator
-            >;
-        };
+			using type = std::conditional_t<
+				std::is_same_v<iterator, imdex::end_t>,
+				DefaultValue,
+				iterator
+			>;
+		};
 
 		template<typename Fn, typename Class, typename... Policies>
 		struct mem_fn_callback
@@ -205,19 +203,19 @@ namespace luabind
 		};
 
 		template<typename... Policies>
-        struct has_pure_virtual;
+		struct has_pure_virtual;
 
-        template<typename T>
-        struct has_pure_virtual<T> : public std::is_same<pure_virtual_tag, T>
-        {
-        };
+		template<typename T>
+		struct has_pure_virtual<T> : public std::is_same<pure_virtual_tag, T>
+		{
+		};
 
-        template<typename T, typename... Policies>
-        struct has_pure_virtual<T, Policies...> : public std::conditional_t<
-                                                            std::is_same_v<pure_virtual_tag, T>,
-                                                            std::true_type,
-                                                            has_pure_virtual<Policies...>
-	                                                     >
+		template<typename T, typename... Policies>
+		struct has_pure_virtual<T, Policies...> : public std::conditional_t<
+			std::is_same_v<pure_virtual_tag, T>,
+			std::true_type,
+			has_pure_virtual<Policies...>
+		>
 		{
 		};
 
@@ -230,7 +228,7 @@ namespace luabind
 		// range [start_index, lua_gettop()]
 
 		LUABIND_API string_class stack_content_by_name(lua_State* L, int start_index);
-	
+
 		struct LUABIND_API create_class
 		{
 			static int stage1(lua_State* L);
@@ -265,7 +263,7 @@ namespace luabind
 		template<typename HeldType>
 		struct internal_holder_extractor
 		{
-			typedef void*(*extractor_fun)(void*);
+			typedef void* (*extractor_fun)(void*);
 
 			template<class T>
 			static extractor_fun apply(detail::type<T>)
@@ -277,7 +275,7 @@ namespace luabind
 		template<>
 		struct internal_holder_extractor<detail::null_type>
 		{
-			typedef void*(*extractor_fun)(void*);
+			typedef void* (*extractor_fun)(void*);
 
 			template<class T>
 			static extractor_fun apply(detail::type<T>)
@@ -285,7 +283,6 @@ namespace luabind
 				return nullptr;
 			}
 		};
-
 
 		template<typename HeldType, typename ConstHolderType>
 		struct convert_holder
@@ -295,7 +292,6 @@ namespace luabind
 				new(target) ConstHolderType(*reinterpret_cast<HeldType*>(holder));
 			};
 		};
-
 
 		template<typename HeldType>
 		struct const_converter
@@ -321,13 +317,10 @@ namespace luabind
 			}
 		};
 
-
-
-
 		template<typename HeldType>
 		struct internal_const_holder_extractor
 		{
-			typedef const void*(*extractor_fun)(void*);
+			typedef const void* (*extractor_fun)(void*);
 
 			template<class T>
 			static extractor_fun apply(detail::type<T>)
@@ -345,7 +338,7 @@ namespace luabind
 		template<>
 		struct internal_const_holder_extractor<detail::null_type>
 		{
-			typedef const void*(*extractor_fun)(void*);
+			typedef const void* (*extractor_fun)(void*);
 
 			template<class T>
 			static extractor_fun apply(detail::type<T>)
@@ -353,8 +346,6 @@ namespace luabind
 				return nullptr;
 			}
 		};
-
-
 
 		// this is simply a selector that returns the type_info
 		// of the held type, or invalid_type_info if we don't have
@@ -376,7 +367,6 @@ namespace luabind
 				return LUABIND_INVALID_TYPE_INFO;
 			}
 		};
-
 
 		// this is the actual held_type constructor
 		template<typename HeldType, typename T>
@@ -404,7 +394,7 @@ namespace luabind
 		template<typename HeldType>
 		struct holder_constructor
 		{
-			typedef void(*constructor)(void*,void*);
+			typedef void(*constructor)(void*, void*);
 			template<typename T>
 			static constructor apply(detail::type<T>)
 			{
@@ -415,7 +405,7 @@ namespace luabind
 		template<>
 		struct holder_constructor<detail::null_type>
 		{
-			typedef void(*constructor)(void*,void*);
+			typedef void(*constructor)(void*, void*);
 			template<typename T>
 			static constructor apply(detail::type<T>)
 			{
@@ -429,7 +419,7 @@ namespace luabind
 		template<typename HolderType>
 		struct const_holder_constructor
 		{
-			typedef void(*constructor)(void*,void*);
+			typedef void(*constructor)(void*, void*);
 			template<typename T>
 			static constructor apply(detail::type<T>)
 			{
@@ -439,7 +429,7 @@ namespace luabind
 		private:
 
 			template<typename T, typename ConstHolderType>
-				static constructor get_const_holder_constructor(detail::type<T>, ConstHolderType*)
+			static constructor get_const_holder_constructor(detail::type<T>, ConstHolderType*)
 			{
 				return &internal_construct_holder<ConstHolderType, T>::apply;
 			}
@@ -448,14 +438,13 @@ namespace luabind
 		template<>
 		struct const_holder_constructor<detail::null_type>
 		{
-			typedef void(*constructor)(void*,void*);
+			typedef void(*constructor)(void*, void*);
 			template<typename T>
 			static constructor apply(detail::type<T>)
 			{
 				return nullptr;
 			}
 		};
-
 
 		// the following two functions are the ones that returns
 		// a pointer to a held_type_constructor, or 0 if there
@@ -481,7 +470,6 @@ namespace luabind
 				return nullptr;
 			}
 		};
-
 
 		// the following two functions are the ones that returns
 		// a pointer to a const_held_type_constructor, or 0 if there
@@ -517,9 +505,6 @@ namespace luabind
 			}
 		};
 
-
-
-
 		// this is a selector that returns the size of the held_type
 		// or 0 if we don't have a held_type
 		template <typename HolderType>
@@ -537,9 +522,8 @@ namespace luabind
 		template <>
 		struct internal_holder_size<detail::null_type>
 		{
-			static int apply() {	return 0; }
+			static int apply() { return 0; }
 		};
-
 
 		// if we have a held type, return the destructor to it
 		// note the difference. The held_type should only be destructed (not deleted)
@@ -567,7 +551,6 @@ namespace luabind
 			}
 		};
 
-		
 		// if we have a held type, return the destructor to it's const version
 		template<typename HolderType>
 		struct internal_const_holder_destructor
@@ -586,7 +569,6 @@ namespace luabind
 			{
 				return &detail::destruct_only_s<ConstHolderType>::apply;
 			}
-
 		};
 
 		// if we don't have a held type, return the destructor of the raw type
@@ -600,9 +582,6 @@ namespace luabind
 				return nullptr;
 			}
 		};
-
-
-
 
 		template<typename HolderType>
 		struct get_holder_alignment
@@ -629,45 +608,42 @@ namespace luabind
 				return 1;
 			}
 		};
-
-
 	} // detail
 
 	namespace detail {
+		template <typename T>
+		struct static_scope
+		{
+			static_scope(T&& self)
+				: self(std::move(self))
+			{
+			}
 
-        template <typename T>
-        struct static_scope
-        {
-            static_scope(T&& self)
-                : self(std::move(self))
-            {
-            }
+			T operator[](scope&& s)&&
+			{
+				self.add_inner_scope(std::move(s));
+				return std::move(self);
+			}
 
-            T operator[](scope&& s) &&
-            {
-                self.add_inner_scope(std::move(s));
-                return std::move(self);
-            }
+			static_scope(const static_scope&) = delete;
 
-            static_scope(const static_scope&) = delete;
+			static_scope(static_scope&& that) noexcept
+				: self(std::move(that.self))
+			{
+			}
 
-            static_scope(static_scope&& that) noexcept
-                : self(std::move(that.self))
-            {
-            }
+			static_scope& operator= (const static_scope&) = delete;
 
-            static_scope& operator= (const static_scope&) = delete;
+			static_scope& operator= (static_scope&& that) noexcept
+			{
+				self = std::move(that);
+				return *this;
+			}
 
-            static_scope& operator= (static_scope&& that) noexcept
-            {
-                self = std::move(that);
-                return *this;
-            }
+		private:
 
-        private:
-
-            T self;
-        };
+			T self;
+		};
 
 		struct class_registration;
 
@@ -676,22 +652,22 @@ namespace luabind
 		public:
 			class_base(char const* name);
 
-            class_base(const class_base&) = delete;
-            class_base(class_base&& that) noexcept
-                : scope(std::move(that)),
-                  m_registration(that.m_registration)
-            {
-                that.m_registration = nullptr;
-            }
+			class_base(const class_base&) = delete;
+			class_base(class_base&& that) noexcept
+				: scope(std::move(that)),
+				m_registration(that.m_registration)
+			{
+				that.m_registration = nullptr;
+			}
 
-            class_base& operator= (const class_base&) = delete;
+			class_base& operator= (const class_base&) = delete;
 
-            class_base& operator= (class_base&& that) noexcept
-            {
-                scope::operator=(std::move(that));
-                std::swap(m_registration, that.m_registration);
-                return *this;
-            }
+			class_base& operator= (class_base&& that) noexcept
+			{
+				scope::operator=(std::move(that));
+				std::swap(m_registration, that.m_registration);
+				return *this;
+			}
 
 			struct base_desc
 			{
@@ -703,11 +679,11 @@ namespace luabind
 				LUABIND_TYPE_INFO type
 				, LUABIND_TYPE_INFO holder_type
 				, LUABIND_TYPE_INFO const_holder_type
-				, void*(*extractor)(void*)
-				, const void*(*const_extractor)(void*)
-				, void(*const_converter)(void*,void*)
-				, void(*holder_constructor)(void*,void*)
-				, void(*const_holder_constructor)(void*,void*)
+				, void* (*extractor)(void*)
+				, const void* (*const_extractor)(void*)
+				, void(*const_converter)(void*, void*)
+				, void(*holder_constructor)(void*, void*)
+				, void(*const_holder_constructor)(void*, void*)
 				, void(*holder_default_constructor)(void*)
 				, void(*const_holder_default_constructor)(void*)
 				, void(*destructor)(void*)
@@ -731,23 +707,23 @@ namespace luabind
 #endif
 
 			void add_base(const base_desc& b);
-            void add_constructor(const detail::construct_rep::overload_t& o);
-			void add_constructor(detail::construct_rep::overload_t&& o);	
+			void add_constructor(const detail::construct_rep::overload_t& o);
+			void add_constructor(detail::construct_rep::overload_t&& o);
 			void add_method(const char* name, const detail::overload_rep& o);
-            void add_method(const char* name, detail::overload_rep&& o);
+			void add_method(const char* name, detail::overload_rep&& o);
 
 #ifndef LUABIND_NO_ERROR_CHECKING
 			void add_operator(
 				int op_id
-				,  int(*func)(lua_State*)
+				, int(*func)(lua_State*)
 				, int(*matcher)(lua_State*)
 				, void(*sig)(lua_State*
-				, string_class&)
+					, string_class&)
 				, int arity);
 #else
 			void add_operator(
 				int op_id
-				,  int(*func)(lua_State*)
+				, int(*func)(lua_State*)
 				, int(*matcher)(lua_State*)
 				, int arity);
 #endif
@@ -758,17 +734,17 @@ namespace luabind
 			void add_inner_scope(scope&& s);
 
 		private:
-            class_base(class_registration*);
+			class_base(class_registration*);
 
 			class_registration* m_registration;
 		};
-	
-        template<typename T, typename W>
-        struct adopt_function
+
+		template<typename T, typename W>
+		struct adopt_function
 		{
-		    static void execute(void* p)
-            {
-			    wrapped_self_t& self = wrap_access::ref(
+			static void execute(void* p)
+			{
+				wrapped_self_t& self = wrap_access::ref(
 					*static_cast<W*>(static_cast<T*>(p))
 				);
 
@@ -776,66 +752,65 @@ namespace luabind
 
 				self.get(self.state());
 				self.m_strong_ref.set(self.state());
-            }
-        };
-
+			}
+		};
 	} // namespace detail
 
 	// registers a class in the lua environment
 	template<typename T, typename... Xs>
-	struct class_: detail::class_base 
+	struct class_ : detail::class_base
 	{
-	    using self_t = class_<T, Xs...>;
+		using self_t = class_<T, Xs...>;
 
-        class_(const class_&) = delete;
+		class_(const class_&) = delete;
 
-        class_(class_&& that) noexcept
-            : class_base(std::move(that))
-        {
-        }
+		class_(class_&& that) noexcept
+			: class_base(std::move(that))
+		{
+		}
 
-        class_& operator= (const class_&) = delete;
+		class_& operator= (const class_&) = delete;
 
-        class_& operator= (class_&& that) noexcept
-        {
-            detail::class_base::operator=(std::move(that));
-            return *this;
-        }
+		class_& operator= (class_&& that) noexcept
+		{
+			detail::class_base::operator=(std::move(that));
+			return *this;
+		}
 
 	private:
 
-        struct WrappedTypePredicate
-        {
-            template <typename U>
-            using type = std::is_base_of<T, U>;
-        };
+		struct WrappedTypePredicate
+		{
+			template <typename U>
+			using type = std::is_base_of<T, U>;
+		};
 
-        struct HeldTypePredicate
-        {
-            template <typename U>
-            using type = std::negation<
-                std::disjunction<
-                    detail::is_bases<U>,
-                    std::is_base_of<U, T>,
-                    std::is_base_of<T, U>
-                >
-            >;
-        };
+		struct HeldTypePredicate
+		{
+			template <typename U>
+			using type = std::negation<
+				std::disjunction<
+				detail::is_bases<U>,
+				std::is_base_of<U, T>,
+				std::is_base_of<T, U>
+				>
+			>;
+		};
 
 	public:
 
-        // WrappedType MUST inherit from T
-        using WrappedType = typename detail::extract_parameter<
-            WrappedTypePredicate,
-            detail::null_type,
-            Xs...
-        >::type;
+		// WrappedType MUST inherit from T
+		using WrappedType = typename detail::extract_parameter<
+			WrappedTypePredicate,
+			detail::null_type,
+			Xs...
+		>::type;
 
-        using HeldType = typename detail::extract_parameter<
-            HeldTypePredicate,
-            detail::null_type,
-            Xs...
-        >::type;
+		using HeldType = typename detail::extract_parameter<
+			HeldTypePredicate,
+			detail::null_type,
+			Xs...
+		>::type;
 
 		// this function generates conversion information
 		// in the given class_rep structure. It will be able
@@ -861,71 +836,71 @@ namespace luabind
 		template<typename... Bs>
 		void generate_baseclass_list(const detail::type<bases<Bs...>>)
 		{
-            const int expander [] = { 0, (gen_base_info<Bs>(), 0)... };
-            (void) expander;
+			const int expander[] = { 0, (gen_base_info<Bs>(), 0)... };
+			(void)expander;
 		}
 
-		class_(const char* name): class_base(name)
+		class_(const char* name) : class_base(name)
 		{
 #ifndef NDEBUG
 			detail::check_link_compatibility();
 #endif
-		   	init(); 
+			init();
 		}
 
 		template<typename F>
-		class_&& def(const char* name, F f) &&
+		class_&& def(const char* name, F f)&&
 		{
 			return std::move(*this).virtual_def(name, f, detail::policy_cons<>(), detail::policy_cons<>(), std::true_type());
 		}
 
 		// virtual functions
 		template<typename F, typename DefaultOrPolicies>
-		class_&& def(char const* name, F fn, DefaultOrPolicies default_or_policies) &&
+		class_&& def(char const* name, F fn, DefaultOrPolicies default_or_policies)&&
 		{
 			return std::move(*this).virtual_def(name, fn, default_or_policies, detail::policy_cons<>(), detail::is_policy_cons<DefaultOrPolicies>());
 		}
 
 		template<typename F, typename Default, typename... Policies>
-		class_&& def(char const* name, F fn, Default default_, const detail::policy_cons<Policies...> policies) &&
+		class_&& def(char const* name, F fn, Default default_, const detail::policy_cons<Policies...> policies)&&
 		{
 			return std::move(*this).virtual_def(name, fn, default_, policies, std::false_type());
 		}
 
 		template<typename... Ts>
-		class_&& def(constructor<Ts...> sig) &&
+		class_&& def(constructor<Ts...> sig)&&
 		{
-            return std::move(*this).def_constructor(
-                std::is_same<WrappedType, detail::null_type>(), sig, detail::policy_cons<>()
+			return std::move(*this).def_constructor(
+				std::is_same<WrappedType, detail::null_type>(), sig, detail::policy_cons<>()
 			);
 		}
 
 		template<typename... Policies, typename... Ts>
-		class_&& def(constructor<Ts...> sig, const detail::policy_cons<Policies...> policies) &&
+		class_&& def(constructor<Ts...> sig, const detail::policy_cons<Policies...> policies)&&
 		{
-            return std::move(*this).def_constructor(
+			return std::move(*this).def_constructor(
 				std::is_same<WrappedType, detail::null_type>(), sig, policies
 			);
 		}
 
 		template<typename Getter>
-		class_&& property(const char* name, Getter g) &&
+		class_&& property(const char* name, Getter g)&&
 		{
-            using namespace std::placeholders;
+			using namespace std::placeholders;
 			add_getter(name, std::bind(detail::get_caller<T, Getter>(), _1, _2, g));
-            return std::move(*this);
+			return std::move(*this);
 		}
 
 		template<typename Getter, typename MaybeSetter>
-		class_&& property(const char* name, Getter g, MaybeSetter s) &&
+		class_&& property(const char* name, Getter g, MaybeSetter s)&&
 		{
 			return std::move(*this).property_impl(name, g, s, detail::is_policy_cons<MaybeSetter>());
 		}
 
 		template<typename Getter, typename Setter, typename... GetPolicies>
-		class_&& property(const char* name, Getter g, Setter s, const detail::policy_cons<GetPolicies...>) &&
+		class_&& property(const char* name, Getter g, Setter s, const detail::policy_cons<GetPolicies...>)&&
 		{
-            using namespace std::placeholders;
+			using namespace std::placeholders;
 
 			add_getter(name, std::bind(detail::get_caller<T, Getter, GetPolicies...>(), _1, _2, g));
 #ifndef LUABIND_NO_ERROR_CHECKING
@@ -942,10 +917,10 @@ namespace luabind
 
 		template<typename Getter, typename Setter, typename... GetPolicies, typename... SetPolicies>
 		class_&& property(const char* name, Getter g, Setter s,
-                          const detail::policy_cons<GetPolicies...>,
-                          const detail::policy_cons<SetPolicies...> set_policies) &&
+			const detail::policy_cons<GetPolicies...>,
+			const detail::policy_cons<SetPolicies...> set_policies)&&
 		{
-            using namespace std::placeholders;
+			using namespace std::placeholders;
 
 			add_getter(name, std::bind(detail::get_caller<T, Getter, GetPolicies...>(), _1, _2, g));
 #ifndef LUABIND_NO_ERROR_CHECKING
@@ -961,25 +936,25 @@ namespace luabind
 		}
 
 		template<typename D>
-		class_&& def_readonly(const char* name, D T::*member_ptr) &&
+		class_&& def_readonly(const char* name, D T::* member_ptr)&&
 		{
-            using namespace std::placeholders;
-			add_getter(name, std::bind(detail::auto_get<T,D>(), _1, _2, member_ptr));
+			using namespace std::placeholders;
+			add_getter(name, std::bind(detail::auto_get<T, D>(), _1, _2, member_ptr));
 			return std::move(*this);
 		}
 
 		template<typename D, typename... Policies>
-		class_&& def_readonly(const char* name, D T::*member_ptr, const detail::policy_cons<Policies...>) &&
+		class_&& def_readonly(const char* name, D T::* member_ptr, const detail::policy_cons<Policies...>)&&
 		{
-            using namespace std::placeholders;
+			using namespace std::placeholders;
 			add_getter(name, std::bind(detail::auto_get<T, D, Policies...>(), _1, _2, member_ptr));
-            return std::move(*this);
+			return std::move(*this);
 		}
 
 		template<typename D>
-		class_&& def_readwrite(const char* name, D T::*member_ptr) &&
+		class_&& def_readwrite(const char* name, D T::* member_ptr)&&
 		{
-            using namespace std::placeholders;
+			using namespace std::placeholders;
 			add_getter(name, std::bind(detail::auto_get<T, D>(), _1, _2, member_ptr));
 #ifndef LUABIND_NO_ERROR_CHECKING
 			add_setter(
@@ -990,13 +965,13 @@ namespace luabind
 #else
 			add_setter(name, std::bind(detail::auto_set<T, D>(), _1, _2, member_ptr));
 #endif
-            return std::move(*this);
+			return std::move(*this);
 		}
 
 		template<typename D, typename... GetPolicies>
-		class_&& def_readwrite(const char* name, D T::*member_ptr, const detail::policy_cons<GetPolicies...>) &&
+		class_&& def_readwrite(const char* name, D T::* member_ptr, const detail::policy_cons<GetPolicies...>)&&
 		{
-            using namespace std::placeholders;
+			using namespace std::placeholders;
 			add_getter(name, std::bind(detail::auto_get<T, D, GetPolicies...>(), _1, _2, member_ptr));
 #ifndef LUABIND_NO_ERROR_CHECKING
 			add_setter(
@@ -1007,13 +982,13 @@ namespace luabind
 #else
 			add_setter(name, std::bind(detail::auto_set<T, D>(), _1, _2, member_ptr));
 #endif
-            return std::move(*this);
+			return std::move(*this);
 		}
 
 		template<typename D, typename... GetPolicies, typename... SetPolicies>
-		class_&& def_readwrite(const char* name, D T::*member_ptr, const detail::policy_cons<GetPolicies...>, const detail::policy_cons<SetPolicies...>) &&
+		class_&& def_readwrite(const char* name, D T::* member_ptr, const detail::policy_cons<GetPolicies...>, const detail::policy_cons<SetPolicies...>)&&
 		{
-            using namespace std::placeholders;
+			using namespace std::placeholders;
 			add_getter(name, std::bind(detail::auto_get<T, D, GetPolicies...>(), _1, _2, member_ptr));
 #ifndef LUABIND_NO_ERROR_CHECKING
 			add_setter(
@@ -1024,65 +999,65 @@ namespace luabind
 #else
 			add_setter(name, std::bind(detail::auto_set<T, D, SetPolicies...>(), _1, _2, member_ptr));
 #endif
-            return std::move(*this);
+			return std::move(*this);
 		}
 
 		template<typename Derived, typename... Policies>
-		class_&& def(detail::operator_<Derived>, const detail::policy_cons<Policies...> policies) &&
+		class_&& def(detail::operator_<Derived>, const detail::policy_cons<Policies...> policies)&&
 		{
 			return std::move(*this).def(
 				Derived::name()
-			  , &Derived::template apply<T, Policies...>::execute
-			  , raw<1>() + policies
+				, &Derived::template apply<T, Policies...>::execute
+				, raw<1>() + policies
 			);
 		}
 
 		template<typename Derived>
-		class_&& def(detail::operator_<Derived>) &&
+		class_&& def(detail::operator_<Derived>)&&
 		{
 			return std::move(*this).def(
 				Derived::name()
-			  , &Derived::template apply<T>::execute
-			  , raw<1>()
+				, &Derived::template apply<T>::execute
+				, raw<1>()
 			);
 		}
 
-		detail::enum_maker<self_t> enum_(const char*) &&
+		detail::enum_maker<self_t> enum_(const char*)&&
 		{
 			return detail::enum_maker<self_t>(std::move(*this));
 		}
-		
-		detail::static_scope<self_t> scope() &&
+
+		detail::static_scope<self_t> scope()&&
 		{
-            return detail::static_scope<self_t>(std::move(*this));
+			return detail::static_scope<self_t>(std::move(*this));
 		}
-		
+
 	private:
-        struct BasesPredicate
-        {
-            template <typename U>
-            using type = std::disjunction<
-                detail::is_bases<U>,
-                std::is_base_of<U, T>
-            >;
-        };
+		struct BasesPredicate
+		{
+			template <typename U>
+			using type = std::disjunction<
+				detail::is_bases<U>,
+				std::is_base_of<U, T>
+			>;
+		};
 
 		void init()
 		{
 			set_back_reference(static_cast<back_reference<T>*>(nullptr));
 
-            using bases_t = typename detail::extract_parameter<
-                BasesPredicate,
-                no_bases,
-                Xs...
-            >::type;
+			using bases_t = typename detail::extract_parameter<
+				BasesPredicate,
+				no_bases,
+				Xs...
+			>::type;
 
-            using Base = std::conditional_t<
-                detail::is_bases<bases_t>::value,
-                bases_t,
-                bases<bases_t>
-            >;
-	
+			using Base = std::conditional_t<
+				detail::is_bases<bases_t>::value,
+				bases_t,
+				bases<bases_t>
+			>;
+
 			class_base::init(LUABIND_TYPEID(T)
 				, detail::internal_holder_type<HeldType>::apply()
 				, detail::pointee_typeid(
@@ -1106,22 +1081,22 @@ namespace luabind
 
 		template<typename Getter, typename... GetPolicies>
 		class_&& property_impl(const char* name,
-									 Getter g,
-									 const detail::policy_cons<GetPolicies...>,
-									 std::true_type /*is policy_cons*/) &&
+			Getter g,
+			const detail::policy_cons<GetPolicies...>,
+			std::true_type /*is policy_cons*/)&&
 		{
-            using namespace std::placeholders;
+			using namespace std::placeholders;
 			add_getter(name, std::bind(detail::get_caller<T, Getter, GetPolicies...>(), _1, _2, g));
 			return std::move(*this);
 		}
 
 		template<typename Getter, typename Setter>
 		class_&& property_impl(const char* name,
-									 Getter g,
-									 Setter s,
-									 std::false_type /*is policy_cons*/) &&
+			Getter g,
+			Setter s,
+			std::false_type /*is policy_cons*/)&&
 		{
-            using namespace std::placeholders;
+			using namespace std::placeholders;
 
 			add_getter(name, std::bind(detail::get_caller<T, Getter>(), _1, _2, g));
 #ifndef LUABIND_NO_ERROR_CHECKING
@@ -1138,7 +1113,7 @@ namespace luabind
 
 		// these handle default implementation of virtual functions
 		template<typename F, typename... Policies>
-		class_&& virtual_def(char const* name, F const& fn, const detail::policy_cons<Policies...> policies, const detail::policy_cons<>, std::true_type /*is policy_cons*/) &&
+		class_&& virtual_def(char const* name, F const& fn, const detail::policy_cons<Policies...> policies, const detail::policy_cons<>, std::true_type /*is policy_cons*/)&&
 		{
 			// normal def() call
 			detail::overload_rep o(fn, policies);
@@ -1150,11 +1125,11 @@ namespace luabind
 			o.set_sig_fun(&detail::get_member_signature<F>::apply);
 #endif
 			this->add_method(name, std::move(o));
-            return std::move(*this);
+			return std::move(*this);
 		}
 
 		template<typename F, typename Default, typename... Policies>
-		class_&& virtual_def(char const* name, F const& fn, Default const& default_, const detail::policy_cons<Policies...> policies, std::false_type /*is policy_cons*/) &&
+		class_&& virtual_def(char const* name, F const& fn, Default const& default_, const detail::policy_cons<Policies...> policies, std::false_type /*is policy_cons*/)&&
 		{
 			// default_ is a default implementation
 			// policies is either null_type or a policy list
@@ -1174,15 +1149,15 @@ namespace luabind
 
 			this->add_method(name, std::move(o));
 			// register virtual function
-            return std::move(*this);
+			return std::move(*this);
 		}
 
-        template<typename... Policies, typename... Ts>
+		template<typename... Policies, typename... Ts>
 		class_&& def_constructor(
 			std::true_type /* HasWrapper */
-          , constructor<Ts...>
-          , detail::policy_cons<Policies...>) &&
-        {	
+			, constructor<Ts...>
+			, detail::policy_cons<Policies...>)&&
+		{
 			detail::construct_rep::overload_t o;
 
 			o.set_constructor(&detail::construct_class<T, Policies...>::template apply<Ts...>);
@@ -1193,14 +1168,14 @@ namespace luabind
 #endif
 			o.set_arity(detail::calc_arity<sizeof...(Ts)>::template apply<Policies...>());
 			this->add_constructor(std::move(o));
-            return std::move(*this);
-        }
+			return std::move(*this);
+		}
 
-        template<typename... Policies, typename... Ts>
+		template<typename... Policies, typename... Ts>
 		class_&& def_constructor(
 			std::false_type /* !HasWrapper */
-          , constructor<Ts...>
-          , detail::policy_cons<Policies...>) &&
+			, constructor<Ts...>
+			, detail::policy_cons<Policies...>)&&
 		{
 			detail::construct_rep::overload_t o;
 
@@ -1212,8 +1187,8 @@ namespace luabind
 #endif
 			o.set_arity(detail::calc_arity<sizeof...(Ts)>::template apply<Policies...>());
 			this->add_constructor(std::move(o));
-            return std::move(*this);
-        }
+			return std::move(*this);
+		}
 
 		void set_back_reference(detail::default_back_reference*)
 		{
@@ -1229,7 +1204,7 @@ namespace luabind
 		template<typename W>
 		adopt_fun_t get_adopt_fun(W*)
 		{
-            return &detail::adopt_function<T, W>::execute;
+			return &detail::adopt_function<T, W>::execute;
 		}
 
 		adopt_fun_t get_adopt_fun(detail::null_type*)
@@ -1238,7 +1213,7 @@ namespace luabind
 		}
 	};
 
-	namespace 
+	namespace
 	{
 		detail::policy_cons<detail::pure_virtual_tag> pure_virtual;
 	}

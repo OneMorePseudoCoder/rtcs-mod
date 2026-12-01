@@ -1,28 +1,28 @@
 #pragma once
 
-class CBlender_accum_spot : public IBlender  
+class CBlender_accum_spot : public IBlender
 {
 public:
-	virtual		LPCSTR	getComment()	{ return "INTERNAL: accumulate spot light";	}
-	virtual		BOOL		canBeDetailed()	{ return FALSE;	}
-	virtual		BOOL		canBeLMAPped()	{ return FALSE;	}
+	virtual		LPCSTR	getComment() { return "INTERNAL: accumulate spot light"; }
+	virtual		BOOL		canBeDetailed() { return FALSE; }
+	virtual		BOOL		canBeLMAPped() { return FALSE; }
 
-	virtual		void		Compile			(CBlender_Compile& C);
+	virtual		void		Compile(CBlender_Compile& C);
 
 	CBlender_accum_spot();
 	virtual ~CBlender_accum_spot();
 };
 
-class CBlender_accum_spot_msaa : public IBlender  
+class CBlender_accum_spot_msaa : public IBlender
 {
 public:
-	virtual		LPCSTR	getComment()	{ return "INTERNAL: accumulate spot light msaa";	}
-	virtual		BOOL		canBeDetailed()	{ return FALSE;	}
-	virtual		BOOL		canBeLMAPped()	{ return FALSE;	}
+	virtual		LPCSTR	getComment() { return "INTERNAL: accumulate spot light msaa"; }
+	virtual		BOOL		canBeDetailed() { return FALSE; }
+	virtual		BOOL		canBeLMAPped() { return FALSE; }
 
-	virtual		void		Compile			(CBlender_Compile& C);
-	
-	virtual   void    SetDefine( LPCSTR Name, LPCSTR Definition )
+	virtual		void		Compile(CBlender_Compile& C);
+
+	virtual   void    SetDefine(LPCSTR Name, LPCSTR Definition)
 	{
 		this->Name = Name;
 		this->Definition = Definition;
@@ -34,16 +34,16 @@ public:
 	LPCSTR Definition;
 };
 
-class CBlender_accum_volumetric_msaa : public IBlender  
+class CBlender_accum_volumetric_msaa : public IBlender
 {
 public:
-	virtual		LPCSTR	getComment()	{ return "INTERNAL: accumulate spot light msaa";	}
-	virtual		BOOL		canBeDetailed()	{ return FALSE;	}
-	virtual		BOOL		canBeLMAPped()	{ return FALSE;	}
+	virtual		LPCSTR	getComment() { return "INTERNAL: accumulate spot light msaa"; }
+	virtual		BOOL		canBeDetailed() { return FALSE; }
+	virtual		BOOL		canBeLMAPped() { return FALSE; }
 
-	virtual		void		Compile			(CBlender_Compile& C);
-	
-	virtual   void    SetDefine( LPCSTR Name, LPCSTR Definition )
+	virtual		void		Compile(CBlender_Compile& C);
+
+	virtual   void    SetDefine(LPCSTR Name, LPCSTR Definition)
 	{
 		this->Name = Name;
 		this->Definition = Definition;
@@ -54,4 +54,3 @@ public:
 	LPCSTR Name;
 	LPCSTR Definition;
 };
-

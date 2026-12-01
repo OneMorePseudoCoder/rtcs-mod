@@ -42,7 +42,7 @@ namespace luabind
 		LUABIND_API void do_call_member_selection(lua_State* L, char const* name);
 	}
 
-	struct wrapped_self_t: weak_ref
+	struct wrapped_self_t : weak_ref
 	{
 		detail::lua_reference m_strong_ref;
 	};
@@ -52,18 +52,18 @@ namespace luabind
 		friend struct detail::wrap_access;
 		wrap_base() {}
 
-        template<typename R, typename... Args>
-        decltype(auto) call(char const* name, const Args&... args) const
+		template<typename R, typename... Args>
+		decltype(auto) call(char const* name, const Args&... args) const
 		{
-            using proxy_type = std::conditional_t<
-                std::is_void_v<R>,
-                luabind::detail::proxy_member_void_caller<const Args*...>,
-                luabind::detail::proxy_member_caller<R, const Args*...>
-            >;
+			using proxy_type = std::conditional_t<
+				std::is_void_v<R>,
+				luabind::detail::proxy_member_void_caller<const Args*...>,
+				luabind::detail::proxy_member_caller<R, const Args*...>
+			>;
 
 			lua_State* L = m_self.state();
 			m_self.get(L);
-            assert(!lua_isnil(L, -1));
+			assert(!lua_isnil(L, -1));
 			detail::do_call_member_selection(L, name);
 
 			m_self.get(L);
@@ -75,11 +75,11 @@ namespace luabind
 		wrapped_self_t m_self;
 	};
 
-    template<typename R , typename... Args>
-    decltype(auto) call_member(wrap_base const* self, char const* fn, Args&&... args)
-    {
-        return self->call<R>(fn, std::forward<Args>(args)...);
-    }
+	template<typename R, typename... Args>
+	decltype(auto) call_member(wrap_base const* self, char const* fn, Args&&... args)
+	{
+		return self->call<R>(fn, std::forward<Args>(args)...);
+	}
 
 	namespace detail
 	{

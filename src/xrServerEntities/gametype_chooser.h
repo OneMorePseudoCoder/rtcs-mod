@@ -4,25 +4,25 @@
 #pragma once
 
 //new
-enum EGameIDs 
+enum EGameIDs
 {
-    eGameIDNoGame                                   = u32(0),
-    eGameIDSingle                                   = u32(1) << 0,
+	eGameIDNoGame = u32(0),
+	eGameIDSingle = u32(1) << 0,
 };
 
 class PropValue;
 class PropItem;
-DEFINE_VECTOR			(PropItem*,PropItemVec,PropItemIt);
+DEFINE_VECTOR(PropItem*, PropItemVec, PropItemIt);
 
 struct GameTypeChooser
 {
-    Flags16	m_GameType;
+	Flags16	m_GameType;
 #ifndef XRGAME_EXPORTS
-		void	FillProp		(LPCSTR pref, PropItemVec& items);
+	void	FillProp(LPCSTR pref, PropItemVec& items);
 #endif // #ifndef XRGAME_EXPORTS
 
-	void	SetDefaults		()				{m_GameType.one();}
-	bool	MatchType		(const u16 t) const		{return (t==eGameIDNoGame) || !!m_GameType.test(t);};
+	void	SetDefaults() { m_GameType.one(); }
+	bool	MatchType(const u16 t) const { return (t == eGameIDNoGame) || !!m_GameType.test(t); };
 };
 
 #endif

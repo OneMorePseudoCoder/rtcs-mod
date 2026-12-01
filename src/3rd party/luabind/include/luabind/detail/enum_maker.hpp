@@ -42,14 +42,15 @@ namespace luabind
 		value(const char* name, T v)
 			: name_(name)
 			, val_(v)
-		{}
+		{
+		}
 
 		const char* name_;
 		int val_;
 
 		inline value_vector operator,(const value& rhs) const;
 
-	private: 
+	private:
 
 		value() {}
 	};
@@ -96,29 +97,29 @@ namespace luabind
 		template<typename From>
 		struct enum_maker
 		{
-			explicit enum_maker(From&& from): from_(std::move(from)) {}
+			explicit enum_maker(From&& from) : from_(std::move(from)) {}
 
-            enum_maker(const enum_maker&) = delete;
-            enum_maker& operator= (const enum_maker&) = delete;
+			enum_maker(const enum_maker&) = delete;
+			enum_maker& operator= (const enum_maker&) = delete;
 
-            enum_maker(enum_maker&& that) noexcept
-                : from_(std::move(that.from_))
-            {
-            }
+			enum_maker(enum_maker&& that) noexcept
+				: from_(std::move(that.from_))
+			{
+			}
 
-            enum_maker& operator= (enum_maker&& that) noexcept
-            {
-                from_ = std::move(that.from_);
-                return *this;
-            }
+			enum_maker& operator= (enum_maker&& that) noexcept
+			{
+				from_ = std::move(that.from_);
+				return *this;
+			}
 
-			From operator[](const value& val) &&
+			From operator[](const value& val)&&
 			{
 				from_.add_static_constant(val.name_, val.val_);
 				return std::move(from_);
 			}
 
-			From operator[](const value_vector& values) &&
+			From operator[](const value_vector& values)&&
 			{
 				for (value_vector::const_iterator i = values.begin(); i != values.end(); ++i)
 				{
@@ -129,7 +130,7 @@ namespace luabind
 			}
 
 		private:
-            From from_;
+			From from_;
 		};
 	}
 }

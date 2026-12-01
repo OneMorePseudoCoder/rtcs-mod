@@ -13,60 +13,59 @@
 #define TIME_IN_STATE		8000
 
 TEMPLATE_SPECIALIZATION
-CStateMonsterRestFunAbstract::CStateMonsterRestFun(_Object *obj) : inherited(obj)
+CStateMonsterRestFunAbstract::CStateMonsterRestFun(_Object* obj) : inherited(obj)
 {
 }
 
 TEMPLATE_SPECIALIZATION
 void CStateMonsterRestFunAbstract::initialize()
 {
-	inherited::initialize	();
+	inherited::initialize();
 
-	time_last_hit			= 0;
+	time_last_hit = 0;
 }
-
 
 TEMPLATE_SPECIALIZATION
 void CStateMonsterRestFunAbstract::execute()
 {
 	Fvector point;
 	float	dist;
-	
+
 	Fvector dir;
-	dir.sub			(object->CorpseMan.get_corpse_position(), object->Position());
-	dist			= dir.magnitude();
-	dir.normalize	();
-	point.mad		(object->CorpseMan.get_corpse_position(), dir, 2.0f);
+	dir.sub(object->CorpseMan.get_corpse_position(), object->Position());
+	dist = dir.magnitude();
+	dir.normalize();
+	point.mad(object->CorpseMan.get_corpse_position(), dir, 2.0f);
 
-	object->set_action									(ACT_RUN);
-	object->path().set_target_point			(point);
-	object->path().set_rebuild_time			(100 + u32(50.f * dist));
-	object->path().set_use_covers			(false);
-	object->path().set_distance_to_end		(0.5f);
-	object->anim().accel_activate					(eAT_Calm);
-	object->anim().accel_set_braking					(false);
-	
-	object->set_state_sound								(MonsterSound::eMonsterSoundIdle);
-	
+	object->set_action(ACT_RUN);
+	object->path().set_target_point(point);
+	object->path().set_rebuild_time(100 + u32(50.f * dist));
+	object->path().set_use_covers(false);
+	object->path().set_distance_to_end(0.5f);
+	object->anim().accel_activate(eAT_Calm);
+	object->anim().accel_set_braking(false);
+
+	object->set_state_sound(MonsterSound::eMonsterSoundIdle);
+
 	if ((dist < object->db().m_fDistToCorpse + 0.5f) && (time_last_hit + MIN_DELAY < Device.dwTimeGlobal)) {
-		CEntityAlive		*corpse = const_cast<CEntityAlive *>		(object->CorpseMan.get_corpse());
-		CPhysicsShellHolder	*target = smart_cast<CPhysicsShellHolder *>	(corpse);
+		CEntityAlive* corpse = const_cast<CEntityAlive*>(object->CorpseMan.get_corpse());
+		CPhysicsShellHolder* target = smart_cast<CPhysicsShellHolder*>(corpse);
 
-		if  (target && target->m_pPhysicsShell) {
+		if (target && target->m_pPhysicsShell) {
 			Fvector			dir;
-			dir.add			(Fvector().sub(target->Position(), object->Position()), object->Direction());
-			
-			float			h,p;
-			dir.getHP		(h,p);
-			dir.setHP		(h, p + 5 * PI / 180);
-			dir.normalize	();
-			
+			dir.add(Fvector().sub(target->Position(), object->Position()), object->Direction());
+
+			float			h, p;
+			dir.getHP(h, p);
+			dir.setHP(h, p + 5 * PI / 180);
+			dir.normalize();
+
 			// выполнить бросок
-			for (u32 i=0; i<target->m_pPhysicsShell->get_ElementsNumber();i++) {
+			for (u32 i = 0; i < target->m_pPhysicsShell->get_ElementsNumber(); i++) {
 				target->m_pPhysicsShell->get_ElementByStoreOrder((u16)i)->applyImpulse(dir, IMPULSE_TO_CORPSE * target->m_pPhysicsShell->getMass() / target->m_pPhysicsShell->Elements().size());
 			}
 
-			time_last_hit	= Device.dwTimeGlobal;
+			time_last_hit = Device.dwTimeGlobal;
 		}
 	}
 }

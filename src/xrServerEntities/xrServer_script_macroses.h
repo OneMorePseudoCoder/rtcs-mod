@@ -132,7 +132,7 @@ template <typename T>
 struct CWrapperPure : public T, public luabind::wrap_base {
 	typedef T							inherited;
 	typedef CWrapperPure<T>				self_type;
-	CWrapperPure						(LPCSTR section) : inherited(section){}
+	CWrapperPure(LPCSTR section) : inherited(section) {}
 	INHERIT_PURE;
 };
 
@@ -141,7 +141,7 @@ struct CWrapperAbstract : public T, public luabind::wrap_base {
 	typedef T							inherited;
 	typedef CWrapperAbstract<T>			self_type;
 
-	CWrapperAbstract					(LPCSTR section) : inherited(section){}
+	CWrapperAbstract(LPCSTR section) : inherited(section) {}
 	INHERIT_ABSTRACT;
 };
 
@@ -149,7 +149,7 @@ template <typename T>
 struct CWrapperAbstractALife : public T, public luabind::wrap_base {
 	typedef T							inherited;
 	typedef CWrapperAbstractALife<T>	self_type;
-	CWrapperAbstractALife				(LPCSTR section) : inherited(section){}
+	CWrapperAbstractALife(LPCSTR section) : inherited(section) {}
 	INHERIT_ALIFE;
 };
 
@@ -157,7 +157,7 @@ template <typename T>
 struct CWrapperAbstractDynamicALife : public T, public luabind::wrap_base {
 	typedef T								inherited;
 	typedef CWrapperAbstractDynamicALife<T>	self_type;
-	CWrapperAbstractDynamicALife		(LPCSTR section) : inherited(section){}
+	CWrapperAbstractDynamicALife(LPCSTR section) : inherited(section) {}
 	INHERIT_DYNAMIC_ALIFE;
 };
 
@@ -165,7 +165,7 @@ template <typename T>
 struct CWrapperAbstractOnlineOfflineGroup : public T, public luabind::wrap_base {
 	typedef T								inherited;
 	typedef CWrapperAbstractOnlineOfflineGroup<T>	self_type;
-	CWrapperAbstractOnlineOfflineGroup	(LPCSTR section) : inherited(section){}
+	CWrapperAbstractOnlineOfflineGroup(LPCSTR section) : inherited(section) {}
 	INHERIT_ONLINE_OFFLINE_GROUP;
 };
 
@@ -173,7 +173,7 @@ template <typename T>
 struct CWrapperAbstractZone : public T, public luabind::wrap_base {
 	typedef T							inherited;
 	typedef CWrapperAbstractZone<T>		self_type;
-	CWrapperAbstractZone				(LPCSTR section) : inherited(section){}
+	CWrapperAbstractZone(LPCSTR section) : inherited(section) {}
 	INHERIT_ZONE;
 };
 
@@ -181,7 +181,7 @@ template <typename T>
 struct CWrapperAbstractCreature : public T, public luabind::wrap_base {
 	typedef T							inherited;
 	typedef CWrapperAbstractCreature<T>	self_type;
-	CWrapperAbstractCreature			(LPCSTR section) : inherited(section){}
+	CWrapperAbstractCreature(LPCSTR section) : inherited(section) {}
 	INHERIT_CREATURE;
 };
 
@@ -189,7 +189,7 @@ template <typename T>
 struct CWrapperAbstractMonster : public T, public luabind::wrap_base {
 	typedef T							inherited;
 	typedef CWrapperAbstractMonster<T>	self_type;
-	CWrapperAbstractMonster				(LPCSTR section) : inherited(section){}
+	CWrapperAbstractMonster(LPCSTR section) : inherited(section) {}
 	INHERIT_MONSTER;
 };
 
@@ -197,7 +197,7 @@ template <typename T>
 struct CWrapperAbstractItem : public T, public luabind::wrap_base {
 	typedef T							inherited;
 	typedef CWrapperAbstractItem<T>		self_type;
-	CWrapperAbstractItem				(LPCSTR section) : inherited(section){}
+	CWrapperAbstractItem(LPCSTR section) : inherited(section) {}
 	INHERIT_ITEM;
 };
 
@@ -208,7 +208,7 @@ struct CWrapperAbstractItem : public T, public luabind::wrap_base {
 //#	define luabind_virtual_pure(a,b) \
 //		.def(	constructor<LPCSTR>()) \
 //		DEFINE_LUABIND_VIRTUAL_FUNCTION_EXPLICIT_1(a,b,save,void,NET_Packet&,NET_Packet*) \
-//		DEFINE_LUABIND_VIRTUAL_FUNCTION_EXPLICIT_1(a,b,load,void,NET_Packet&,NET_Packet*) 
+//		DEFINE_LUABIND_VIRTUAL_FUNCTION_EXPLICIT_1(a,b,load,void,NET_Packet&,NET_Packet*)
 //#else
 //#	define luabind_virtual_pure(a,b) \
 //		.def(	constructor<LPCSTR>()) \
@@ -280,12 +280,12 @@ struct CWrapperAbstractItem : public T, public luabind::wrap_base {
 		DEFINE_LUABIND_VIRTUAL_FUNCTION(a,b,smart_touch)\
 		DEFINE_LUABIND_VIRTUAL_FUNCTION(a,b,detect_probability)
 #endif
-#ifdef XRGAME_EXPORTS	
+#ifdef XRGAME_EXPORTS
 #define luabind_virtual_online_offline_group(a,b) \
 	DEFINE_LUABIND_VIRTUAL_FUNCTION(a,b,update) \
 	DEFINE_LUABIND_VIRTUAL_FUNCTION(a,b,get_current_task)
 #else
-	#define luabind_virtual_online_offline_group(a,b) \
+#define luabind_virtual_online_offline_group(a,b) \
 	DEFINE_LUABIND_VIRTUAL_FUNCTION(a,b,update)
 #endif //#ifdef XRGAME_EXPORTS
 
@@ -508,4 +508,3 @@ struct CWrapperAbstractItem : public T, public luabind::wrap_base {
 #define luabind_class_item4(a,b,c,d,e,f) \
 	DEFINE_LUABIND_CLASS_WRAPPER_4(a,CWrapperAbstractItem<a>,b,c,d,e,f) \
 	luabind_virtual_Item(a,CWrapperAbstractItem<a>)
-

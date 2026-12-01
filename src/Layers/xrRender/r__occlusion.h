@@ -15,7 +15,7 @@ const u32 occq_size = 2048; // queue for occlusion queries
 class R_occlusion
 {
 private:
-	struct _Q	
+	struct _Q
 	{
 		_Q() : status(0) {}
 		u32 order;
@@ -26,11 +26,11 @@ private:
 
 	static const u32		iInvalidHandle = u32(-1);
 
-	BOOL					enabled;	// 
+	BOOL					enabled;	//
 	xr_vector<_Q>			pool;		// sorted (max ... min), insertions are usually at the end
 	xr_vector<_Q>			used;		// id's are generated from this and it is cleared from back only
 	xr_vector<u32>			fids;		// free id's
-	
+
 	u32 last_frame;
 	void cleanup_lost();
 

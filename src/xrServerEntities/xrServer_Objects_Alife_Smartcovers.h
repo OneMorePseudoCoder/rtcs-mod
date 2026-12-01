@@ -1,7 +1,7 @@
 ////////////////////////////////////////////////////////////////////////////
 //	Module 		: xrServer_Objects_ALife_Smartcovers.h
 //	Created 	: 17.12.2008
-//  Modified 	: 
+//  Modified 	:
 //	Author		: Alexander Plichko
 //	Description : Server objects smartcovers for ALife simulator
 ////////////////////////////////////////////////////////////////////////////
@@ -16,9 +16,9 @@
 
 class CSE_ALifeDynamicObject;
 
-SERVER_ENTITY_DECLARE_BEGIN2(CSE_SmartCover,CSE_ALifeDynamicObject,CSE_Shape)
+SERVER_ENTITY_DECLARE_BEGIN2(CSE_SmartCover, CSE_ALifeDynamicObject, CSE_Shape)
 public:
-	struct SSCDrawHelper{
+	struct SSCDrawHelper {
 		shared_str		string_identifier;
 		Fvector			point_position;
 		bool			is_enterable;
@@ -44,39 +44,38 @@ public:
 private:
 	typedef xr_vector<visual_data>	visuals_collection;
 
-	void __stdcall					OnChangeDescription				(PropValue* sender);
-	void __stdcall					OnChangeLoopholes				(PropValue* sender);
-	void							set_loopholes_table_checker		(BOOLValue *value);
+	void __stdcall					OnChangeDescription(PropValue* sender);
+	void __stdcall					OnChangeLoopholes(PropValue* sender);
+	void							set_loopholes_table_checker(BOOLValue* value);
 
 private:
 	mutable visuals_collection		m_visuals;
 #endif // #ifdef XRSE_FACTORY_EXPORTS
 
-
 public:
-	CSE_SmartCover			(LPCSTR caSection);
-	virtual							~CSE_SmartCover			();
-	virtual ISE_Shape*  __stdcall	shape					();
-	virtual bool					used_ai_locations		() const;
-	virtual bool					can_save				() const;
-	virtual bool					can_switch_online		() const;
-	virtual bool					can_switch_offline		() const;
-	virtual bool					interactive				() const;
-	LPCSTR					description				() const;
+	CSE_SmartCover(LPCSTR caSection);
+	virtual							~CSE_SmartCover();
+	virtual ISE_Shape* __stdcall	shape();
+	virtual bool					used_ai_locations() const;
+	virtual bool					can_save() const;
+	virtual bool					can_switch_online() const;
+	virtual bool					can_switch_offline() const;
+	virtual bool					interactive() const;
+	LPCSTR					description() const;
 #ifndef AI_COMPILER
-	void					set_available_loopholes (luabind::object table);
+	void					set_available_loopholes(luabind::object table);
 #endif // #ifndef AI_COMPILER
 #ifdef XRSE_FACTORY_EXPORTS
-	virtual void 		__stdcall	on_render				(CDUInterface* du, ISE_AbstractLEOwner* owner, bool bSelected, const Fmatrix& parent,int priority, bool strictB2F);
-	virtual	visual_data*__stdcall	visual_collection		() const { return &*m_visuals.begin(); }
-	virtual	u32			__stdcall	visual_collection_size	() const { return m_visuals.size(); }
+	virtual void 		__stdcall	on_render(CDUInterface* du, ISE_AbstractLEOwner* owner, bool bSelected, const Fmatrix& parent, int priority, bool strictB2F);
+	virtual	visual_data* __stdcall	visual_collection() const { return &*m_visuals.begin(); }
+	virtual	u32			__stdcall	visual_collection_size() const { return m_visuals.size(); }
 #endif // #ifdef XRSE_FACTORY_EXPORTS
 
 private:
-	void					check_enterable_loopholes(shared_str const &description);
-	void					set_enterable			(shared_str const &id);
-	void					fill_visuals			();
-	void					load_draw_data			();
+	void					check_enterable_loopholes(shared_str const& description);
+	void					set_enterable(shared_str const& id);
+	void					fill_visuals();
+	void					load_draw_data();
 
 	SERVER_ENTITY_DECLARE_END
 		add_to_type_list(CSE_SmartCover)

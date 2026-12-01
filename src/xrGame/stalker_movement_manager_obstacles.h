@@ -24,13 +24,13 @@ private:
 	typedef stalker_movement_manager_base					inherited;
 
 public:
-						stalker_movement_manager_obstacles	(CAI_Stalker *object);
-	virtual				~stalker_movement_manager_obstacles	();
-	virtual	void				move_along_path				(CPHMovementControl *movement_control, Fvector &dest_position, float time_delta);
-	virtual	void				remove_links				(CObject *object);
-	virtual	void				Load						( LPCSTR section );
-			float				is_going_through			( Fmatrix const& matrix, Fvector const& vector, float max_distance ) const;
-			void				on_death					( );
+	stalker_movement_manager_obstacles(CAI_Stalker* object);
+	virtual				~stalker_movement_manager_obstacles();
+	virtual	void				move_along_path(CPHMovementControl* movement_control, Fvector& dest_position, float time_delta);
+	virtual	void				remove_links(CObject* object);
+	virtual	void				Load(LPCSTR section);
+	float				is_going_through(Fmatrix const& matrix, Fvector const& vector, float max_distance) const;
+	void				on_death();
 
 private:
 	using CMovementManager::move_along_path;
@@ -39,37 +39,37 @@ private:
 	typedef obstacles_query::AREA							AREA;
 
 private:
-	virtual	CRestrictedObject	*create_restricted_object	();
+	virtual	CRestrictedObject* create_restricted_object();
 
 public:
-	IC	CRestrictedObjectObstacle	&restricted_object		() const;
+	IC	CRestrictedObjectObstacle& restricted_object() const;
 
 private:
-	IC		void				remove_query_objects		(const Fvector &position, const float &radius);
-			bool				apply_border				(const obstacles_query &query);
-			void				remove_border				(const obstacles_query &query);
-			void				move_along_path_no_changes	();
-			void				rebuild_path				();
-			void				process_query_impl			();
-			void				process_query				(CPHMovementControl *movement_control, Fvector &dest_position, float time_delta);
-			void				move_along_path_impl		(CPHMovementControl *movement_control, Fvector &dest_position, float time_delta);
+	IC		void				remove_query_objects(const Fvector& position, const float& radius);
+	bool				apply_border(const obstacles_query& query);
+	void				remove_border(const obstacles_query& query);
+	void				move_along_path_no_changes();
+	void				rebuild_path();
+	void				process_query_impl();
+	void				process_query(CPHMovementControl* movement_control, Fvector& dest_position, float time_delta);
+	void				move_along_path_impl(CPHMovementControl* movement_control, Fvector& dest_position, float time_delta);
 
 public:
-			bool				can_build_restricted_path	(const obstacles_query &query);
+	bool				can_build_restricted_path(const obstacles_query& query);
 
 private:
 	typedef DetailPathManager::STravelPathPoint				STravelPathPoint;
 
 private:
-			void				save_current_state			();
-			void				restore_current_state		();
-			bool				simulate_path_navigation	();
+	void				save_current_state();
+	void				restore_current_state();
+	bool				simulate_path_navigation();
 
 public:
-	virtual	void				build_level_path			();
-	virtual	const float			&prediction_speed			() const;
+	virtual	void				build_level_path();
+	virtual	const float& prediction_speed() const;
 #ifdef DEBUG
-	inline	doors::actor const&	get_doors_actor				() const { return *m_doors_actor; }
+	inline	doors::actor const& get_doors_actor() const { return *m_doors_actor; }
 #endif // #ifdef DEBUG
 
 #ifdef DEBUG
@@ -88,11 +88,11 @@ private:
 	xr_vector<STravelPathPoint>	m_detail_path;
 	u32							m_detail_last_patrol_point;
 	obstacles_query				m_saved_current_iteration;
-	const CGameObject*			m_last_query_object;
-	doors::actor*				m_doors_actor;
+	const CGameObject* m_last_query_object;
+	doors::actor* m_doors_actor;
 
 private:
-	CRestrictedObjectObstacle	*m_restricted_object;
+	CRestrictedObjectObstacle* m_restricted_object;
 	static_obstacles_avoider	m_static_obstacles;
 	dynamic_obstacles_avoider	m_dynamic_obstacles;
 	u32							m_last_dest_vertex_id;

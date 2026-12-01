@@ -53,50 +53,50 @@ namespace luabind
 		{
 		private:
 
-            template<typename... Ts>
-            static void applyImpl(lua_State* L, const std::tuple<Ts...>&, std::true_type /* Counter at end */)
-            {
-            }
+			template<typename... Ts>
+			static void applyImpl(lua_State* L, const std::tuple<Ts...>&, std::true_type /* Counter at end */)
+			{
+			}
 
-            template<typename... Ts>
-            static void applyImpl(lua_State* L, const std::tuple<Ts...>& x, std::false_type /* Counter not at end */)
-            {
-                convert_to_lua(L, *std::get<Index - 1>(x));
-                push_args_from_tuple<Index + 1>::apply(L, x);
-            }
+			template<typename... Ts>
+			static void applyImpl(lua_State* L, const std::tuple<Ts...>& x, std::false_type /* Counter not at end */)
+			{
+				convert_to_lua(L, *std::get<Index - 1>(x));
+				push_args_from_tuple<Index + 1>::apply(L, x);
+			}
 
-            template<typename... Ts, typename... Policies>
-            static void applyImpl(lua_State* L, const std::tuple<Ts...>&, const policy_cons<Policies...>, std::true_type /* Counter at end */)
-            {
-            }
+			template<typename... Ts, typename... Policies>
+			static void applyImpl(lua_State* L, const std::tuple<Ts...>&, const policy_cons<Policies...>, std::true_type /* Counter at end */)
+			{
+			}
 
-            template<typename... Ts, typename... Policies>
-            static void applyImpl(lua_State* L, const std::tuple<Ts...>& x, const policy_cons<Policies...> p, std::false_type /* Counter not at end */)
-            {
-                convert_to_lua_p<Index>(L, *std::get<Index - 1>(x), p);
-                push_args_from_tuple<Index + 1>::apply(L, x, p);
-            }
+			template<typename... Ts, typename... Policies>
+			static void applyImpl(lua_State* L, const std::tuple<Ts...>& x, const policy_cons<Policies...> p, std::false_type /* Counter not at end */)
+			{
+				convert_to_lua_p<Index>(L, *std::get<Index - 1>(x), p);
+				push_args_from_tuple<Index + 1>::apply(L, x, p);
+			}
 
 		public:
 
 			template<typename... Ts, typename... Policies>
 			static void apply(lua_State* L, const std::tuple<Ts...>& x, const policy_cons<Policies...> p)
 			{
-                applyImpl(L, x, p, std::bool_constant<(Index - 1) == sizeof...(Ts)>());
+				applyImpl(L, x, p, std::bool_constant<(Index - 1) == sizeof...(Ts)>());
 			}
 
 			template<typename... Ts>
-			static void apply(lua_State* L, const std::tuple<Ts...>& x) 
+			static void apply(lua_State* L, const std::tuple<Ts...>& x)
 			{
-                applyImpl(L, x, std::bool_constant<(Index - 1) == sizeof...(Ts)>());
+				applyImpl(L, x, std::bool_constant<(Index - 1) == sizeof...(Ts)>());
 			}
 		};
 
 		template<typename... Ts>
 		class proxy_caller
 		{
-            using tuple_t = std::tuple<Ts...>;
-		    friend class luabind::object;
+			using tuple_t = std::tuple<Ts...>;
+			friend class luabind::object;
 		public:
 
 			proxy_caller(luabind::object* o, const tuple_t& args)
@@ -106,12 +106,12 @@ namespace luabind
 			{
 			}
 
-            proxy_caller(luabind::object* o, tuple_t&& args)
-                : m_obj(o)
-                , m_args(std::move(args))
-                , m_called(false)
-            {
-            }
+			proxy_caller(luabind::object* o, tuple_t&& args)
+				: m_obj(o)
+				, m_args(std::move(args))
+				, m_called(false)
+			{
+			}
 
 			proxy_caller(const proxy_caller& rhs)
 				: m_obj(rhs.m_obj)
@@ -121,19 +121,19 @@ namespace luabind
 				rhs.m_called = true;
 			}
 
-            proxy_caller(proxy_caller&& rhs)
-                : m_obj(rhs.m_obj)
-                , m_args(std::move(rhs.m_args))
-                , m_called(rhs.m_called)
-            {
-                rhs.m_called = true;
-            }
+			proxy_caller(proxy_caller&& rhs)
+				: m_obj(rhs.m_obj)
+				, m_args(std::move(rhs.m_args))
+				, m_called(rhs.m_called)
+			{
+				rhs.m_called = true;
+			}
 
-            ~proxy_caller() LUABIND_DTOR_NOEXCEPT;
+			~proxy_caller() LUABIND_DTOR_NOEXCEPT;
 			operator object();
 
 			template<typename... Policies>
-            luabind::object operator[](const policy_cons<Policies...>);
+			luabind::object operator[](const policy_cons<Policies...>);
 
 		private:
 
@@ -142,12 +142,11 @@ namespace luabind
 			mutable bool m_called;
 		};
 
-
 		class LUABIND_API proxy_object
 		{
-		    friend class luabind::object;
-		    friend class luabind::detail::proxy_array_object;
-		    friend class luabind::detail::proxy_raw_object;
+			friend class luabind::object;
+			friend class luabind::detail::proxy_array_object;
+			friend class luabind::detail::proxy_raw_object;
 		public:
 
 			template<typename T>
@@ -187,7 +186,9 @@ namespace luabind
 
 			void swap(const proxy_object& rhs);
 			proxy_object* operator->()
-			{ return this; }
+			{
+				return this;
+			}
 
 			operator luabind::object();
 
@@ -234,7 +235,7 @@ namespace luabind
 			void set() const;
 
 			// this is a safe substitute for an implicit converter to bool
-			typedef void (proxy_object::*member_ptr)() const;
+			typedef void (proxy_object::* member_ptr)() const;
 			operator member_ptr() const
 			{
 				if (is_valid()) return &proxy_object::dummy;
@@ -258,13 +259,11 @@ namespace luabind
 #pragma warning(pop)
 		};
 
-
-
 		class LUABIND_API proxy_raw_object
 		{
-		    friend class luabind::object;
-		    friend class luabind::detail::proxy_array_object;
-		    friend class luabind::detail::proxy_object;
+			friend class luabind::object;
+			friend class luabind::detail::proxy_array_object;
+			friend class luabind::detail::proxy_object;
 		public:
 
 			template<typename T>
@@ -300,7 +299,9 @@ namespace luabind
 			proxy_raw_object& operator=(const proxy_array_object& p);
 			void swap(const proxy_raw_object& rhs);
 			proxy_raw_object* operator->()
-			{ return this; }
+			{
+				return this;
+			}
 
 			operator luabind::object();
 
@@ -323,7 +324,7 @@ namespace luabind
 			void set() const;
 
 			// this is a safe substitute for an implicit converter to bool
-			typedef void (proxy_raw_object::*member_ptr)() const;
+			typedef void (proxy_raw_object::* member_ptr)() const;
 			operator member_ptr() const
 			{
 				if (is_valid()) return &proxy_raw_object::dummy;
@@ -347,13 +348,11 @@ namespace luabind
 #pragma warning(pop)
 		};
 
-
-
 		class LUABIND_API proxy_array_object
 		{
-		    friend class luabind::object;
-		    friend class luabind::detail::proxy_object;
-		    friend class luabind::detail::proxy_raw_object;
+			friend class luabind::object;
+			friend class luabind::detail::proxy_object;
+			friend class luabind::detail::proxy_raw_object;
 		public:
 
 			template<typename T>
@@ -389,7 +388,9 @@ namespace luabind
 			void swap(const proxy_array_object& rhs);
 
 			proxy_array_object* operator->()
-			{ return this; }
+			{
+				return this;
+			}
 			operator luabind::object();
 
 			int type() const
@@ -433,7 +434,7 @@ namespace luabind
 			void set() const;
 
 			// this is a safe substitute for an implicit converter to bool
-			typedef void (proxy_array_object::*member_ptr)() const;
+			typedef void (proxy_array_object::* member_ptr)() const;
 			operator member_ptr() const
 			{
 				if (is_valid()) return &proxy_array_object::dummy;
@@ -447,7 +448,8 @@ namespace luabind
 			proxy_array_object(luabind::object* o, int key)
 				: m_obj(o)
 				, m_key(key)
-			{}
+			{
+			}
 			luabind::object* m_obj;
 			int m_key;
 		};
@@ -456,27 +458,26 @@ namespace luabind
 		struct primitive_converter;
 
 		struct tuple_object_ref;
-
 	} // detail
 
 	class LUABIND_API object
 	{
-    	template<typename T>
-    	friend T object_cast(const object& obj);
-    	template<detail::Direction>
-    	friend struct detail::primitive_converter;
-    
-    	friend object get_globals(lua_State*);
-    	friend object get_registry(lua_State*);
-    	friend object newtable(lua_State*);
-    	friend class detail::proxy_object;
-    	friend class detail::proxy_array_object;
-    	friend class detail::proxy_raw_object;
+		template<typename T>
+		friend T object_cast(const object& obj);
+		template<detail::Direction>
+		friend struct detail::primitive_converter;
+
+		friend object get_globals(lua_State*);
+		friend object get_registry(lua_State*);
+		friend object newtable(lua_State*);
+		friend class detail::proxy_object;
+		friend class detail::proxy_array_object;
+		friend class detail::proxy_raw_object;
 	public:
 
 		class array_iterator
 		{
-		friend class object;
+			friend class object;
 		public:
 
 			typedef std::forward_iterator_tag iterator_category;
@@ -571,10 +572,9 @@ namespace luabind
 			int m_key;
 		};
 
-
 		class iterator
 		{
-		friend class object;
+			friend class object;
 		public:
 
 			typedef std::forward_iterator_tag iterator_category;
@@ -677,7 +677,7 @@ namespace luabind
 
 		class raw_iterator
 		{
-		friend class object;
+			friend class object;
 		public:
 
 			typedef std::forward_iterator_tag iterator_category;
@@ -771,7 +771,8 @@ namespace luabind
 			raw_iterator(object* obj, detail::lua_reference const& key)
 				: m_obj(obj)
 				, m_key(key)
-			{}
+			{
+			}
 
 			object* m_obj;
 			detail::lua_reference m_key;
@@ -802,12 +803,13 @@ namespace luabind
 		}
 
 		~object()
-		{}
+		{
+		}
 
 		bool is_valid() const { return m_ref.is_valid(); }
 
 		// this is a safe substitute for an implicit converter to bool
-		typedef void (object::*member_ptr)() const;
+		typedef void (object::* member_ptr)() const;
 		operator member_ptr() const
 		{
 			if (is_valid()) return &object::dummy;
@@ -964,12 +966,12 @@ namespace luabind
 		// *****************************
 		// OPERATOR()
 
-        template<typename... Ts>
-        decltype(auto) operator()(const Ts&... args) const
-        {
-            using caller_t = detail::proxy_caller<std::add_pointer_t<std::add_const_t<Ts>>...>;
-            return caller_t(const_cast<luabind::object*>(this), std::make_tuple(&args...));
-        }
+		template<typename... Ts>
+		decltype(auto) operator()(const Ts&... args) const
+		{
+			using caller_t = detail::proxy_caller<std::add_pointer_t<std::add_const_t<Ts>>...>;
+			return caller_t(const_cast<luabind::object*>(this), std::make_tuple(&args...));
+		}
 
 		detail::proxy_object make_proxy(detail::lua_reference const& key)
 		{
@@ -996,7 +998,7 @@ namespace luabind
 		{
 		}
 
-private:
+	private:
 
 		void dummy() const {}
 
@@ -1015,7 +1017,6 @@ private:
 		mutable detail::lua_reference m_ref;
 #pragma warning(pop)
 	};
-
 
 	// *************************************
 	// OBJECT
@@ -1049,10 +1050,14 @@ private:
 		{
 			tuple_object_ref(object* a, object* b)
 				: n(2)
-			{ refs[0] = a; refs[1] = b; }
+			{
+				refs[0] = a; refs[1] = b;
+			}
 
 			tuple_object_ref& operator,(const object& x)
-			{ refs[n++] = const_cast<object*>(&x); return *this; }
+			{
+				refs[n++] = const_cast<object*>(&x); return *this;
+			}
 
 			struct assign_into
 			{
@@ -1062,16 +1067,16 @@ private:
 				assign_into(tuple_object_ref& to, const T& val)
 					: target(&to)
 					, n(0)
-				{ 
-					if (n >= target->n) return; 
-					*target->refs[n++] = val; 
+				{
+					if (n >= target->n) return;
+					*target->refs[n++] = val;
 				}
 
 				template<class T>
 				assign_into& operator,(const T& val)
-				{ 
+				{
 					if (n >= target->n) return *this;
-					*target->refs[n++] = val; 
+					*target->refs[n++] = val;
 					return *this;
 				}
 
@@ -1081,7 +1086,9 @@ private:
 
 			template<class T>
 			assign_into operator=(const T& val)
-			{ return assign_into(*this, val); }
+			{
+				return assign_into(*this, val);
+			}
 
 			tuple_object_ref(const tuple_object_ref&);
 			assign_into operator=(const tuple_object_ref& x)
@@ -1101,7 +1108,9 @@ private:
 		{
 			tuple_object(const object& x)
 				: n(0)
-			{ objs[n++] = x; }
+			{
+				objs[n++] = x;
+			}
 
 			tuple_object(const tuple_object_ref& x)
 			{
@@ -1123,7 +1132,7 @@ private:
 		// *************************************
 		// PROXY CALLER
 
-        template <typename... Ts>
+		template <typename... Ts>
 		template<typename... Policies>
 		inline luabind::object proxy_caller<Ts...>::operator[](const policy_cons<Policies...> p)
 		{
@@ -1132,13 +1141,13 @@ private:
 			m_obj->pushvalue();
 			detail::push_args_from_tuple<1>::apply(L, m_args, p);
 			if (pcall(L, sizeof...(Ts), 1))
-			{ 
+			{
 #ifndef LUABIND_NO_EXCEPTIONS
 				throw error(L);
 #else
 				error_callback_fun e = get_error_callback();
 				if (e) e(L);
-	
+
 				assert(0 && "the lua function threw an error and exceptions are disabled."
 					"if you want to handle this error use luabind::set_error_callback()");
 				std::terminate();
@@ -1154,13 +1163,13 @@ private:
 
 		template<typename T>
 		inline object proxy_object::raw_at(const T& key)
-		LUABIND_PROXY_RAW_AT_BODY
+			LUABIND_PROXY_RAW_AT_BODY
 
-		template<class T>
+			template<class T>
 		inline object proxy_object::at(const T& key)
-		LUABIND_PROXY_AT_BODY
+			LUABIND_PROXY_AT_BODY
 
-		inline lua_State* proxy_object::lua_state() const
+			inline lua_State* proxy_object::lua_state() const
 		{
 			return m_obj->lua_state();
 		}
@@ -1174,22 +1183,21 @@ private:
 			return luabind::object(L, ref, true/*luabind::object::reference()*/);
 		}
 
-
 		// *************************************
 		// PROXY ARRAY OBJECT
 
 		template<class T>
 		inline object proxy_array_object::raw_at(const T& key)
-		LUABIND_PROXY_ARRAY_RAW_AT_BODY
+			LUABIND_PROXY_ARRAY_RAW_AT_BODY
 
-		template<class T>
+			template<class T>
 		inline object proxy_array_object::at(const T& key)
-		LUABIND_PROXY_ARRAY_AT_BODY
+			LUABIND_PROXY_ARRAY_AT_BODY
 
 #undef LUABIND_PROXY_ARRAY_AT_BODY
 #undef LUABIND_PROXY_ARRAY_RAW_AT_BODY
 
-		inline lua_State* proxy_array_object::lua_state() const
+			inline lua_State* proxy_array_object::lua_state() const
 		{
 			return m_obj->lua_state();
 		}
@@ -1203,22 +1211,21 @@ private:
 			return luabind::object(L, ref, true/*luabind::object::reference()*/);
 		}
 
-
 		// *************************************
 		// PROXY RAW OBJECT
 
 		template<class T>
 		inline object proxy_raw_object::raw_at(const T& key)
-		LUABIND_PROXY_RAW_AT_BODY
+			LUABIND_PROXY_RAW_AT_BODY
 
-		template<class T>
+			template<class T>
 		inline object proxy_raw_object::at(const T& key)
-		LUABIND_PROXY_AT_BODY
+			LUABIND_PROXY_AT_BODY
 
 #undef LUABIND_PROXY_RAW_AT_BODY
 #undef LUABIND_PROXY_AT_BODY
 
-		inline lua_State* proxy_raw_object::lua_state() const
+			inline lua_State* proxy_raw_object::lua_state() const
 		{
 			return m_obj->lua_state();
 		}
@@ -1232,10 +1239,8 @@ private:
 			return luabind::object(L, ref, true/*luabind::object::reference()*/);
 		}
 
-
 		// *************************************
 		// PROXY CALLER
-
 
 		template<typename... Ts>
 		proxy_caller<Ts...>::~proxy_caller() LUABIND_DTOR_NOEXCEPT
@@ -1248,13 +1253,13 @@ private:
 
 			push_args_from_tuple<1>::apply(L, m_args);
 			if (pcall(L, sizeof...(Ts), 0))
-			{ 
+			{
 #ifndef LUABIND_NO_EXCEPTIONS
 				throw luabind::error(L);
 #else
 				error_callback_fun e = get_error_callback();
 				if (e) e(L);
-	
+
 				assert(0 && "the lua function threw an error and exceptions are disabled."
 					"if you want to handle this error use luabind::set_error_callback()");
 				std::terminate();
@@ -1271,13 +1276,13 @@ private:
 
 			push_args_from_tuple<1>::apply(L, m_args);
 			if (pcall(L, sizeof...(Ts), 1))
-			{ 
+			{
 #ifndef LUABIND_NO_EXCEPTIONS
 				throw luabind::error(L);
 #else
 				error_callback_fun e = get_error_callback();
 				if (e) e(L);
-	
+
 				assert(0 && "the lua function threw an error and exceptions are disabled."
 					"if you want to handle this error use luabind::set_error_callback()");
 				std::terminate();
@@ -1287,7 +1292,6 @@ private:
 			ref.set(L);
 			return luabind::object(m_obj->lua_state(), ref, true/*luabind::object::reference()*/);
 		}
-
 	}
 
 	inline detail::tuple_object_ref object::operator,(const object& rhs) const
@@ -1316,17 +1320,16 @@ private:
 	MACRO(detail::proxy_raw_object, detail::proxy_array_object) \
 	MACRO(detail::proxy_raw_object, detail::proxy_raw_object)
 
-
 #define LUABIND_EQUALITY_OPERATOR(lhs, rhs) LUABIND_API bool operator==(const lhs&, const rhs&);
 	LUABIND_DECLARE_OPERATOR(LUABIND_EQUALITY_OPERATOR)
 #undef LUABIND_EQUALITY_OPERATOR
 
 #define LUABIND_LESSTHAN_OPERATOR(lhs, rhs) LUABIND_API bool operator<(const lhs&, const rhs&);
-	LUABIND_DECLARE_OPERATOR(LUABIND_LESSTHAN_OPERATOR)
+		LUABIND_DECLARE_OPERATOR(LUABIND_LESSTHAN_OPERATOR)
 #undef LUABIND_LESSTHAN_OPERATOR
 
 #define LUABIND_LESSOREQUAL_OPERATOR(lhs_t, rhs_t) LUABIND_API bool operator<=(const lhs_t&, const rhs_t&);
-	LUABIND_DECLARE_OPERATOR(LUABIND_LESSOREQUAL_OPERATOR)
+		LUABIND_DECLARE_OPERATOR(LUABIND_LESSOREQUAL_OPERATOR)
 #undef LUABIND_LESSOREQUAL_OPERATOR
 
 #define LUABIND_INEQUALITY_OPERATOR(lhs_t, rhs_t)\
@@ -1335,7 +1338,7 @@ private:
 		return !(rhs == lhs); \
 	}
 
-	LUABIND_DECLARE_OPERATOR(LUABIND_INEQUALITY_OPERATOR)
+		LUABIND_DECLARE_OPERATOR(LUABIND_INEQUALITY_OPERATOR)
 
 #undef LUABIND_INEQUALITY_OPERATOR
 
@@ -1345,7 +1348,7 @@ private:
 		return !(rhs < lhs); \
 	}
 
-	LUABIND_DECLARE_OPERATOR(LUABIND_GREATEROREQUAL_OPERATOR)
+		LUABIND_DECLARE_OPERATOR(LUABIND_GREATEROREQUAL_OPERATOR)
 
 #undef LUABIND_GREATEROREQUAL_OPERATOR
 
@@ -1355,16 +1358,14 @@ private:
 		return !(lhs <= rhs); \
 	}
 
-	LUABIND_DECLARE_OPERATOR(LUABIND_GREATERTHAN_OPERATOR)
+		LUABIND_DECLARE_OPERATOR(LUABIND_GREATERTHAN_OPERATOR)
 #undef LUABIND_GREATERTHAN_OPERATOR
 
 #undef LUABIND_DECLARE_OPERATOR
-
 }
 
 namespace std
 {
-
 #define LUABIND_DEFINE_SWAP(t1,t2)\
 	inline void swap(t1 lhs, t2 rhs)\
 	{\
@@ -1382,27 +1383,26 @@ namespace std
 
 	// object against all other
 	LUABIND_DEFINE_SWAP(luabind::object&, const luabind::detail::proxy_object&)
-	LUABIND_DEFINE_SWAP(luabind::object&, const luabind::detail::proxy_raw_object&)
-	LUABIND_DEFINE_SWAP(luabind::object&, const luabind::detail::proxy_array_object&)
-	LUABIND_DEFINE_SWAP(const luabind::detail::proxy_object&, luabind::object&)
-	LUABIND_DEFINE_SWAP(const luabind::detail::proxy_raw_object&, luabind::object&)
-	LUABIND_DEFINE_SWAP(const luabind::detail::proxy_array_object&, luabind::object&)
+		LUABIND_DEFINE_SWAP(luabind::object&, const luabind::detail::proxy_raw_object&)
+		LUABIND_DEFINE_SWAP(luabind::object&, const luabind::detail::proxy_array_object&)
+		LUABIND_DEFINE_SWAP(const luabind::detail::proxy_object&, luabind::object&)
+		LUABIND_DEFINE_SWAP(const luabind::detail::proxy_raw_object&, luabind::object&)
+		LUABIND_DEFINE_SWAP(const luabind::detail::proxy_array_object&, luabind::object&)
 
-	// proxy_object against all other
-	LUABIND_DEFINE_SWAP(const luabind::detail::proxy_object&, const luabind::detail::proxy_object&)
-	LUABIND_DEFINE_SWAP(const luabind::detail::proxy_object&, const luabind::detail::proxy_raw_object&)
-	LUABIND_DEFINE_SWAP(const luabind::detail::proxy_object&, const luabind::detail::proxy_array_object&)
-	LUABIND_DEFINE_SWAP(const luabind::detail::proxy_raw_object&, const luabind::detail::proxy_object&)
-	LUABIND_DEFINE_SWAP(const luabind::detail::proxy_array_object&, const luabind::detail::proxy_object&)
+		// proxy_object against all other
+		LUABIND_DEFINE_SWAP(const luabind::detail::proxy_object&, const luabind::detail::proxy_object&)
+		LUABIND_DEFINE_SWAP(const luabind::detail::proxy_object&, const luabind::detail::proxy_raw_object&)
+		LUABIND_DEFINE_SWAP(const luabind::detail::proxy_object&, const luabind::detail::proxy_array_object&)
+		LUABIND_DEFINE_SWAP(const luabind::detail::proxy_raw_object&, const luabind::detail::proxy_object&)
+		LUABIND_DEFINE_SWAP(const luabind::detail::proxy_array_object&, const luabind::detail::proxy_object&)
 
-	// proxy_raw_object against all other
-	LUABIND_DEFINE_SWAP(const luabind::detail::proxy_raw_object&, const luabind::detail::proxy_raw_object&)
-	LUABIND_DEFINE_SWAP(const luabind::detail::proxy_raw_object&, const luabind::detail::proxy_array_object&)
-	LUABIND_DEFINE_SWAP(const luabind::detail::proxy_array_object&, const luabind::detail::proxy_raw_object&)
+		// proxy_raw_object against all other
+		LUABIND_DEFINE_SWAP(const luabind::detail::proxy_raw_object&, const luabind::detail::proxy_raw_object&)
+		LUABIND_DEFINE_SWAP(const luabind::detail::proxy_raw_object&, const luabind::detail::proxy_array_object&)
+		LUABIND_DEFINE_SWAP(const luabind::detail::proxy_array_object&, const luabind::detail::proxy_raw_object&)
 
-	// proxy_array_object against all other
-	LUABIND_DEFINE_SWAP(const luabind::detail::proxy_array_object&, const luabind::detail::proxy_array_object&)
+		// proxy_array_object against all other
+		LUABIND_DEFINE_SWAP(const luabind::detail::proxy_array_object&, const luabind::detail::proxy_array_object&)
 
 #undef LUABIND_DEFINE_SWAP
-
 } // std

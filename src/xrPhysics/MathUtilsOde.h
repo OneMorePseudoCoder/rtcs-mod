@@ -13,23 +13,23 @@
 #include "mathutils.h"
 #include "ode_redefine.h"
 
-static const	dReal	accurate_normalize_epsilon			= 1.192092896e-05F;
+static const	dReal	accurate_normalize_epsilon = 1.192092896e-05F;
 
 ICF void	accurate_normalize(float* a)
 {
-	dReal	sqr_magnitude	= a[0]*a[0] + a[1]*a[1] + a[2]*a[2];
+	dReal	sqr_magnitude = a[0] * a[0] + a[1] * a[1] + a[2] * a[2];
 
-	if		(sqr_magnitude > accurate_normalize_epsilon)
+	if (sqr_magnitude > accurate_normalize_epsilon)
 	{
-		dReal	l	=	dRecipSqrt(sqr_magnitude);
-		a[0]		*=	l;
-		a[1]		*=	l;
-		a[2]		*=	l;
+		dReal	l = dRecipSqrt(sqr_magnitude);
+		a[0] *= l;
+		a[1] *= l;
+		a[2] *= l;
 		return;
 	}
 
-	dReal a0,a1,a2,aa0,aa1,aa2,l;
-	VERIFY (a);
+	dReal a0, a1, a2, aa0, aa1, aa2, l;
+	VERIFY(a);
 	a0 = a[0];
 	a1 = a[1];
 	a2 = a[2];
@@ -43,21 +43,21 @@ ICF void	accurate_normalize(float* a)
 		else {		// aa1 is largest
 			a0 /= aa1;
 			a2 /= aa1;
-			l = dRecipSqrt (a0*a0 + a2*a2 + 1);
-			a[0] = a0*l;
-			a[1] = (float)_copysign(l,a1);
-			a[2] = a2*l;
+			l = dRecipSqrt(a0 * a0 + a2 * a2 + 1);
+			a[0] = a0 * l;
+			a[1] = (float)_copysign(l, a1);
+			a[2] = a2 * l;
 		}
 	}
 	else {
 		if (aa2 > aa0) {
-aa2_largest:	// aa2 is largest
+		aa2_largest:	// aa2 is largest
 			a0 /= aa2;
 			a1 /= aa2;
-			l = dRecipSqrt (a0*a0 + a1*a1 + 1);
-			a[0] = a0*l;
-			a[1] = a1*l;
-			a[2] = (float)_copysign(l,a2);
+			l = dRecipSqrt(a0 * a0 + a1 * a1 + 1);
+			a[0] = a0 * l;
+			a[1] = a1 * l;
+			a[2] = (float)_copysign(l, a2);
 		}
 		else {		// aa0 is largest
 			if (aa0 <= 0) {
@@ -69,41 +69,41 @@ aa2_largest:	// aa2 is largest
 			}
 			a1 /= aa0;
 			a2 /= aa0;
-			l = dRecipSqrt (a1*a1 + a2*a2 + 1);
-			a[0] = (float)_copysign(l,a0);
-			a[1] = a1*l;
-			a[2] = a2*l;
+			l = dRecipSqrt(a1 * a1 + a2 * a2 + 1);
+			a[0] = (float)_copysign(l, a0);
+			a[1] = a1 * l;
+			a[2] = a2 * l;
 		}
 	}
 }
 
-IC	bool	dVectorLimit(const float* v,float l,float* lv)
+IC	bool	dVectorLimit(const float* v, float l, float* lv)
 {
-	float mag		=	_sqrt(dDOT(v,v));
-	if(mag>l)
+	float mag = _sqrt(dDOT(v, v));
+	if (mag > l)
 	{
-		float f=mag/l;
-		lv[0]=v[0]/f;lv[1]=v[1]/f;lv[2]=v[2]/f;
+		float f = mag / l;
+		lv[0] = v[0] / f; lv[1] = v[1] / f; lv[2] = v[2] / f;
 		return true;
 	}
 	else
 	{
-		dVectorSet(lv,v);
+		dVectorSet(lv, v);
 		return false;
 	}
 }
 
-IC	void	dVectorInterpolate(float* res,const float* from,const float* to,float k) //changes to
+IC	void	dVectorInterpolate(float* res, const float* from, const float* to, float k) //changes to
 {
 	dVector3 tov;
-	dVectorSet(res,from);
-	dVectorSet(tov,to);
-	dVectorInterpolate(res,tov,k);
+	dVectorSet(res, from);
+	dVectorSet(tov, to);
+	dVectorInterpolate(res, tov, k);
 }
 
-float E_NL( dBodyID b1, dBodyID b2, const dReal* norm );
+float E_NL(dBodyID b1, dBodyID b2, const dReal* norm);
 
-float E_NlS( dBodyID body, const dReal* norm, float norm_sign );//if body c.geom.g1 norm_sign + else -
+float E_NlS(dBodyID body, const dReal* norm, float norm_sign);//if body c.geom.g1 norm_sign + else -
 
 #pragma warning(default:4995)
 #pragma warning(default:4267)

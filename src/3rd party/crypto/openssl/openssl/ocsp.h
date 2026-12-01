@@ -2,64 +2,64 @@
 /* Written by Tom Titchener <Tom_Titchener@groove.net> for the OpenSSL
  * project. */
 
-/* History:
-   This file was transfered to Richard Levitte from CertCo by Kathy
-   Weinhold in mid-spring 2000 to be included in OpenSSL or released
-   as a patch kit. */
+ /* History:
+	This file was transfered to Richard Levitte from CertCo by Kathy
+	Weinhold in mid-spring 2000 to be included in OpenSSL or released
+	as a patch kit. */
 
-/* ====================================================================
- * Copyright (c) 1998-2000 The OpenSSL Project.  All rights reserved.
- *
- * Redistribution and use in source and binary forms, with or without
- * modification, are permitted provided that the following conditions
- * are met:
- *
- * 1. Redistributions of source code must retain the above copyright
- *    notice, this list of conditions and the following disclaimer. 
- *
- * 2. Redistributions in binary form must reproduce the above copyright
- *    notice, this list of conditions and the following disclaimer in
- *    the documentation and/or other materials provided with the
- *    distribution.
- *
- * 3. All advertising materials mentioning features or use of this
- *    software must display the following acknowledgment:
- *    "This product includes software developed by the OpenSSL Project
- *    for use in the OpenSSL Toolkit. (http://www.openssl.org/)"
- *
- * 4. The names "OpenSSL Toolkit" and "OpenSSL Project" must not be used to
- *    endorse or promote products derived from this software without
- *    prior written permission. For written permission, please contact
- *    openssl-core@openssl.org.
- *
- * 5. Products derived from this software may not be called "OpenSSL"
- *    nor may "OpenSSL" appear in their names without prior written
- *    permission of the OpenSSL Project.
- *
- * 6. Redistributions of any form whatsoever must retain the following
- *    acknowledgment:
- *    "This product includes software developed by the OpenSSL Project
- *    for use in the OpenSSL Toolkit (http://www.openssl.org/)"
- *
- * THIS SOFTWARE IS PROVIDED BY THE OpenSSL PROJECT ``AS IS'' AND ANY
- * EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
- * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
- * PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE OpenSSL PROJECT OR
- * ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
- * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
- * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
- * STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
- * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
- * OF THE POSSIBILITY OF SUCH DAMAGE.
- * ====================================================================
- *
- * This product includes cryptographic software written by Eric Young
- * (eay@cryptsoft.com).  This product includes software written by Tim
- * Hudson (tjh@cryptsoft.com).
- *
- */
+	/* ====================================================================
+	 * Copyright (c) 1998-2000 The OpenSSL Project.  All rights reserved.
+	 *
+	 * Redistribution and use in source and binary forms, with or without
+	 * modification, are permitted provided that the following conditions
+	 * are met:
+	 *
+	 * 1. Redistributions of source code must retain the above copyright
+	 *    notice, this list of conditions and the following disclaimer.
+	 *
+	 * 2. Redistributions in binary form must reproduce the above copyright
+	 *    notice, this list of conditions and the following disclaimer in
+	 *    the documentation and/or other materials provided with the
+	 *    distribution.
+	 *
+	 * 3. All advertising materials mentioning features or use of this
+	 *    software must display the following acknowledgment:
+	 *    "This product includes software developed by the OpenSSL Project
+	 *    for use in the OpenSSL Toolkit. (http://www.openssl.org/)"
+	 *
+	 * 4. The names "OpenSSL Toolkit" and "OpenSSL Project" must not be used to
+	 *    endorse or promote products derived from this software without
+	 *    prior written permission. For written permission, please contact
+	 *    openssl-core@openssl.org.
+	 *
+	 * 5. Products derived from this software may not be called "OpenSSL"
+	 *    nor may "OpenSSL" appear in their names without prior written
+	 *    permission of the OpenSSL Project.
+	 *
+	 * 6. Redistributions of any form whatsoever must retain the following
+	 *    acknowledgment:
+	 *    "This product includes software developed by the OpenSSL Project
+	 *    for use in the OpenSSL Toolkit (http://www.openssl.org/)"
+	 *
+	 * THIS SOFTWARE IS PROVIDED BY THE OpenSSL PROJECT ``AS IS'' AND ANY
+	 * EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+	 * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+	 * PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE OpenSSL PROJECT OR
+	 * ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+	 * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+	 * NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+	 * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+	 * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
+	 * STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+	 * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+	 * OF THE POSSIBILITY OF SUCH DAMAGE.
+	 * ====================================================================
+	 *
+	 * This product includes cryptographic software written by Eric Young
+	 * (eay@cryptsoft.com).  This product includes software written by Tim
+	 * Hudson (tjh@cryptsoft.com).
+	 *
+	 */
 
 #ifndef HEADER_OCSP_H
 #define HEADER_OCSP_H
@@ -72,7 +72,7 @@
 extern "C" {
 #endif
 
-/* Various flags and values */
+	/* Various flags and values */
 
 #define OCSP_DEFAULT_NONCE_LENGTH	16
 
@@ -95,76 +95,75 @@ extern "C" {
  *       issuerKeyHash      OCTET STRING, -- Hash of Issuers public key (excluding the tag & length fields)
  *       serialNumber       CertificateSerialNumber }
  */
-typedef struct ocsp_cert_id_st
+	typedef struct ocsp_cert_id_st
 	{
-	X509_ALGOR *hashAlgorithm;
-	ASN1_OCTET_STRING *issuerNameHash;
-	ASN1_OCTET_STRING *issuerKeyHash;
-	ASN1_INTEGER *serialNumber;
+		X509_ALGOR* hashAlgorithm;
+		ASN1_OCTET_STRING* issuerNameHash;
+		ASN1_OCTET_STRING* issuerKeyHash;
+		ASN1_INTEGER* serialNumber;
 	} OCSP_CERTID;
 
-DECLARE_STACK_OF(OCSP_CERTID)
+	DECLARE_STACK_OF(OCSP_CERTID)
 
-/*   Request ::=     SEQUENCE {
- *       reqCert                    CertID,
- *       singleRequestExtensions    [0] EXPLICIT Extensions OPTIONAL }
- */
-typedef struct ocsp_one_request_st
+	/*   Request ::=     SEQUENCE {
+	 *       reqCert                    CertID,
+	 *       singleRequestExtensions    [0] EXPLICIT Extensions OPTIONAL }
+	 */
+	typedef struct ocsp_one_request_st
 	{
-	OCSP_CERTID *reqCert;
-	STACK_OF(X509_EXTENSION) *singleRequestExtensions;
+		OCSP_CERTID* reqCert;
+		STACK_OF(X509_EXTENSION)* singleRequestExtensions;
 	} OCSP_ONEREQ;
 
-DECLARE_STACK_OF(OCSP_ONEREQ)
-DECLARE_ASN1_SET_OF(OCSP_ONEREQ)
+	DECLARE_STACK_OF(OCSP_ONEREQ)
+	DECLARE_ASN1_SET_OF(OCSP_ONEREQ)
 
-
-/*   TBSRequest      ::=     SEQUENCE {
- *       version             [0] EXPLICIT Version DEFAULT v1,
- *       requestorName       [1] EXPLICIT GeneralName OPTIONAL,
- *       requestList             SEQUENCE OF Request,
- *       requestExtensions   [2] EXPLICIT Extensions OPTIONAL }
- */
-typedef struct ocsp_req_info_st
+	/*   TBSRequest      ::=     SEQUENCE {
+	 *       version             [0] EXPLICIT Version DEFAULT v1,
+	 *       requestorName       [1] EXPLICIT GeneralName OPTIONAL,
+	 *       requestList             SEQUENCE OF Request,
+	 *       requestExtensions   [2] EXPLICIT Extensions OPTIONAL }
+	 */
+	typedef struct ocsp_req_info_st
 	{
-	ASN1_INTEGER *version;
-	GENERAL_NAME *requestorName;
-	STACK_OF(OCSP_ONEREQ) *requestList;
-	STACK_OF(X509_EXTENSION) *requestExtensions;
+		ASN1_INTEGER* version;
+		GENERAL_NAME* requestorName;
+		STACK_OF(OCSP_ONEREQ)* requestList;
+		STACK_OF(X509_EXTENSION)* requestExtensions;
 	} OCSP_REQINFO;
 
-/*   Signature       ::=     SEQUENCE {
- *       signatureAlgorithm   AlgorithmIdentifier,
- *       signature            BIT STRING,
- *       certs                [0] EXPLICIT SEQUENCE OF Certificate OPTIONAL }
- */
-typedef struct ocsp_signature_st
+	/*   Signature       ::=     SEQUENCE {
+	 *       signatureAlgorithm   AlgorithmIdentifier,
+	 *       signature            BIT STRING,
+	 *       certs                [0] EXPLICIT SEQUENCE OF Certificate OPTIONAL }
+	 */
+	typedef struct ocsp_signature_st
 	{
-	X509_ALGOR *signatureAlgorithm;
-	ASN1_BIT_STRING *signature;
-	STACK_OF(X509) *certs;
+		X509_ALGOR* signatureAlgorithm;
+		ASN1_BIT_STRING* signature;
+		STACK_OF(X509)* certs;
 	} OCSP_SIGNATURE;
 
-/*   OCSPRequest     ::=     SEQUENCE {
- *       tbsRequest                  TBSRequest,
- *       optionalSignature   [0]     EXPLICIT Signature OPTIONAL }
- */
-typedef struct ocsp_request_st
+	/*   OCSPRequest     ::=     SEQUENCE {
+	 *       tbsRequest                  TBSRequest,
+	 *       optionalSignature   [0]     EXPLICIT Signature OPTIONAL }
+	 */
+	typedef struct ocsp_request_st
 	{
-	OCSP_REQINFO *tbsRequest;
-	OCSP_SIGNATURE *optionalSignature; /* OPTIONAL */
+		OCSP_REQINFO* tbsRequest;
+		OCSP_SIGNATURE* optionalSignature; /* OPTIONAL */
 	} OCSP_REQUEST;
 
-/*   OCSPResponseStatus ::= ENUMERATED {
- *       successful            (0),      --Response has valid confirmations
- *       malformedRequest      (1),      --Illegal confirmation request
- *       internalError         (2),      --Internal error in issuer
- *       tryLater              (3),      --Try again later
- *                                       --(4) is not used
- *       sigRequired           (5),      --Must sign the request
- *       unauthorized          (6)       --Request unauthorized
- *   }
- */
+	/*   OCSPResponseStatus ::= ENUMERATED {
+	 *       successful            (0),      --Response has valid confirmations
+	 *       malformedRequest      (1),      --Illegal confirmation request
+	 *       internalError         (2),      --Internal error in issuer
+	 *       tryLater              (3),      --Try again later
+	 *                                       --(4) is not used
+	 *       sigRequired           (5),      --Must sign the request
+	 *       unauthorized          (6)       --Request unauthorized
+	 *   }
+	 */
 #define OCSP_RESPONSE_STATUS_SUCCESSFUL          0
 #define OCSP_RESPONSE_STATUS_MALFORMEDREQUEST     1
 #define OCSP_RESPONSE_STATUS_INTERNALERROR        2
@@ -172,152 +171,152 @@ typedef struct ocsp_request_st
 #define OCSP_RESPONSE_STATUS_SIGREQUIRED          5
 #define OCSP_RESPONSE_STATUS_UNAUTHORIZED         6
 
-/*   ResponseBytes ::=       SEQUENCE {
- *       responseType   OBJECT IDENTIFIER,
- *       response       OCTET STRING }
- */
-typedef struct ocsp_resp_bytes_st
+	 /*   ResponseBytes ::=       SEQUENCE {
+	  *       responseType   OBJECT IDENTIFIER,
+	  *       response       OCTET STRING }
+	  */
+	typedef struct ocsp_resp_bytes_st
 	{
-	ASN1_OBJECT *responseType;
-	ASN1_OCTET_STRING *response;
+		ASN1_OBJECT* responseType;
+		ASN1_OCTET_STRING* response;
 	} OCSP_RESPBYTES;
 
-/*   OCSPResponse ::= SEQUENCE {
- *      responseStatus         OCSPResponseStatus,
- *      responseBytes          [0] EXPLICIT ResponseBytes OPTIONAL }
- */
-struct ocsp_response_st
+	/*   OCSPResponse ::= SEQUENCE {
+	 *      responseStatus         OCSPResponseStatus,
+	 *      responseBytes          [0] EXPLICIT ResponseBytes OPTIONAL }
+	 */
+	struct ocsp_response_st
 	{
-	ASN1_ENUMERATED *responseStatus;
-	OCSP_RESPBYTES  *responseBytes;
+		ASN1_ENUMERATED* responseStatus;
+		OCSP_RESPBYTES* responseBytes;
 	};
 
-/*   ResponderID ::= CHOICE {
- *      byName   [1] Name,
- *      byKey    [2] KeyHash }
- */
+	/*   ResponderID ::= CHOICE {
+	 *      byName   [1] Name,
+	 *      byKey    [2] KeyHash }
+	 */
 #define V_OCSP_RESPID_NAME 0
 #define V_OCSP_RESPID_KEY  1
-struct ocsp_responder_id_st
+	struct ocsp_responder_id_st
 	{
-	int type;
-	union   {
-		X509_NAME* byName;
-        	ASN1_OCTET_STRING *byKey;
+		int type;
+		union {
+			X509_NAME* byName;
+			ASN1_OCTET_STRING* byKey;
 		} value;
 	};
 
-DECLARE_STACK_OF(OCSP_RESPID)
-DECLARE_ASN1_FUNCTIONS(OCSP_RESPID)
+	DECLARE_STACK_OF(OCSP_RESPID)
+	DECLARE_ASN1_FUNCTIONS(OCSP_RESPID)
 
-/*   KeyHash ::= OCTET STRING --SHA-1 hash of responder's public key
- *                            --(excluding the tag and length fields)
- */
+	/*   KeyHash ::= OCTET STRING --SHA-1 hash of responder's public key
+	 *                            --(excluding the tag and length fields)
+	 */
 
-/*   RevokedInfo ::= SEQUENCE {
- *       revocationTime              GeneralizedTime,
- *       revocationReason    [0]     EXPLICIT CRLReason OPTIONAL }
- */
-typedef struct ocsp_revoked_info_st
+	 /*   RevokedInfo ::= SEQUENCE {
+	  *       revocationTime              GeneralizedTime,
+	  *       revocationReason    [0]     EXPLICIT CRLReason OPTIONAL }
+	  */
+	typedef struct ocsp_revoked_info_st
 	{
-	ASN1_GENERALIZEDTIME *revocationTime;
-	ASN1_ENUMERATED *revocationReason;
+		ASN1_GENERALIZEDTIME* revocationTime;
+		ASN1_ENUMERATED* revocationReason;
 	} OCSP_REVOKEDINFO;
 
-/*   CertStatus ::= CHOICE {
- *       good                [0]     IMPLICIT NULL,
- *       revoked             [1]     IMPLICIT RevokedInfo,
- *       unknown             [2]     IMPLICIT UnknownInfo }
- */
+	/*   CertStatus ::= CHOICE {
+	 *       good                [0]     IMPLICIT NULL,
+	 *       revoked             [1]     IMPLICIT RevokedInfo,
+	 *       unknown             [2]     IMPLICIT UnknownInfo }
+	 */
 #define V_OCSP_CERTSTATUS_GOOD    0
 #define V_OCSP_CERTSTATUS_REVOKED 1
 #define V_OCSP_CERTSTATUS_UNKNOWN 2
-typedef struct ocsp_cert_status_st
+	typedef struct ocsp_cert_status_st
 	{
-	int type;
-	union	{
-		ASN1_NULL *good;
-		OCSP_REVOKEDINFO *revoked;
-		ASN1_NULL *unknown;
+		int type;
+		union {
+			ASN1_NULL* good;
+			OCSP_REVOKEDINFO* revoked;
+			ASN1_NULL* unknown;
 		} value;
 	} OCSP_CERTSTATUS;
 
-/*   SingleResponse ::= SEQUENCE {
- *      certID                       CertID,
- *      certStatus                   CertStatus,
- *      thisUpdate                   GeneralizedTime,
- *      nextUpdate           [0]     EXPLICIT GeneralizedTime OPTIONAL,
- *      singleExtensions     [1]     EXPLICIT Extensions OPTIONAL }
- */
-typedef struct ocsp_single_response_st
+	/*   SingleResponse ::= SEQUENCE {
+	 *      certID                       CertID,
+	 *      certStatus                   CertStatus,
+	 *      thisUpdate                   GeneralizedTime,
+	 *      nextUpdate           [0]     EXPLICIT GeneralizedTime OPTIONAL,
+	 *      singleExtensions     [1]     EXPLICIT Extensions OPTIONAL }
+	 */
+	typedef struct ocsp_single_response_st
 	{
-	OCSP_CERTID *certId;
-	OCSP_CERTSTATUS *certStatus;
-	ASN1_GENERALIZEDTIME *thisUpdate;
-	ASN1_GENERALIZEDTIME *nextUpdate;
-	STACK_OF(X509_EXTENSION) *singleExtensions;
+		OCSP_CERTID* certId;
+		OCSP_CERTSTATUS* certStatus;
+		ASN1_GENERALIZEDTIME* thisUpdate;
+		ASN1_GENERALIZEDTIME* nextUpdate;
+		STACK_OF(X509_EXTENSION)* singleExtensions;
 	} OCSP_SINGLERESP;
 
-DECLARE_STACK_OF(OCSP_SINGLERESP)
-DECLARE_ASN1_SET_OF(OCSP_SINGLERESP)
+	DECLARE_STACK_OF(OCSP_SINGLERESP)
+	DECLARE_ASN1_SET_OF(OCSP_SINGLERESP)
 
-/*   ResponseData ::= SEQUENCE {
- *      version              [0] EXPLICIT Version DEFAULT v1,
- *      responderID              ResponderID,
- *      producedAt               GeneralizedTime,
- *      responses                SEQUENCE OF SingleResponse,
- *      responseExtensions   [1] EXPLICIT Extensions OPTIONAL }
- */
-typedef struct ocsp_response_data_st
+	/*   ResponseData ::= SEQUENCE {
+	 *      version              [0] EXPLICIT Version DEFAULT v1,
+	 *      responderID              ResponderID,
+	 *      producedAt               GeneralizedTime,
+	 *      responses                SEQUENCE OF SingleResponse,
+	 *      responseExtensions   [1] EXPLICIT Extensions OPTIONAL }
+	 */
+	typedef struct ocsp_response_data_st
 	{
-	ASN1_INTEGER *version;
-	OCSP_RESPID  *responderId;
-	ASN1_GENERALIZEDTIME *producedAt;
-	STACK_OF(OCSP_SINGLERESP) *responses;
-	STACK_OF(X509_EXTENSION) *responseExtensions;
+		ASN1_INTEGER* version;
+		OCSP_RESPID* responderId;
+		ASN1_GENERALIZEDTIME* producedAt;
+		STACK_OF(OCSP_SINGLERESP)* responses;
+		STACK_OF(X509_EXTENSION)* responseExtensions;
 	} OCSP_RESPDATA;
 
-/*   BasicOCSPResponse       ::= SEQUENCE {
- *      tbsResponseData      ResponseData,
- *      signatureAlgorithm   AlgorithmIdentifier,
- *      signature            BIT STRING,
- *      certs                [0] EXPLICIT SEQUENCE OF Certificate OPTIONAL }
- */
-  /* Note 1:
-     The value for "signature" is specified in the OCSP rfc2560 as follows:
-     "The value for the signature SHALL be computed on the hash of the DER
-     encoding ResponseData."  This means that you must hash the DER-encoded
-     tbsResponseData, and then run it through a crypto-signing function, which
-     will (at least w/RSA) do a hash-'n'-private-encrypt operation.  This seems
-     a bit odd, but that's the spec.  Also note that the data structures do not
-     leave anywhere to independently specify the algorithm used for the initial
-     hash. So, we look at the signature-specification algorithm, and try to do
-     something intelligent.	-- Kathy Weinhold, CertCo */
-  /* Note 2:
-     It seems that the mentioned passage from RFC 2560 (section 4.2.1) is open
-     for interpretation.  I've done tests against another responder, and found
-     that it doesn't do the double hashing that the RFC seems to say one
-     should.  Therefore, all relevant functions take a flag saying which
-     variant should be used.	-- Richard Levitte, OpenSSL team and CeloCom */
-typedef struct ocsp_basic_response_st
+	/*   BasicOCSPResponse       ::= SEQUENCE {
+	 *      tbsResponseData      ResponseData,
+	 *      signatureAlgorithm   AlgorithmIdentifier,
+	 *      signature            BIT STRING,
+	 *      certs                [0] EXPLICIT SEQUENCE OF Certificate OPTIONAL }
+	 */
+	 /* Note 1:
+		The value for "signature" is specified in the OCSP rfc2560 as follows:
+		"The value for the signature SHALL be computed on the hash of the DER
+		encoding ResponseData."  This means that you must hash the DER-encoded
+		tbsResponseData, and then run it through a crypto-signing function, which
+		will (at least w/RSA) do a hash-'n'-private-encrypt operation.  This seems
+		a bit odd, but that's the spec.  Also note that the data structures do not
+		leave anywhere to independently specify the algorithm used for the initial
+		hash. So, we look at the signature-specification algorithm, and try to do
+		something intelligent.	-- Kathy Weinhold, CertCo */
+		/* Note 2:
+		   It seems that the mentioned passage from RFC 2560 (section 4.2.1) is open
+		   for interpretation.  I've done tests against another responder, and found
+		   that it doesn't do the double hashing that the RFC seems to say one
+		   should.  Therefore, all relevant functions take a flag saying which
+		   variant should be used.	-- Richard Levitte, OpenSSL team and CeloCom */
+	typedef struct ocsp_basic_response_st
 	{
-	OCSP_RESPDATA *tbsResponseData;
-	X509_ALGOR *signatureAlgorithm;
-	ASN1_BIT_STRING *signature;
-	STACK_OF(X509) *certs;
+		OCSP_RESPDATA* tbsResponseData;
+		X509_ALGOR* signatureAlgorithm;
+		ASN1_BIT_STRING* signature;
+		STACK_OF(X509)* certs;
 	} OCSP_BASICRESP;
 
-/*
- *   CRLReason ::= ENUMERATED {
- *        unspecified             (0),
- *        keyCompromise           (1),
- *        cACompromise            (2),
- *        affiliationChanged      (3),
- *        superseded              (4),
- *        cessationOfOperation    (5),
- *        certificateHold         (6),
- *        removeFromCRL           (8) }
- */
+	/*
+	 *   CRLReason ::= ENUMERATED {
+	 *        unspecified             (0),
+	 *        keyCompromise           (1),
+	 *        cACompromise            (2),
+	 *        affiliationChanged      (3),
+	 *        superseded              (4),
+	 *        cessationOfOperation    (5),
+	 *        certificateHold         (6),
+	 *        removeFromCRL           (8) }
+	 */
 #define OCSP_REVOKED_STATUS_NOSTATUS               -1
 #define OCSP_REVOKED_STATUS_UNSPECIFIED             0
 #define OCSP_REVOKED_STATUS_KEYCOMPROMISE           1
@@ -328,28 +327,28 @@ typedef struct ocsp_basic_response_st
 #define OCSP_REVOKED_STATUS_CERTIFICATEHOLD         6
 #define OCSP_REVOKED_STATUS_REMOVEFROMCRL           8
 
-/* CrlID ::= SEQUENCE {
- *     crlUrl               [0]     EXPLICIT IA5String OPTIONAL,
- *     crlNum               [1]     EXPLICIT INTEGER OPTIONAL,
- *     crlTime              [2]     EXPLICIT GeneralizedTime OPTIONAL }
- */
-typedef struct ocsp_crl_id_st
-        {
-	ASN1_IA5STRING *crlUrl;
-	ASN1_INTEGER *crlNum;
-	ASN1_GENERALIZEDTIME *crlTime;
-        } OCSP_CRLID;
+	 /* CrlID ::= SEQUENCE {
+	  *     crlUrl               [0]     EXPLICIT IA5String OPTIONAL,
+	  *     crlNum               [1]     EXPLICIT INTEGER OPTIONAL,
+	  *     crlTime              [2]     EXPLICIT GeneralizedTime OPTIONAL }
+	  */
+	typedef struct ocsp_crl_id_st
+	{
+		ASN1_IA5STRING* crlUrl;
+		ASN1_INTEGER* crlNum;
+		ASN1_GENERALIZEDTIME* crlTime;
+	} OCSP_CRLID;
 
-/* ServiceLocator ::= SEQUENCE {
- *      issuer    Name,
- *      locator   AuthorityInfoAccessSyntax OPTIONAL }
- */
-typedef struct ocsp_service_locator_st
-        {
-	X509_NAME* issuer;
-	STACK_OF(ACCESS_DESCRIPTION) *locator;
-        } OCSP_SERVICELOC;
- 
+	/* ServiceLocator ::= SEQUENCE {
+	 *      issuer    Name,
+	 *      locator   AuthorityInfoAccessSyntax OPTIONAL }
+	 */
+	typedef struct ocsp_service_locator_st
+	{
+		X509_NAME* issuer;
+		STACK_OF(ACCESS_DESCRIPTION)* locator;
+	} OCSP_SERVICELOC;
+
 #define PEM_STRING_OCSP_REQUEST	"OCSP REQUEST"
 #define PEM_STRING_OCSP_RESPONSE "OCSP RESPONSE"
 
@@ -400,172 +399,172 @@ typedef struct ocsp_service_locator_st
                 (OCSP_CERTSTATUS*)ASN1_dup((int(*)())i2d_OCSP_CERTSTATUS,\
 		(char *(*)())d2i_OCSP_CERTSTATUS,(char *)(cs))
 
-OCSP_RESPONSE *OCSP_sendreq_bio(BIO *b, char *path, OCSP_REQUEST *req);
-OCSP_REQ_CTX *OCSP_sendreq_new(BIO *io, char *path, OCSP_REQUEST *req,
-								int maxline);
-int OCSP_sendreq_nbio(OCSP_RESPONSE **presp, OCSP_REQ_CTX *rctx);
-void OCSP_REQ_CTX_free(OCSP_REQ_CTX *rctx);
+	OCSP_RESPONSE* OCSP_sendreq_bio(BIO* b, char* path, OCSP_REQUEST* req);
+	OCSP_REQ_CTX* OCSP_sendreq_new(BIO* io, char* path, OCSP_REQUEST* req,
+		int maxline);
+	int OCSP_sendreq_nbio(OCSP_RESPONSE** presp, OCSP_REQ_CTX* rctx);
+	void OCSP_REQ_CTX_free(OCSP_REQ_CTX* rctx);
 
-OCSP_CERTID *OCSP_cert_to_id(const EVP_MD *dgst, X509 *subject, X509 *issuer);
+	OCSP_CERTID* OCSP_cert_to_id(const EVP_MD* dgst, X509* subject, X509* issuer);
 
-OCSP_CERTID *OCSP_cert_id_new(const EVP_MD *dgst, 
-			      X509_NAME *issuerName, 
-			      ASN1_BIT_STRING* issuerKey, 
-			      ASN1_INTEGER *serialNumber);
+	OCSP_CERTID* OCSP_cert_id_new(const EVP_MD* dgst,
+		X509_NAME* issuerName,
+		ASN1_BIT_STRING* issuerKey,
+		ASN1_INTEGER* serialNumber);
 
-OCSP_ONEREQ *OCSP_request_add0_id(OCSP_REQUEST *req, OCSP_CERTID *cid);
+	OCSP_ONEREQ* OCSP_request_add0_id(OCSP_REQUEST* req, OCSP_CERTID* cid);
 
-int OCSP_request_add1_nonce(OCSP_REQUEST *req, unsigned char *val, int len);
-int OCSP_basic_add1_nonce(OCSP_BASICRESP *resp, unsigned char *val, int len);
-int OCSP_check_nonce(OCSP_REQUEST *req, OCSP_BASICRESP *bs);
-int OCSP_copy_nonce(OCSP_BASICRESP *resp, OCSP_REQUEST *req);
+	int OCSP_request_add1_nonce(OCSP_REQUEST* req, unsigned char* val, int len);
+	int OCSP_basic_add1_nonce(OCSP_BASICRESP* resp, unsigned char* val, int len);
+	int OCSP_check_nonce(OCSP_REQUEST* req, OCSP_BASICRESP* bs);
+	int OCSP_copy_nonce(OCSP_BASICRESP* resp, OCSP_REQUEST* req);
 
-int OCSP_request_set1_name(OCSP_REQUEST *req, X509_NAME *nm);
-int OCSP_request_add1_cert(OCSP_REQUEST *req, X509 *cert);
+	int OCSP_request_set1_name(OCSP_REQUEST* req, X509_NAME* nm);
+	int OCSP_request_add1_cert(OCSP_REQUEST* req, X509* cert);
 
-int OCSP_request_sign(OCSP_REQUEST   *req,
-		      X509           *signer,
-		      EVP_PKEY       *key,
-		      const EVP_MD   *dgst,
-		      STACK_OF(X509) *certs,
-		      unsigned long flags);
+	int OCSP_request_sign(OCSP_REQUEST* req,
+		X509* signer,
+		EVP_PKEY* key,
+		const EVP_MD* dgst,
+		STACK_OF(X509)* certs,
+		unsigned long flags);
 
-int OCSP_response_status(OCSP_RESPONSE *resp);
-OCSP_BASICRESP *OCSP_response_get1_basic(OCSP_RESPONSE *resp);
+	int OCSP_response_status(OCSP_RESPONSE* resp);
+	OCSP_BASICRESP* OCSP_response_get1_basic(OCSP_RESPONSE* resp);
 
-int OCSP_resp_count(OCSP_BASICRESP *bs);
-OCSP_SINGLERESP *OCSP_resp_get0(OCSP_BASICRESP *bs, int idx);
-int OCSP_resp_find(OCSP_BASICRESP *bs, OCSP_CERTID *id, int last);
-int OCSP_single_get0_status(OCSP_SINGLERESP *single, int *reason,
-				ASN1_GENERALIZEDTIME **revtime,
-				ASN1_GENERALIZEDTIME **thisupd,
-				ASN1_GENERALIZEDTIME **nextupd);
-int OCSP_resp_find_status(OCSP_BASICRESP *bs, OCSP_CERTID *id, int *status,
-				int *reason,
-				ASN1_GENERALIZEDTIME **revtime,
-				ASN1_GENERALIZEDTIME **thisupd,
-				ASN1_GENERALIZEDTIME **nextupd);
-int OCSP_check_validity(ASN1_GENERALIZEDTIME *thisupd,
-			ASN1_GENERALIZEDTIME *nextupd,
-			long sec, long maxsec);
+	int OCSP_resp_count(OCSP_BASICRESP* bs);
+	OCSP_SINGLERESP* OCSP_resp_get0(OCSP_BASICRESP* bs, int idx);
+	int OCSP_resp_find(OCSP_BASICRESP* bs, OCSP_CERTID* id, int last);
+	int OCSP_single_get0_status(OCSP_SINGLERESP* single, int* reason,
+		ASN1_GENERALIZEDTIME** revtime,
+		ASN1_GENERALIZEDTIME** thisupd,
+		ASN1_GENERALIZEDTIME** nextupd);
+	int OCSP_resp_find_status(OCSP_BASICRESP* bs, OCSP_CERTID* id, int* status,
+		int* reason,
+		ASN1_GENERALIZEDTIME** revtime,
+		ASN1_GENERALIZEDTIME** thisupd,
+		ASN1_GENERALIZEDTIME** nextupd);
+	int OCSP_check_validity(ASN1_GENERALIZEDTIME* thisupd,
+		ASN1_GENERALIZEDTIME* nextupd,
+		long sec, long maxsec);
 
-int OCSP_request_verify(OCSP_REQUEST *req, STACK_OF(X509) *certs, X509_STORE *store, unsigned long flags);
+	int OCSP_request_verify(OCSP_REQUEST* req, STACK_OF(X509)* certs, X509_STORE* store, unsigned long flags);
 
-int OCSP_parse_url(char *url, char **phost, char **pport, char **ppath, int *pssl);
+	int OCSP_parse_url(char* url, char** phost, char** pport, char** ppath, int* pssl);
 
-int OCSP_id_issuer_cmp(OCSP_CERTID *a, OCSP_CERTID *b);
-int OCSP_id_cmp(OCSP_CERTID *a, OCSP_CERTID *b);
+	int OCSP_id_issuer_cmp(OCSP_CERTID* a, OCSP_CERTID* b);
+	int OCSP_id_cmp(OCSP_CERTID* a, OCSP_CERTID* b);
 
-int OCSP_request_onereq_count(OCSP_REQUEST *req);
-OCSP_ONEREQ *OCSP_request_onereq_get0(OCSP_REQUEST *req, int i);
-OCSP_CERTID *OCSP_onereq_get0_id(OCSP_ONEREQ *one);
-int OCSP_id_get0_info(ASN1_OCTET_STRING **piNameHash, ASN1_OBJECT **pmd,
-			ASN1_OCTET_STRING **pikeyHash,
-			ASN1_INTEGER **pserial, OCSP_CERTID *cid);
-int OCSP_request_is_signed(OCSP_REQUEST *req);
-OCSP_RESPONSE *OCSP_response_create(int status, OCSP_BASICRESP *bs);
-OCSP_SINGLERESP *OCSP_basic_add1_status(OCSP_BASICRESP *rsp,
-						OCSP_CERTID *cid,
-						int status, int reason,
-						ASN1_TIME *revtime,
-					ASN1_TIME *thisupd, ASN1_TIME *nextupd);
-int OCSP_basic_add1_cert(OCSP_BASICRESP *resp, X509 *cert);
-int OCSP_basic_sign(OCSP_BASICRESP *brsp, 
-			X509 *signer, EVP_PKEY *key, const EVP_MD *dgst,
-			STACK_OF(X509) *certs, unsigned long flags);
+	int OCSP_request_onereq_count(OCSP_REQUEST* req);
+	OCSP_ONEREQ* OCSP_request_onereq_get0(OCSP_REQUEST* req, int i);
+	OCSP_CERTID* OCSP_onereq_get0_id(OCSP_ONEREQ* one);
+	int OCSP_id_get0_info(ASN1_OCTET_STRING** piNameHash, ASN1_OBJECT** pmd,
+		ASN1_OCTET_STRING** pikeyHash,
+		ASN1_INTEGER** pserial, OCSP_CERTID* cid);
+	int OCSP_request_is_signed(OCSP_REQUEST* req);
+	OCSP_RESPONSE* OCSP_response_create(int status, OCSP_BASICRESP* bs);
+	OCSP_SINGLERESP* OCSP_basic_add1_status(OCSP_BASICRESP* rsp,
+		OCSP_CERTID* cid,
+		int status, int reason,
+		ASN1_TIME* revtime,
+		ASN1_TIME* thisupd, ASN1_TIME* nextupd);
+	int OCSP_basic_add1_cert(OCSP_BASICRESP* resp, X509* cert);
+	int OCSP_basic_sign(OCSP_BASICRESP* brsp,
+		X509* signer, EVP_PKEY* key, const EVP_MD* dgst,
+		STACK_OF(X509)* certs, unsigned long flags);
 
-ASN1_STRING *ASN1_STRING_encode(ASN1_STRING *s, i2d_of_void *i2d,
-				void *data, STACK_OF(ASN1_OBJECT) *sk);
+	ASN1_STRING* ASN1_STRING_encode(ASN1_STRING* s, i2d_of_void* i2d,
+		void* data, STACK_OF(ASN1_OBJECT)* sk);
 #define ASN1_STRING_encode_of(type,s,i2d,data,sk) \
 	ASN1_STRING_encode(s, CHECKED_I2D_OF(type, i2d), data, sk)
 
-X509_EXTENSION *OCSP_crlID_new(char *url, long *n, char *tim);
+	X509_EXTENSION* OCSP_crlID_new(char* url, long* n, char* tim);
 
-X509_EXTENSION *OCSP_accept_responses_new(char **oids);
+	X509_EXTENSION* OCSP_accept_responses_new(char** oids);
 
-X509_EXTENSION *OCSP_archive_cutoff_new(char* tim);
+	X509_EXTENSION* OCSP_archive_cutoff_new(char* tim);
 
-X509_EXTENSION *OCSP_url_svcloc_new(X509_NAME* issuer, char **urls);
+	X509_EXTENSION* OCSP_url_svcloc_new(X509_NAME* issuer, char** urls);
 
-int OCSP_REQUEST_get_ext_count(OCSP_REQUEST *x);
-int OCSP_REQUEST_get_ext_by_NID(OCSP_REQUEST *x, int nid, int lastpos);
-int OCSP_REQUEST_get_ext_by_OBJ(OCSP_REQUEST *x, ASN1_OBJECT *obj, int lastpos);
-int OCSP_REQUEST_get_ext_by_critical(OCSP_REQUEST *x, int crit, int lastpos);
-X509_EXTENSION *OCSP_REQUEST_get_ext(OCSP_REQUEST *x, int loc);
-X509_EXTENSION *OCSP_REQUEST_delete_ext(OCSP_REQUEST *x, int loc);
-void *OCSP_REQUEST_get1_ext_d2i(OCSP_REQUEST *x, int nid, int *crit, int *idx);
-int OCSP_REQUEST_add1_ext_i2d(OCSP_REQUEST *x, int nid, void *value, int crit,
-							unsigned long flags);
-int OCSP_REQUEST_add_ext(OCSP_REQUEST *x, X509_EXTENSION *ex, int loc);
+	int OCSP_REQUEST_get_ext_count(OCSP_REQUEST* x);
+	int OCSP_REQUEST_get_ext_by_NID(OCSP_REQUEST* x, int nid, int lastpos);
+	int OCSP_REQUEST_get_ext_by_OBJ(OCSP_REQUEST* x, ASN1_OBJECT* obj, int lastpos);
+	int OCSP_REQUEST_get_ext_by_critical(OCSP_REQUEST* x, int crit, int lastpos);
+	X509_EXTENSION* OCSP_REQUEST_get_ext(OCSP_REQUEST* x, int loc);
+	X509_EXTENSION* OCSP_REQUEST_delete_ext(OCSP_REQUEST* x, int loc);
+	void* OCSP_REQUEST_get1_ext_d2i(OCSP_REQUEST* x, int nid, int* crit, int* idx);
+	int OCSP_REQUEST_add1_ext_i2d(OCSP_REQUEST* x, int nid, void* value, int crit,
+		unsigned long flags);
+	int OCSP_REQUEST_add_ext(OCSP_REQUEST* x, X509_EXTENSION* ex, int loc);
 
-int OCSP_ONEREQ_get_ext_count(OCSP_ONEREQ *x);
-int OCSP_ONEREQ_get_ext_by_NID(OCSP_ONEREQ *x, int nid, int lastpos);
-int OCSP_ONEREQ_get_ext_by_OBJ(OCSP_ONEREQ *x, ASN1_OBJECT *obj, int lastpos);
-int OCSP_ONEREQ_get_ext_by_critical(OCSP_ONEREQ *x, int crit, int lastpos);
-X509_EXTENSION *OCSP_ONEREQ_get_ext(OCSP_ONEREQ *x, int loc);
-X509_EXTENSION *OCSP_ONEREQ_delete_ext(OCSP_ONEREQ *x, int loc);
-void *OCSP_ONEREQ_get1_ext_d2i(OCSP_ONEREQ *x, int nid, int *crit, int *idx);
-int OCSP_ONEREQ_add1_ext_i2d(OCSP_ONEREQ *x, int nid, void *value, int crit,
-							unsigned long flags);
-int OCSP_ONEREQ_add_ext(OCSP_ONEREQ *x, X509_EXTENSION *ex, int loc);
+	int OCSP_ONEREQ_get_ext_count(OCSP_ONEREQ* x);
+	int OCSP_ONEREQ_get_ext_by_NID(OCSP_ONEREQ* x, int nid, int lastpos);
+	int OCSP_ONEREQ_get_ext_by_OBJ(OCSP_ONEREQ* x, ASN1_OBJECT* obj, int lastpos);
+	int OCSP_ONEREQ_get_ext_by_critical(OCSP_ONEREQ* x, int crit, int lastpos);
+	X509_EXTENSION* OCSP_ONEREQ_get_ext(OCSP_ONEREQ* x, int loc);
+	X509_EXTENSION* OCSP_ONEREQ_delete_ext(OCSP_ONEREQ* x, int loc);
+	void* OCSP_ONEREQ_get1_ext_d2i(OCSP_ONEREQ* x, int nid, int* crit, int* idx);
+	int OCSP_ONEREQ_add1_ext_i2d(OCSP_ONEREQ* x, int nid, void* value, int crit,
+		unsigned long flags);
+	int OCSP_ONEREQ_add_ext(OCSP_ONEREQ* x, X509_EXTENSION* ex, int loc);
 
-int OCSP_BASICRESP_get_ext_count(OCSP_BASICRESP *x);
-int OCSP_BASICRESP_get_ext_by_NID(OCSP_BASICRESP *x, int nid, int lastpos);
-int OCSP_BASICRESP_get_ext_by_OBJ(OCSP_BASICRESP *x, ASN1_OBJECT *obj, int lastpos);
-int OCSP_BASICRESP_get_ext_by_critical(OCSP_BASICRESP *x, int crit, int lastpos);
-X509_EXTENSION *OCSP_BASICRESP_get_ext(OCSP_BASICRESP *x, int loc);
-X509_EXTENSION *OCSP_BASICRESP_delete_ext(OCSP_BASICRESP *x, int loc);
-void *OCSP_BASICRESP_get1_ext_d2i(OCSP_BASICRESP *x, int nid, int *crit, int *idx);
-int OCSP_BASICRESP_add1_ext_i2d(OCSP_BASICRESP *x, int nid, void *value, int crit,
-							unsigned long flags);
-int OCSP_BASICRESP_add_ext(OCSP_BASICRESP *x, X509_EXTENSION *ex, int loc);
+	int OCSP_BASICRESP_get_ext_count(OCSP_BASICRESP* x);
+	int OCSP_BASICRESP_get_ext_by_NID(OCSP_BASICRESP* x, int nid, int lastpos);
+	int OCSP_BASICRESP_get_ext_by_OBJ(OCSP_BASICRESP* x, ASN1_OBJECT* obj, int lastpos);
+	int OCSP_BASICRESP_get_ext_by_critical(OCSP_BASICRESP* x, int crit, int lastpos);
+	X509_EXTENSION* OCSP_BASICRESP_get_ext(OCSP_BASICRESP* x, int loc);
+	X509_EXTENSION* OCSP_BASICRESP_delete_ext(OCSP_BASICRESP* x, int loc);
+	void* OCSP_BASICRESP_get1_ext_d2i(OCSP_BASICRESP* x, int nid, int* crit, int* idx);
+	int OCSP_BASICRESP_add1_ext_i2d(OCSP_BASICRESP* x, int nid, void* value, int crit,
+		unsigned long flags);
+	int OCSP_BASICRESP_add_ext(OCSP_BASICRESP* x, X509_EXTENSION* ex, int loc);
 
-int OCSP_SINGLERESP_get_ext_count(OCSP_SINGLERESP *x);
-int OCSP_SINGLERESP_get_ext_by_NID(OCSP_SINGLERESP *x, int nid, int lastpos);
-int OCSP_SINGLERESP_get_ext_by_OBJ(OCSP_SINGLERESP *x, ASN1_OBJECT *obj, int lastpos);
-int OCSP_SINGLERESP_get_ext_by_critical(OCSP_SINGLERESP *x, int crit, int lastpos);
-X509_EXTENSION *OCSP_SINGLERESP_get_ext(OCSP_SINGLERESP *x, int loc);
-X509_EXTENSION *OCSP_SINGLERESP_delete_ext(OCSP_SINGLERESP *x, int loc);
-void *OCSP_SINGLERESP_get1_ext_d2i(OCSP_SINGLERESP *x, int nid, int *crit, int *idx);
-int OCSP_SINGLERESP_add1_ext_i2d(OCSP_SINGLERESP *x, int nid, void *value, int crit,
-							unsigned long flags);
-int OCSP_SINGLERESP_add_ext(OCSP_SINGLERESP *x, X509_EXTENSION *ex, int loc);
+	int OCSP_SINGLERESP_get_ext_count(OCSP_SINGLERESP* x);
+	int OCSP_SINGLERESP_get_ext_by_NID(OCSP_SINGLERESP* x, int nid, int lastpos);
+	int OCSP_SINGLERESP_get_ext_by_OBJ(OCSP_SINGLERESP* x, ASN1_OBJECT* obj, int lastpos);
+	int OCSP_SINGLERESP_get_ext_by_critical(OCSP_SINGLERESP* x, int crit, int lastpos);
+	X509_EXTENSION* OCSP_SINGLERESP_get_ext(OCSP_SINGLERESP* x, int loc);
+	X509_EXTENSION* OCSP_SINGLERESP_delete_ext(OCSP_SINGLERESP* x, int loc);
+	void* OCSP_SINGLERESP_get1_ext_d2i(OCSP_SINGLERESP* x, int nid, int* crit, int* idx);
+	int OCSP_SINGLERESP_add1_ext_i2d(OCSP_SINGLERESP* x, int nid, void* value, int crit,
+		unsigned long flags);
+	int OCSP_SINGLERESP_add_ext(OCSP_SINGLERESP* x, X509_EXTENSION* ex, int loc);
 
-DECLARE_ASN1_FUNCTIONS(OCSP_SINGLERESP)
-DECLARE_ASN1_FUNCTIONS(OCSP_CERTSTATUS)
-DECLARE_ASN1_FUNCTIONS(OCSP_REVOKEDINFO)
-DECLARE_ASN1_FUNCTIONS(OCSP_BASICRESP)
-DECLARE_ASN1_FUNCTIONS(OCSP_RESPDATA)
-DECLARE_ASN1_FUNCTIONS(OCSP_RESPID)
-DECLARE_ASN1_FUNCTIONS(OCSP_RESPONSE)
-DECLARE_ASN1_FUNCTIONS(OCSP_RESPBYTES)
-DECLARE_ASN1_FUNCTIONS(OCSP_ONEREQ)
-DECLARE_ASN1_FUNCTIONS(OCSP_CERTID)
-DECLARE_ASN1_FUNCTIONS(OCSP_REQUEST)
-DECLARE_ASN1_FUNCTIONS(OCSP_SIGNATURE)
-DECLARE_ASN1_FUNCTIONS(OCSP_REQINFO)
-DECLARE_ASN1_FUNCTIONS(OCSP_CRLID)
-DECLARE_ASN1_FUNCTIONS(OCSP_SERVICELOC)
+	DECLARE_ASN1_FUNCTIONS(OCSP_SINGLERESP)
+	DECLARE_ASN1_FUNCTIONS(OCSP_CERTSTATUS)
+	DECLARE_ASN1_FUNCTIONS(OCSP_REVOKEDINFO)
+	DECLARE_ASN1_FUNCTIONS(OCSP_BASICRESP)
+	DECLARE_ASN1_FUNCTIONS(OCSP_RESPDATA)
+	DECLARE_ASN1_FUNCTIONS(OCSP_RESPID)
+	DECLARE_ASN1_FUNCTIONS(OCSP_RESPONSE)
+	DECLARE_ASN1_FUNCTIONS(OCSP_RESPBYTES)
+	DECLARE_ASN1_FUNCTIONS(OCSP_ONEREQ)
+	DECLARE_ASN1_FUNCTIONS(OCSP_CERTID)
+	DECLARE_ASN1_FUNCTIONS(OCSP_REQUEST)
+	DECLARE_ASN1_FUNCTIONS(OCSP_SIGNATURE)
+	DECLARE_ASN1_FUNCTIONS(OCSP_REQINFO)
+	DECLARE_ASN1_FUNCTIONS(OCSP_CRLID)
+	DECLARE_ASN1_FUNCTIONS(OCSP_SERVICELOC)
 
-char *OCSP_response_status_str(long s);
-char *OCSP_cert_status_str(long s);
-char *OCSP_crl_reason_str(long s);
+	char* OCSP_response_status_str(long s);
+	char* OCSP_cert_status_str(long s);
+	char* OCSP_crl_reason_str(long s);
 
-int OCSP_REQUEST_print(BIO *bp, OCSP_REQUEST* a, unsigned long flags);
-int OCSP_RESPONSE_print(BIO *bp, OCSP_RESPONSE* o, unsigned long flags);
+	int OCSP_REQUEST_print(BIO* bp, OCSP_REQUEST* a, unsigned long flags);
+	int OCSP_RESPONSE_print(BIO* bp, OCSP_RESPONSE* o, unsigned long flags);
 
-int OCSP_basic_verify(OCSP_BASICRESP *bs, STACK_OF(X509) *certs,
-				X509_STORE *st, unsigned long flags);
+	int OCSP_basic_verify(OCSP_BASICRESP* bs, STACK_OF(X509)* certs,
+		X509_STORE* st, unsigned long flags);
 
-/* BEGIN ERROR CODES */
-/* The following lines are auto generated by the script mkerr.pl. Any changes
- * made after this point may be overwritten when the script is next run.
- */
-void ERR_load_OCSP_strings(void);
+	/* BEGIN ERROR CODES */
+	/* The following lines are auto generated by the script mkerr.pl. Any changes
+	 * made after this point may be overwritten when the script is next run.
+	 */
+	void ERR_load_OCSP_strings(void);
 
-/* Error codes for the OCSP functions. */
+	/* Error codes for the OCSP functions. */
 
-/* Function codes. */
+	/* Function codes. */
 #define OCSP_F_ASN1_STRING_ENCODE			 100
 #define OCSP_F_D2I_OCSP_NONCE				 102
 #define OCSP_F_OCSP_BASIC_ADD1_STATUS			 103
