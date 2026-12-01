@@ -14,7 +14,8 @@
 #include "xrserver_objects_alife.h"
 #include "xrserver_objects_alife_items.h"
 
-enum EHandDependence {
+enum EHandDependence 
+{
 	hdNone = 0,
 	hd1Hand = 1,
 	hd2Hand = 2
@@ -97,6 +98,7 @@ public:
 	virtual void				OnEvent(NET_Packet& P, u16 type);
 
 	virtual bool				Useful() const;									// !!! Переопределить. (см. в Inventory.cpp)
+	virtual bool				IsUsingCondition() const { return m_flags.test(FUsingCondition); }
 	virtual bool				Attach(PIItem pIItem, bool b_send_event) { return false; }
 	virtual bool				Detach(PIItem pIItem) { return false; }
 	//при детаче спаунится новая вещь при заданно названии секции

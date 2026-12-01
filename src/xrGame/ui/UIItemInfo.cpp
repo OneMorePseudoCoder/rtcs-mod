@@ -324,8 +324,7 @@ void CUIItemInfo::InitItem(CUICellItem* pCellItem, CInventoryItem* pCompareItem,
 		UIItemImage->GetUIStaticItem().SetTextureRect(texture_rect);
 		UIItemImage->TextureOn();
 		UIItemImage->SetStretchTexture(true);
-		Fvector2 v_r = { item_grid_rect.x2 * INV_GRID_WIDTH2,
-												item_grid_rect.y2 * INV_GRID_HEIGHT2 };
+		Fvector2 v_r = { item_grid_rect.x2 * INV_GRID_WIDTH2, item_grid_rect.y2 * INV_GRID_HEIGHT2 };
 
 		v_r.x *= UI().get_current_kx();
 

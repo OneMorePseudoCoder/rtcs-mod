@@ -205,10 +205,7 @@ void CUICellItem::UpdateConditionProgressBar()
 	if (m_pParentList && m_pParentList->GetConditionProgBarVisibility())
 	{
 		PIItem itm = (PIItem)m_pData;
-		CWeapon* pWeapon = smart_cast<CWeapon*>(itm);
-		CCustomOutfit* pOutfit = smart_cast<CCustomOutfit*>(itm);
-		CHelmet* pHelmet = smart_cast<CHelmet*>(itm);
-		if (pWeapon || pOutfit || pHelmet)
+		if (itm && itm->IsUsingCondition())
 		{
 			Ivector2 itm_grid_size = GetGridSize();
 			if (m_pParentList->GetVerticalPlacement())

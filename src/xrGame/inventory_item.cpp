@@ -90,7 +90,8 @@ void CInventoryItem::Load(LPCSTR section)
 	CHitImmunity::LoadImmunities(pSettings->r_string(section, "immunities_sect"), pSettings);
 
 	ISpatial* self = smart_cast<ISpatial*> (this);
-	if (self)			self->spatial.type |= STYPE_VISIBLEFORAI;
+	if (self)
+		self->spatial.type |= STYPE_VISIBLEFORAI;
 
 	m_section_id._set(section);
 	m_name = CStringTable().translate(pSettings->r_string(section, "inv_name"));
@@ -111,6 +112,9 @@ void CInventoryItem::Load(LPCSTR section)
 	m_flags.set(FCanTrade, READ_IF_EXISTS(pSettings, r_bool, section, "can_trade", TRUE));
 	m_flags.set(FIsQuestItem, READ_IF_EXISTS(pSettings, r_bool, section, "quest_item", FALSE));
 
+	// Added by Axel, to enable optional condition use on any item
+	m_flags.set(FUsingCondition, READ_IF_EXISTS(pSettings, r_bool, section, "use_condition", false));
+
 	if (BaseSlot() != NO_ACTIVE_SLOT || Belt())
 	{
 		m_flags.set(FRuckDefault, pSettings->r_bool(section, "default_to_ruck"));
@@ -126,9 +130,10 @@ void  CInventoryItem::ChangeCondition(float fDeltaCondition)
 	clamp(m_fCondition, 0.f, 1.f);
 }
 
-void	CInventoryItem::Hit(SHit* pHDS)
+void CInventoryItem::Hit(SHit* pHDS)
 {
-	if (!m_flags.test(FUsingCondition)) return;
+	if (!IsUsingCondition())
+		return;
 
 	float hit_power = pHDS->damage();
 	hit_power *= GetHitImmunity(pHDS->hit_type);

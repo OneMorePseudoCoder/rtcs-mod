@@ -48,10 +48,12 @@ BOOL CEatableItem::net_Spawn(CSE_Abstract* DC)
 
 bool CEatableItem::Useful() const
 {
-	if (!inherited::Useful()) return false;
+	if (!inherited::Useful())
+		return false;
 
 	//проверить не все ли еще съедено
-	if (m_iPortionsNum == 0) return false;
+	if (m_iPortionsNum == 0)
+		return false;
 
 	return true;
 }
