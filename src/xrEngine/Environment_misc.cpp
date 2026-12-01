@@ -343,10 +343,12 @@ void CEnvDescriptorMixer::lerp(CEnvironment*, CEnvDescriptor& A, CEnvDescriptor&
 		far_plane = (fi * A.far_plane + f * B.far_plane) * psVisDistance;
 
 	fog_color.lerp(A.fog_color, B.fog_color, f);
+
 	if (Mdf.use_flags.test(eFogColor))
 		fog_color.add(Mdf.fog_color).mul(modif_power);
 
 	fog_density = (fi * A.fog_density + f * B.fog_density);
+
 	if (Mdf.use_flags.test(eFogDensity))
 	{
 		fog_density += Mdf.fog_density;

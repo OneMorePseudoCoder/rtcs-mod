@@ -651,7 +651,6 @@
     <ClCompile Include="doug_lea_memory_allocator.c">
       <Filter>RenderRef\doug_lea_memory_allocator</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\sdk\include\OpenAutomate\src\OpenAutomate.c" />
     <ClCompile Include="md5c.c" />
   </ItemGroup>
   <ItemGroup>

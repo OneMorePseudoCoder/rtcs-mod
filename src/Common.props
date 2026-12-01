@@ -22,7 +22,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>.;$(SolutionDir);$(xrSdkDir)include;$(xrSdkDir)include\nvapi;$(xrSdkDir)include\dxsdk;$(xrSdkDir)include\OpenAutomate;$(xr3rdPartyDir);$(xr3rdPartyDir)imdexlib;$(xr3rdPartyDir)luabind\include;$(xr3rdPartyDir)tbb\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.;$(SolutionDir);$(xrSdkDir)include;$(xrSdkDir)include\nvapi;$(xrSdkDir)include\dxsdk;$(xr3rdPartyDir);$(xr3rdPartyDir)imdexlib;$(xr3rdPartyDir)luabind\include;$(xr3rdPartyDir)tbb\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <UndefinePreprocessorDefinitions>USE_LUAJIT_ONE</UndefinePreprocessorDefinitions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <Optimization>Full</Optimization>

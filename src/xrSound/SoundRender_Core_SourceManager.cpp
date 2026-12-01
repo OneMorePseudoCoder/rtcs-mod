@@ -67,6 +67,5 @@ void CSoundRender_Core::i_create_all_sources()
 
 	DO_MT_PROCESS_RANGE(flist, processFile);
 
-	Msg("Finished creating %d sound sources. Duration: %d ms",
-		s_sources.size() - sizeBefore, T.GetElapsed_ms());
+	Msg("Finished creating %d sound sources. Duration: %d ms", s_sources.size() - sizeBefore, T.GetElapsed_ms());
 }
