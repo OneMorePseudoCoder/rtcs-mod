@@ -217,15 +217,22 @@ void CArtefact::shedule_Update(u32 dt)
 
 	//////////////////////////////////////////////////////////////////////////
 	// check "fast-mode" border
-	if (H_Parent())			o_switch_2_slow();
-	else {
-		Fvector	center;			Center(center);
+	if (H_Parent())
+		o_switch_2_slow();
+	else 
+	{
+		Fvector	center;	
+		Center(center);
 		BOOL	rendering = (Device.dwFrame == o_render_frame);
 		float	cam_distance = Device.vCameraPosition.distance_to(center) - Radius();
-		if (rendering || (cam_distance < FASTMODE_DISTANCE))	o_switch_2_fast();
-		else													o_switch_2_slow();
+		if (rendering || (cam_distance < FASTMODE_DISTANCE))
+			o_switch_2_fast();
+		else
+			o_switch_2_slow();
 	}
-	if (!o_fastmode)		UpdateWorkload(dt);
+
+	if (!o_fastmode)
+		UpdateWorkload(dt);
 
 	if (!H_Parent() && m_detectorObj)
 	{
@@ -334,12 +341,14 @@ void CArtefact::UpdateXForm()
 	{
 		dwXF_Frame = Device.dwFrame;
 
-		if (0 == H_Parent())	return;
+		if (0 == H_Parent())
+			return;
 
 		// Get access to entity and its visual
 		CEntityAlive* E = smart_cast<CEntityAlive*>(H_Parent());
 
-		if (!E)				return;
+		if (!E)
+			return;
 
 		const CInventoryOwner* parent = smart_cast<const CInventoryOwner*>(E);
 		if (parent && parent->use_simplified_visual())
@@ -354,7 +363,8 @@ void CArtefact::UpdateXForm()
 		// Get matrices
 		int					boneL = -1, boneR = -1, boneR2 = -1;
 		E->g_WeaponBones(boneL, boneR, boneR2);
-		if (boneR == -1)	return;
+		if (boneR == -1)
+			return;
 
 		boneL = boneR2;
 
@@ -365,15 +375,18 @@ void CArtefact::UpdateXForm()
 		// Calculate
 		Fmatrix				mRes;
 		Fvector				R, D, N;
-		D.sub(mL.c, mR.c);	D.normalize_safe();
-		R.crossproduct(mR.j, D);		R.normalize_safe();
-		N.crossproduct(D, R);			N.normalize_safe();
+		D.sub(mL.c, mR.c);
+		D.normalize_safe();
+		R.crossproduct(mR.j, D);
+		R.normalize_safe();
+		N.crossproduct(D, R);
+		N.normalize_safe();
 		mRes.set(R, N, D, mR.c);
 		mRes.mulA_43(E->XFORM());
-		//		UpdatePosition		(mRes);
 		XFORM().mul(mRes, offset());
 	}
 }
+
 #include "xr_level_controller.h"
 bool CArtefact::Action(u16 cmd, u32 flags)
 {
@@ -381,7 +394,8 @@ bool CArtefact::Action(u16 cmd, u32 flags)
 	{
 	case kWPN_FIRE:
 	{
-		if (flags & CMD_START && m_bCanSpawnZone) {
+		if (flags & CMD_START && m_bCanSpawnZone) 
+		{
 			SwitchState(eActivating);
 			return true;
 		}
@@ -390,7 +404,8 @@ bool CArtefact::Action(u16 cmd, u32 flags)
 			SwitchState(eIdle);
 			return true;
 		}
-	}break;
+	}
+	break;
 	default:
 		break;
 	}
@@ -400,7 +415,8 @@ bool CArtefact::Action(u16 cmd, u32 flags)
 void CArtefact::OnStateSwitch(u32 S)
 {
 	inherited::OnStateSwitch(S);
-	switch (S) {
+	switch (S) 
+	{
 	case eShowing:
 	{
 		PlayHUDMotion("anm_show", FALSE, this, S);
@@ -470,7 +486,6 @@ void CArtefact::SwitchVisibility(bool b)
 
 void CArtefact::StopActivation()
 {
-	//VERIFY2(m_activationObj, "activation object not initialized");
 	if (!m_activationObj)
 		return;
 	m_activationObj->Stop();
@@ -480,12 +495,13 @@ void CArtefact::ForceTransform(const Fmatrix& m)
 {
 	VERIFY(PPhysicsShell());
 	XFORM().set(m);
-	PPhysicsShell()->SetGlTransformDynamic(m);// XFORM().set(m);
+	PPhysicsShell()->SetGlTransformDynamic(m);
 }
 
 void CArtefact::CreateArtefactActivation()
 {
-	if (m_activationObj) {
+	if (m_activationObj) 
+	{
 		return;
 	}
 	m_activationObj = xr_new<SArtefactActivation>(this, H_Parent()->ID());
@@ -504,7 +520,8 @@ SArtefactDetectorsSupport::~SArtefactDetectorsSupport()
 void SArtefactDetectorsSupport::SetVisible(bool b)
 {
 	m_switchVisTime = Device.dwTimeGlobal;
-	if (b == !!m_parent->getVisible())	return;
+	if (b == !!m_parent->getVisible())
+		return;
 
 	if (b)
 		m_parent->StartLights();
@@ -610,8 +627,23 @@ void CArtefact::OnActiveItem()
 void CArtefact::OnHiddenItem()
 {
 	SwitchState(eHiding);
-
 	inherited::OnHiddenItem();
 	SetState(eHidden);
 	SetNextState(eHidden);
+}
+
+u32 CArtefact::Cost() const
+{
+	float percent = CInventoryItem::GetCondition() * 100;
+	u32 res = CInventoryItem::Cost();
+
+	if (CInventoryItem::IsUsingCondition())
+	{
+		if (percent >= 10)
+			res = (res / 100) * percent;
+		else
+			res = (res / 100) * 10;
+	}
+
+	return res;
 }
