@@ -49,8 +49,10 @@ void CALifeStorageManager::save(LPCSTR save_name_no_check, bool update_name)
 	{
 		strconcat(sizeof(m_save_name), m_save_name, save_name, SAVE_EXTENSION);
 	}
-	else {
-		if (!xr_strlen(m_save_name)) {
+	else 
+	{
+		if (!xr_strlen(m_save_name)) 
+		{
 			Log("There is no file name specified!");
 			return;
 		}
@@ -140,7 +142,8 @@ bool CALifeStorageManager::load(LPCSTR save_name_no_check)
 
 	string_path					save;
 	xr_strcpy(save, m_save_name);
-	if (!save_name) {
+	if (!save_name) 
+	{
 		if (!xr_strlen(m_save_name))
 			R_ASSERT2(false, "There is no file name specified!");
 	}
@@ -148,7 +151,8 @@ bool CALifeStorageManager::load(LPCSTR save_name_no_check)
 	{
 		strconcat(sizeof(m_save_name), m_save_name, save_name, SAVE_EXTENSION);
 	}
-	string_path					file_name;
+
+	string_path file_name;
 	FS.update_path(file_name, "$game_saves$", m_save_name);
 
 	xr_strcpy(g_last_saved_game, save_name);
@@ -156,7 +160,8 @@ bool CALifeStorageManager::load(LPCSTR save_name_no_check)
 
 	IReader* stream;
 	stream = FS.r_open(file_name);
-	if (!stream) {
+	if (!stream) 
+	{
 		Msg("* Cannot find saved game %s", file_name);
 		xr_strcpy(m_save_name, save);
 		return					(false);
@@ -165,7 +170,7 @@ bool CALifeStorageManager::load(LPCSTR save_name_no_check)
 	CHECK_OR_EXIT(CSavedGameWrapper::valid_saved_game(*stream), make_string("%s\nSaved game version mismatch or saved game is corrupted", file_name));
 
 	string512 temp;
-	strconcat(sizeof(temp), temp, CStringTable().translate("st_loading_saved_game").c_str(), "\"", save_name, SAVE_EXTENSION, "\"");
+	strconcat(sizeof(temp), temp, CStringTable().translate("st_loading_saved_game").c_str(), " \"", save_name, SAVE_EXTENSION, "\"");
 
 	g_pGamePersistent->SetLoadStageTitle(temp);
 	g_pGamePersistent->LoadTitle();
@@ -173,7 +178,7 @@ bool CALifeStorageManager::load(LPCSTR save_name_no_check)
 	unload();
 	reload(m_section);
 
-	u32							source_count = stream->r_u32();
+	u32 source_count = stream->r_u32();
 	void* source_data = xr_malloc(source_count);
 	rtc_decompress(source_data, source_count, stream->pointer(), stream->length() - 3 * sizeof(u32));
 	FS.r_close(stream);
