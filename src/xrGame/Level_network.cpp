@@ -17,7 +17,6 @@
 #include "string_table.h"
 #include "UI/UIGameTutorial.h"
 #include "ui/UIPdaWnd.h"
-#include "../xrNetServer/NET_AuthCheck.h"
 
 #include "../xrphysics/physicscommon.h"
 
@@ -260,40 +259,38 @@ void CLevel::net_Update()
 
 struct _NetworkProcessor : public pureFrame
 {
-	virtual void	_BCL OnFrame()
+	virtual void _BCL OnFrame()
 	{
-		if (g_pGameLevel && !Device.Paused())	g_pGameLevel->net_Update();
+		if (g_pGameLevel && !Device.Paused())
+			g_pGameLevel->net_Update();
 	}
-}	NET_processor;
+}	
+NET_processor;
 
 pureFrame* g_pNetProcessor = &NET_processor;
 
 const int ConnectionTimeOut = 60000; //1 min
 
-bool			CLevel::Connect2Server(const char* options)
+bool CLevel::Connect2Server(const char* options)
 {
-	NET_Packet					P;
+	NET_Packet P;
 	m_bConnectResultReceived = false;
 	m_bConnectResult = true;
 
-	if (!psNET_direct_connect)
-	{
-		xr_auth_strings_t	tmp_ignore;
-		xr_auth_strings_t	tmp_check;
-		fill_auth_check_params(tmp_ignore, tmp_check);
-		FS.auth_generate(tmp_ignore, tmp_check);
-	}
+	if (!Connect(options))
+		return	FALSE;
 
-	if (!Connect(options))		return	FALSE;
-	//---------------------------------------------------------------------------
-	if (psNET_direct_connect) m_bConnectResultReceived = true;
+	if (psNET_direct_connect)
+		m_bConnectResultReceived = true;
+
 	u32 EndTime = GetTickCount() + ConnectionTimeOut;
-	while (!m_bConnectResultReceived) {
+	while (!m_bConnectResultReceived) 
+	{
 		ClientReceive();
 		Sleep(5);
 		if (Server)
 			Server->Update();
-		//-----------------------------------------
+
 		u32 CurTime = GetTickCount();
 		if (CurTime > EndTime)
 		{
@@ -347,14 +344,12 @@ bool			CLevel::Connect2Server(const char* options)
 	return TRUE;
 };
 
-void			CLevel::OnBuildVersionChallenge()
+void CLevel::OnBuildVersionChallenge()
 {
 	NET_Packet P;
 	P.w_begin(M_CL_AUTH);
 
-	u64 auth = FS.auth_get();
-
-	P.w_u64(auth);
+	P.w_u64(1);
 	SecureSend(P, net_flags(TRUE, TRUE, TRUE, TRUE));
 };
 
@@ -374,16 +369,9 @@ void CLevel::OnConnectResult(NET_Packet* P)
 		m_bConnectResult = false;
 	};
 	m_sConnectResult = ResultStr;
-	if (IsDemoSave() && result)
-	{
-		P->r_u8(); //server client or not
-		shared_str server_options;
-		P->r_stringZ(server_options);
-		StartSaveDemo(server_options);
-	}
 };
 
-void			CLevel::ClearAllObjects()
+void CLevel::ClearAllObjects()
 {
 	u32 CLObjNum = Level().Objects.o_count();
 
@@ -445,32 +433,30 @@ void			CLevel::ClearAllObjects()
 	ProcessGameEvents();
 };
 
-void				CLevel::OnInvalidHost()
+void CLevel::OnInvalidHost()
 {
 	IPureClient::OnInvalidHost();
 };
 
-void				CLevel::OnInvalidPassword()
+void CLevel::OnInvalidPassword()
 {
 	IPureClient::OnInvalidPassword();
 };
 
-void				CLevel::OnSessionFull()
+void CLevel::OnSessionFull()
 {
 	IPureClient::OnSessionFull();
 }
 
-void				CLevel::OnConnectRejected()
+void CLevel::OnConnectRejected()
 {
 	IPureClient::OnConnectRejected();
-
-	//	if (MainMenu()->GetErrorDialogType() != CMainMenu::ErrNoError)
-	//		MainMenu()->SetErrorDialog(CMainMenu::ErrServerReject);
 };
 
-void				CLevel::net_OnChangeSelfName(NET_Packet* P)
+void CLevel::net_OnChangeSelfName(NET_Packet* P)
 {
-	if (!P) return;
+	if (!P)
+		return;
 	string64 NewName;
 	P->r_stringZ(NewName);
 	if (!strstr(*m_caClientOptions, "/name="))

@@ -23,17 +23,8 @@ struct		RPoint
 	bool	operator ==		(const u16& ID)	const { return (bBlocked && BlockedByID == ID); }
 };
 
-struct Bonus_Money_Struct {
-	s32		Money;
-	u8		Reason;
-	u8		Kills;
-	Bonus_Money_Struct(s32 M, u8 R, u8 K) { Money = M; Reason = R; Kills = K; }
-	Bonus_Money_Struct() { Money = 0; Reason = 0; Kills = 0; }
-};
-
 struct game_PlayerState
 {
-	//string64	name;
 	u8			team;
 
 	//for statistics
@@ -67,11 +58,6 @@ struct game_PlayerState
 	u8			m_bCurrentVoteAgreed;
 	DEF_DEQUE(OLD_GAME_ID, u16);
 	OLD_GAME_ID	mOldIDs;
-	s32			money_added;
-	DEF_VECTOR(MONEY_BONUS, Bonus_Money_Struct);
-	MONEY_BONUS	m_aBonusMoney;
-	bool		m_bPayForSpawn;
-	u32			m_online_time;
 
 	shared_str	m_player_ip;
 	shared_str	m_player_digest;

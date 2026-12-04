@@ -40,7 +40,6 @@
 #include "actor.h"
 #include "player_hud.h"
 #include "UI/UIGameTutorial.h"
-#include "message_filter.h"
 #include "CustomDetector.h"
 #include "xrPhysics/IPHWorld.h"
 #include "xrPhysics/console_vars.h"
@@ -149,11 +148,7 @@ CLevel::~CLevel()
 		g_tutorial->m_pStoredInputReceiver = nullptr;
 	if (g_tutorial2 && g_tutorial2->m_pStoredInputReceiver == this)
 		g_tutorial2->m_pStoredInputReceiver = nullptr;
-	xr_delete(m_msg_filter);
-	if (IsDemoSave())
-	{
-		StopSaveDemo();
-	}
+
 	deinit_compression();
 }
 
@@ -186,32 +181,10 @@ void CLevel::PrefetchSound(LPCSTR name)
 		sound_registry[snd_name].create(snd_name.c_str(), st_Effect, sg_SourceType);
 }
 
-// Game interface ////////////////////////////////////////////////////
-int	CLevel::get_RPID(LPCSTR /**name/**/)
-{
-	/*
-	// Gain access to string
-	LPCSTR	params = pLevel->r_string("respawn_point",name);
-	if (0==params)	return -1;
-
-	// Read data
-	Fvector4	pos;
-	int			team;
-	sscanf		(params,"%f,%f,%f,%d,%f",&pos.x,&pos.y,&pos.z,&team,&pos.w); pos.y += 0.1f;
-
-	// Search respawn point
-	svector<Fvector4,maxRP>	&rp = Level().get_team(team).RespawnPoints;
-	for (int i=0; i<(int)(rp.size()); ++i)
-	if (pos.similar(rp[i],EPS_L))	return i;
-	*/
-	return -1;
-}
-
 bool g_bDebugEvents = false;
 
 void CLevel::cl_Process_Event(u16 dest, u16 type, NET_Packet& P)
 {
-	// Msg("--- event[%d] for [%d]",type,dest);
 	CObject* O = Objects.net_Find(dest);
 	if (0 == O)
 	{

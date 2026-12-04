@@ -20,9 +20,13 @@ CUIMMShniaga::CUIMMShniaga()
 {
 	m_sound = xr_new<CMMSound>();
 
-	m_view = xr_new<CUIScrollView>();	AttachChild(m_view);
-	m_shniaga = xr_new<CUIStatic>();	AttachChild(m_shniaga);
-	m_magnifier = xr_new<CUIStatic>();	m_shniaga->AttachChild(m_magnifier);	m_magnifier->SetPPMode();
+	m_view = xr_new<CUIScrollView>();
+	AttachChild(m_view);
+	m_shniaga = xr_new<CUIStatic>();
+	AttachChild(m_shniaga);
+	m_magnifier = xr_new<CUIStatic>();
+	m_shniaga->AttachChild(m_magnifier);
+	m_magnifier->SetPPMode();
 	m_mag_pos = 0;
 
 	m_selected = NULL;
@@ -121,11 +125,6 @@ void CUIMMShniaga::CreateList(xr_vector<CUITextWnd*>& lst, CUIXml& xml_doc, LPCS
 		st->SetFont(pF);
 		st->SetTextComplexMode(false);
 		st->SetTextST(xml_doc.ReadAttrib("btn", i, "caption"));
-
-		//		float font_height			= st->GetFont()->GetHeight();
-		//		UI().ClientToScreenScaledHeight(font_height);
-
-		//.		st->SetTextOffset			(0, (button_height-font_height)/2.0f);
 		st->SetTextColor(color);
 		st->SetTextAlignment(CGameFont::alCenter);
 		st->SetVTextAlignment(valCenter);
@@ -207,7 +206,8 @@ bool CUIMMShniaga::IsButton(CUIWindow* st)
 	return false;
 }
 
-void CUIMMShniaga::SendMessage(CUIWindow* pWnd, s16 msg, void* pData) {
+void CUIMMShniaga::SendMessage(CUIWindow* pWnd, s16 msg, void* pData) 
+{
 	CUIWindow::SendMessage(pWnd, msg, pData);
 	if (IsButton(pWnd))
 	{
@@ -295,7 +295,8 @@ bool CUIMMShniaga::OnMouseAction(float x, float y, EUIMessages mouse_action)
 	return CUIWindow::OnMouseAction(x, y, mouse_action);
 }
 
-void CUIMMShniaga::OnBtnClick() {
+void CUIMMShniaga::OnBtnClick() 
+{
 	if (0 == xr_strcmp("btn_new_game", m_selected->WindowName()))
 		ShowNewGame();
 	else if (0 == xr_strcmp("btn_new_back", m_selected->WindowName()))
@@ -377,7 +378,8 @@ void CUIMMShniaga::SetVisibleMagnifier(bool f)
 
 void CUIMMShniaga::ProcessEvent(EVENT ev)
 {
-	switch (ev) {
+	switch (ev) 
+	{
 	case E_Begin:
 	{
 		// init whell sound
@@ -395,14 +397,16 @@ void CUIMMShniaga::ProcessEvent(EVENT ev)
 		// reset flags
 		m_flags.set(fl_SoundFinalized, FALSE);
 		m_flags.set(fl_MovingStoped, FALSE);
-	}	break;
+	}
+	break;
 	case E_Finilize:
 		if (!m_flags.test(fl_SoundFinalized))
 		{
 			m_sound->whell_Click();
 
 			m_flags.set(fl_SoundFinalized, TRUE);
-		}	break;
+		}
+		break;
 	case E_Stop:
 		if (!m_flags.test(fl_MovingStoped))
 		{
@@ -413,8 +417,10 @@ void CUIMMShniaga::ProcessEvent(EVENT ev)
 			m_shniaga->SetWndPos(pos);
 
 			m_flags.set(fl_MovingStoped, TRUE);
-		}	break;
-	case E_Update:		m_sound->music_Update();
+		}
+		break;
+	case E_Update:
+		m_sound->music_Update();
 		break;
 	}
 }

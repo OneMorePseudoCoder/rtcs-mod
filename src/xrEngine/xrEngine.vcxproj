@@ -314,6 +314,12 @@ copy /Y "$(xrSdkDir)binaries\x64\BugTrap-x64.dll" "$(OutputPath)BugTrap-x64.dll"
     <ClInclude Include="perlin.h" />
     <ClInclude Include="Properties.h" />
     <ClInclude Include="psystem.h" />
+    <ClInclude Include="NET_Server_Trash\client_id.h" />
+    <ClInclude Include="NET_Server_Trash\NET_Client.h" />
+    <ClInclude Include="NET_Server_Trash\NET_Messages.h" />
+    <ClInclude Include="NET_Server_Trash\NET_Server.h" />
+    <ClInclude Include="NET_Server_Trash\NET_Shared.h" />
+    <ClInclude Include="NET_Server_Trash\NET_utils.h" />
     <ClInclude Include="PS_instance.h" />
     <ClInclude Include="pure.h" />
     <ClInclude Include="pure_relcase.h" />
@@ -357,6 +363,8 @@ copy /Y "$(xrSdkDir)binaries\x64\BugTrap-x64.dll" "$(OutputPath)BugTrap-x64.dll"
     <ClCompile Include="cf_dynamic_mesh.cpp" />
     <ClCompile Include="CustomHUD.cpp" />
     <ClCompile Include="defines.cpp" />
+    <ClCompile Include="NET_Server_Trash\NET_Client.cpp" />
+    <ClCompile Include="NET_Server_Trash\NET_Server.cpp" />
     <ClCompile Include="device.cpp" />
     <ClCompile Include="Device_create.cpp" />
     <ClCompile Include="Device_destroy.cpp" />
@@ -484,9 +492,6 @@ copy /Y "$(xrSdkDir)binaries\x64\BugTrap-x64.dll" "$(OutputPath)BugTrap-x64.dll"
     </ProjectReference>
     <ProjectReference Include="..\xrCore\xrCore.vcxproj">
       <Project>{a0f7d1fb-59a7-4717-a7e4-96f37e91998e}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\xrNetServer\xrNetServer.vcxproj">
-      <Project>{435bac9a-b225-457d-ab40-c9bd0cc8838c}</Project>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

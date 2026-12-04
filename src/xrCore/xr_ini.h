@@ -134,7 +134,6 @@ public:
 
 // Main configuration file
 extern XRCORE_API CInifile const* pSettings;
-extern XRCORE_API CInifile const* pSettingsAuth;
 //[FFT++]: Forward Frontier core settings
 extern XRCORE_API CInifile const* pFFSettings;
 

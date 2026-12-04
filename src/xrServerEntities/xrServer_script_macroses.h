@@ -13,6 +13,7 @@
 #include "ai_space.h"
 #include "script_engine.h"
 #include "luabind/error.hpp"
+#include "../xr_3da/NET_Server_Trash\NET_utils.h"
 #ifdef XRGAME_EXPORTS
 #include "alife_smart_terrain_task.h"
 #endif //#ifdef XRGAME_EXPORTS
@@ -26,18 +27,6 @@ class CALifeSmartTerrainTask;
 #endif //#ifdef XRGAME_EXPORTS
 
 #define INHERIT_PURE
-
-//#ifndef USE_WRITER_READER
-//#	define INHERIT_PURE \
-//	DEFINE_LUA_WRAPPER_METHOD_R2P1_V1	(save,			NET_Packet)\
-//	DEFINE_LUA_WRAPPER_METHOD_R2P1_V1	(load,			NET_Packet)
-//#else
-//#	define INHERIT_PURE \
-//	DEFINE_LUA_WRAPPER_METHOD_R2P1_V1	(save,			NET_Packet)\
-//	DEFINE_LUA_WRAPPER_METHOD_R2P1_V1	(load,			NET_Packet)\
-//	DEFINE_LUA_WRAPPER_METHOD_R2P1_V1	(save,			IWriter)\
-//	DEFINE_LUA_WRAPPER_METHOD_R2P1_V1	(load,			IReader)
-//#endif
 
 #ifndef XRGAME_EXPORTS
 #	define INHERIT_ABSTRACT \

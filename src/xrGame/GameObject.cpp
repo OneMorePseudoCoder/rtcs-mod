@@ -140,7 +140,6 @@ void CGameObject::OnEvent(NET_Packet& P, u16 type)
 	switch (type)
 	{
 	case GE_HIT:
-	case GE_HIT_STATISTIC:
 	{
 		SHit	HDS;
 		HDS.PACKET_TYPE = type;

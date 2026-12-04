@@ -6,7 +6,7 @@
 #include "../xrCore/client_id.h"
 #include "game_sv_event_queue.h"
 #include "game_sv_item_respawner.h"
-#include "../xrNetServer/NET_Server.h"
+#include "../xrEngine/NET_Server_Trash/NET_Server.h"
 
 #define MAX_PLAYERS_COUNT 32
 
@@ -34,7 +34,8 @@ protected:
 	virtual		void				ConsoleCommands_Create();
 	virtual		void				ConsoleCommands_Clear();
 
-	struct SMapRot {
+	struct SMapRot 
+	{
 		shared_str	map_name;
 		shared_str	map_ver;
 	};
@@ -163,6 +164,4 @@ public:
 	virtual		void				on_death(CSE_Abstract* e_dest, CSE_Abstract* e_src);
 
 	virtual		void				DumpOnlineStatistic() {};
-
-	bool				CheckNewPlayer(xrClientData* CL);
 };

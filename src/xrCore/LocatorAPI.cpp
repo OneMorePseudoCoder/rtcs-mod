@@ -17,10 +17,10 @@
 
 const u32 BIG_FILE_READER_WINDOW_SIZE = 1024 * 1024;
 
-# pragma warning(push)
-# pragma warning(disable:4995)
-# include <malloc.h>
-# pragma warning(pop)
+#pragma warning(push)
+#pragma warning(disable:4995)
+#include <malloc.h>
+#pragma warning(pop)
 
 CLocatorAPI* xr_FS = NULL;
 
@@ -50,6 +50,7 @@ struct eq_pointer < IReader >
 		return (_val == itm._reader);
 	}
 };
+
 template <>
 struct eq_pointer < CStreamReader >
 {
@@ -60,6 +61,7 @@ struct eq_pointer < CStreamReader >
 		return (_val == itm._stream_reader);
 	}
 };
+
 struct eq_fname_free
 {
 	shared_str _val;
@@ -69,6 +71,7 @@ struct eq_fname_free
 		return (_val == itm._fn && itm._reader == NULL);
 	}
 };
+
 struct eq_fname_check
 {
 	shared_str _val;
@@ -205,7 +208,6 @@ void CLocatorAPI::Register(LPCSTR name, u32 vfs, u32 crc, u32 ptr, u32 size_real
 
 	// Register file
 	file desc;
-	// desc.name = xr_strlwr(xr_strdup(name));
 	desc.name = temp_file_name;
 	desc.vfs = vfs;
 	desc.crc = crc;
@@ -213,12 +215,10 @@ void CLocatorAPI::Register(LPCSTR name, u32 vfs, u32 crc, u32 ptr, u32 size_real
 	desc.size_real = size_real;
 	desc.size_compressed = size_compressed;
 	desc.modif = modif & (~u32(0x3));
-	// Msg("registering file %s - %d", name, size_real);
-	// if file already exist - update info
+
 	files_it I = m_files.find(desc);
 	if (I != m_files.end())
 	{
-		//. Msg("-- file already scanned [%s]", I->name);
 		desc.name = I->name;
 
 		// sad but true, performance option
@@ -272,12 +272,10 @@ IReader* open_chunk(void* ptr, u32 ID)
 		res = ReadFile(ptr, &dwType, 4, &read_byte, 0);
 		if (read_byte == 0)
 			return NULL;
-		//. VERIFY(res&&(read_byte==4));
 
 		res = ReadFile(ptr, &dwSize, 4, &read_byte, 0);
 		if (read_byte == 0)
 			return NULL;
-		//. VERIFY(res&&(read_byte==4));
 
 		if ((dwType & (~CFS_CompressMark)) == ID)
 		{
@@ -288,8 +286,6 @@ IReader* open_chunk(void* ptr, u32 ID)
 			{
 				BYTE* dest;
 				unsigned dest_sz;
-				// if (g_temporary_stuff)
-				// g_temporary_stuff (src_data,dwSize,src_data);
 				_decompressLZ(&dest, &dest_sz, src_data, dwSize);
 				xr_free(src_data);
 				return xr_new<CTempReader>(dest, dest_sz, 0);
@@ -323,7 +319,6 @@ void CLocatorAPI::LoadArchive(archive& A, LPCSTR entrypoint)
 			if (P != pathes.end())
 			{
 				FS_Path* root = P->second;
-				// R_ASSERT3 (root, "path not found ", read_path.c_str());
 				xr_strcpy(fs_entry_point, sizeof(fs_entry_point), root->m_Path);
 			}
 			xr_strcat(fs_entry_point, "gamedata\\");
@@ -342,7 +337,6 @@ void CLocatorAPI::LoadArchive(archive& A, LPCSTR entrypoint)
 			if (P != pathes.end())
 			{
 				FS_Path* root = P->second;
-				// R_ASSERT3 (root, "path not found ", alias_name);
 				xr_strcpy(fs_entry_point, sizeof(fs_entry_point), root->m_Path);
 			}
 			xr_strcat(fs_entry_point, sizeof(fs_entry_point), read_path.c_str() + xr_strlen(alias_name) + 1);
@@ -355,16 +349,9 @@ void CLocatorAPI::LoadArchive(archive& A, LPCSTR entrypoint)
 		if (strext(fs_entry_point))
 			*strext(fs_entry_point) = 0;
 	}
+
 	if (entrypoint)
 		xr_strcpy(fs_entry_point, sizeof(fs_entry_point), entrypoint);
-
-	// DUMMY_STUFF *g_temporary_stuff_subst = NULL;
-	//
-	// if(strstr(A.path.c_str(),".xdb"))
-	// {
-	// g_temporary_stuff_subst = g_temporary_stuff;
-	// g_temporary_stuff = NULL;
-	// }
 
 	// Read FileSystem
 	A.open();
@@ -720,32 +707,6 @@ void CLocatorAPI::_initialize(u32 flags, LPCSTR target_folder, LPCSTR fs_name)
 	else
 	{
 		IReader* pFSltx = setup_fs_ltx(fs_name);
-		/*
-		 LPCSTR fs_ltx = (fs_name&&fs_name[0])?fs_name:FSLTX;
-		 F = r_open(fs_ltx);
-		 if (!F&&m_Flags.is(flScanAppRoot))
-		 F = r_open("$app_root$",fs_ltx);
-
-		 if (!F)
-		 {
-		 string_path tmpAppPath = "";
-		 xr_strcpy(tmpAppPath,sizeof(tmpAppPath), Core.ApplicationPath);
-		 if (xr_strlen(tmpAppPath))
-		 {
-		 tmpAppPath[xr_strlen(tmpAppPath)-1] = 0;
-		 if (strrchr(tmpAppPath, '\\'))
-		 *(strrchr(tmpAppPath, '\\')+1) = 0;
-
-		 FS_Path* pFSRoot = FS.get_path("$fs_root$");
-		 pFSRoot->_set_root (tmpAppPath);
-		 rescan_path (pFSRoot->m_Path, pFSRoot->m_Flags.is(FS_Path::flRecurse));
-		 }
-		 F = r_open("$fs_root$",fs_ltx);
-		 }
-
-		 Log ("using fs-ltx",fs_ltx);
-		 */
-		 // append all pathes
 		string_path id, root, add, def, capt;
 		LPCSTR lp_add, lp_def, lp_capt;
 		string16 b_v;
@@ -1166,22 +1127,10 @@ void CLocatorAPI::file_from_archive(IReader*& R, LPCSTR fname, const file& desc)
 void CLocatorAPI::file_from_archive(CStreamReader*& R, LPCSTR fname, const file& desc)
 {
 	archive& A = m_archives[desc.vfs];
-	R_ASSERT2(
-		desc.size_compressed == desc.size_real,
-		make_string(
-			"cannot use stream reading for compressed data %s, do not compress data to be streamed",
-			fname
-		)
-	);
+	R_ASSERT2(desc.size_compressed == desc.size_real, make_string("cannot use stream reading for compressed data %s, do not compress data to be streamed", fname));
 
 	R = xr_new<CStreamReader>();
-	R->construct(
-		A.hSrcMap,
-		desc.ptr,
-		desc.size_compressed,
-		A.size,
-		BIG_FILE_READER_WINDOW_SIZE
-	);
+	R->construct(A.hSrcMap, desc.ptr, desc.size_compressed, A.size, BIG_FILE_READER_WINDOW_SIZE);
 }
 
 void CLocatorAPI::copy_file_to_build(IWriter* W, IReader* r)
@@ -1205,10 +1154,6 @@ void CLocatorAPI::copy_file_to_build(T*& r, LPCSTR source_name)
 	string_path cpy_name;
 	string_path e_cpy_name;
 	FS_Path* P;
-	//if (!(source_name==strstr(source_name,(P=get_path("$server_root$"))->m_Path)||
-	// source_name==strstr(source_name,(P=get_path("$server_data_root$"))->m_Path)))
-	// return;
-
 	string_path fs_root;
 	update_path(fs_root, "$fs_root$", "");
 	LPCSTR const position = strstr(source_name, fs_root);
@@ -1403,17 +1348,17 @@ CLocatorAPI::files_it CLocatorAPI::file_find_it(LPCSTR fname)
 	VERIFY(xr_strlen(fname) * sizeof(char) < sizeof(file_name));
 	xr_strcpy(file_name, sizeof(file_name), fname);
 	desc_f.name = file_name;
-	// desc_f.name = xr_strlwr(xr_strdup(fname));
 	files_it I = m_files.find(desc_f);
-	// xr_free (desc_f.name);
 	return (I);
 }
 
 BOOL CLocatorAPI::dir_delete(LPCSTR path, LPCSTR nm, BOOL remove_files)
 {
 	string_path fpath;
-	if (path && path[0]) update_path(fpath, path, nm);
-	else xr_strcpy(fpath, sizeof(fpath), nm);
+	if (path && path[0])
+		update_path(fpath, path, nm);
+	else
+		xr_strcpy(fpath, sizeof(fpath), nm);
 
 	files_set folders;
 	files_it I;
@@ -1556,11 +1501,6 @@ LPCSTR CLocatorAPI::update_path(string_path& dest, LPCSTR initial, LPCSTR src)
 {
 	return get_path(initial)->_update(dest, src);
 }
-/*
-void CLocatorAPI::update_path(xr_string& dest, LPCSTR initial, LPCSTR src)
-{
-return get_path(initial)->_update(dest,src);
-}*/
 
 u32 CLocatorAPI::get_file_age(LPCSTR nm)
 {

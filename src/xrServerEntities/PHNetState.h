@@ -1,6 +1,8 @@
 #ifndef  PHNETSTATE_H
 #define  PHNETSTATE_H
 
+#include "../xr_3da/NET_Server_Trash/NET_utils.h"
+
 class NET_Packet;
 
 struct SPHNetState

@@ -9,6 +9,7 @@
 #include "stdafx.h"
 #include "xrServer_Objects.h"
 #include "game_base_space.h"
+#include "../xr_3da/NET_Server_Trash/net_utils.h"
 
 ////////////////////////////////////////////////////////////////////////////
 // CSE_Shape
@@ -27,10 +28,12 @@ void CSE_Shape::cform_read(NET_Packet& tNetPacket)
 	u8							count;
 	tNetPacket.r_u8(count);
 
-	while (count) {
+	while (count) 
+	{
 		shape_def				S;
 		tNetPacket.r_u8(S.type);
-		switch (S.type) {
+		switch (S.type)
+		{
 		case 0:
 		{
 			if (tNetPacket.inistream)
@@ -40,7 +43,8 @@ void CSE_Shape::cform_read(NET_Packet& tNetPacket)
 			}
 			else
 				tNetPacket.r(&S.data.sphere, sizeof(S.data.sphere));
-		}break;
+		}
+		break;
 		case 1:
 			tNetPacket.r_matrix(S.data.box);
 			break;
@@ -158,61 +162,6 @@ void CSE_Temporary::FillProps(LPCSTR pref, PropItemVec& values)
 };
 #endif // #ifndef XRGAME_EXPORTS
 
-/**
-////////////////////////////////////////////////////////////////////////////
-// CSE_SpawnGroup
-////////////////////////////////////////////////////////////////////////////
-
-CSE_SpawnGroup::CSE_SpawnGroup				(LPCSTR caSection) : CSE_Abstract(caSection)
-{
-}
-
-CSE_SpawnGroup::~CSE_SpawnGroup				()
-{
-}
-
-void CSE_SpawnGroup::STATE_Read				(NET_Packet	&tNetPacket, u16 size)
-{
-	if (m_wVersion < 84)
-		tNetPacket.r_float		(m_spawn_probability);
-
-	if (m_wVersion > 80) {
-		if (m_wVersion < 84) {
-			tNetPacket.r_float	();
-			tNetPacket.r_float	();
-			m_spawn_flags.assign(tNetPacket.r_u32());
-			tNetPacket.r_stringZ(m_spawn_control);
-		}
-		else {
-			if (m_wVersion < 85) {
-				tNetPacket.r_u64		(m_min_spawn_interval);
-				tNetPacket.r_u64		(m_max_spawn_interval);
-			}
-		}
-	}
-}
-
-void CSE_SpawnGroup::STATE_Write			(NET_Packet	&tNetPacket)
-{
-}
-
-void CSE_SpawnGroup::UPDATE_Read			(NET_Packet	&tNetPacket)
-{
-}
-
-void CSE_SpawnGroup::UPDATE_Write			(NET_Packet	&tNetPacket)
-{
-}
-
-#ifndef XRGAME_EXPORTS
-void CSE_SpawnGroup::FillProps				(LPCSTR pref, PropItemVec& values)
-{
-	inherited::FillProps		(pref,values);
-	PHelper().CreateFlag32		(values,PrepareKey(pref,*s_name,"Spawn\\spawn single item only"),	&m_spawn_flags,	flSpawnSingleItemOnly);
-}
-#endif // #ifndef XRGAME_EXPORTS
-/**/
-
 ////////////////////////////////////////////////////////////////////////////
 // CSE_PHSkeleton
 ////////////////////////////////////////////////////////////////////////////
@@ -233,7 +182,8 @@ void CSE_PHSkeleton::STATE_Read(NET_Packet& tNetPacket, u16 size)
 	tNetPacket.r_stringZ(visual->startup_animation);
 	tNetPacket.r_u8(_flags.flags);
 	tNetPacket.r_u16(source_id);
-	if (_flags.test(flSavedData)) {
+	if (_flags.test(flSavedData)) 
+	{
 		data_load(tNetPacket);
 	}
 }
@@ -261,10 +211,6 @@ void CSE_PHSkeleton::data_load(NET_Packet& tNetPacket)
 void CSE_PHSkeleton::data_save(NET_Packet& tNetPacket)
 {
 	saved_bones.net_Save(tNetPacket);
-	//	this comment is added by Dima (correct me if this is wrong)
-	//  if we call 2 times in a row StateWrite then we get different results
-	//	WHY???
-	//	_flags.set(flSavedData,FALSE);
 }
 
 void CSE_PHSkeleton::load(NET_Packet& tNetPacket)
@@ -322,7 +268,8 @@ void CSE_AbstractVisual::UPDATE_Read(NET_Packet& tNetPacket)
 void CSE_AbstractVisual::UPDATE_Write(NET_Packet& tNetPacket)
 {
 }
-LPCSTR	CSE_AbstractVisual::getStartupAnimation()
+
+LPCSTR CSE_AbstractVisual::getStartupAnimation()
 {
 	return *startup_animation;
 }

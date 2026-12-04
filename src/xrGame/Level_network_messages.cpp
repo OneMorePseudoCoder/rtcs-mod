@@ -11,7 +11,6 @@
 #include "ai_space.h"
 #include "saved_game_wrapper.h"
 #include "level_graph.h"
-#include "message_filter.h"
 #include "../xrphysics/iphworld.h"
 
 extern LPCSTR map_ver_string;
@@ -40,14 +39,9 @@ void CLevel::ClientReceive()
 	StartProcessQueue();
 	for (NET_Packet* P = net_msg_Retreive(); P; P = net_msg_Retreive())
 	{
-		if (IsDemoSaveStarted())
-		{
-			SavePacket(*P);
-		}
-		//-----------------------------------------------------
 		m_dwRPC++;
 		m_dwRPS += P->B.count;
-		//-----------------------------------------------------
+
 		u16			m_type;
 		u16			ID;
 		P->r_begin(m_type);
@@ -206,10 +200,6 @@ void CLevel::ClientReceive()
 		{
 			OnConnectResult(P);
 		}break;
-		case M_CHAT_MESSAGE:
-		{
-			if (!game) break;
-		}break;
 		case M_CLIENT_WARN:
 		{
 			if (!game) break;
@@ -220,9 +210,6 @@ void CLevel::ClientReceive()
 		case M_SV_MAP_NAME:
 		{
 			map_data.ReceiveServerMapSync(*P);
-		}break;
-		case M_SV_DIGEST:
-		{
 		}break;
 		case M_CHANGE_LEVEL_GAME:
 		{
@@ -260,24 +247,17 @@ void CLevel::ClientReceive()
 		{
 			if (!game) break;
 		}break;
-		case M_SECURE_KEY_SYNC:
-		{
-			OnSecureKeySync(*P);
-		}break;
-		case M_SECURE_MESSAGE:
-		{
-			OnSecureMessage(*P);
-		}break;
 		}
 
 		net_msg_Release();
 	}
 	EndProcessQueue();
 
-	if (g_bDebugEvents) ProcessGameSpawns();
+	if (g_bDebugEvents)
+		ProcessGameSpawns();
 }
 
-void				CLevel::OnMessage(void* data, u32 size)
+void CLevel::OnMessage(void* data, u32 size)
 {
 	IPureClient::OnMessage(data, size);
 };

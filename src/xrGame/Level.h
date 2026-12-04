@@ -2,7 +2,7 @@
 
 #include "xrEngine/IGame_Level.h"
 #include "xrEngine/IGame_Persistent.h"
-#include "xrNetServer/NET_Client.h"
+#include "../xrEngine/NET_Server_Trash/NET_Client.h"
 #include "script_export_space.h"
 #include "xrEngine/StatGraph.h"
 #include "xrMessages.h"
@@ -11,8 +11,6 @@
 #include "xrServer.h"
 #include "GlobalFeelTouch.hpp"
 #include "Level_network_map_sync.h"
-#include "secure_messaging.h"
-#include "traffic_optimization.h"
 
 class CHUDManager;
 class CParticlesObject;
@@ -30,25 +28,18 @@ class CLevelDebug;
 class CLevelSoundManager;
 class CGameTaskManager;
 class CZoneList;
-class message_filter;
 class demo_info;
 
 class CDebugRenderer;
 
 extern float g_fov;
 
-const int maxRP = 64;
-const int maxTeams = 32;
-
 class CFogOfWarMngr;
 class CBulletManager;
 class CMapManager;
 
-class CLevel :
-	public IGame_Level,
-	public IPureClient
+class CLevel : public IGame_Level, public IPureClient
 {
-#include "Level_network_Demo.h"
 	void ClearAllObjects();
 private:
 #ifdef DEBUG
@@ -96,7 +87,6 @@ private:
 	void OnSecureMessage(NET_Packet& P);
 	void OnSecureKeySync(NET_Packet& P);
 	void SecureSend(NET_Packet& P, u32 dwFlags = DPNSEND_GUARANTEED, u32 dwTimeout = 0);
-	secure_messaging::key_t m_secret_key;
 	CObject* pCurrentControlEntity = nullptr;
 	xrServer::EConnect m_connect_server_err = xrServer::ErrNoError;
 
@@ -189,8 +179,6 @@ public:
 	virtual void _BCL OnFrame(void);
 	virtual void OnRender();
 	virtual void ApplyCamera();
-	virtual	shared_str OpenDemoFile(const char* demo_file_name);
-	virtual void net_StartPlayDemo();
 	void cl_Process_Event(u16 dest, u16 type, NET_Packet& P);
 	void cl_Process_Spawn(NET_Packet& P);
 	void ProcessGameEvents();
@@ -207,7 +195,6 @@ public:
 	virtual void IR_OnMouseStop(int, int);
 	virtual void IR_OnMouseWheel(int direction);
 	virtual void IR_OnActivate(void);
-	int get_RPID(LPCSTR name);
 	// Game
 	void InitializeClientGame(NET_Packet& P);
 	void ClientReceive();
@@ -284,8 +271,6 @@ public:
 
 public:
 	void remove_objects();
-	compression::ppmd_trained_stream* m_trained_stream = nullptr;
-	compression::lzo_dictionary_buffer m_lzo_dictionary;
 	// aligned to 16 bytes m_lzo_working_buffer
 	u8* m_lzo_working_memory = nullptr;
 	u8* m_lzo_working_buffer = nullptr;

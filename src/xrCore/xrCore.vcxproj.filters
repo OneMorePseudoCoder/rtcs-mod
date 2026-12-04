@@ -141,19 +141,10 @@
     <ClCompile Include="LocatorAPI.cpp">
       <Filter>FS</Filter>
     </ClCompile>
-    <ClCompile Include="LocatorAPI_auth.cpp">
-      <Filter>FS</Filter>
-    </ClCompile>
     <ClCompile Include="LocatorAPI_defs.cpp">
       <Filter>FS</Filter>
     </ClCompile>
-    <ClCompile Include="LocatorAPI_Notifications.cpp">
-      <Filter>FS</Filter>
-    </ClCompile>
     <ClCompile Include="log.cpp">
-      <Filter>FS</Filter>
-    </ClCompile>
-    <ClCompile Include="NET_utils.cpp">
       <Filter>FS</Filter>
     </ClCompile>
     <ClCompile Include="Xr_ini.cpp">
@@ -449,9 +440,6 @@
     <ClInclude Include="log.h">
       <Filter>FS</Filter>
     </ClInclude>
-    <ClInclude Include="net_utils.h">
-      <Filter>FS</Filter>
-    </ClInclude>
     <ClInclude Include="xr_ini.h">
       <Filter>FS</Filter>
     </ClInclude>
@@ -655,9 +643,6 @@
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="FileSystem.h">
-      <Filter>FS</Filter>
-    </CustomBuild>
-    <CustomBuild Include="LocatorAPI_Notifications.h">
       <Filter>FS</Filter>
     </CustomBuild>
   </ItemGroup>

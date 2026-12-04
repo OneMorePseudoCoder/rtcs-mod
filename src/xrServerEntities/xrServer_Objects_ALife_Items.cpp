@@ -8,6 +8,7 @@
 
 #include "stdafx.h"
 #include "xrMessages.h"
+#include "../xr_3da/NET_Server_Trash/net_utils.h"
 #include "xrServer_Objects_ALife_Items.h"
 #include "clsid_game.h"
 #include "object_broker.h"

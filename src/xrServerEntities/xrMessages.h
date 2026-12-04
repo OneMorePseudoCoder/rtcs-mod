@@ -6,7 +6,8 @@
 // CL	== client 2 server message
 // SV	== server 2 client message
 
-enum {
+enum 
+{
 	M_UPDATE = 0,	// DUAL: Update state
 	M_SPAWN,					// DUAL: Spawning, full state
 
@@ -40,36 +41,31 @@ enum {
 	M_CLIENT_CONNECT_RESULT,
 	M_CLIENT_REQUEST_CONNECTION_DATA,
 
-	M_CHAT_MESSAGE,
 	M_CLIENT_WARN,
 	M_CHANGE_LEVEL_GAME,
-	//-----------------------------------------------------
-	M_CL_PING_CHALLENGE,
-	M_CL_PING_CHALLENGE_RESPOND,
-	//-----------------------------------------------------
+
 	M_AUTH_CHALLENGE,
 	M_CL_AUTH,
 	M_BULLET_CHECK_RESPOND,
 	M_MOVE_PLAYERS,
 	M_MOVE_ARTEFACTS,
 	M_MOVE_PLAYERS_RESPOND,
-	//-----------------------------------------------------
+
 	M_CHANGE_SELF_NAME,
 	M_REMOTE_CONTROL_CMD,
 
 	M_SV_MAP_NAME,				//request and responce
-	M_SV_DIGEST,				//request and responce
 
 	M_MAKE_SCREENSHOT,
-	M_SECURE_KEY_SYNC,
-	M_SECURE_MESSAGE,
+
 	M_CREATE_PLAYER_STATE,
 	M_COMPRESSED_UPDATE_OBJECTS,
 
 	MSG_FORCEDWORD = u32(-1)
 };
 
-enum {
+enum 
+{
 	GE_RESPAWN,
 	GE_OWNERSHIP_TAKE,			// DUAL: Client request for ownership of an item
 	GE_OWNERSHIP_TAKE_MP_FORCED,
@@ -135,9 +131,7 @@ enum {
 	GEG_PLAYER_DETACH_HOLDER,
 
 	GEG_PLAYER_PLAY_HEADSHOT_PARTICLE,
-	//-------------------------------------
-	GE_HIT_STATISTIC,
-	//-------------------------------------
+
 	GE_KILL_SOMEONE,
 
 	GE_FREEZE_OBJECT,
@@ -149,7 +143,8 @@ enum {
 	GE_FORCEDWORD = u32(-1)
 };
 
-enum EGameMessages {  //game_cl <----> game_sv messages
+enum EGameMessages 
+{
 	GAME_EVENT_PLAYER_READY,
 	GAME_EVENT_PLAYER_KILL,			//player wants to die
 	GAME_EVENT_PLAYER_BUY_FINISHED,	//player end to buy items
@@ -167,52 +162,20 @@ enum EGameMessages {  //game_cl <----> game_sv messages
 	GAME_EVENT_PLAYER_KILLED,//////!!!!!
 	GAME_EVENT_PLAYER_HITTED,
 
-	GAME_EVENT_PLAYER_JOIN_TEAM,
-	GAME_EVENT_ROUND_STARTED,
-	GAME_EVENT_ROUND_END,
-
-	GAME_EVENT_ARTEFACT_SPAWNED,
-	GAME_EVENT_ARTEFACT_DESTROYED,
-	GAME_EVENT_ARTEFACT_TAKEN,
-	GAME_EVENT_ARTEFACT_DROPPED,
-	GAME_EVENT_ARTEFACT_ONBASE,
-
-	GAME_EVENT_PLAYER_ENTER_TEAM_BASE,
-	GAME_EVENT_PLAYER_LEAVE_TEAM_BASE,
-
-	GAME_EVENT_BUY_MENU_CLOSED,
-	GAME_EVENT_TEAM_MENU_CLOSED,
-	GAME_EVENT_SKIN_MENU_CLOSED,
-
 	GAME_EVENT_CREATE_CLIENT,
 	GAME_EVENT_ON_HIT,
 	GAME_EVENT_ON_TOUCH,
-
-	GAME_EVENT_VOTE_START,
-	GAME_EVENT_VOTE_YES,
-	GAME_EVENT_VOTE_NO,
-	GAME_EVENT_VOTE_STOP,
-	GAME_EVENT_VOTE_END,
-	GAME_EVENT_GET_ACTIVE_VOTE,
-	//	GAME_EVENT_VOTE_PLAYER_VOTED,
 
 	GAME_EVENT_PLAYER_AUTH,
 	GAME_EVENT_PLAYER_NAME,
 
 	GAME_EVENT_SPEECH_MESSAGE,
 
-	//-----------------------------------------
-	GAME_EVENT_PLAYERS_MONEY_CHANGED,
-	GAME_EVENT_SERVER_STRING_MESSAGE,
-	GAME_EVENT_SERVER_DIALOG_MESSAGE,
-
 	GAME_EVENT_PLAYER_STARTED,
 	GAME_EVENT_MAKE_DATA,
-	GAME_EVENT_RECEIVE_SERVER_LOGO,
 	GAME_EVENT_CREATE_PLAYER_STATE,
 	GAME_EVENT_PLAYERS_INFO_REPLY,
 
-	//-----------------------------------------
 	GAME_EVENT_SCRIPT_BEGINS_FROM,		// don't add messages after this
 	GAME_EVENT_FORCEDWORD = u32(-1)
 };
@@ -230,14 +193,5 @@ enum
 
 	M_SPAWN_OBJECT_FORCEDWORD = u32(-1)
 };
-
-enum enum_connection_results
-{
-	ecr_data_verification_failed = 0x00,
-	ecr_cdkey_validation_failed,
-	ecr_password_verification_failed,
-	ecr_have_been_banned,
-	ecr_profile_error,
-};//enum enum_connection_results
 
 #endif /*_INCDEF_XRMESSAGES_H_*/

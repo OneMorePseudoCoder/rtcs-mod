@@ -8,7 +8,9 @@
 
 #include "stdafx.h"
 #pragma hdrstop
-#pragma pack(push,4)
+#pragma pack(push, 4)
+
+#include "../xr_3da/NET_Server_Trash/net_utils.h"
 
 #include "xrServer_Objects_Abstract.h"
 #include "xrMessages.h"

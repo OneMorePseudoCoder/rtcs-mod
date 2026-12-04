@@ -11,6 +11,8 @@
 #include "xrServer_Objects.h"
 #include "xrmessages.h"
 
+#include "../../xr_3da/NET_Server_Trash/net_utils.h"
+
 #ifdef AI_COMPILER
 #	include "factory_api.h"
 #endif
@@ -42,11 +44,6 @@ void CServerEntityWrapper::save(IWriter& stream)
 	m_object->UPDATE_Write(net_packet);
 	stream.w_u16(u16(net_packet.B.count));
 	stream.w(net_packet.B.data, net_packet.B.count);
-
-	//	u16						ID;
-	//	net_packet.r_begin		(ID);
-	//	VERIFY					(ID==M_UPDATE);
-	//	m_object->UPDATE_Read	(net_packet);
 
 	stream.close_chunk();
 }
@@ -88,23 +85,7 @@ void CServerEntityWrapper::load(IReader& stream)
 }
 
 void CServerEntityWrapper::save_update(IWriter& stream)
-{
-	//	NET_Packet				net_packet;
-	//	net_packet.w_begin		(M_UPDATE);
-	//	m_object->save_update	(net_packet);
-	//	stream.w_u16			(u16(net_packet.B.count));
-	//	stream.w				(net_packet.B.data,net_packet.B.count);
-}
+{}
 
 void CServerEntityWrapper::load_update(IReader& stream)
-{
-	//	NET_Packet				net_packet;
-	//	u16						ID;
-	//
-	//	net_packet.B.count		= stream.r_u16();
-	//	stream.r				(net_packet.B.data,net_packet.B.count);
-	//
-	//	net_packet.r_begin		(ID);
-	//	R_ASSERT2				(M_UPDATE == ID,"Invalid packet ID (!= M_UPDATE)!");
-	//	m_object->load_update	(net_packet);
-}
+{}

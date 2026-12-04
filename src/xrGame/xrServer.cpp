@@ -24,23 +24,18 @@ using namespace std::placeholders;
 #include <malloc.h>
 #pragma warning(pop)
 
-u32 g_sv_traffic_optimization_level = eto_none;
-
 xrClientData::xrClientData() : IClient(Device.GetTimerGlobal())
 {
 	ps = NULL;
 	Clear();
 }
 
-void	xrClientData::Clear()
+void xrClientData::Clear()
 {
 	owner = NULL;
 	net_Ready = FALSE;
 	net_Accepted = FALSE;
 	net_PassUpdates = TRUE;
-	m_ping_warn.m_maxPingWarnings = 0;
-	m_ping_warn.m_dwLastMaxPingWarningTime = 0;
-	m_admin_rights.m_has_admin_rights = FALSE;
 };
 
 xrClientData::~xrClientData()
@@ -51,8 +46,6 @@ xrClientData::~xrClientData()
 xrServer::xrServer() : IPureServer(Device.GetTimerGlobal())
 {
 	m_aDelayedPackets.clear();
-	m_server_logo = NULL;
-	m_server_rules = NULL;
 	m_last_updates_size = 0;
 	m_last_update_time = 0;
 }
@@ -74,47 +67,32 @@ xrServer::~xrServer()
 	}
 	m_aDelayedPackets.clear();
 	entities.clear();
-	xr_delete(m_server_logo);
-	xr_delete(m_server_rules);
 }
-
-//--------------------------------------------------------------------
 
 CSE_Abstract* xrServer::ID_to_entity(u16 ID)
 {
-	if (0xffff == ID)				return 0;
-	xrS_entities::iterator	I = entities.find(ID);
-	if (entities.end() != I)		return I->second;
-	else						return 0;
+	if (0xffff == ID)
+		return 0;
+	xrS_entities::iterator I = entities.find(ID);
+	if (entities.end() != I)
+		return I->second;
+	else
+		return 0;
 }
 
-//--------------------------------------------------------------------
 IClient* xrServer::client_Create()
 {
 	return xr_new<xrClientData>();
 }
-void		xrServer::client_Replicate()
+
+void xrServer::client_Replicate()
 {
 }
 
 IClient* xrServer::client_Find_Get(ClientID ID)
 {
-	DWORD dwPort = 0;
-	ip_address tmp_ip_address;
-
-	if (!psNET_direct_connect)
-		GetClientAddress(ID, tmp_ip_address, &dwPort);
-	else
-		tmp_ip_address.set("127.0.0.1");
-
 	IClient* newCL = client_Create();
 	newCL->ID = ID;
-	if (!psNET_direct_connect)
-	{
-		newCL->m_cAddress = tmp_ip_address;
-		newCL->m_dwPort = dwPort;
-	}
-
 	newCL->server = this;
 	net_players.AddNewClient(newCL);
 
@@ -124,21 +102,19 @@ IClient* xrServer::client_Find_Get(ClientID ID)
 	return newCL;
 };
 
-void		xrServer::client_Destroy(IClient* C)
+void xrServer::client_Destroy(IClient* C)
 {
-	IClient* alife_client = net_players.FindAndEraseClient(
-		std::bind(std::equal_to<IClient*>(), C, _1)
-	);
-	//VERIFY(alife_client);
+	IClient* alife_client = net_players.FindAndEraseClient(std::bind(std::equal_to<IClient*>(), C, _1));
+
 	if (alife_client)
 	{
 		CSE_Abstract* pOwner = static_cast<xrClientData*>(alife_client)->owner;
 		CSE_Spectator* pS = smart_cast<CSE_Spectator*>(pOwner);
 		if (pS)
 		{
-			NET_Packet			P;
+			NET_Packet P;
 			P.w_begin(M_EVENT);
-			P.w_u32(Level().timeServer());//Device.TimerAsync());
+			P.w_u32(Level().timeServer());
 			P.w_u16(GE_DESTROY);
 			P.w_u16(pS->ID);
 			SendBroadcast(C->ID, P, net_flags(TRUE, TRUE));
@@ -147,7 +123,8 @@ void		xrServer::client_Destroy(IClient* C)
 		DelayedPacket pp;
 		pp.SenderID = alife_client->ID;
 		xr_deque<DelayedPacket>::iterator it;
-		do {
+		do 
+		{
 			it = std::find(m_aDelayedPackets.begin(), m_aDelayedPackets.end(), pp);
 			if (it != m_aDelayedPackets.end())
 			{
@@ -156,36 +133,16 @@ void		xrServer::client_Destroy(IClient* C)
 			}
 			else
 				break;
-		} while (true);
+		} 
+		while (true);
 
 		if (pOwner)
 		{
 			game->CleanDelayedEventFor(pOwner->ID);
 		}
-
-		//.		if (!alife_client->flags.bVerified)
-		xrClientData* xr_client = static_cast<xrClientData*>(alife_client);
-		m_disconnected_clients.Add(xr_client); //xr_delete(alife_client);
 	}
 }
 
-void xrServer::GetPooledState(xrClientData* xrCL)
-{
-	xrClientData* pooled_client = m_disconnected_clients.Get(xrCL);
-	if (!pooled_client)
-		return;
-
-	NET_Packet	tmp_packet;
-	u16			tmp_fake;
-	tmp_packet.w_begin(M_SPAWN);
-	pooled_client->ps->net_Export(tmp_packet, TRUE);
-	tmp_packet.r_begin(tmp_fake);
-	xrCL->ps->net_Import(tmp_packet);
-	xrCL->flags.bReconnect = TRUE;
-	xr_delete(pooled_client);
-}
-
-//--------------------------------------------------------------------
 
 #ifdef DEBUG
 INT g_sv_SendUpdate = 0;
@@ -193,135 +150,25 @@ INT g_sv_SendUpdate = 0;
 
 void xrServer::Update()
 {
-	NET_Packet		Packet;
-
+#ifdef DEBUG
 	VERIFY(verify_entities());
+#endif
 
 	ProceedDelayedPackets();
+
 	// game update
 	game->ProcessDelayedEvent();
 	game->Update();
 
-	// spawn queue
-	u32 svT = Device.TimerAsync();
-	while (!(q_respawn.empty() || (svT < q_respawn.begin()->timestamp)))
-	{
-		// get
-		svs_respawn	R = *q_respawn.begin();
-		q_respawn.erase(q_respawn.begin());
+	if (game->sv_force_sync)
+		Perform_game_export();
 
-		//
-		CSE_Abstract* E = ID_to_entity(R.phantom);
-		E->Spawn_Write(Packet, FALSE);
-		u16								ID;
-		Packet.r_begin(ID);
-		R_ASSERT(M_SPAWN == ID);
-		ClientID						clientID;
-		clientID.set(0xffff);
-		Process_spawn(Packet, clientID);
-	}
-
-	SendUpdatesToAll();
-
-	if (game->sv_force_sync)	Perform_game_export();
-
-	VERIFY(verify_entities());
-	//-----------------------------------------------------
-
-	PerformCheckClientsForMaxPing();
-	Flush_Clients_Buffers();
-
-	if (0 == (Device.dwFrame % 100))//once per 100 frames
-	{
-		UpdateBannedList();
-	}
-}
-
-void _stdcall xrServer::SendGameUpdateTo(IClient* client)
-{
-	xrClientData* xr_client = static_cast<xrClientData*>(client);
-	VERIFY(xr_client);
-	if (!xr_client->net_Ready)
-	{
-		return;
-	}
-
-	if (!HasBandwidth(client)
 #ifdef DEBUG
-		&& !g_sv_SendUpdate
+	VERIFY(verify_entities());
 #endif
-		)
-	{
-		return;
-	}
-
-	NET_Packet				Packet;
-	u16 PacketType = M_UPDATE;
-	Packet.w_begin(PacketType);
-	game->net_Export_Update(Packet, xr_client->ID, xr_client->ID);
-	SendTo(xr_client->ID, Packet, net_flags(FALSE, TRUE));
 }
 
-void xrServer::MakeUpdatePackets()
-{
-	NET_Packet						tmpPacket;
-	u32								position;
-
-	m_updator.begin_updates();
-
-	xrS_entities::iterator I = entities.begin();
-	xrS_entities::iterator E = entities.end();
-	for (; I != E; ++I)
-	{//all entities
-		CSE_Abstract& Test = *(I->second);
-
-		if (0 == Test.owner)								continue;
-		if (!Test.net_Ready)							continue;
-		if (Test.s_flags.is(M_SPAWN_OBJECT_PHANTOM))	continue;	// Surely: phantom
-		if (!Test.Net_Relevant())						continue;
-
-		tmpPacket.B.count = 0;
-		// write specific data
-		{
-			tmpPacket.w_u16(Test.ID);
-			tmpPacket.w_chunk_open8(position);
-			Test.UPDATE_Write(tmpPacket);
-			u32 ObjectSize = u32(tmpPacket.w_tell() - position) - sizeof(u8);
-			tmpPacket.w_chunk_close8(position);
-
-			if (ObjectSize == 0)			continue;
-
-			m_updator.write_update_for(Test.ID, tmpPacket);
-		}
-	}//all entities
-
-	m_updator.end_updates(m_update_begin, m_update_end);
-}
-
-void xrServer::SendUpdatePacketsToAll()
-{
-	m_last_updates_size = 0;
-	for (update_iterator_t i = m_update_begin; i != m_update_end; ++i)
-	{
-		NET_Packet& to_send = **i;
-		if (to_send.B.count > 2)
-		{
-			m_last_updates_size += to_send.B.count;
-			SendBroadcast(GetServerClient()->ID, to_send, net_flags(FALSE, TRUE));
-			if (Level().IsDemoSave())
-			{
-				Level().SavePacket(to_send);
-			}
-		}
-	}
-}
-
-void xrServer::SendUpdatesToAll()
-{
-	return;
-}
-
-xr_vector<shared_str>	_tmp_log;
+xr_vector<shared_str> _tmp_log;
 void console_log_cb(LPCSTR text)
 {
 	_tmp_log.push_back(text);
@@ -332,57 +179,27 @@ u32 xrServer::OnDelayedMessage(NET_Packet& P, ClientID sender)			// Non-Zero mea
 	u16						type;
 	P.r_begin(type);
 
-	//csPlayers.Enter			();
-
 	VERIFY(verify_entities());
 	xrClientData* CL = ID_to_client(sender);
-	//R_ASSERT2						(CL, make_string("packet type [%d]",type).c_str());
 
 	switch (type)
 	{
 	case M_CLIENT_REQUEST_CONNECTION_DATA:
 	{
-		IClient* tmp_client = net_players.GetFoundClient(
-			ClientIdSearchPredicate(sender));
+		IClient* tmp_client = net_players.GetFoundClient(ClientIdSearchPredicate(sender));
 		VERIFY(tmp_client);
 		OnCL_Connected(tmp_client);
-		//OnCL_Connected				(CL);
 	}break;
 	case M_REMOTE_CONTROL_CMD:
 	{
-		if (CL->m_admin_rights.m_has_admin_rights)
-		{
-			string1024			buff;
-			P.r_stringZ(buff);
-			SetLogCB(console_log_cb);
-			_tmp_log.clear();
-			LPSTR		result_command;
-			string64	tmp_number_str;
-			xr_sprintf(tmp_number_str, " raid:%u", CL->ID.value());
-			STRCONCAT(result_command, buff, tmp_number_str);
-			Console->Execute(result_command);
-			SetLogCB(NULL);
-
-			NET_Packet			P_answ;
-			for (u32 i = 0; i < _tmp_log.size(); ++i)
-			{
-				P_answ.w_begin(M_REMOTE_CONTROL_CMD);
-				P_answ.w_stringZ(_tmp_log[i]);
-				SendTo(sender, P_answ, net_flags(TRUE, TRUE));
-			}
-		}
-		else
-		{
-			NET_Packet			P_answ;
-			P_answ.w_begin(M_REMOTE_CONTROL_CMD);
-			P_answ.w_stringZ("you dont have admin rights");
-			SendTo(sender, P_answ, net_flags(TRUE, TRUE));
-		}
+		NET_Packet P_answ;
+		P_answ.w_begin(M_REMOTE_CONTROL_CMD);
+		P_answ.w_stringZ("you dont have admin rights");
+		SendTo(sender, P_answ, net_flags(TRUE, TRUE));
 	}break;
 	}
 	VERIFY(verify_entities());
 
-	//csPlayers.Leave					();
 	return 0;
 }
 
@@ -513,20 +330,10 @@ u32 xrServer::OnMessage(NET_Packet& P, ClientID sender)			// Non-Zero means broa
 	{
 		AddDelayedPacket(P, sender);
 	}break;
-	case M_CHAT_MESSAGE:
-	{
-		xrClientData* l_pC = ID_to_client(sender);
-		OnChatMessage(&P, l_pC);
-	}break;
 	case M_SV_MAP_NAME:
 	{
 		xrClientData* l_pC = ID_to_client(sender);
 		OnProcessClientMapData(P, l_pC->ID);
-	}break;
-	case M_SV_DIGEST:
-	{
-		R_ASSERT(CL);
-		ProcessClientDigest(CL, &P);
 	}break;
 	case M_CHANGE_LEVEL_GAME:
 	{
@@ -545,19 +352,11 @@ u32 xrServer::OnMessage(NET_Packet& P, ClientID sender)			// Non-Zero means broa
 	{
 		AddDelayedPacket(P, sender);
 	}break;
-	case M_SECURE_KEY_SYNC:
-	{
-		PerformSecretKeysSyncAck(CL, P);
-	}break;
-	case M_SECURE_MESSAGE:
-	{
-		OnSecureMessage(P, CL);
-	}break;
 	}
 
 	VERIFY(verify_entities());
 
-	return							IPureServer::OnMessage(P, sender);
+	return IPureServer::OnMessage(P, sender);
 }
 
 void xrServer::SendTo_LL(ClientID ID, void* data, u32 size, u32 dwFlags, u32 dwTimeout)
@@ -677,11 +476,6 @@ void			xrServer::Server_Client_Check(IClient* CL)
 	}
 };
 
-bool		xrServer::OnCL_QueryHost()
-{
-	return false;
-};
-
 CSE_Abstract* xrServer::GetEntity(u32 Num)
 {
 	xrS_entities::iterator	I = entities.begin(), E = entities.end();
@@ -692,48 +486,7 @@ CSE_Abstract* xrServer::GetEntity(u32 Num)
 	return NULL;
 };
 
-void		xrServer::OnChatMessage(NET_Packet* P, xrClientData* CL)
-{
-	if (!CL->net_Ready)
-		return;
-
-	struct MessageSenderController
-	{
-		xrServer* m_owner;
-		s16					m_team;
-		game_PlayerState* m_sender_ps;
-		NET_Packet* m_packet;
-		MessageSenderController(xrServer* owner) :
-			m_owner(owner)
-		{
-		}
-		void operator()(IClient* client)
-		{
-			xrClientData* xr_client = static_cast<xrClientData*>(client);
-			game_PlayerState* ps = xr_client->ps;
-			if (!ps)
-				return;
-			if (!xr_client->net_Ready)
-				return;
-			if (m_team != -1 && ps->team != m_team)
-				return;
-			if (m_sender_ps->testFlag(GAME_PLAYER_FLAG_VERY_VERY_DEAD) &&
-				!ps->testFlag(GAME_PLAYER_FLAG_VERY_VERY_DEAD))
-			{
-				return;
-			}
-			m_owner->SendTo(client->ID, *m_packet);
-		}
-	};
-	MessageSenderController	mesenger(this);
-	mesenger.m_team = P->r_s16();
-	mesenger.m_sender_ps = CL->ps;
-	mesenger.m_packet = P;
-	ForEachClientDoSender(mesenger);
-};
-
 #ifdef DEBUG
-
 static	BOOL	_ve_initialized = FALSE;
 static	BOOL	_ve_use = TRUE;
 
@@ -787,6 +540,7 @@ shared_str xrServer::level_name(const shared_str& server_options) const
 {
 	return	(game->level_name(server_options));
 }
+
 shared_str xrServer::level_version(const shared_str& server_options) const
 {
 	return	(game_sv_GameState::parse_level_version(server_options));
@@ -809,7 +563,6 @@ void xrServer::ProceedDelayedPackets()
 	{
 		DelayedPacket& DPacket = *m_aDelayedPackets.begin();
 		OnDelayedMessage(DPacket.Packet, DPacket.SenderID);
-		//		OnMessage(DPacket.Packet, DPacket.SenderID);
 		m_aDelayedPackets.pop_front();
 	}
 	DelayedPackestCS.Leave();
@@ -827,34 +580,6 @@ void xrServer::AddDelayedPacket(NET_Packet& Packet, ClientID Sender)
 	DelayedPackestCS.Leave();
 }
 
-u32 g_sv_time_for_ping_check = 15000;// 15 sec
-u8	g_sv_maxPingWarningsCount = 5;
-
-void xrServer::PerformCheckClientsForMaxPing()
-{
-	struct MaxPingClientDisconnector
-	{
-		xrServer* m_owner;
-		MaxPingClientDisconnector(xrServer* owner) :
-			m_owner(owner)
-		{
-		}
-		void operator()(IClient* client)
-		{
-			xrClientData* Client = static_cast<xrClientData*>(client);
-			game_PlayerState* ps = Client->ps;
-			if (!ps)
-				return;
-
-			if (client == m_owner->GetServerClient())
-				return;
-		}
-	};
-	MaxPingClientDisconnector temp_functor(this);
-	ForEachClientDoSender(temp_functor);
-}
-
-//xr_token game_types[];
 LPCSTR GameTypeToString(EGameIDs gt, bool bShort);
 
 void xrServer::GetServerInfo(CServerInfo* si)
@@ -866,7 +591,6 @@ void xrServer::GetServerInfo(CServerInfo* si)
 	LPCSTR time = InventoryUtilities::GetTimeAsString(Device.dwTimeGlobal, InventoryUtilities::etpTimeToSecondsAndDay).c_str();
 	si->AddItem("Uptime", time, RGB(255, 228, 0));
 
-	//	xr_strcpy( tmp256, get_token_name(game_types, game->Type() ) );
 	xr_strcpy(tmp256, GameTypeToString(game->Type(), true));
 
 	si->AddItem("Game type", tmp256, RGB(128, 255, 255));
@@ -875,75 +599,4 @@ void xrServer::GetServerInfo(CServerInfo* si)
 	{
 		time = InventoryUtilities::GetGameTimeAsString(InventoryUtilities::etpTimeToMinutes).c_str();
 	}
-}
-
-void xrServer::AddCheater(shared_str const& reason, ClientID const& cheaterID)
-{
-	CheaterToKick new_cheater;
-	new_cheater.reason = reason;
-	new_cheater.cheater_id = cheaterID;
-	m_cheaters.push_back(new_cheater);
-}
-
-void xrServer::KickCheaters()
-{
-	for (cheaters_t::iterator i = m_cheaters.begin(),
-		ie = m_cheaters.end(); i != ie; ++i)
-	{
-		IClient* tmp_client = GetClientByID(i->cheater_id);
-		if (!tmp_client)
-		{
-			Msg("! ERROR: KickCheaters: client [%u] not found", i->cheater_id);
-			continue;
-		}
-		ClientID tmp_client_id = tmp_client->ID;
-		DisconnectClient(tmp_client, i->reason.c_str());
-
-		NET_Packet		P;
-		P.w_begin(M_GAMEMESSAGE);
-		P.w_u32(GAME_EVENT_SERVER_STRING_MESSAGE);
-		P.w_stringZ(i->reason.c_str() + 2);
-		Level().Server->SendBroadcast(tmp_client_id, P);
-	}
-	m_cheaters.clear();
-}
-
-void xrServer::MakeScreenshot(ClientID const& admin_id, ClientID const& cheater_id)
-{
-}
-
-void xrServer::MakeConfigDump(ClientID const& admin_id, ClientID const& cheater_id)
-{
-}
-
-struct PlayerInfoWriter
-{
-	NET_Packet* dest;
-	void operator()(IClient* C)
-	{
-		xrClientData* tmp_client = smart_cast<xrClientData*>(C);
-		if (!tmp_client)
-			return;
-
-		dest->w_clientID(tmp_client->ID);
-		dest->w_stringZ(tmp_client->m_cAddress.to_string().c_str());
-		dest->w_stringZ(tmp_client->m_cdkey_digest);
-	}
-};//struct PlayerInfoWriter
-
-void xrServer::SendPlayersInfo(ClientID const& to_client)
-{
-	PlayerInfoWriter tmp_functor;
-	NET_Packet tmp_packet;
-	tmp_packet.w_begin(M_GAMEMESSAGE);
-	tmp_packet.w_u32(GAME_EVENT_PLAYERS_INFO_REPLY);
-	tmp_functor.dest = &tmp_packet;
-	ForEachClientDo(tmp_functor);
-	SendTo(to_client, tmp_packet, net_flags(TRUE, TRUE));
-}
-
-void xrServer::SendServerInfoToClient(ClientID const& new_client) //WARNING ! this function is thread unsafe !!!
-{
-	SendConfigFinished(new_client);
-	return;
 }

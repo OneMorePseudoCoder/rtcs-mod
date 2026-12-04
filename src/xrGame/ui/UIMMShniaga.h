@@ -8,8 +8,7 @@ class CUIXml;
 class CUIScrollView;
 class CMMSound;
 
-class CUIMMShniaga : public CUIWindow,
-	public CDeviceResetNotifier
+class CUIMMShniaga : public CUIWindow, public CDeviceResetNotifier
 {
 public:
 
@@ -34,12 +33,14 @@ public:
 	void		SetPage(enum_page_id page_id, LPCSTR xml_file, LPCSTR xml_path);
 	void		ShowPage(enum_page_id page_id);
 protected:
-	typedef enum {
+	typedef enum 
+	{
 		E_Begin = 0,
 		E_Update,
 		E_Finilize,
 		E_Stop
-	} EVENT;
+	} 
+	EVENT;
 
 	void 				SelectBtn(int btn);
 	void 				SelectBtn(CUIWindow* btn);

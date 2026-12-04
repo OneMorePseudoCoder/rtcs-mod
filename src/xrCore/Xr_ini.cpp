@@ -4,7 +4,6 @@
 #include "fs_internal.h"
 
 XRCORE_API CInifile const* pSettings = NULL;
-XRCORE_API CInifile const* pSettingsAuth = NULL;
 XRCORE_API CInifile const* pFFSettings = NULL;
 
 CInifile* CInifile::Create(const char* szFileName, BOOL ReadOnly)
@@ -24,8 +23,10 @@ bool sect_pred(const CInifile::Sect* x, LPCSTR val)
 
 bool item_pred(const CInifile::Item& x, LPCSTR val)
 {
-	if ((!x.first) || (!val)) return x.first < val;
-	else return xr_strcmp(*x.first, val) < 0;
+	if ((!x.first) || (!val))
+		return x.first < val;
+	else
+		return xr_strcmp(*x.first, val) < 0;
 }
 
 //------------------------------------------------------------------------------

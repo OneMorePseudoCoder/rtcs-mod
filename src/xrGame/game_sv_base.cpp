@@ -701,16 +701,15 @@ void game_sv_GameState::OnEvent(NET_Packet& tNetPacket, u16 type, u32 time, Clie
 	}break;
 	case GAME_EVENT_CREATE_PLAYER_STATE:
 	{
-		xrClientData* CL = m_server->ID_to_client(sender);
-		R_ASSERT2(CL, make_string("M_CREATE_PLAYER_STATE: client 0x%08x not found", sender.value()).c_str());
-		CL->ps = createPlayerState(&tNetPacket);
-		CL->ps->m_online_time = Level().timeServer();
-		CL->ps->DeathTime = Device.dwTimeGlobal;
-
-		if (psNET_direct_connect)
+		IClient* CL = (IClient*)m_server->ID_to_client(sender);
+		VERIFY2(CL, "bad create client message GAME_EVENT_CREATE_CLIENT");
+		if (CL == NULL)
+		{
 			break;
+		}
 
-		CheckNewPlayer(CL);
+		CL->flags.bConnected = TRUE;
+		m_server->AttachNewClient(CL);
 	}break;
 	default:
 	{
@@ -718,26 +717,6 @@ void game_sv_GameState::OnEvent(NET_Packet& tNetPacket, u16 type, u32 time, Clie
 		R_ASSERT3(0, "Game Event not implemented!!!", itoa(type, tmp, 10));
 	};
 	};
-}
-
-bool game_sv_GameState::CheckNewPlayer(xrClientData* CL)
-{
-	xrServer* gs_server = smart_cast<xrServer*>(m_server);
-	R_ASSERT(gs_server);
-
-	char const* error_msg = NULL;
-	ClientID tmp_client_id(CL->ID);
-
-	CheckPlayerName(CL);
-
-	if (error_msg)
-	{
-		m_server->SendProfileCreationError(CL, error_msg);
-		if (CL != m_server->GetServerClient()) //CL can be NULL
-			CleanDelayedEventFor(tmp_client_id);
-		return false;
-	}
-	return true;
 }
 
 void game_sv_GameState::OnSwitchPhase(u32 old_phase, u32 new_phase)
@@ -755,7 +734,8 @@ void game_sv_GameState::AddDelayedEvent(NET_Packet& tNetPacket, u16 type, u32 ti
 void game_sv_GameState::ProcessDelayedEvent()
 {
 	GameEvent* ge = NULL;
-	while ((ge = m_event_queue->Retreive()) != 0) {
+	while ((ge = m_event_queue->Retreive()) != 0) 
+	{
 		OnEvent(ge->P, ge->type, ge->time, ge->sender);
 		m_event_queue->Release();
 	}
@@ -803,22 +783,16 @@ public:
 void game_sv_GameState::CleanDelayedEventFor(u16 id_entity_victim)
 {
 	EventDeleterPredicate event_deleter(id_entity_victim);
-	m_event_queue->EraseEvents(
-		fastdelegate::MakeDelegate(&event_deleter, &EventDeleterPredicate::PredicateDelVictim)
-	);
+	m_event_queue->EraseEvents(fastdelegate::MakeDelegate(&event_deleter, &EventDeleterPredicate::PredicateDelVictim));
 }
 
 class EventDeleteForClientPredicate
 {
 public:
-	EventDeleteForClientPredicate(ClientID const& clientId) :
-		m_client_id(clientId)
-	{
-	}
-	EventDeleteForClientPredicate(EventDeleteForClientPredicate const& copy) :
-		m_client_id(copy.m_client_id)
-	{
-	}
+	EventDeleteForClientPredicate(ClientID const& clientId) : m_client_id(clientId)
+	{}
+	EventDeleteForClientPredicate(EventDeleteForClientPredicate const& copy) : m_client_id(copy.m_client_id)
+	{}
 
 	bool __stdcall Predicate(GameEvent* const ge)
 	{
@@ -829,6 +803,7 @@ public:
 		}
 		return false;
 	}
+
 private:
 	EventDeleteForClientPredicate& operator = (EventDeleteForClientPredicate const& copy) {}
 	ClientID const m_client_id;
@@ -837,17 +812,13 @@ private:
 void game_sv_GameState::CleanDelayedEventFor(ClientID const& clientId)
 {
 	EventDeleteForClientPredicate event_deleter(clientId);
-	m_event_queue->EraseEvents(
-		fastdelegate::MakeDelegate(&event_deleter, &EventDeleteForClientPredicate::Predicate)
-	);
+	m_event_queue->EraseEvents(fastdelegate::MakeDelegate(&event_deleter, &EventDeleteForClientPredicate::Predicate));
 }
 
 void game_sv_GameState::CleanDelayedEvents()
 {
 	EventDeleterPredicate event_deleter;
-	m_event_queue->EraseEvents(
-		fastdelegate::MakeDelegate(&event_deleter, &EventDeleterPredicate::PredicateForAll)
-	);
+	m_event_queue->EraseEvents(fastdelegate::MakeDelegate(&event_deleter, &EventDeleterPredicate::PredicateForAll));
 }
 
 u32 game_sv_GameState::getRPcount(u16 team_idx)
@@ -917,8 +888,12 @@ void game_sv_GameState::MapRotation_ListMaps()
 
 void game_sv_GameState::SaveMapList()
 {
-	if (0 == MAPROT_LIST[0])				return;
-	if (m_pMapRotation_List.empty())	return;
+	if (0 == MAPROT_LIST[0])
+		return;
+
+	if (m_pMapRotation_List.empty())
+		return;
+
 	IWriter* fs = FS.w_open(MAPROT_LIST);
 
 	while (m_pMapRotation_List.size())
@@ -978,7 +953,7 @@ void game_sv_GameState::on_death(CSE_Abstract* e_dest, CSE_Abstract* e_src)
 #ifdef DEBUG
 extern	Flags32	dbg_net_Draw_Flags;
 
-void		game_sv_GameState::OnRender()
+void game_sv_GameState::OnRender()
 {
 };
 #endif
@@ -987,11 +962,8 @@ void		game_sv_GameState::OnRender()
 class NameSearcherPredicate
 {
 public:
-	NameSearcherPredicate(char const* name, IClient const* to_exclude) :
-		m_name(name),
-		m_exclude(to_exclude)
-	{
-	}
+	NameSearcherPredicate(char const* name, IClient const* to_exclude) : m_name(name), m_exclude(to_exclude)
+	{}
 
 	inline bool operator()(IClient* client) const
 	{

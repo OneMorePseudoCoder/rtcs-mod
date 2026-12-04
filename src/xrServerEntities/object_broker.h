@@ -9,6 +9,7 @@
 #pragma once
 
 #include <queue>
+#include "../xr_3da/NET_Server_Trash\net_utils.h"
 #include "object_interfaces.h"
 #include "object_type_traits.h"
 #include "object_comparer.h"

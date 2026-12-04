@@ -8,7 +8,6 @@
 #include "stdafx.h"
 #include "igame_level.h"
 #include "igame_persistent.h"
-#include "../xrNetServer/NET_AuthCheck.h"
 
 #include "xr_input.h"
 #include "xr_ioconsole.h"
@@ -174,21 +173,6 @@ void InitEngine()
 	Device.Initialize();
 }
 
-struct path_excluder_predicate
-{
-	explicit path_excluder_predicate(xr_auth_strings_t const* ignore) : m_ignore(ignore)
-	{
-	}
-	bool xr_stdcall is_allow_include(LPCSTR path)
-	{
-		if (!m_ignore)
-			return true;
-
-		return allow_to_include_path(*m_ignore, path);
-	}
-	xr_auth_strings_t const* m_ignore;
-};
-
 template <typename T>
 void InitConfig(T& config, pcstr name, bool fatal = true, bool readOnly = true, bool loadAtStart = true, bool saveAtEnd = true, u32 sectCount = 0, const CInifile::allow_include_func_t& allowIncludeFunc = nullptr)
 {
@@ -208,14 +192,7 @@ void InitSettings()
 	pSettings = xr_new<CInifile>(fname, TRUE);
 	CHECK_OR_EXIT(0 != pSettings->section_count(), make_string("Cannot find file %s.\nReinstalling application may fix this problem.", fname));
 
-	xr_auth_strings_t tmp_ignore_pathes, tmp_check_pathes;
-	fill_auth_check_params(tmp_ignore_pathes, tmp_check_pathes);
-	path_excluder_predicate tmp_excluder(&tmp_ignore_pathes);
-	CInifile::allow_include_func_t includeFilter;
-	includeFilter.bind(&tmp_excluder, &path_excluder_predicate::is_allow_include);
-
 	InitConfig(pSettings, "system.ltx");
-	InitConfig(pSettingsAuth, "system.ltx", true, true, true, false, 0, includeFilter);
 	InitConfig(pFFSettings, "stcop_config.ltx", false, true, true, false);
 	InitConfig(pGameIni, "game.ltx");
 }
@@ -265,8 +242,6 @@ void destroySettings()
 {
 	auto s = const_cast<CInifile**>(&pSettings);
 	xr_delete(*s);
-	auto sa = const_cast<CInifile**>(&pSettingsAuth);
-	xr_delete(*sa);
 	xr_delete(pGameIni);
 }
 

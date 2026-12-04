@@ -68,20 +68,6 @@ void xrServer::Process_event(NET_Packet& P, ClientID sender)
 		if (CL)	CL->net_Ready = TRUE;
 		if (SV_Client) SendTo(SV_Client->ID, P, net_flags(TRUE, TRUE));
 	}break;
-	case GE_RESPAWN:
-	{
-		CSE_Abstract* E = receiver;
-		if (E)
-		{
-			R_ASSERT(E->s_flags.is(M_SPAWN_OBJECT_PHANTOM));
-
-			svs_respawn			R;
-			R.timestamp = timestamp + E->RespawnTime * 1000;
-			R.phantom = destination;
-			q_respawn.insert(R);
-		}
-	}
-	break;
 	case GE_TRADE_BUY:
 	case GE_OWNERSHIP_TAKE:
 	{
@@ -127,17 +113,13 @@ void xrServer::Process_event(NET_Packet& P, ClientID sender)
 	}
 	break;
 	case GE_HIT:
-	case GE_HIT_STATISTIC:
 	{
 		P.r_pos -= 2;
-		if (type == GE_HIT_STATISTIC)
-		{
-			P.B.count -= 4;
-			P.w_u32(sender.value());
-		};
 		game->AddDelayedEvent(P, GAME_EVENT_ON_HIT, 0, ClientID());
-	} break;
-	case GE_ASSIGN_KILLER: {
+	} 
+	break;
+	case GE_ASSIGN_KILLER: 
+	{
 		u16							id_src;
 		P.r_u16(id_src);
 
@@ -149,8 +131,6 @@ void xrServer::Process_event(NET_Packet& P, ClientID sender)
 		CSE_ALifeCreatureAbstract* creature = smart_cast<CSE_ALifeCreatureAbstract*>(e_dest);
 		if (creature)
 			creature->set_killer_id(id_src);
-
-		//		Msg							("[%d][%s] killed [%d][%s]",id_src,id_src==u16(-1) ? "UNKNOWN" : game->get_entity_from_eid(id_src)->name_replace(),id_dest,e_dest->name_replace());
 
 		break;
 	}
@@ -320,10 +300,6 @@ void xrServer::Process_event(NET_Packet& P, ClientID sender)
 	}break;
 	case GE_FREEZE_OBJECT:
 		break;
-	case GE_REQUEST_PLAYERS_INFO:
-	{
-		SendPlayersInfo(sender);
-	}break;
 	default:
 		R_ASSERT2(0, "Game Event not implemented!!!");
 		break;

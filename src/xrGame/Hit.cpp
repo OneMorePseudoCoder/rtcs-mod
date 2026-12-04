@@ -97,11 +97,6 @@ void SHit::Read_Packet_Cont(NET_Packet	Packet)
 	{
 		Packet.r_float(armor_piercing);
 	}
-	if (PACKET_TYPE == GE_HIT_STATISTIC)
-	{
-		Packet.r_u32(BulletID);
-		Packet.r_u32(SenderID);
-	}
 }
 
 void SHit::Write_Packet_Cont(NET_Packet& Packet)
@@ -118,11 +113,6 @@ void SHit::Write_Packet_Cont(NET_Packet& Packet)
 	if (hit_type == ALife::eHitTypeFireWound)
 	{
 		Packet.w_float(armor_piercing);
-	}
-	if (PACKET_TYPE == GE_HIT_STATISTIC)
-	{
-		Packet.w_u32(BulletID);
-		Packet.w_u32(SenderID);
 	}
 }
 void SHit::Write_Packet(NET_Packet& Packet)

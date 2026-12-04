@@ -36,13 +36,6 @@ bool CLevel::IsChecksumsEqual(u32 check_sum) const
 
 bool CLevel::synchronize_map_data()
 {
-	if (!IsDemoSave())
-	{
-		deny_m_spawn = FALSE;
-		map_data.m_map_sync_received = true;
-		return synchronize_client();
-	}
-
 #ifndef MASTER_GOLD
 	Msg("* synchronizing map data...");
 #endif // #ifndef MASTER_GOLD

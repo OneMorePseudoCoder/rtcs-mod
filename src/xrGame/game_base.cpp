@@ -12,7 +12,6 @@ u64		g_qwEStartGameTime = 12 * 60 * 60 * 1000;
 game_PlayerState::game_PlayerState(NET_Packet* account_info)
 {
 	skin = 0;
-	m_online_time = 0;
 	team = 0;
 	money_for_round = 0;
 
@@ -24,7 +23,6 @@ game_PlayerState::game_PlayerState(NET_Packet* account_info)
 	flags__ = 0;
 	m_bCurrentVoteAgreed = 2;
 	RespawnTime = 0;
-	m_bPayForSpawn = false;
 
 	clear();
 
@@ -55,8 +53,6 @@ void game_PlayerState::clear()
 	m_bClearRun = false;
 	DeathTime = 0;
 	mOldIDs.clear();
-	money_added = 0;
-	m_aBonusMoney.clear();
 	m_player_ip = "";
 	m_player_digest = "";
 }
